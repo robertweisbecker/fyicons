@@ -3,7 +3,7 @@
 ## Project constraints
 
 - Edit artwork in `icons/*.svg` and metadata in `icons/manifest.json`. Edit category rules in `apps/site/public/icon-categories.json`.
-- Generate `packages/fyicons/src/`, `apps/site/src/icons/registry.ts`, `apps/site/src/data/catalog-runtime.json`, `apps/site/public/icon-categories.schema.json`, and `registry.json` from their sources. Do not edit these outputs by hand.
+- Generate `packages/fyicons/src/`, `apps/site/src/icons/registry.ts`, `apps/site/src/data/catalog-runtime.json`, `apps/site/src/data/catalog-summary.json`, `apps/site/src/data/icon-releases.json`, `apps/site/public/icon-categories.schema.json`, and `registry.json` from their sources. Do not edit these outputs by hand.
 - Keep SVG bytes, geometry, the 16 × 16 viewBox, and instance-safe SVG references unless the task requires an artwork change.
 - Use the documented SVG export normalizer during imports. Its guarded fill/stroke union, guarded full-canvas clip removal, and pinned SVGO pass at three decimal places are authorized distribution transforms. Keep optimization in this shared pipeline; do not apply blanket mask removal or per-icon settings.
 - Normalize visible foreground paint to `currentColor` before an SVG import. Preserve mask and clip definition paint, geometry, and transparency. Source downloads and React icons must follow this color policy.
@@ -34,7 +34,7 @@ The [documentation index](docs/README.md) lists the current guides. Local plans 
 
 Use Conventional Commits for new commit subjects and PR titles. See `CONTRIBUTING.md` for types, scopes, and breaking changes. A leading `[codex]` attribution prefix is accepted for compatibility but is not required by this repository. Changesets, not commit parsing, controls package versions and release notes.
 
-Apply exactly one release-impact label to every PR: `major`, `minor`, or `patch`. Follow the package's current version policy when choosing the label. During `0.x`, additions and breaking changes use `minor`; fixes use `patch`. Use `patch` for documentation, tooling, and website-only maintenance. A label does not by itself require a package Changeset or publication. Label a version PR with its planned release bump. Update the label when the PR scope changes, and remove conflicting release-impact labels.
+Website-only PRs need no release-impact label, Changeset, or package version because the website can deploy at any time. Apply exactly one release-impact label to every other PR: `major`, `minor`, or `patch`. Follow the package's current version policy when choosing the label. During `0.x`, additions and breaking changes use `minor`; fixes use `patch`. Use `patch` for library documentation and tooling. A label does not by itself require a package Changeset or publication. Label a version PR with its planned release bump. Update the label when the PR scope changes, and remove conflicting release-impact labels.
 
 Keep unrelated edits unchanged. Builds regenerate tracked files; inspect the diff before and after generation. Use the checks for the affected behavior in `CONTRIBUTING.md` or `apps/site/CONTRIBUTING.md`. Documentation-only changes need no build or full test run. Do not repeat passing checks unless a later change or new evidence requires it.
 
