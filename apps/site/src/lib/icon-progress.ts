@@ -28,7 +28,7 @@ import {
   IconMeter,
   IconMeterHigh,
   IconChecklist,
-  IconChecklistCheck,
+  IconChecklistStarted,
   IconChecklistChecked,
   IconVolumeNone,
   IconVolumeLow,
@@ -116,7 +116,7 @@ export const levelSteps: {
     landingIcons: {
       IconSignalThree2,
       IconMeter,
-      IconChecklistCheck,
+      IconChecklistStarted,
       IconVolumeLow,
       IconEmojiNeutral,
       IconEmojiNeutralFill,
@@ -133,7 +133,7 @@ export const levelSteps: {
     landingIcons: {
       IconSignalThree2,
       IconMeter,
-      IconChecklistCheck,
+      IconChecklistStarted,
       IconVolumeMedium,
       IconEmojiSmile,
       IconEmojiSmileFill,
@@ -150,7 +150,7 @@ export const levelSteps: {
     landingIcons: {
       IconSignalThree2,
       IconMeter,
-      IconChecklistCheck,
+      IconChecklistStarted,
       IconVolumeMedium,
       IconEmojiGrin,
       IconEmojiGrinFill,

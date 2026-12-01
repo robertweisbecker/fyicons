@@ -680,19 +680,21 @@
     },
     {
       "id": "101:4283",
-      "originalName": "bell-2",
+      "originalName": "bell-narrow",
       "width": 16,
       "height": 16,
-      "name": "bell-2",
-      "baseName": "bell-2",
-      "filename": "bell-2-16.svg",
+      "name": "bell-narrow",
+      "baseName": "bell-narrow",
+      "filename": "bell-narrow-16.svg",
       "file": "svgs/101-4283.svg",
       "aliases": [
-        "101-4283.svg"
+        "101-4283.svg",
+        "bell-2",
+        "bell-2-16.svg"
       ],
       "notes": [],
-      "componentName": "IconBell2",
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "componentName": "IconBellNarrow",
+      "updatedAt": "2026-12-01T19:15:51.910Z"
     },
     {
       "id": "705:2021",
@@ -1649,21 +1651,23 @@
     },
     {
       "id": "820:11297",
-      "originalName": "folder-checkmark",
+      "originalName": "folder-check-simple",
       "width": 16,
       "height": 16,
-      "name": "folder-checkmark",
-      "baseName": "folder-checkmark",
-      "filename": "folder-checkmark-16.svg",
+      "name": "folder-check-simple",
+      "baseName": "folder-check-simple",
+      "filename": "folder-check-simple-16.svg",
       "file": "svgs/820-11297.svg",
       "aliases": [
         "820-11297.svg",
         "folder-check",
-        "folder-check-16.svg"
+        "folder-check-16.svg",
+        "folder-checkmark",
+        "folder-checkmark-16.svg"
       ],
       "notes": [],
-      "componentName": "IconFolderCheckmark",
-      "updatedAt": "2026-11-04T00:50:54.581Z"
+      "componentName": "IconFolderCheckSimple",
+      "updatedAt": "2026-12-01T19:15:51.910Z"
     },
     {
       "id": "845:14204",
@@ -1937,9 +1941,9 @@
       "originalName": "fill=true",
       "width": 16,
       "height": 16,
-      "name": "user-person-fill",
-      "baseName": "user-person",
-      "filename": "user-person-fill-16.svg",
+      "name": "user-alt-fill",
+      "baseName": "user-alt",
+      "filename": "user-alt-fill-16.svg",
       "file": "svgs/303-6170.svg",
       "aliases": [
         "303-6170.svg",
@@ -1947,42 +1951,42 @@
         "user-2-filled-16.svg",
         "user-2-fill",
         "user-2-fill-16.svg",
-        "user-alt-fill",
-        "user-alt-fill-16.svg"
+        "user-person-fill",
+        "user-person-fill-16.svg"
       ],
       "notes": [],
-      "componentName": "IconUserPersonFill",
+      "componentName": "IconUserAltFill",
       "variantSetId": "659:241",
-      "variantSetName": "user-person",
+      "variantSetName": "user-alt",
       "variantProperties": {
         "fill": "true"
       },
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "updatedAt": "2026-12-01T19:15:51.910Z"
     },
     {
       "id": "303:6171",
       "originalName": "fill=false",
       "width": 16,
       "height": 16,
-      "name": "user-person",
-      "baseName": "user-person",
-      "filename": "user-person-16.svg",
+      "name": "user-alt",
+      "baseName": "user-alt",
+      "filename": "user-alt-16.svg",
       "file": "svgs/303-6171.svg",
       "aliases": [
         "303-6171.svg",
         "user-2",
         "user-2-16.svg",
-        "user-alt",
-        "user-alt-16.svg"
+        "user-person",
+        "user-person-16.svg"
       ],
       "notes": [],
-      "componentName": "IconUserPerson",
+      "componentName": "IconUserAlt",
       "variantSetId": "659:241",
-      "variantSetName": "user-person",
+      "variantSetName": "user-alt",
       "variantProperties": {
         "fill": "false"
       },
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "updatedAt": "2026-12-01T19:15:51.910Z"
     },
     {
       "id": "328:6231",
@@ -4167,27 +4171,25 @@
     },
     {
       "id": "148:6826",
-      "originalName": "checklist-check",
+      "originalName": "checklist-started",
       "width": 16,
       "height": 16,
-      "name": "checklist-check",
-      "baseName": "checklist-check",
-      "filename": "checklist-check-16.svg",
+      "name": "checklist-started",
+      "baseName": "checklist-started",
+      "filename": "checklist-started-16.svg",
       "file": "svgs/148-6826.svg",
       "aliases": [
         "148-6826.svg",
         "list-task-started",
         "list-task-started-16.svg",
-        "checklist-started",
-        "checklist-started-16.svg",
         "checklist",
         "checklist-16.svg",
         "checklist-1",
         "checklist-1-16.svg"
       ],
       "notes": [],
-      "componentName": "IconChecklistCheck",
-      "updatedAt": "2026-11-25T03:07:56.064Z"
+      "componentName": "IconChecklistStarted",
+      "updatedAt": "2026-12-01T19:15:51.910Z"
     },
     {
       "id": "578:3042",
@@ -4898,35 +4900,39 @@
     },
     {
       "id": "101:4281",
-      "originalName": "text-bold",
+      "originalName": "bold",
       "width": 16,
       "height": 16,
-      "name": "text-bold",
-      "baseName": "text-bold",
-      "filename": "text-bold-16.svg",
+      "name": "bold",
+      "baseName": "bold",
+      "filename": "bold-16.svg",
       "file": "svgs/101-4281.svg",
       "aliases": [
-        "101-4281.svg"
+        "101-4281.svg",
+        "text-bold",
+        "text-bold-16.svg"
       ],
       "notes": [],
-      "componentName": "IconTextBold",
-      "updatedAt": "2026-11-14T05:06:25.731Z"
+      "componentName": "IconBold",
+      "updatedAt": "2026-12-01T19:15:51.910Z"
     },
     {
       "id": "748:4345",
-      "originalName": "text-bold-inactive",
+      "originalName": "bold-off",
       "width": 16,
       "height": 16,
-      "name": "text-bold-inactive",
-      "baseName": "text-bold-inactive",
-      "filename": "text-bold-inactive-16.svg",
+      "name": "bold-off",
+      "baseName": "bold-off",
+      "filename": "bold-off-16.svg",
       "file": "svgs/748-4345.svg",
       "aliases": [
-        "748-4345.svg"
+        "748-4345.svg",
+        "text-bold-inactive",
+        "text-bold-inactive-16.svg"
       ],
       "notes": [],
-      "componentName": "IconTextBoldInactive",
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "componentName": "IconBoldOff",
+      "updatedAt": "2026-12-01T19:15:51.910Z"
     },
     {
       "id": "96:1635",
@@ -7650,19 +7656,21 @@
     },
     {
       "id": "857:24307",
-      "originalName": "image-alt",
+      "originalName": "alt-text",
       "width": 16,
       "height": 16,
-      "name": "image-alt",
-      "baseName": "image-alt",
-      "filename": "image-alt-16.svg",
+      "name": "alt-text",
+      "baseName": "alt-text",
+      "filename": "alt-text-16.svg",
       "file": "svgs/857-24307.svg",
       "aliases": [
-        "857-24307.svg"
+        "857-24307.svg",
+        "image-alt",
+        "image-alt-16.svg"
       ],
       "notes": [],
-      "componentName": "IconImageAlt",
-      "updatedAt": "2026-11-04T00:50:54.581Z"
+      "componentName": "IconAltText",
+      "updatedAt": "2026-12-01T19:15:51.910Z"
     },
     {
       "id": "563:9135",
@@ -7812,23 +7820,23 @@
     },
     {
       "id": "610:12261",
-      "originalName": "cursor-rays",
+      "originalName": "click",
       "width": 16,
       "height": 16,
-      "name": "cursor-rays",
-      "baseName": "cursor-rays",
-      "filename": "cursor-rays-16.svg",
+      "name": "click",
+      "baseName": "click",
+      "filename": "click-16.svg",
       "file": "svgs/610-12261.svg",
       "aliases": [
         "610-12261.svg",
         "pointer-click",
         "pointer-click-16.svg",
-        "click",
-        "click-16.svg"
+        "cursor-rays",
+        "cursor-rays-16.svg"
       ],
       "notes": [],
-      "componentName": "IconCursorRays",
-      "updatedAt": "2026-11-06T00:41:40.347Z"
+      "componentName": "IconClick",
+      "updatedAt": "2026-12-01T19:15:51.910Z"
     },
     {
       "id": "297:3591",
@@ -15674,21 +15682,23 @@
     },
     {
       "id": "749:5119",
-      "originalName": "box-face",
+      "originalName": "box-front",
       "width": 16,
       "height": 16,
-      "name": "box-face",
-      "baseName": "box-face",
-      "filename": "box-face-16.svg",
+      "name": "box-front",
+      "baseName": "box-front",
+      "filename": "box-front-16.svg",
       "file": "svgs/749-5119.svg",
       "aliases": [
         "749-5119.svg",
         "box-storage",
-        "box-storage-16.svg"
+        "box-storage-16.svg",
+        "box-face",
+        "box-face-16.svg"
       ],
       "notes": [],
-      "componentName": "IconBoxFace",
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "componentName": "IconBoxFront",
+      "updatedAt": "2026-12-01T19:15:51.910Z"
     },
     {
       "id": "500:2205",
@@ -16411,19 +16421,21 @@
     },
     {
       "id": "120:2550",
-      "originalName": "flashlight-on-fill",
+      "originalName": "flashlight-on-sm",
       "width": 16,
       "height": 16,
-      "name": "flashlight-on-fill",
-      "baseName": "flashlight-on-fill",
-      "filename": "flashlight-on-fill-16.svg",
+      "name": "flashlight-on-sm",
+      "baseName": "flashlight-on-sm",
+      "filename": "flashlight-on-sm-16.svg",
       "file": "svgs/120-2550.svg",
       "aliases": [
-        "120-2550.svg"
+        "120-2550.svg",
+        "flashlight-on-fill",
+        "flashlight-on-fill-16.svg"
       ],
       "notes": [],
-      "componentName": "IconFlashlightOnFill",
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "componentName": "IconFlashlightOnSm",
+      "updatedAt": "2026-12-01T19:15:51.910Z"
     },
     {
       "id": "233:14760",
@@ -17449,8 +17461,6 @@
       "file": "svgs/599-4449.svg",
       "aliases": [
         "599-4449.svg",
-        "number-sign",
-        "number-sign-16.svg",
         "pound-sign",
         "pound-sign-16.svg"
       ],
@@ -18766,25 +18776,25 @@
       "originalName": "fill=false",
       "width": 16,
       "height": 16,
-      "name": "sun-lg",
-      "baseName": "sun-lg",
-      "filename": "sun-lg-16.svg",
+      "name": "sun-alt",
+      "baseName": "sun-alt",
+      "filename": "sun-alt-16.svg",
       "file": "svgs/529-8017.svg",
       "aliases": [
         "529-8017.svg",
         "sun-2",
         "sun-2-16.svg",
-        "sun-alt",
-        "sun-alt-16.svg"
+        "sun-lg",
+        "sun-lg-16.svg"
       ],
       "notes": [],
-      "componentName": "IconSunLg",
+      "componentName": "IconSunAlt",
       "variantSetId": "667:690",
-      "variantSetName": "sun-lg",
+      "variantSetName": "sun-alt",
       "variantProperties": {
         "fill": "false"
       },
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "updatedAt": "2026-12-01T19:15:51.910Z"
     },
     {
       "id": "667:691",
@@ -18792,22 +18802,22 @@
       "width": 16,
       "height": 16,
       "variantSetId": "667:690",
-      "variantSetName": "sun-lg",
+      "variantSetName": "sun-alt",
       "variantProperties": {
         "fill": "true"
       },
-      "name": "sun-lg-fill",
-      "baseName": "sun-lg",
-      "filename": "sun-lg-fill-16.svg",
+      "name": "sun-alt-fill",
+      "baseName": "sun-alt",
+      "filename": "sun-alt-fill-16.svg",
       "file": "svgs/667-691.svg",
       "aliases": [
         "667-691.svg",
-        "sun-alt-fill",
-        "sun-alt-fill-16.svg"
+        "sun-lg-fill",
+        "sun-lg-fill-16.svg"
       ],
       "notes": [],
-      "componentName": "IconSunLgFill",
-      "updatedAt": "2026-10-28T06:48:53.832Z"
+      "componentName": "IconSunAltFill",
+      "updatedAt": "2026-12-01T19:15:51.910Z"
     },
     {
       "id": "604:5134",
@@ -21726,24 +21736,26 @@
       "originalName": "fill=true",
       "width": 16,
       "height": 16,
-      "name": "dots-diamond-fill",
-      "baseName": "dots-diamond",
-      "filename": "dots-diamond-fill-16.svg",
+      "name": "dots-four-fill",
+      "baseName": "dots-four",
+      "filename": "dots-four-fill-16.svg",
       "file": "svgs/1064-757.svg",
       "aliases": [
         "1064-757.svg",
         "dots-diamond",
-        "dots-diamond-16.svg"
+        "dots-diamond-16.svg",
+        "dots-diamond-fill",
+        "dots-diamond-fill-16.svg"
       ],
       "notes": [],
-      "componentName": "IconDotsDiamondFill",
+      "componentName": "IconDotsFourFill",
       "variantSetId": "1322:1008",
-      "variantSetName": "dots-diamond",
+      "variantSetName": "dots-four",
       "variantProperties": {
         "fill": "true"
       },
       "addedAt": "2026-10-21T17:25:31.123Z",
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "updatedAt": "2026-12-01T19:15:51.910Z"
     },
     {
       "id": "1155:8945",
@@ -21751,21 +21763,23 @@
       "width": 16,
       "height": 16,
       "variantSetId": "1322:1008",
-      "variantSetName": "dots-diamond",
+      "variantSetName": "dots-four",
       "variantProperties": {
         "fill": "false"
       },
-      "name": "dots-diamond",
-      "baseName": "dots-diamond",
-      "filename": "dots-diamond-16.svg",
+      "name": "dots-four",
+      "baseName": "dots-four",
+      "filename": "dots-four-16.svg",
       "file": "svgs/1155-8945.svg",
       "aliases": [
-        "1155-8945.svg"
+        "1155-8945.svg",
+        "dots-diamond",
+        "dots-diamond-16.svg"
       ],
       "notes": [],
-      "componentName": "IconDotsDiamond",
+      "componentName": "IconDotsFour",
       "addedAt": "2026-10-24T09:44:30.696Z",
-      "updatedAt": "2026-11-04T00:50:54.581Z"
+      "updatedAt": "2026-12-01T19:15:51.910Z"
     },
     {
       "id": "1155:8958",
@@ -21773,21 +21787,23 @@
       "width": 16,
       "height": 16,
       "variantSetId": "1322:1009",
-      "variantSetName": "dots-triangle",
+      "variantSetName": "dots-three",
       "variantProperties": {
         "fill": "false"
       },
-      "name": "dots-triangle",
-      "baseName": "dots-triangle",
-      "filename": "dots-triangle-16.svg",
+      "name": "dots-three",
+      "baseName": "dots-three",
+      "filename": "dots-three-16.svg",
       "file": "svgs/1155-8958.svg",
       "aliases": [
-        "1155-8958.svg"
+        "1155-8958.svg",
+        "dots-triangle",
+        "dots-triangle-16.svg"
       ],
       "notes": [],
-      "componentName": "IconDotsTriangle",
+      "componentName": "IconDotsThree",
       "addedAt": "2026-10-24T09:44:30.696Z",
-      "updatedAt": "2026-11-04T00:50:54.581Z"
+      "updatedAt": "2026-12-01T19:15:51.910Z"
     },
     {
       "id": "1167:1162",
@@ -21795,21 +21811,23 @@
       "width": 16,
       "height": 16,
       "variantSetId": "1322:1009",
-      "variantSetName": "dots-triangle",
+      "variantSetName": "dots-three",
       "variantProperties": {
         "fill": "true"
       },
-      "name": "dots-triangle-fill",
-      "baseName": "dots-triangle",
-      "filename": "dots-triangle-fill-16.svg",
+      "name": "dots-three-fill",
+      "baseName": "dots-three",
+      "filename": "dots-three-fill-16.svg",
       "file": "svgs/1167-1162.svg",
       "aliases": [
-        "1167-1162.svg"
+        "1167-1162.svg",
+        "dots-triangle-fill",
+        "dots-triangle-fill-16.svg"
       ],
       "notes": [],
-      "componentName": "IconDotsTriangleFill",
+      "componentName": "IconDotsThreeFill",
       "addedAt": "2026-10-25T21:05:47.178Z",
-      "updatedAt": "2026-11-04T00:50:54.581Z"
+      "updatedAt": "2026-12-01T19:15:51.910Z"
     },
     {
       "id": "328:6275",
@@ -23236,20 +23254,22 @@
     },
     {
       "id": "1413:12751",
-      "originalName": "cursor-target",
+      "originalName": "click-target",
       "width": 16,
       "height": 16,
-      "name": "cursor-target",
-      "baseName": "cursor-target",
-      "filename": "cursor-target-16.svg",
+      "name": "click-target",
+      "baseName": "click-target",
+      "filename": "click-target-16.svg",
       "file": "svgs/1413-12751.svg",
       "aliases": [
-        "1413-12751.svg"
+        "1413-12751.svg",
+        "cursor-target",
+        "cursor-target-16.svg"
       ],
       "notes": [],
-      "componentName": "IconCursorTarget",
+      "componentName": "IconClickTarget",
       "addedAt": "2026-11-06T00:41:40.347Z",
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "updatedAt": "2026-12-01T19:15:51.910Z"
     },
     {
       "id": "1416:1095",
@@ -23935,19 +23955,21 @@
     },
     {
       "id": "1480:13281",
-      "name": "bell-2-fill",
-      "baseName": "bell-2-fill",
-      "originalName": "bell-2-fill",
+      "name": "bell-narrow-fill",
+      "baseName": "bell-narrow-fill",
+      "originalName": "bell-narrow-fill",
       "width": 16,
       "height": 16,
-      "filename": "bell-2-fill-16.svg",
+      "filename": "bell-narrow-fill-16.svg",
       "file": "svgs/1480-13281.svg",
       "aliases": [
-        "1480-13281.svg"
+        "1480-13281.svg",
+        "bell-2-fill",
+        "bell-2-fill-16.svg"
       ],
-      "componentName": "IconBell2Fill",
+      "componentName": "IconBellNarrowFill",
       "addedAt": "2026-11-08T22:31:35.249Z",
-      "updatedAt": "2026-11-14T01:21:16.081Z"
+      "updatedAt": "2026-12-01T19:15:51.910Z"
     },
     {
       "id": "1482:13297",

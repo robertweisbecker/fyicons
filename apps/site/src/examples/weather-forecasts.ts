@@ -4,7 +4,7 @@ import {
   IconCloudSun,
   IconClouds,
   IconSnowflake,
-  IconSunLg,
+  IconSunAlt,
 } from 'fyicons';
 
 export const conditions = {
@@ -13,7 +13,11 @@ export const conditions = {
     ink: 'text-[#b58226]',
     nightInk: 'text-slate-200',
   },
-  Sunny: { Icon: IconSunLg, ink: 'text-[#ce7b00]', nightInk: 'text-amber-100' },
+  Sunny: {
+    Icon: IconSunAlt,
+    ink: 'text-[#ce7b00]',
+    nightInk: 'text-amber-100',
+  },
   Overcast: {
     Icon: IconClouds,
     ink: 'text-slate-500',

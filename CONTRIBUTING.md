@@ -42,6 +42,25 @@ For changes to the published package or registry, add a changeset with `npm run 
 
 Use the issue forms to report bugs, request icons, or suggest features. For bugs, include the affected version or source ref and a small reproduction when available.
 
+## Coding agent hooks
+
+The repository includes hooks for Claude Code (`.claude/settings.json`), Codex (`.codex/hooks.json`), and Cursor (`.cursor/hooks.json`). All three run the scripts in `scripts/agent-hooks/`. Keep rules in those scripts, not in the configuration files.
+
+Before an edit or a shell command, the hooks block:
+
+- Changes to generated files. The message names the command that rebuilds the file.
+- Personal paths, Figma file URLs or keys, and private chat links in an edit or a `git commit`. Ignored files can contain this data. For reviewed public data, add `private-content: allow` to the line.
+
+After an edit, the hooks format the file with Prettier if it is new or was already formatted at `HEAD`.
+
+Install dependencies with `npm ci` to enable formatting. In Codex, trust the project, then review the hooks with `/hooks`. Codex skips new or changed hooks until you trust them. In Cursor, trust the workspace. Cursor can also import the Claude Code hooks and run them twice, which is safe.
+
+The hooks help agents avoid mistakes, but they are not a security boundary. They do not check files that a shell command writes until a commit, or a file that one command both creates and commits. To scan complete files, run:
+
+```sh
+git ls-files -z | xargs -0 node scripts/agent-hooks/check-private-content.mjs
+```
+
 ## Choose checks for the change
 
 | Change                               | Checks                                                                                                              |

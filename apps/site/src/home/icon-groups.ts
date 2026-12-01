@@ -159,7 +159,7 @@ export const iconGroups = [
         'contrast-low',
         'contrast-high',
       ],
-      ['zoom-in', 'zoom-out', 'eye', 'waveform', 'image-alt'],
+      ['zoom-in', 'zoom-out', 'eye', 'waveform', 'alt-text'],
     ],
   },
   {

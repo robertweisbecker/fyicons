@@ -269,7 +269,7 @@ export function Gallery() {
               />
             </li>
             <li>
-              <IconToggle icons={['sun-lg', 'moon-fill']} label="Dark mode" />
+              <IconToggle icons={['sun-alt', 'moon-fill']} label="Dark mode" />
             </li>
           </ul>
         </div>
@@ -280,7 +280,7 @@ export function Gallery() {
             label="Text formatting"
             multiple
             options={[
-              ['text-bold', 'Bold'],
+              ['bold', 'Bold'],
               ['italic', 'Italic'],
               ['text-underline', 'Underline'],
               ['text-strikethrough', 'Strikethrough'],
@@ -427,7 +427,7 @@ export function Gallery() {
         <Example title="Dim to bright">
           <SettingSlider
             label="Brightness"
-            endpoints={['sun', 'sun-lg']}
+            endpoints={['sun', 'sun-alt']}
             initial={75}
           />
         </Example>
@@ -450,7 +450,7 @@ export function Gallery() {
               label="Mute notifications"
             />
             <IconToggle
-              icons={['bell-2', 'bell-2-slash']}
+              icons={['bell-narrow', 'bell-2-slash']}
               label="Silence alerts"
             />
           </div>

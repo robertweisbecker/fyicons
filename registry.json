@@ -1069,14 +1069,14 @@
       "type": "registry:component"
     },
     {
-      "name": "bell-2",
-      "title": "IconBell2",
-      "description": "The bell-2 icon from FYIcons 0.7.1.",
+      "name": "bell-narrow",
+      "title": "IconBellNarrow",
+      "description": "The bell-narrow icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconBell2.tsx",
+          "path": "packages/fyicons/src/IconBellNarrow.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconBell2.tsx"
+          "target": "@components/fyicons/IconBellNarrow.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -2413,14 +2413,14 @@
       "type": "registry:component"
     },
     {
-      "name": "folder-checkmark",
-      "title": "IconFolderCheckmark",
-      "description": "The folder-checkmark icon from FYIcons 0.7.1.",
+      "name": "folder-check-simple",
+      "title": "IconFolderCheckSimple",
+      "description": "The folder-check-simple icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconFolderCheckmark.tsx",
+          "path": "packages/fyicons/src/IconFolderCheckSimple.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconFolderCheckmark.tsx"
+          "target": "@components/fyicons/IconFolderCheckSimple.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -2861,14 +2861,14 @@
       "type": "registry:component"
     },
     {
-      "name": "user-person-fill",
-      "title": "IconUserPersonFill",
-      "description": "The user-person-fill icon from FYIcons 0.7.1.",
+      "name": "user-alt-fill",
+      "title": "IconUserAltFill",
+      "description": "The user-alt-fill icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconUserPersonFill.tsx",
+          "path": "packages/fyicons/src/IconUserAltFill.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconUserPersonFill.tsx"
+          "target": "@components/fyicons/IconUserAltFill.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -2889,14 +2889,14 @@
       "type": "registry:component"
     },
     {
-      "name": "user-person",
-      "title": "IconUserPerson",
-      "description": "The user-person icon from FYIcons 0.7.1.",
+      "name": "user-alt",
+      "title": "IconUserAlt",
+      "description": "The user-alt icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconUserPerson.tsx",
+          "path": "packages/fyicons/src/IconUserAlt.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconUserPerson.tsx"
+          "target": "@components/fyicons/IconUserAlt.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -6305,14 +6305,14 @@
       "type": "registry:component"
     },
     {
-      "name": "checklist-check",
-      "title": "IconChecklistCheck",
-      "description": "The checklist-check icon from FYIcons 0.7.1.",
+      "name": "checklist-started",
+      "title": "IconChecklistStarted",
+      "description": "The checklist-started icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconChecklistCheck.tsx",
+          "path": "packages/fyicons/src/IconChecklistStarted.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconChecklistCheck.tsx"
+          "target": "@components/fyicons/IconChecklistStarted.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -7425,14 +7425,14 @@
       "type": "registry:component"
     },
     {
-      "name": "text-bold",
-      "title": "IconTextBold",
-      "description": "The text-bold icon from FYIcons 0.7.1.",
+      "name": "bold",
+      "title": "IconBold",
+      "description": "The bold icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconTextBold.tsx",
+          "path": "packages/fyicons/src/IconBold.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconTextBold.tsx"
+          "target": "@components/fyicons/IconBold.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -7453,14 +7453,14 @@
       "type": "registry:component"
     },
     {
-      "name": "text-bold-inactive",
-      "title": "IconTextBoldInactive",
-      "description": "The text-bold-inactive icon from FYIcons 0.7.1.",
+      "name": "bold-off",
+      "title": "IconBoldOff",
+      "description": "The bold-off icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconTextBoldInactive.tsx",
+          "path": "packages/fyicons/src/IconBoldOff.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconTextBoldInactive.tsx"
+          "target": "@components/fyicons/IconBoldOff.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -11709,14 +11709,14 @@
       "type": "registry:component"
     },
     {
-      "name": "image-alt",
-      "title": "IconImageAlt",
-      "description": "The image-alt icon from FYIcons 0.7.1.",
+      "name": "alt-text",
+      "title": "IconAltText",
+      "description": "The alt-text icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconImageAlt.tsx",
+          "path": "packages/fyicons/src/IconAltText.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconImageAlt.tsx"
+          "target": "@components/fyicons/IconAltText.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -11933,14 +11933,14 @@
       "type": "registry:component"
     },
     {
-      "name": "cursor-rays",
-      "title": "IconCursorRays",
-      "description": "The cursor-rays icon from FYIcons 0.7.1.",
+      "name": "click",
+      "title": "IconClick",
+      "description": "The click icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconCursorRays.tsx",
+          "path": "packages/fyicons/src/IconClick.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconCursorRays.tsx"
+          "target": "@components/fyicons/IconClick.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -23833,14 +23833,14 @@
       "type": "registry:component"
     },
     {
-      "name": "box-face",
-      "title": "IconBoxFace",
-      "description": "The box-face icon from FYIcons 0.7.1.",
+      "name": "box-front",
+      "title": "IconBoxFront",
+      "description": "The box-front icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconBoxFace.tsx",
+          "path": "packages/fyicons/src/IconBoxFront.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconBoxFace.tsx"
+          "target": "@components/fyicons/IconBoxFront.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -24953,14 +24953,14 @@
       "type": "registry:component"
     },
     {
-      "name": "flashlight-on-fill",
-      "title": "IconFlashlightOnFill",
-      "description": "The flashlight-on-fill icon from FYIcons 0.7.1.",
+      "name": "flashlight-on-sm",
+      "title": "IconFlashlightOnSm",
+      "description": "The flashlight-on-sm icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconFlashlightOnFill.tsx",
+          "path": "packages/fyicons/src/IconFlashlightOnSm.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconFlashlightOnFill.tsx"
+          "target": "@components/fyicons/IconFlashlightOnSm.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -28369,14 +28369,14 @@
       "type": "registry:component"
     },
     {
-      "name": "sun-lg",
-      "title": "IconSunLg",
-      "description": "The sun-lg icon from FYIcons 0.7.1.",
+      "name": "sun-alt",
+      "title": "IconSunAlt",
+      "description": "The sun-alt icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconSunLg.tsx",
+          "path": "packages/fyicons/src/IconSunAlt.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconSunLg.tsx"
+          "target": "@components/fyicons/IconSunAlt.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -28397,14 +28397,14 @@
       "type": "registry:component"
     },
     {
-      "name": "sun-lg-fill",
-      "title": "IconSunLgFill",
-      "description": "The sun-lg-fill icon from FYIcons 0.7.1.",
+      "name": "sun-alt-fill",
+      "title": "IconSunAltFill",
+      "description": "The sun-alt-fill icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconSunLgFill.tsx",
+          "path": "packages/fyicons/src/IconSunAltFill.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconSunLgFill.tsx"
+          "target": "@components/fyicons/IconSunAltFill.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -32877,14 +32877,14 @@
       "type": "registry:component"
     },
     {
-      "name": "dots-diamond-fill",
-      "title": "IconDotsDiamondFill",
-      "description": "The dots-diamond-fill icon from FYIcons 0.7.1.",
+      "name": "dots-four-fill",
+      "title": "IconDotsFourFill",
+      "description": "The dots-four-fill icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconDotsDiamondFill.tsx",
+          "path": "packages/fyicons/src/IconDotsFourFill.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconDotsDiamondFill.tsx"
+          "target": "@components/fyicons/IconDotsFourFill.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -32905,14 +32905,14 @@
       "type": "registry:component"
     },
     {
-      "name": "dots-diamond",
-      "title": "IconDotsDiamond",
-      "description": "The dots-diamond icon from FYIcons 0.7.1.",
+      "name": "dots-four",
+      "title": "IconDotsFour",
+      "description": "The dots-four icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconDotsDiamond.tsx",
+          "path": "packages/fyicons/src/IconDotsFour.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconDotsDiamond.tsx"
+          "target": "@components/fyicons/IconDotsFour.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -32933,14 +32933,14 @@
       "type": "registry:component"
     },
     {
-      "name": "dots-triangle",
-      "title": "IconDotsTriangle",
-      "description": "The dots-triangle icon from FYIcons 0.7.1.",
+      "name": "dots-three",
+      "title": "IconDotsThree",
+      "description": "The dots-three icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconDotsTriangle.tsx",
+          "path": "packages/fyicons/src/IconDotsThree.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconDotsTriangle.tsx"
+          "target": "@components/fyicons/IconDotsThree.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -32961,14 +32961,14 @@
       "type": "registry:component"
     },
     {
-      "name": "dots-triangle-fill",
-      "title": "IconDotsTriangleFill",
-      "description": "The dots-triangle-fill icon from FYIcons 0.7.1.",
+      "name": "dots-three-fill",
+      "title": "IconDotsThreeFill",
+      "description": "The dots-three-fill icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconDotsTriangleFill.tsx",
+          "path": "packages/fyicons/src/IconDotsThreeFill.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconDotsTriangleFill.tsx"
+          "target": "@components/fyicons/IconDotsThreeFill.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -35145,14 +35145,14 @@
       "type": "registry:component"
     },
     {
-      "name": "cursor-target",
-      "title": "IconCursorTarget",
-      "description": "The cursor-target icon from FYIcons 0.7.1.",
+      "name": "click-target",
+      "title": "IconClickTarget",
+      "description": "The click-target icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconCursorTarget.tsx",
+          "path": "packages/fyicons/src/IconClickTarget.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconCursorTarget.tsx"
+          "target": "@components/fyicons/IconClickTarget.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -36321,14 +36321,14 @@
       "type": "registry:component"
     },
     {
-      "name": "bell-2-fill",
-      "title": "IconBell2Fill",
-      "description": "The bell-2-fill icon from FYIcons 0.7.1.",
+      "name": "bell-narrow-fill",
+      "title": "IconBellNarrowFill",
+      "description": "The bell-narrow-fill icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconBell2Fill.tsx",
+          "path": "packages/fyicons/src/IconBellNarrowFill.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconBell2Fill.tsx"
+          "target": "@components/fyicons/IconBellNarrowFill.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
