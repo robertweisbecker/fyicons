@@ -7,11 +7,11 @@ import {
   OpticalPlaceholder,
   GroupPlaceholder,
 } from '@/home/DemoPlaceholders';
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { ShadcnIcon } from '@/components/site/BrandIcons';
 import { DownloadIconsButton } from '@/components/DownloadIconsButton';
 import { InstallCommand } from '@/components/InstallCommand';
+import { IconsLink } from '@/components/site/IconsLink';
 import { SearchTrigger } from '@/components/site/SearchTrigger';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { buttonVariants } from '@/components/ui/button';
@@ -148,17 +148,15 @@ export default function Landing() {
               <div className="space-y-4">
                 <SearchTrigger iconCount={catalogSummary.count} />
                 <div className="flex flex-col flex-wrap items-stretch gap-4 md:flex-row md:items-center">
-                  <Link
-                    prefetch={false}
+                  <IconsLink
                     className={buttonVariants({
                       variant: 'default',
                       size: 'lg',
                     })}
-                    href="/icons/"
                   >
                     Browse all
                     <Icon name="arrow-right" />
-                  </Link>
+                  </IconsLink>
                   <InstallCommand
                     command="npm i fyicons"
                     label="npm"
@@ -344,9 +342,7 @@ export default function Landing() {
               fallback={<GroupPlaceholder />}
             />
             <div className="mt-8 flex justify-center">
-              <Link
-                href="/icons/"
-                prefetch={false}
+              <IconsLink
                 className={buttonVariants({
                   variant: 'default',
                   size: 'lg',
@@ -355,7 +351,7 @@ export default function Landing() {
               >
                 View all icons
                 <Icon name="arrow-right" size={20} />
-              </Link>
+              </IconsLink>
             </div>
           </section>
         </section>

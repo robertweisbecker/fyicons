@@ -11,27 +11,10 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { CatalogIcon } from '@/components/CatalogIcon';
 import { Sidebar, SidebarSection, SidebarItem } from '@/components/Sidebar';
-import { categories, icons, byName } from '@/lib/catalog';
+import type { CategoryOption } from '@/lib/category-options';
 
-export function getCategoryOptions() {
-  const counts = new Map<string, number>();
-  for (const icon of icons) {
-    for (const id of icon.categories) counts.set(id, (counts.get(id) ?? 0) + 1);
-  }
-  return [
-    { value: 'all', label: 'All', icon: 'grid', count: icons.length },
-    ...categories
-      .map((category) => ({
-        value: category.id,
-        label: category.name,
-        icon: byName.has(category.icon) ? category.icon : 'tag',
-        count: counts.get(category.id) ?? 0,
-      }))
-      .sort((a, b) => a.label.localeCompare(b.label, 'en')),
-  ];
-}
 type Props = {
-  options: ReturnType<typeof getCategoryOptions>;
+  options: CategoryOption[];
   value: string;
   onValueChange: (value: string) => void;
 };

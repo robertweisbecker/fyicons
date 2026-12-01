@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { byId, categories, icons } from '@/lib/catalog';
 import {
@@ -27,11 +27,28 @@ function read(search: string) {
   );
 }
 
+/**
+ * Reports the URL filters to `useIconFilters`. A static export cannot
+ * prerender `useSearchParams`, so this component keeps that limit out of the
+ * icon browser. Render it in its own Suspense boundary.
+ */
+export function IconFilterParams({
+  onChange,
+}: {
+  onChange: (search: string) => void;
+}) {
+  const search = useSearchParams().toString();
+  useLayoutEffect(() => onChange(search), [search, onChange]);
+  return null;
+}
+
 /** Next owns routes; the browser history stores this page's filter choices. */
 export function useIconFilters() {
-  const searchParams = useSearchParams();
+  // Null until IconFilterParams reports the URL. Prerendered HTML and the first
+  // render show the unfiltered icons.
+  const [search, setSearch] = useState<string | null>(null);
   const categoryReadiness = useCategoryReadiness();
-  const state = read(searchParams.toString());
+  const state = read(search ?? '');
   const [query, setQuery] = useState(state.query);
   const inspection = useIconInspection();
   const previousUrlIcon = useRef<string | null | undefined>(undefined);
@@ -39,6 +56,7 @@ export function useIconFilters() {
   const pending = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
+    if (search === null) return;
     const previous = previousUrlIcon.current;
     previousUrlIcon.current = state.icon;
     if (previous === state.icon) return;
@@ -53,13 +71,33 @@ export function useIconFilters() {
         icons.find(({ name }) => name === state.icon)?.id ?? null,
       );
     }
-  }, [state.icon, inspection.inspect]);
+  }, [search, state.icon, inspection.inspect]);
 
-  useEffect(() => {
+  const synced = useRef(false);
+  useLayoutEffect(() => {
+    if (search === null) return;
+    const urlQuery = read(search).query;
+    // Keep text that the visitor typed before the page became interactive.
+    const keepTyped = !synced.current && !urlQuery;
+    synced.current = true;
+    if (keepTyped) return;
     clearTimeout(pending.current);
-    setQuery(read(searchParams.toString()).query);
-    return () => clearTimeout(pending.current);
-  }, [searchParams]);
+    setQuery(urlQuery);
+  }, [search]);
+  useEffect(() => () => clearTimeout(pending.current), []);
+
+  // The root layout marks filtered links before the first paint. Reveal the
+  // icons when the filters and their category rules are known.
+  const settled =
+    search !== null &&
+    (categoryReadiness.status !== 'loading' || !iconFilterSearch(state));
+  const waiting =
+    search !== null &&
+    !settled &&
+    document.documentElement.dataset.iconsPending !== undefined;
+  useLayoutEffect(() => {
+    if (settled) delete document.documentElement.dataset.iconsPending;
+  }, [settled]);
 
   function hrefFor(patch: Partial<IconFilters>) {
     const next = { ...read(location.search), query, ...patch };
@@ -83,6 +121,8 @@ export function useIconFilters() {
     ...state,
     query,
     categoryReadiness,
+    waiting,
+    onSearchParams: setSearch,
     inspectedId: inspection.id,
     setQuery: (value: string) => {
       setQuery(value);

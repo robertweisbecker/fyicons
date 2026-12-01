@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { IconRaysCorner } from 'fyicons';
 
 import { CatalogIcon } from '@/components/CatalogIcon';
@@ -7,7 +8,7 @@ import { cn } from '@/lib/utils';
 import { getIconDisplayName, type IconRecord } from '@/lib/catalog';
 import { getRecentIconAddition } from '@/lib/icon-releases';
 
-export function IconTile({
+export const IconTile = memo(function IconTile({
   icon,
   inspected,
   selected,
@@ -17,8 +18,8 @@ export function IconTile({
   icon: IconRecord;
   inspected: boolean;
   selected: boolean;
-  inspect: () => void;
-  toggleSelection?: () => void;
+  inspect: (icon: IconRecord) => void;
+  toggleSelection?: (id: string) => void;
 }) {
   const name = getIconDisplayName(icon);
   const addedVersion = getRecentIconAddition(icon.id);
@@ -45,7 +46,7 @@ export function IconTile({
         aria-description={addedLabel}
         aria-pressed={inspected}
         title={addedLabel}
-        onClick={inspect}
+        onClick={() => inspect(icon)}
       >
         {addedVersion && (
           <IconRaysCorner
@@ -68,7 +69,7 @@ export function IconTile({
         <Checkbox
           checked={selected}
           aria-label={'Select ' + name}
-          onCheckedChange={toggleSelection}
+          onCheckedChange={() => toggleSelection(icon.id)}
           className={cn(
             'absolute top-0 right-0 opacity-0 group-focus-within/tile:opacity-100 group-hover/tile:opacity-100 data-checked:opacity-100 [@media(hover:none)]:opacity-100',
           )}
@@ -76,4 +77,4 @@ export function IconTile({
       )}
     </div>
   );
-}
+});

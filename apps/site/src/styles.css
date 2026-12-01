@@ -7,9 +7,7 @@
 
 @theme {
   --font-sans: var(--font-allo), ui-sans-serif, system-ui, sans-serif;
-  --font-sans--font-variation-settings: 'ROND' 100;
-  /* Single-storey a and open digits; Allo uses maximum roundness. */
-  --font-sans--font-feature-settings: 'ss01' 1, 'ss03' 1, 'liga' 1, 'calt' 1;
+  --font-system: system-ui, sans-serif;
   --font-mono:
     var(--font-paper-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   /* Single-storey a, duospace characters, narrow spaces. */

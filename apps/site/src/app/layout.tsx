@@ -47,6 +47,8 @@ export const viewport: Viewport = {
   themeColor: '#f5f5f5',
 };
 
+// A link to filtered icons must not flash the unfiltered prerendered icons.
+const pendingScript = `if(location.pathname.replace(/\\/$/,'')===${JSON.stringify(assetPath('/icons'))}&&/[?&](category|q)=/.test(location.search))document.documentElement.dataset.iconsPending=''`;
 const themeScript = `try{var t=JSON.parse(localStorage.getItem('${themeStorageKey}')||'"light"');if(t==='dark'){document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content='#0a0a0a'}}catch{}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -59,7 +61,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `${themeScript};${pendingScript}`,
+          }}
+        />
       </head>
       <body>
         <SiteShell>{children}</SiteShell>

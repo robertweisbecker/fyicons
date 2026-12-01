@@ -1,5 +1,13 @@
 'use client';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { Popover } from '@base-ui/react/popover';
 import { cn } from '@/lib/utils';
 import { CatalogIcon } from '@/components/CatalogIcon';
@@ -16,17 +24,26 @@ import { SelectedIconsDialog } from '@/components/browser/SelectedIconsDialog';
 import { IconSearch } from '@/components/site/Search';
 import { searchIcons } from '@/lib/icon-search';
 import { IconGrid } from '@/components/browser/IconGrid';
-import { IconTile } from '@/components/browser/IconTile';
+import { IconTiles, initialTileCount } from '@/components/browser/IconTiles';
+import { TilePlaceholders } from '@/components/browser/TilePlaceholders';
+import {
+  browserColumnsClassName,
+  browserContainerClassName,
+  defaultPreviewSize,
+} from '@/components/browser/browser-layout';
 import { PreviewSizeControl } from '@/components/browser/PreviewSizeControl';
-import { useIconFilters } from '@/lib/use-icon-filters';
+import { IconFilterParams, useIconFilters } from '@/lib/use-icon-filters';
 import {
   CategoryMenu,
   CategorySidebar,
-  getCategoryOptions,
 } from '@/components/browser/CategorySidebar';
 import { notify } from '@/components/ui/toast';
 import { Inspector } from '@/components/browser/Inspector';
-import { byId, icons, type IconRecord } from '@/lib/catalog';
+import { byId, categories, icons, type IconRecord } from '@/lib/catalog';
+import {
+  getCategoryOptions,
+  type CategoryOption,
+} from '@/lib/category-options';
 import { downloadIcons } from '@/lib/downloads';
 import { isBoolean, isStringArray, usePreference } from '@/lib/preferences';
 import { useMobile } from '@/lib/use-media-query';
@@ -44,7 +61,12 @@ const sortItems = Object.entries(sortOptions).map(([value, option]) => ({
   value: value as IconSort,
 }));
 
-export function IconsBrowser() {
+export function IconsBrowser({
+  initialCategories,
+}: {
+  /** Build-time filters to show until the category rules load. */
+  initialCategories?: CategoryOption[];
+}) {
   const mobile = useMobile();
   const filters = useIconFilters();
   const {
@@ -57,11 +79,15 @@ export function IconsBrowser() {
   } = filters;
   const activeCategory =
     query.trim() || categoryReadiness.status === 'loading' ? 'all' : category;
-  const categoryOptions = useMemo(getCategoryOptions, [
-    categoryReadiness.version,
-  ]);
+  const categoryOptions = useMemo(
+    () =>
+      categoryReadiness.status === 'loading' && initialCategories
+        ? initialCategories
+        : getCategoryOptions(icons, categories),
+    [categoryReadiness.version, initialCategories],
+  );
   const [showFilled, setShowFilled] = useState(true);
-  const [previewSize, setPreviewSize] = useState(32);
+  const [previewSize, setPreviewSize] = useState(defaultPreviewSize);
   const [sort, setSort] = useState<IconSort>('alphabetical');
   const [inspectorDocked, setInspectorDocked] = usePreference<boolean>(
     'fyicons-inspector-docked-v1',
@@ -195,6 +221,30 @@ export function IconsBrowser() {
     setShowFilled(true);
     search.current?.focus();
   }
+  // Tiles are memoized. Give them handlers that keep their identity and read
+  // the state of the latest render.
+  const tileActions = useRef({ inspect: select, toggleSelection });
+  useLayoutEffect(() => {
+    tileActions.current = {
+      inspect: (icon) =>
+        inspectedId === icon.id ? closeInspector() : select(icon),
+      toggleSelection,
+    };
+  });
+  const inspectTile = useCallback(
+    (icon: IconRecord) => tileActions.current.inspect(icon),
+    [],
+  );
+  const toggleTile = useCallback(
+    (id: string) => tileActions.current.toggleSelection(id),
+    [],
+  );
+  const selectedIdSet = useMemo(() => new Set(selectedIds), [selectedIds]);
+  // Text typed before hydration is in the DOM but not in React state.
+  useLayoutEffect(() => {
+    const typed = search.current?.value;
+    if (typed) setQuery(typed);
+  }, []);
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
       if (
@@ -268,11 +318,11 @@ export function IconsBrowser() {
         current && 'max-md:pb-[calc(12rem+env(safe-area-inset-bottom))]',
       )}
     >
-      <div className="mx-auto max-w-(--icon-browser-max-width) min-w-0 px-4 pb-10 sm:px-6">
-        <div
-          id="icons"
-          className="flex flex-col gap-6 pt-4 md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-0 lg:min-h-[calc(100dvh-3.5rem)] lg:grid-cols-[calc(var(--sidebar-width)+1.5rem)_minmax(0,1fr)_auto]"
-        >
+      <Suspense fallback={null}>
+        <IconFilterParams onChange={filters.onSearchParams} />
+      </Suspense>
+      <div className={browserContainerClassName}>
+        <div id="icons" className={browserColumnsClassName}>
           <CategorySidebar
             options={categoryOptions}
             value={activeCategory}
@@ -343,39 +393,41 @@ export function IconsBrowser() {
                 <p
                   role="status"
                   aria-label="Matching icons"
-                  className="shrink-0 tabular-nums"
+                  className="shrink-0 tabular-nums in-data-icons-pending:invisible"
                 >
                   {visible.length.toLocaleString('en-US')}{' '}
                   {visible.length === 1 ? 'icon' : 'icons'}
                 </p>
-                {!mobile && (
-                  <SelectedIconsDialog
-                    icons={selectedIcons}
-                    onRemove={toggleSelection}
-                    onClear={() => setSelectedIds([])}
-                    onDownload={() => exportIcons(true)}
-                    packing={packing}
-                  />
-                )}
+                {/* CSS hides this in the prerendered HTML on small screens. */}
+                <div className="hidden md:contents">
+                  {!mobile && (
+                    <SelectedIconsDialog
+                      icons={selectedIcons}
+                      onRemove={toggleSelection}
+                      onClear={() => setSelectedIds([])}
+                      onDownload={() => exportIcons(true)}
+                      packing={packing}
+                    />
+                  )}
+                </div>
               </div>
             </>
             <IconGrid previewSize={previewSize}>
-              {visible.map((icon) => (
-                <IconTile
-                  key={icon.id}
-                  icon={icon}
-                  inspected={inspectedId === icon.id}
-                  selected={!mobile && selectedIds.includes(icon.id)}
-                  inspect={() =>
-                    inspectedId === icon.id ? closeInspector() : select(icon)
-                  }
-                  toggleSelection={
-                    mobile ? undefined : () => toggleSelection(icon.id)
-                  }
+              {/* A filtered link replaces the prerendered tiles. Tiles that move
+                  to their filtered positions would shift the layout. */}
+              {filters.waiting ? (
+                <TilePlaceholders count={initialTileCount} />
+              ) : (
+                <IconTiles
+                  icons={visible}
+                  inspectedId={inspectedId}
+                  selectedIds={selectedIdSet}
+                  inspect={inspectTile}
+                  toggleSelection={mobile ? undefined : toggleTile}
                 />
-              ))}
+              )}
             </IconGrid>
-            {!visible.length && (
+            {!filters.waiting && !visible.length && (
               <div
                 className={cn(
                   'flex min-h-70 flex-col items-center justify-center gap-4',
