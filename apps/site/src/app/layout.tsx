@@ -4,7 +4,7 @@ import { SiteShell } from '@/components/site/SiteShell';
 import { assetPath, siteUrl } from '@/lib/navigation';
 import { themeStorageKey } from '@/lib/theme';
 import { allo, alloObliques, paperMono } from '@/app/fonts';
-import '@/styles.css';
+import '@/site.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
