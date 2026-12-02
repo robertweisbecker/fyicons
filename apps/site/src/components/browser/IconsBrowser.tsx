@@ -1,6 +1,7 @@
 'use client';
 import {
   Suspense,
+  lazy,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -31,6 +32,7 @@ import {
   browserContainerClassName,
   defaultPreviewSize,
 } from '@/components/browser/browser-layout';
+import { InspectorGap } from '@/components/browser/InspectorGap';
 import { PreviewSizeControl } from '@/components/browser/PreviewSizeControl';
 import { IconFilterParams, useIconFilters } from '@/lib/use-icon-filters';
 import {
@@ -38,7 +40,6 @@ import {
   CategorySidebar,
 } from '@/components/browser/CategorySidebar';
 import { notify } from '@/components/ui/toast';
-import { Inspector } from '@/components/browser/Inspector';
 import { byId, categories, icons, type IconRecord } from '@/lib/catalog';
 import {
   getCategoryOptions,
@@ -60,6 +61,14 @@ const sortItems = Object.entries(sortOptions).map(([value, option]) => ({
   ...option,
   value: value as IconSort,
 }));
+
+// The inspector and its animation library load after the page becomes
+// interactive. The prerendered page keeps the inspector's markup.
+const Inspector = lazy(() =>
+  import('@/components/browser/Inspector').then((module) => ({
+    default: module.Inspector,
+  })),
+);
 
 export function IconsBrowser({
   initialCategories,
@@ -446,26 +455,28 @@ export function IconsBrowser({
               </div>
             )}
           </div>
-          <Inspector
-            item={current}
-            visible={visible}
-            selectedIds={selectedIds}
-            select={select}
-            navigate={navigate}
-            close={closeInspector}
-            share={filters.share}
-            docked={inspectorDocked}
-            onDockedChange={changeInspectorDocked}
-            onCategoryChange={setCategory}
-            toggleSelection={toggleSelection}
-            finalFocus={() =>
-              document.querySelector<HTMLElement>(
-                '[data-id="' + lastSelected.current + '"]',
-              ) ??
-              search.current ??
-              false
-            }
-          />
+          <Suspense fallback={<InspectorGap />}>
+            <Inspector
+              item={current}
+              visible={visible}
+              selectedIds={selectedIds}
+              select={select}
+              navigate={navigate}
+              close={closeInspector}
+              share={filters.share}
+              docked={inspectorDocked}
+              onDockedChange={changeInspectorDocked}
+              onCategoryChange={setCategory}
+              toggleSelection={toggleSelection}
+              finalFocus={() =>
+                document.querySelector<HTMLElement>(
+                  '[data-id="' + lastSelected.current + '"]',
+                ) ??
+                search.current ??
+                false
+              }
+            />
+          </Suspense>
         </div>
       </div>
     </div>
