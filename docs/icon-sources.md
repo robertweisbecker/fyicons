@@ -14,7 +14,7 @@ After an artwork or metadata edit, run:
 npm run generate:icons
 ```
 
-This writes `packages/fyicons/src/`, `apps/site/src/data/catalog-runtime.json`, and the category schema. The compact catalog stores compressed SVG data and public metadata. The shared decoder restores the classed SVG exports and public metadata for the site and release tools.
+This writes `packages/fyicons/src/`, `apps/site/src/data/catalog-runtime.json`, and the category schema. The compact catalog stores public metadata as plain JSON. It does not contain SVG data. Each icon row lists its values in `iconFields` order. The shared decoder restores the icon records for the site and release tools.
 
 `npm run check:icons` checks source validity and generated file freshness without writing files.
 
