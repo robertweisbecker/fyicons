@@ -8,6 +8,10 @@ export const allo = localFont({
   style: 'normal',
   variable: '--font-allo',
   display: 'swap',
+  // styles.css declares a fallback measured against the site's text, so lines
+  // keep their wraps when Allo arrives after the first paint.
+  adjustFontFallback: false,
+  fallback: ['Allo Fallback'],
   declarations: [{ prop: 'font-family', value: 'Allo' }],
 });
 

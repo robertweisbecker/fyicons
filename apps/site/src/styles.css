@@ -5,6 +5,17 @@
 
 @custom-variant dark (&:is([data-theme='dark'] *));
 
+/* Arial scaled to the average width of Allo on the website's text, measured at
+   weights 400-700. Measure again when the Allo subset or the body text changes. */
+@font-face {
+  font-family: 'Allo Fallback';
+  src: local('Arial');
+  ascent-override: 93.22%;
+  descent-override: 23.21%;
+  line-gap-override: 0%;
+  size-adjust: 103.93%;
+}
+
 @theme {
   --font-sans: var(--font-allo), ui-sans-serif, system-ui, sans-serif;
   --font-system: system-ui, sans-serif;
