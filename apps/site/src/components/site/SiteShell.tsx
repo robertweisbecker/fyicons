@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { SiteFooter } from '@/components/site/SiteFooter';
-import { GlobalSearch } from '@/components/site/Search';
+import { GlobalSearch, preloadGlobalSearch } from '@/components/site/Search';
 import { SearchTriggerContext } from '@/components/site/SearchTrigger';
 import { ToastProvider } from '@/components/ui/toast';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -60,6 +60,9 @@ function SiteContent({ children }: { children: ReactNode }) {
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
       if (event.defaultPrevented || isEditableTarget(event.target)) return;
+      // A held Command or Control key usually precedes the K shortcut.
+      if (event.key === 'Meta' || event.key === 'Control')
+        preloadGlobalSearch();
       const shortcut =
         (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
       const slash =
