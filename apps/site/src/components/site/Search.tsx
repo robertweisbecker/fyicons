@@ -1,6 +1,8 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
+  useRef,
   useState,
   useSyncExternalStore,
   type RefObject,
@@ -206,19 +208,63 @@ function SearchDialogShell({
     [inputRef],
   );
   const [hasText, setHasText] = useState(false);
+  const backdrop = useRef<HTMLDivElement>(null);
+  const popup = useRef<HTMLDivElement>(null);
+  const closeShell = useRef(close);
+  useLayoutEffect(() => {
+    closeShell.current = close;
+  });
+  // Behave as a modal dialog until the Base UI dialog takes over: the rest of
+  // the page is inert, Tab stays in the shell, and Escape closes it from
+  // anywhere. Elements added later, such as the Base UI dialog, stay active.
+  useLayoutEffect(() => {
+    const own = [backdrop.current, popup.current];
+    const made = [...document.body.children].filter(
+      (element): element is HTMLElement =>
+        element instanceof HTMLElement &&
+        !own.includes(element as HTMLDivElement) &&
+        !element.inert,
+    );
+    for (const element of made) element.inert = true;
+    function escape(event: KeyboardEvent) {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      event.preventDefault();
+      closeShell.current();
+    }
+    document.addEventListener('keydown', escape);
+    return () => {
+      for (const element of made) element.inert = false;
+      document.removeEventListener('keydown', escape);
+    };
+  }, []);
+  function containTab(event: React.KeyboardEvent) {
+    if (event.key !== 'Tab' || !popup.current) return;
+    const controls = [
+      ...popup.current.querySelectorAll<HTMLElement>('input, button'),
+    ].filter((element) => !element.hasAttribute('disabled'));
+    const first = controls[0];
+    const last = controls.at(-1);
+    if (!first || !last) return;
+    const active = document.activeElement;
+    if (event.shiftKey ? active === first : active === last) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  }
   return createPortal(
     <>
-      <div className={searchDialogClassNames.backdrop} onClick={close} />
       <div
+        ref={backdrop}
+        className={searchDialogClassNames.backdrop}
+        onClick={close}
+      />
+      <div
+        ref={popup}
         role="dialog"
         aria-modal="true"
         aria-label="Search icons"
         className={searchDialogClassNames.popup}
-        onKeyDown={(event) => {
-          if (event.key !== 'Escape') return;
-          event.preventDefault();
-          close();
-        }}
+        onKeyDown={containTab}
       >
         <div className={searchDialogClassNames.inputGroup}>
           <UIIcon name="search" size={20} />
