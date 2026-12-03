@@ -1,16 +1,7 @@
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type RefObject,
-} from 'react';
-import { createPortal } from 'react-dom';
+import { useEffect, useSyncExternalStore, type RefObject } from 'react';
 import { UIIcon } from '@/components/UIIcon';
 import { IconButton } from '@/components/IconButton';
-import { Button } from '@/components/ui/button';
+import { notify } from '@/components/ui/toast';
 import type { IconRecord } from '@/lib/catalog';
 import catalogSummary from '@/data/catalog-summary.json';
 
@@ -31,7 +22,6 @@ export function requestSearchCatalog() {
 
 export const searchPlaceholder = `Search ${catalogSummary.count.toLocaleString('en-US')} icons…`;
 
-// Shared by the global search dialog and its loading shell.
 export const searchDialogClassNames = {
   backdrop:
     'fixed inset-0 z-70 bg-black/30 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0',
@@ -117,8 +107,31 @@ function subscribeDialog(listener: () => void) {
   };
 }
 
-// Loads the dialog on first use. Until it is ready, a light shell holds the
-// focused input so typing can start in the opening gesture.
+/** Start loading the search dialog once the page is loaded and idle. */
+function preloadWhenIdle() {
+  let cancel = () => {};
+  const idle = () => {
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(preloadGlobalSearch, {
+        timeout: 2000,
+      });
+      cancel = () => window.cancelIdleCallback(id);
+    } else {
+      const id = setTimeout(preloadGlobalSearch, 1000);
+      cancel = () => clearTimeout(id);
+    }
+  };
+  if (document.readyState === 'complete') idle();
+  else window.addEventListener('load', idle, { once: true });
+  return () => {
+    window.removeEventListener('load', idle);
+    cancel();
+  };
+}
+
+// The dialog code stays out of the initial page load. It loads when the page
+// is idle, or earlier on intent. If it is not ready when search opens, the
+// dialog opens as soon as it loads.
 export function GlobalSearch({
   open,
   onOpenChange,
@@ -137,191 +150,37 @@ export function GlobalSearch({
     () => loadedDialog,
     () => undefined,
   );
-  const [handoff, setHandoff] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const [attempt, setAttempt] = useState(0);
-  const waiting = open && !Dialog;
-  if (!open && handoff) setHandoff(false);
+  useEffect(preloadWhenIdle, []);
 
+  const waiting = open && !Dialog;
   useEffect(() => {
     if (!waiting) return;
     let active = true;
-    setFailed(false);
-    setHandoff(true);
     requestSearchCatalog().catch(() => {});
     loadSearchDialog().catch(() => {
-      if (active) setFailed(true);
+      if (!active) return;
+      onOpenChange(false);
+      notify('Search could not be loaded');
     });
+    // Escape cancels the wait, so the dialog does not open after it loads.
+    const cancel = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onOpenChange(false);
+    };
+    document.addEventListener('keydown', cancel);
     return () => {
       active = false;
+      document.removeEventListener('keydown', cancel);
     };
-  }, [waiting, attempt]);
+  }, [waiting, onOpenChange]);
 
+  if (!Dialog) return null;
   return (
-    <>
-      {Dialog && (
-        <Dialog
-          open={open}
-          onOpenChange={onOpenChange}
-          select={select}
-          inputRef={inputRef}
-          returnFocusRef={returnFocusRef}
-          onInputReady={() => setHandoff(false)}
-        />
-      )}
-      {open && (!Dialog || handoff) && (
-        <SearchDialogShell
-          inputRef={inputRef}
-          failed={failed}
-          retry={() => setAttempt((value) => value + 1)}
-          close={() => {
-            onOpenChange(false);
-            returnFocusRef.current?.focus();
-          }}
-        />
-      )}
-    </>
-  );
-}
-
-function SearchDialogShell({
-  inputRef,
-  failed,
-  retry,
-  close,
-}: {
-  inputRef: RefObject<HTMLInputElement | null>;
-  failed: boolean;
-  retry: () => void;
-  close: () => void;
-}) {
-  // Keep this ref stable. Re-attaching it could reclaim the shared ref after
-  // the dialog input takes over.
-  const attachInput = useCallback(
-    (element: HTMLInputElement | null) => {
-      if (!element) return;
-      inputRef.current = element;
-      return () => {
-        if (inputRef.current === element) inputRef.current = null;
-      };
-    },
-    [inputRef],
-  );
-  const [hasText, setHasText] = useState(false);
-  const backdrop = useRef<HTMLDivElement>(null);
-  const popup = useRef<HTMLDivElement>(null);
-  const closeShell = useRef(close);
-  useLayoutEffect(() => {
-    closeShell.current = close;
-  });
-  // Behave as a modal dialog until the Base UI dialog takes over: the rest of
-  // the page is inert, Tab stays in the shell, and Escape closes it from
-  // anywhere. Elements added later, such as the Base UI dialog, stay active.
-  useLayoutEffect(() => {
-    const own = [backdrop.current, popup.current];
-    const made = [...document.body.children].filter(
-      (element): element is HTMLElement =>
-        element instanceof HTMLElement &&
-        !own.includes(element as HTMLDivElement) &&
-        !element.inert,
-    );
-    for (const element of made) element.inert = true;
-    function escape(event: KeyboardEvent) {
-      if (event.key !== 'Escape' || event.defaultPrevented) return;
-      event.preventDefault();
-      closeShell.current();
-    }
-    document.addEventListener('keydown', escape);
-    return () => {
-      for (const element of made) element.inert = false;
-      document.removeEventListener('keydown', escape);
-    };
-  }, []);
-  function containTab(event: React.KeyboardEvent) {
-    if (event.key !== 'Tab' || !popup.current) return;
-    const controls = [
-      ...popup.current.querySelectorAll<HTMLElement>('input, button'),
-    ].filter((element) => !element.hasAttribute('disabled'));
-    const first = controls[0];
-    const last = controls.at(-1);
-    if (!first || !last) return;
-    const active = document.activeElement;
-    if (event.shiftKey ? active === first : active === last) {
-      event.preventDefault();
-      (event.shiftKey ? last : first).focus();
-    }
-  }
-  return createPortal(
-    <>
-      <div
-        ref={backdrop}
-        className={searchDialogClassNames.backdrop}
-        onClick={close}
-      />
-      <div
-        ref={popup}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Search icons"
-        className={searchDialogClassNames.popup}
-        onKeyDown={containTab}
-      >
-        <div className={searchDialogClassNames.inputGroup}>
-          <UIIcon name="search" size={20} />
-          <input
-            ref={attachInput}
-            aria-label="Search all icons"
-            placeholder={searchPlaceholder}
-            autoComplete="off"
-            autoCorrect="off"
-            autoCapitalize="none"
-            spellCheck={false}
-            onInput={(event) => setHasText(!!event.currentTarget.value)}
-            className={searchDialogClassNames.input}
-          />
-          {hasText && (
-            <Button
-              variant="ghost"
-              size="sm"
-              aria-label="Clear search"
-              onClick={() => {
-                const input = inputRef.current;
-                if (input) input.value = '';
-                setHasText(false);
-                input?.focus({ preventScroll: true });
-              }}
-            >
-              Clear
-            </Button>
-          )}
-          <IconButton
-            icon="x"
-            variant="fancy"
-            className="rounded-full"
-            label="Close search"
-            onClick={close}
-          />
-        </div>
-        <div role="status" className="p-6 text-sm text-muted">
-          {failed ? (
-            <>
-              <p>Search could not be loaded.</p>
-              <Button
-                variant="outline"
-                onClick={() => {
-                  retry();
-                  inputRef.current?.focus({ preventScroll: true });
-                }}
-              >
-                Retry search
-              </Button>
-            </>
-          ) : (
-            'Loading icons…'
-          )}
-        </div>
-      </div>
-    </>,
-    document.body,
+    <Dialog
+      open={open}
+      onOpenChange={onOpenChange}
+      select={select}
+      inputRef={inputRef}
+      returnFocusRef={returnFocusRef}
+    />
   );
 }

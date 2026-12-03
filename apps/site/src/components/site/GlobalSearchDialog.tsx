@@ -1,15 +1,7 @@
 import { Autocomplete } from '@base-ui/react/autocomplete';
 import { Dialog } from '@base-ui/react/dialog';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type Ref,
-  type RefObject,
-} from 'react';
+import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { UIIcon } from '@/components/UIIcon';
 import { IconButton } from '@/components/IconButton';
 import { Button } from '@/components/ui/button';
@@ -31,13 +23,11 @@ function Search({
   onValueChange,
   select,
   inputRef,
-  attachInput,
 }: {
   value: string;
   onValueChange: (value: string) => void;
   select: (icon: IconRecord) => void;
   inputRef: RefObject<HTMLInputElement | null>;
-  attachInput: Ref<HTMLInputElement>;
 }) {
   const [catalog, setCatalog] = useState<SearchCatalog>();
   const [error, setError] = useState(false);
@@ -84,7 +74,7 @@ function Search({
       <Autocomplete.InputGroup className={searchDialogClassNames.inputGroup}>
         <UIIcon name="search" size={20} />
         <Autocomplete.Input
-          ref={attachInput}
+          ref={inputRef}
           aria-label="Search all icons"
           placeholder={searchPlaceholder}
           className={searchDialogClassNames.input}
@@ -231,55 +221,16 @@ export function GlobalSearchDialog({
   select,
   inputRef,
   returnFocusRef,
-  onInputReady,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   select: (icon: IconRecord) => void;
   inputRef: RefObject<HTMLInputElement | null>;
   returnFocusRef: RefObject<HTMLElement | null>;
-  // Called when this input replaces the loading shell's input.
-  onInputReady?: () => void;
 }) {
   const [value, setValue] = useState('');
   const selecting = useRef(false);
   const popup = useRef<HTMLDivElement>(null);
-  const attachedInput = useRef<HTMLInputElement>(null);
-  const inputReady = useRef(onInputReady);
-  inputReady.current = onInputReady;
-
-  // Take over the loading shell's text, focus, and selection in the same task,
-  // so a mobile keyboard opened by the gesture stays open.
-  const attachInput = useCallback(
-    (element: HTMLInputElement | null) => {
-      const previous = inputRef.current;
-      if (!element) {
-        if (previous === attachedInput.current) inputRef.current = null;
-        attachedInput.current = null;
-        return;
-      }
-      attachedInput.current = element;
-      inputRef.current = element;
-      if (!previous || previous === element) return;
-      const { value, selectionStart, selectionEnd, selectionDirection } =
-        previous;
-      if (element.value !== value) {
-        element.value = value;
-        setValue(value);
-      }
-      if (previous.ownerDocument.activeElement === previous) {
-        element.focus({ preventScroll: true });
-        element.setSelectionRange(
-          selectionStart,
-          selectionEnd,
-          selectionDirection ?? undefined,
-        );
-      }
-      inputReady.current?.();
-    },
-    [inputRef],
-  );
-
   useEffect(() => {
     const viewport = window.visualViewport;
     if (!open || !viewport) return;
@@ -329,7 +280,6 @@ export function GlobalSearchDialog({
             value={value}
             onValueChange={setValue}
             inputRef={inputRef}
-            attachInput={attachInput}
             select={(icon) => {
               selecting.current = true;
               onOpenChange(false);
