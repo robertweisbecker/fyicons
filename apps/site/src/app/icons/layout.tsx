@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { NavigationBoundary } from '@/components/NavigationBoundary';
+import { NavigationBoundary } from '@/components/browser/NavigationBoundary';
 import { IconsBrowserSkeleton } from '@/components/browser/IconsBrowserSkeleton';
 
 // The boundary is in the layout because the layout does not wait for the code

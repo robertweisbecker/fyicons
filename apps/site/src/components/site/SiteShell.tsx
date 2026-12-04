@@ -45,7 +45,8 @@ function SiteContent({ children }: { children: ReactNode }) {
       focused instanceof HTMLElement && focused !== document.body
         ? focused
         : null;
-    // Mount the input inside the tap gesture so mobile browsers can show the keyboard.
+    // When the dialog code is loaded, mount the input inside the tap gesture so
+    // mobile browsers can show the keyboard. Otherwise the dialog opens later.
     flushSync(() => setSearchOpen(true));
     input.current?.focus({ preventScroll: true });
   }

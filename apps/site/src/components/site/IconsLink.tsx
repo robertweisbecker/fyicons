@@ -33,3 +33,15 @@ export function IconsLink(
     />
   );
 }
+
+/** A site route link without automatic prefetch. Icons links preload on intent. */
+export function SiteLink({
+  href,
+  ...props
+}: Omit<ComponentProps<typeof Link>, 'href' | 'prefetch'> & { href: string }) {
+  return href === '/icons/' ? (
+    <IconsLink {...props} />
+  ) : (
+    <Link {...props} href={href} prefetch={false} />
+  );
+}

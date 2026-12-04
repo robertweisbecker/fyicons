@@ -29,10 +29,20 @@ export function setEnabled(value: boolean) {
   if (value) void load();
 }
 
-export async function unlock() {
-  if (!enabled) return false;
-  const module = await load();
-  return enabled && module ? module.unlock() : false;
+/** Start loading the sound engine before sound is turned on. */
+export function preloadSounds() {
+  void load();
+}
+
+/**
+ * Starts audio from a user gesture. Some browsers start audio only within the
+ * gesture, so a loaded engine unlocks at once. Otherwise it unlocks after it
+ * loads, which those browsers can refuse.
+ */
+export function unlock(): Promise<boolean> {
+  if (!enabled) return Promise.resolve(false);
+  if (engine) return engine.unlock();
+  return load().then((module) => (enabled && module ? module.unlock() : false));
 }
 
 // Sounds requested before the engine loads are skipped, as when sound is off.

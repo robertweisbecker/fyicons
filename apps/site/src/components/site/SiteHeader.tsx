@@ -10,7 +10,7 @@ import {
   BrandWordmarkMobile,
 } from '@/components/site/BrandWordmark';
 import { GitHubIcon, NpmIcon } from '@/components/site/BrandIcons';
-import { IconsLink } from '@/components/site/IconsLink';
+import { SiteLink } from '@/components/site/IconsLink';
 import { SoundToggle } from '@/components/site/SoundToggle';
 import { Badge } from '@/components/ui/badge';
 import { Button, buttonVariants } from '@/components/ui/button';
@@ -88,11 +88,7 @@ export function SiteHeader({
               ),
               children: label,
             };
-            return href === '/icons/' ? (
-              <IconsLink key={href} {...linkProps} />
-            ) : (
-              <Link key={href} href={href} prefetch={false} {...linkProps} />
-            );
+            return <SiteLink key={href} href={href} {...linkProps} />;
           })}
           {isDevelopment && (
             <Tooltip label="Prototypes">
