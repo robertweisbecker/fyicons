@@ -1,26 +1,13 @@
-import { useEffect, useSyncExternalStore, type RefObject } from 'react';
+import { useEffect, type RefObject } from 'react';
 import { UIIcon } from '@/components/UIIcon';
 import { IconButton } from '@/components/IconButton';
 import { notify } from '@/components/ui/toast';
 import type { IconRecord } from '@/lib/catalog';
-import catalogSummary from '@/data/catalog-summary.json';
-
-export type SearchCatalog = Awaited<
-  ReturnType<
-    typeof import('@/components/site/search-catalog').loadSearchCatalog
-  >
->;
-let catalogRequest: Promise<SearchCatalog> | undefined;
-export function requestSearchCatalog() {
-  return (catalogRequest ??= import('@/components/site/search-catalog')
-    .then((module) => module.loadSearchCatalog())
-    .catch((error) => {
-      catalogRequest = undefined;
-      throw error;
-    }));
-}
-
-export const searchPlaceholder = `Search ${catalogSummary.count.toLocaleString('en-US')} icons…`;
+import { lazyModule, useLazyModule } from '@/lib/lazy-module';
+import {
+  requestSearchCatalog,
+  searchPlaceholder,
+} from '@/components/site/search-data';
 
 export function IconSearch({
   value,
@@ -65,36 +52,15 @@ export function IconSearch({
   );
 }
 
-type SearchDialog =
-  typeof import('@/components/site/GlobalSearchDialog').GlobalSearchDialog;
-let loadedDialog: SearchDialog | undefined;
-let dialogRequest: Promise<SearchDialog> | undefined;
-const dialogListeners = new Set<() => void>();
-
-function loadSearchDialog() {
-  return (dialogRequest ??= import('@/components/site/GlobalSearchDialog').then(
-    (module) => {
-      loadedDialog = module.GlobalSearchDialog;
-      dialogListeners.forEach((listener) => listener());
-      return loadedDialog;
-    },
-    (error) => {
-      dialogRequest = undefined;
-      throw error;
-    },
-  ));
-}
+const searchDialog = lazyModule(() =>
+  import('@/components/site/GlobalSearchDialog').then(
+    (module) => module.GlobalSearchDialog,
+  ),
+);
 
 /** Start loading the search dialog before the user opens it. */
 export function preloadGlobalSearch() {
-  loadSearchDialog().catch(() => {});
-}
-
-function subscribeDialog(listener: () => void) {
-  dialogListeners.add(listener);
-  return () => {
-    dialogListeners.delete(listener);
-  };
+  searchDialog.load().catch(() => {});
 }
 
 /** Start loading the search dialog once the page is loaded and idle. */
@@ -135,11 +101,7 @@ export function GlobalSearch({
   inputRef: RefObject<HTMLInputElement | null>;
   returnFocusRef: RefObject<HTMLElement | null>;
 }) {
-  const Dialog = useSyncExternalStore(
-    subscribeDialog,
-    () => loadedDialog,
-    () => undefined,
-  );
+  const Dialog = useLazyModule(searchDialog);
   useEffect(preloadWhenIdle, []);
 
   const waiting = open && !Dialog;
@@ -147,7 +109,7 @@ export function GlobalSearch({
     if (!waiting) return;
     let active = true;
     requestSearchCatalog().catch(() => {});
-    loadSearchDialog().catch(() => {
+    searchDialog.load().catch(() => {
       if (!active) return;
       onOpenChange(false);
       notify('Search could not be loaded');

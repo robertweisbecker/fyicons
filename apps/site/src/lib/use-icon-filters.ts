@@ -1,6 +1,12 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type RefObject,
+} from 'react';
 import { useSearchParams } from 'next/navigation';
 import { byId, categories, icons } from '@/lib/catalog';
 import {
@@ -42,8 +48,14 @@ export function IconFilterParams({
   return null;
 }
 
-/** Next owns routes; the browser history stores this page's filter choices. */
-export function useIconFilters() {
+/**
+ * Next owns routes; the browser history stores this page's filter choices.
+ * `searchInput` is the page's search field, which visitors can type in before
+ * the page becomes interactive.
+ */
+export function useIconFilters(
+  searchInput: RefObject<HTMLInputElement | null>,
+) {
   // Null until IconFilterParams reports the URL. Prerendered HTML and the first
   // render show the unfiltered icons.
   const [search, setSearch] = useState<string | null>(null);
@@ -73,11 +85,16 @@ export function useIconFilters() {
     }
   }, [search, state.icon, inspection.inspect]);
 
+  // Text typed before the page became interactive is in the field but not in
+  // React state. Adopt it, and do not let the first URL report clear it.
+  useLayoutEffect(() => {
+    const typed = searchInput.current?.value;
+    if (typed) changeQuery(typed);
+  }, []);
   const synced = useRef(false);
   useLayoutEffect(() => {
     if (search === null) return;
     const urlQuery = read(search).query;
-    // Keep text that the visitor typed before the page became interactive.
     const keepTyped = !synced.current && !urlQuery;
     synced.current = true;
     if (keepTyped) return;
@@ -104,6 +121,12 @@ export function useIconFilters() {
     return assetPath('/icons/') + iconFilterSearch(next);
   }
 
+  function changeQuery(value: string) {
+    setQuery(value);
+    clearTimeout(pending.current);
+    pending.current = setTimeout(() => update({ query: value }), 200);
+  }
+
   function update(
     patch: Partial<IconFilters>,
     mode: 'push' | 'replace' = 'replace',
@@ -124,11 +147,7 @@ export function useIconFilters() {
     waiting,
     onSearchParams: setSearch,
     inspectedId: inspection.id,
-    setQuery: (value: string) => {
-      setQuery(value);
-      clearTimeout(pending.current);
-      pending.current = setTimeout(() => update({ query: value }), 200);
-    },
+    setQuery: changeQuery,
     setCategory: (category: string) => {
       update({ category, query: '' }, 'push');
       window.scrollTo({ top: 0, behavior: 'instant' });

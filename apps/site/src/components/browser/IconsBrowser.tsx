@@ -77,7 +77,8 @@ export function IconsBrowser({
   initialCategories?: CategoryOption[];
 }) {
   const mobile = useMobile();
-  const filters = useIconFilters();
+  const search = useRef<HTMLInputElement>(null);
+  const filters = useIconFilters(search);
   const {
     query,
     category,
@@ -112,7 +113,6 @@ export function IconsBrowser({
     isStringArray,
   );
   const [packing, setPacking] = useState(false);
-  const search = useRef<HTMLInputElement>(null);
   const lastSelected = useRef<string | null>(null);
   const visible = useMemo(() => {
     const results = searchIcons(
@@ -232,28 +232,23 @@ export function IconsBrowser({
   }
   // Tiles are memoized. Give them handlers that keep their identity and read
   // the state of the latest render.
-  const tileActions = useRef({ inspect: select, toggleSelection });
+  const latestTileHandlers = useRef({ inspect: select, toggleSelection });
   useLayoutEffect(() => {
-    tileActions.current = {
+    latestTileHandlers.current = {
       inspect: (icon) =>
         inspectedId === icon.id ? closeInspector() : select(icon),
       toggleSelection,
     };
   });
   const inspectTile = useCallback(
-    (icon: IconRecord) => tileActions.current.inspect(icon),
+    (icon: IconRecord) => latestTileHandlers.current.inspect(icon),
     [],
   );
   const toggleTile = useCallback(
-    (id: string) => tileActions.current.toggleSelection(id),
+    (id: string) => latestTileHandlers.current.toggleSelection(id),
     [],
   );
   const selectedIdSet = useMemo(() => new Set(selectedIds), [selectedIds]);
-  // Text typed before hydration is in the DOM but not in React state.
-  useLayoutEffect(() => {
-    const typed = search.current?.value;
-    if (typed) setQuery(typed);
-  }, []);
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
       if (

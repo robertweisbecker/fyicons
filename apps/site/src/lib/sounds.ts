@@ -1,31 +1,24 @@
 import type { PlayOptions, SoundName } from 'cuelume';
-
-type Cuelume = typeof import('cuelume');
+import { lazyModule } from '@/lib/lazy-module';
 
 // Stay silent until the saved preference or Sound toggle enables playback.
 // The sound engine loads only then, so pages without sound do not download it.
 let enabled = false;
-let engine: Cuelume | undefined;
-let loading: Promise<Cuelume | undefined> | undefined;
+const sounds = lazyModule(() =>
+  import('cuelume').then((engine) => {
+    engine.setEnabled(enabled);
+    return engine;
+  }),
+);
 
+/** Loads the engine. A failed load leaves sound off; the next request retries. */
 function load() {
-  return (loading ??= import('cuelume').then(
-    (module) => {
-      engine = module;
-      module.setEnabled(enabled);
-      return module;
-    },
-    () => {
-      // A failed load leaves sound off. The next request tries again.
-      loading = undefined;
-      return undefined;
-    },
-  ));
+  return sounds.load().catch(() => undefined);
 }
 
 export function setEnabled(value: boolean) {
   enabled = value;
-  engine?.setEnabled(value);
+  sounds.get()?.setEnabled(value);
   if (value) void load();
 }
 
@@ -41,19 +34,24 @@ export function preloadSounds() {
  */
 export function unlock(): Promise<boolean> {
   if (!enabled) return Promise.resolve(false);
+  const engine = sounds.get();
   if (engine) return engine.unlock();
-  return load().then((module) => (enabled && module ? module.unlock() : false));
+  return load().then((loaded) => (enabled && loaded ? loaded.unlock() : false));
 }
 
 // Sounds requested before the engine loads are skipped, as when sound is off.
+function playing() {
+  return enabled ? sounds.get() : undefined;
+}
+
 export function play(name: SoundName, options?: PlayOptions) {
-  if (enabled) engine?.play(name, options);
+  playing()?.play(name, options);
 }
 
 export function press(name: SoundName, options?: PlayOptions) {
-  if (enabled) engine?.press(name, options);
+  playing()?.press(name, options);
 }
 
 export function release(name: SoundName) {
-  if (enabled) engine?.release(name);
+  playing()?.release(name);
 }

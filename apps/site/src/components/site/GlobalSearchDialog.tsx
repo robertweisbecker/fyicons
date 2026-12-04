@@ -11,7 +11,7 @@ import {
   requestSearchCatalog,
   searchPlaceholder,
   type SearchCatalog,
-} from '@/components/site/Search';
+} from '@/components/site/search-data';
 import Link from 'next/link';
 
 const searchDialogClassNames = {

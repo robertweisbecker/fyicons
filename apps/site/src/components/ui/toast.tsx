@@ -1,39 +1,26 @@
 import type { ToastManager } from '@base-ui/react/toast';
-import { useSyncExternalStore, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import { lazyModule, useLazyModule } from '@/lib/lazy-module';
 import '@/components/ui/toast.css';
 
 export type ToastData = { icon?: ReactNode };
 type BaseManager = ToastManager<ToastData>;
-type ViewportModule = typeof import('@/components/ui/toast-viewport');
 
 // Base UI's toast manager and viewport load with the first notification, so
 // pages that show no toast do not download them. Calls made before Base UI's
 // provider subscribes wait here and replay in order.
-let viewportModule: ViewportModule | undefined;
-let viewportRequest: Promise<ViewportModule> | undefined;
+const viewport = lazyModule(() => import('@/components/ui/toast-viewport'));
 let providerReady = false;
 const pendingCalls: ((manager: BaseManager) => void)[] = [];
-const moduleListeners = new Set<() => void>();
 let nextToastId = 0;
 
 /** Loads Base UI's toast viewport. A failed load retries on the next toast. */
-export function loadToastViewport() {
-  return (viewportRequest ??= import('@/components/ui/toast-viewport').then(
-    (module) => {
-      viewportModule = module;
-      moduleListeners.forEach((listener) => listener());
-      return module;
-    },
-    (error) => {
-      viewportRequest = undefined;
-      throw error;
-    },
-  ));
-}
+export const loadToastViewport = viewport.load;
 
 function withManager(call: (manager: BaseManager) => void) {
-  if (providerReady && viewportModule) {
-    call(viewportModule.toastManager);
+  const loaded = viewport.get();
+  if (providerReady && loaded) {
+    call(loaded.toastManager);
     return;
   }
   pendingCalls.push(call);
@@ -42,8 +29,9 @@ function withManager(call: (manager: BaseManager) => void) {
 
 function setProviderReady(ready: boolean) {
   providerReady = ready;
-  if (!ready || !viewportModule) return;
-  const manager = viewportModule.toastManager;
+  const loaded = viewport.get();
+  if (!ready || !loaded) return;
+  const manager = loaded.toastManager;
   for (const call of pendingCalls.splice(0)) call(manager);
 }
 
@@ -77,23 +65,12 @@ export function notify(
   });
 }
 
-function subscribeModule(listener: () => void) {
-  moduleListeners.add(listener);
-  return () => {
-    moduleListeners.delete(listener);
-  };
-}
-
 export function ToastProvider({ children }: { children: ReactNode }) {
-  const module = useSyncExternalStore(
-    subscribeModule,
-    () => viewportModule,
-    () => undefined,
-  );
+  const loaded = useLazyModule(viewport);
   return (
     <>
       {children}
-      {module && <module.ToastViewport onReadyChange={setProviderReady} />}
+      {loaded && <loaded.ToastViewport onReadyChange={setProviderReady} />}
     </>
   );
 }
