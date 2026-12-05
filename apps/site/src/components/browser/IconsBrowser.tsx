@@ -29,6 +29,7 @@ import { IconTiles, initialTileCount } from '@/components/browser/IconTiles';
 import { TilePlaceholders } from '@/components/browser/TilePlaceholders';
 import {
   browserColumnsClassName,
+  browserRootClassName,
   browserContainerClassName,
   defaultPreviewSize,
 } from '@/components/browser/browser-layout';
@@ -318,7 +319,7 @@ export function IconsBrowser({
   return (
     <div
       className={cn(
-        '[--icon-browser-max-width:100rem]',
+        browserRootClassName,
         current && 'max-md:pb-[calc(12rem+env(safe-area-inset-bottom))]',
       )}
     >

@@ -39,7 +39,8 @@ export const IconTile = memo(function IconTile({
         variant="unstyled"
         size="unstyled"
         className={cn(
-          'icon-tile flex min-h-16 w-full min-w-0 flex-col items-center justify-center gap-2 rounded-lg p-2',
+          // --tile-height comes from the grid, which sizes the placeholders with it.
+          'icon-tile flex h-(--tile-height) min-h-16 w-full min-w-0 flex-col items-center justify-center gap-2 rounded-lg p-2',
         )}
         data-id={icon.id}
         aria-label={'Inspect ' + name}

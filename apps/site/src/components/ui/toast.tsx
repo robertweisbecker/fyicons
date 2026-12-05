@@ -10,7 +10,7 @@ type BaseManager = ToastManager<ToastData>;
 // pages that show no toast do not download them. Calls made before Base UI's
 // provider subscribes wait here and replay in order.
 const viewport = lazyModule(() => import('@/components/ui/toast-viewport'));
-let providerReady = false;
+let manager: BaseManager | null = null;
 const pendingCalls: ((manager: BaseManager) => void)[] = [];
 let nextToastId = 0;
 
@@ -18,21 +18,15 @@ let nextToastId = 0;
 export const loadToastViewport = viewport.load;
 
 function withManager(call: (manager: BaseManager) => void) {
-  const loaded = viewport.get();
-  if (providerReady && loaded) {
-    call(loaded.toastManager);
-    return;
-  }
+  if (manager) return call(manager);
   pendingCalls.push(call);
   loadToastViewport().catch(() => {});
 }
 
-function setProviderReady(ready: boolean) {
-  providerReady = ready;
-  const loaded = viewport.get();
-  if (!ready || !loaded) return;
-  const manager = loaded.toastManager;
-  for (const call of pendingCalls.splice(0)) call(manager);
+/** Receives the manager once Base UI's provider subscribes to it, else null. */
+function setManager(subscribed: BaseManager | null) {
+  manager = subscribed;
+  if (manager) for (const call of pendingCalls.splice(0)) call(manager);
 }
 
 /**
@@ -70,7 +64,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <>
       {children}
-      {loaded && <loaded.ToastViewport onReadyChange={setProviderReady} />}
+      {loaded && <loaded.ToastViewport onManagerChange={setManager} />}
     </>
   );
 }

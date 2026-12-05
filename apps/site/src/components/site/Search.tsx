@@ -2,10 +2,11 @@ import { useEffect, type RefObject } from 'react';
 import { UIIcon } from '@/components/UIIcon';
 import { IconButton } from '@/components/IconButton';
 import { notify } from '@/components/ui/toast';
+import { searchFieldClassName } from '@/components/layout-classes';
 import type { IconRecord } from '@/lib/catalog';
 import { lazyModule, useLazyModule } from '@/lib/lazy-module';
 import {
-  requestSearchCatalog,
+  searchCatalog,
   searchPlaceholder,
 } from '@/components/site/search-data';
 
@@ -19,10 +20,7 @@ export function IconSearch({
   inputRef: RefObject<HTMLInputElement | null>;
 }) {
   return (
-    <div
-      role="search"
-      className="flex h-11 min-w-0 items-center gap-3 rounded-xl bg-surface ps-3 pe-2 shadow-sm outline-1 outline-offset-[--surface-outline-offset] outline-line focus-within:ring-2 focus-within:ring-focus hover:not-focus-within:outline-border"
-    >
+    <div role="search" className={searchFieldClassName}>
       <UIIcon name="search" />
       <input
         ref={inputRef}
@@ -108,7 +106,7 @@ export function GlobalSearch({
   useEffect(() => {
     if (!waiting) return;
     let active = true;
-    requestSearchCatalog().catch(() => {});
+    searchCatalog.load().catch(() => {});
     searchDialog.load().catch(() => {
       if (!active) return;
       onOpenChange(false);

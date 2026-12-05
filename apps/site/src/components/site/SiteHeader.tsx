@@ -80,15 +80,19 @@ export function SiteHeader({
         >
           {headerNavigation.map(({ href, label }) => {
             const active = isActiveRoute(pathname, href);
-            const linkProps = {
-              'aria-current': active ? ('page' as const) : undefined,
-              className: cn(
-                buttonVariants({ variant: active ? 'neutral' : 'ghost' }),
-                'rounded-full max-sm:min-h-9',
-              ),
-              children: label,
-            };
-            return <SiteLink key={href} href={href} {...linkProps} />;
+            return (
+              <SiteLink
+                key={href}
+                href={href}
+                aria-current={active ? 'page' : undefined}
+                className={cn(
+                  buttonVariants({ variant: active ? 'neutral' : 'ghost' }),
+                  'rounded-full max-sm:min-h-9',
+                )}
+              >
+                {label}
+              </SiteLink>
+            );
           })}
           {isDevelopment && (
             <Tooltip label="Prototypes">

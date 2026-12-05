@@ -10,9 +10,9 @@ import type { ToastData } from '@/components/ui/toast';
 export const toastManager = Toast.createToastManager<ToastData>();
 
 export function ToastViewport({
-  onReadyChange,
+  onManagerChange,
 }: {
-  onReadyChange: (ready: boolean) => void;
+  onManagerChange: (manager: typeof toastManager | null) => void;
 }) {
   return (
     <>
@@ -20,20 +20,20 @@ export function ToastViewport({
         <ToastList />
       </Toast.Provider>
       {/* After the provider: its effects, which subscribe to the manager, run first. */}
-      <ProviderReady onReadyChange={onReadyChange} />
+      <ProviderReady onManagerChange={onManagerChange} />
     </>
   );
 }
 
 function ProviderReady({
-  onReadyChange,
+  onManagerChange,
 }: {
-  onReadyChange: (ready: boolean) => void;
+  onManagerChange: (manager: typeof toastManager | null) => void;
 }) {
   useEffect(() => {
-    onReadyChange(true);
-    return () => onReadyChange(false);
-  }, [onReadyChange]);
+    onManagerChange(toastManager);
+    return () => onManagerChange(null);
+  }, [onManagerChange]);
   return null;
 }
 

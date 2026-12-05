@@ -8,21 +8,11 @@ import { Button } from '@/components/ui/button';
 import type { IconRecord } from '@/lib/catalog';
 import { getIconDisplayName } from '@/lib/icon-names';
 import {
-  requestSearchCatalog,
+  searchCatalog,
   searchPlaceholder,
-  type SearchCatalog,
 } from '@/components/site/search-data';
-import Link from 'next/link';
-
-const searchDialogClassNames = {
-  backdrop:
-    'fixed inset-0 z-70 bg-black/30 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0',
-  popup:
-    'fixed inset-x-3 top-[calc(var(--search-viewport-top,0px)+var(--search-top-space))] z-70 flex max-h-[min(40rem,calc(var(--search-viewport-height,100dvh)-var(--search-top-space)-1rem))] flex-col overflow-hidden rounded-3xl bg-dialog text-ink shadow-xl outline-1 outline-offset-(--surface-outline-offset) outline-ink/10 transition-[opacity,transform] duration-200 ease-out [--search-top-space:max(1rem,env(safe-area-inset-top))] data-ending-style:translate-y-2 data-ending-style:opacity-0 data-starting-style:translate-y-2 data-starting-style:opacity-0 sm:inset-x-auto sm:left-1/2 sm:w-[calc(100%-3rem)] sm:max-w-4xl sm:-translate-x-1/2 sm:[--search-top-space:calc(var(--search-viewport-height,100dvh)*0.12)]',
-  inputGroup: 'flex h-14 min-w-0 shrink-0 items-center gap-3 ps-6 pe-3',
-  input:
-    'h-full min-w-0 flex-1 bg-transparent py-0 text-lg outline-none placeholder:text-muted sm:text-sm [&::-webkit-search-cancel-button]:hidden',
-};
+import { IconsLink } from '@/components/site/IconsLink';
+import { useLazyModule } from '@/lib/lazy-module';
 
 // Divisible by every responsive column count: 3, 4, 6, and 8.
 const searchPageSize = 96;
@@ -38,20 +28,15 @@ function Search({
   select: (icon: IconRecord) => void;
   inputRef: RefObject<HTMLInputElement | null>;
 }) {
-  const [catalog, setCatalog] = useState<SearchCatalog>();
+  const catalog = useLazyModule(searchCatalog);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let active = true;
     setError(false);
-    requestSearchCatalog().then(
-      (value) => {
-        if (active) setCatalog(value);
-      },
-      () => {
-        if (active) setError(true);
-      },
-    );
+    searchCatalog.load().catch(() => {
+      if (active) setError(true);
+    });
     return () => {
       active = false;
     };
@@ -80,13 +65,13 @@ function Search({
       autoHighlight={false}
       onItemHighlighted={setHighlightedIcon}
     >
-      <Autocomplete.InputGroup className={searchDialogClassNames.inputGroup}>
+      <Autocomplete.InputGroup className="flex h-14 min-w-0 shrink-0 items-center gap-3 ps-6 pe-3">
         <UIIcon name="search" size={20} />
         <Autocomplete.Input
           ref={inputRef}
           aria-label="Search all icons"
           placeholder={searchPlaceholder}
-          className={searchDialogClassNames.input}
+          className="h-full min-w-0 flex-1 bg-transparent py-0 text-lg outline-none placeholder:text-muted sm:text-sm [&::-webkit-search-cancel-button]:hidden"
         />
         <Autocomplete.Clear
           aria-label="Clear search"
@@ -115,13 +100,9 @@ function Search({
             </h3>
             <p className="">
               Try another search, or{' '}
-              <Link
-                prefetch={false}
-                href="/icons"
-                className="text-ink underline decoration-1 underline-offset-4 hover:text-focus"
-              >
+              <IconsLink className="text-ink underline decoration-1 underline-offset-4 hover:text-focus">
                 view all icons
-              </Link>
+              </IconsLink>
               .
             </p>
           </div>
@@ -271,14 +252,14 @@ export function GlobalSearchDialog({
       }}
     >
       <Dialog.Portal>
-        <Dialog.Backdrop className={searchDialogClassNames.backdrop} />
+        <Dialog.Backdrop className="fixed inset-0 z-70 bg-black/30 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0" />
         <Dialog.Popup
           ref={popup}
           initialFocus={inputRef}
           finalFocus={() =>
             selecting.current ? false : returnFocusRef.current
           }
-          className={searchDialogClassNames.popup}
+          className="fixed inset-x-3 top-[calc(var(--search-viewport-top,0px)+var(--search-top-space))] z-70 flex max-h-[min(40rem,calc(var(--search-viewport-height,100dvh)-var(--search-top-space)-1rem))] flex-col overflow-hidden rounded-3xl bg-dialog text-ink shadow-xl outline-1 outline-offset-(--surface-outline-offset) outline-ink/10 transition-[opacity,transform] duration-200 ease-out [--search-top-space:max(1rem,env(safe-area-inset-top))] data-ending-style:translate-y-2 data-ending-style:opacity-0 data-starting-style:translate-y-2 data-starting-style:opacity-0 sm:inset-x-auto sm:left-1/2 sm:w-[calc(100%-3rem)] sm:max-w-4xl sm:-translate-x-1/2 sm:[--search-top-space:calc(var(--search-viewport-height,100dvh)*0.12)]"
         >
           <div className="flex shrink-0 items-center justify-between">
             <Dialog.Title className="sr-only text-sm font-medium">
