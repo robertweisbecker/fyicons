@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   emptyIconFilters,
+  hasListFilters,
   iconFilterSearch,
   readIconFilters,
 } from '../../apps/site/src/lib/icon-filters.ts';
@@ -71,4 +72,21 @@ test('category links retain the requested category until metadata arrives', () =
     readIconFilters('?category=buildings', categories, icons).category,
     'all',
   );
+});
+
+test('only links that narrow the list wait for their filters', () => {
+  for (const category of ['all', 'design'])
+    for (const query of ['', 'pen'])
+      for (const icon of [null, 'pencil-ruler']) {
+        const state = { category, query, icon };
+        assert.equal(
+          hasListFilters(iconFilterSearch(state)),
+          category !== 'all' || query !== '',
+        );
+      }
+  assert.equal(hasListFilters('?category=all&q='), false);
+  // The root layout runs the function's source inline, before hydration.
+  const inline = new Function('search', `return (${hasListFilters})(search)`);
+  assert.equal(inline('?q=arrow'), true);
+  assert.equal(inline('?category=all'), false);
 });

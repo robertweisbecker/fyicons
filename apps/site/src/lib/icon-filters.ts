@@ -25,6 +25,16 @@ export function readIconFilters(
   };
 }
 
+/**
+ * True when a URL search narrows the icon list, as `iconFilterSearch` writes
+ * it. The root layout also runs this function inline before hydration, so it
+ * uses only browser globals.
+ */
+export function hasListFilters(search: string) {
+  const params = new URLSearchParams(search);
+  return !!params.get('q') || (params.get('category') ?? 'all') !== 'all';
+}
+
 export function iconFilterSearch({ category, query, icon }: IconFilters) {
   const params = new URLSearchParams();
   if (category !== 'all') params.set('category', category);
