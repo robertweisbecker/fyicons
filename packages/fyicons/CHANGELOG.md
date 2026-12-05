@@ -1,5 +1,50 @@
 # fyicons
 
+## 0.8.0
+
+### Minor Changes
+
+- cb71c76: Align 24 existing icon names with Figma and refresh the artwork for eight of them. See the [0.8.0 migration guide](https://github.com/robertweisbecker/fyicons/blob/main/docs/v0.8.0-migration.md) for React imports, SVG names, and shadcn replacements.
+- b28ca5e: Add 85 icons and variants for interfaces, communication, transport, weather, media, sports, and everyday objects.
+- 7cf74b4: Rename 50 existing icons to match Figma, including `checklist-started`, `user-alt`, `bell-narrow`, `dots-four`, and the square-number pairs.
+
+  Update React imports, SVG paths, shadcn items, and saved inspector links to use the new names. For example, use `IconChecklistStarted` in place of `IconChecklist1` and `square-number-0` in place of `number0` for shadcn.
+
+- 50c2799: Update the luggage icon family.
+
+  - `IconLuggage` now shows two pieces of luggage. Use `IconSuitcaseTag` for the single tagged suitcase previously shown by `IconLuggage`.
+  - Replace `IconLuggageRolling` with `IconSuitcaseRollingTag` for the updated rolling suitcase with a tag.
+  - Add `IconSuitcaseRolling` for a rolling suitcase without a tag.
+
+### Patch Changes
+
+- 42ef8bd: Refine the artwork for 44 existing icons, including eight fill-to-stroke conversions. These updates reduce the combined size of the affected SVGs.
+- 8890d09: Update FYIcons artwork.
+
+  - **Refine book covers and page joins**. `book-bookmark`, `book-open`, `book-open-2`, `book-open-3`.
+  - **Refine the hill curve in image icons**. `image`, `image-add`, `image-fill`, `image-solid`, `images`.
+  - **Refine shield shoulders and lower corners**. `shield`, `shield-check`, `shield-code`, `shield-keyhole`, `shield-lock`, `shield-user`, `shield-user-solid`, `shield-warning`, `shield-x`.
+  - **Align exclamation marks in alert icons**. `error`, `error-fill`, `warning`, `warning-fill`.
+  - **Align small circular details**. `calendar-simple-days`, `map-marker`, `map-marker-round`, `math`, `network`, `tag-tilt`.
+  - **Adjust dash widths in text and log icons**. `list-log`, `paragraph-words`.
+  - **Refine repeat arrows and the centered numeral**. `repeat-alt`, `repeat-alt-one`, `repeat-one`.
+  - **Align brightness rays and horizon arrows**. `brightness-low`, `brightness-medium`, `contrast-low`, `lightbulb-simple-on`, `sunrise`, `sunset`.
+  - **Refine door frames and handles**. `door`, `door-open`.
+  - **Refine person and robot silhouettes**. `circle-user-dashed`, `user-bot`, `user-card-fill`, `user-clank`, `user-person`, `user-person-fill`, `user-subtract`.
+  - **Refine globe and route curves**. `globe`, `globe-simple`, `route`, `route-simple`.
+  - **Align outlined and filled pointer silhouettes**. `cursor-default`, `cursor-default-fill`, `pin`, `pin-fill`.
+  - **Align notification dots and bell cutouts**. `bell-dot`, `bell-dot-fill`.
+  - **Align airplane tail shapes**. `airplane`, `airplane-diagonal`.
+  - **Refine flame silhouettes**. `campfire`, `fire`.
+  - **Refine animal facial details and tail shapes**. `bird`, `cat-face`, `fish`, `fox-face`, `owl`, `whale`.
+  - **Refine purse and briefcase handles**. `briefcase`, `purse`.
+  - **Apply individual silhouette and detail fixes**. `archway`, `at-sign-italic`, `cloud-plug`, `cloud-rain`, `code-block`, `cookie-bite-fill`, `flag-pennant`, `hook-simple`, `hourglass-empty`, `institution`, `lady-bug`, `letter-p`, `mobile-fold`, `office`, `page-search`, `paint-can`, `party-popper`, `quotes-simple`, `scales`, `server`, `shooting-star`, `snowflake`, `target-reticle`, `top-hat`, `vector-curve`, `wrench`.
+
+- e210f14: Update FYIcons artwork.
+
+  - **Convert filled linework to SVG strokes**. `arrows-to-origin`, `bag`, `book-reading`, `book-wide-reading`, `brain`, `checklist-1`, `checklist-checked`, `coin`, `cursor-target`, `dollar-sign`, `home`, `lasso`, `suitcase`, `table`, `wrench-tilt`. Align the related shapes in `checklist` and `home-fill`.
+  - **Convert additional linework with subtle rendering changes**. `agent-clank-doom`, `arrows-to-middle`, `book-wide-open`, `eraser`, `erasing`, `flag`, `hammer`, `headphones`, `headset`, `highlighter`, `highlighter-tip`, `kbd-command`, `layers`, `layers-three`, `layout-table`, `sort-down`, `sort-up`, `square-dot`, `square-minus`, `square-plus`, `square-x`, `sun`, `sun-fill`, `vector-path`.
+
 ## 0.7.1
 
 ### Patch Changes
