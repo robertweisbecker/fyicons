@@ -6,8 +6,8 @@
     "source": {
       "id": "sha256:b727b72e59b4359b61b1a32b4e0dddabd8150bb2dab37491bb9353d5cc6aa618"
     },
-    "count": 1460,
-    "native16Count": 1460,
+    "count": 1545,
+    "native16Count": 1545,
     "duplicateGroups": {
       "chart-donut": [
         {
@@ -1119,6 +1119,16 @@
           "file": "icons/lightbulb-simple-fill-16.svg"
         }
       ],
+      "trash": [
+        {
+          "id": "100:2287",
+          "file": "icons/trash-16.svg"
+        },
+        {
+          "id": "2064:2459",
+          "file": "icons/trash-fill-16.svg"
+        }
+      ],
       "circle": [
         {
           "id": "667:869",
@@ -1159,6 +1169,26 @@
           "file": "icons/square-fill-16.svg"
         }
       ],
+      "square-x": [
+        {
+          "id": "245:15234",
+          "file": "icons/square-x-16.svg"
+        },
+        {
+          "id": "1967:12300",
+          "file": "icons/square-x-fill-16.svg"
+        }
+      ],
+      "square-plus": [
+        {
+          "id": "667:882",
+          "file": "icons/square-plus-16.svg"
+        },
+        {
+          "id": "1965:12132",
+          "file": "icons/square-plus-fill-16.svg"
+        }
+      ],
       "square-asterisk": [
         {
           "id": "679:3567",
@@ -1177,6 +1207,16 @@
         {
           "id": "1470:13112",
           "file": "icons/square-minus-fill-16.svg"
+        }
+      ],
+      "square-dot": [
+        {
+          "id": "732:4593",
+          "file": "icons/square-dot-16.svg"
+        },
+        {
+          "id": "1935:2380",
+          "file": "icons/square-dot-fill-16.svg"
         }
       ],
       "square-number-2": [
@@ -2078,6 +2118,26 @@
           "id": "1880:3105",
           "file": "icons/square-letter-a-fill-16.svg"
         }
+      ],
+      "moon-star": [
+        {
+          "id": "1941:2959",
+          "file": "icons/moon-star-16.svg"
+        },
+        {
+          "id": "1941:2968",
+          "file": "icons/moon-star-fill-16.svg"
+        }
+      ],
+      "emoji-slight": [
+        {
+          "id": "2062:2160",
+          "file": "icons/emoji-slight-16.svg"
+        },
+        {
+          "id": "2062:2168",
+          "file": "icons/emoji-slight-fill-16.svg"
+        }
       ]
     },
     "duplicatePolicy": "Distinct icons with the same base name receive numeric suffixes to disambiguate the current inventory; suffixes may change when the inventory changes."
@@ -2140,7 +2200,7 @@
     ["1205:10916","fill=true","1322:969","bell",{"fill":"true"},"bell-fill","bell","bell-fill-16.svg",["1205-10916.svg"],[],"IconBellFill","2026-12-05T09:12:05.119Z","c0a7d00a8d3908115286569499e499d87c5040bc2b1e6d2c2f9a6acd7f066643",true,2,"2026-10-27T22:24:21.235Z"],
     ["705:2000","bell-slash",null,null,null,"bell-slash","bell-slash","bell-slash-16.svg",["705-2000.svg"],[],"IconBellSlash","2026-12-05T09:12:05.119Z","a5b13248e1348a8911b002400e4b6c20cd2958b2b84db0b0c3ef813eb3ac3414",false,1,null],
     ["101:4283","bell-narrow",null,null,null,"bell-narrow","bell-narrow","bell-narrow-16.svg",["101-4283.svg","bell-2","bell-2-16.svg"],[],"IconBellNarrow","2026-12-05T09:12:05.119Z","995e117a285dd829ed7a59107480dada63cdac2a9fc28b27eb7e6d88a966620d",false,1,null],
-    ["705:2021","bell-2-slash",null,null,null,"bell-2-slash","bell-2-slash","bell-2-slash-16.svg",["705-2021.svg"],[],"IconBell2Slash","2026-11-14T01:21:16.081Z","7ec043a6ccd20c969a55e5bc8a00f08013f92131a0ae6d8219327db5aec02237",false,1,null],
+    ["705:2021","bell-narrow-slash",null,null,null,"bell-narrow-slash","bell-narrow-slash","bell-narrow-slash-16.svg",["705-2021.svg","bell-2-slash","bell-2-slash-16.svg"],[],"IconBellNarrowSlash","2026-12-05T09:12:05.052Z","811b78f437860d5621d059a34bf7c497f596d96459cb5c825ad60457fada2ea5",false,1,null],
     ["132:3059","fill=false","659:228","quotes",{"fill":"false"},"quotes","quotes","quotes-16.svg",["132-3059.svg","quote-outline","quote-outline-16.svg","quote-alt","quote-alt-16.svg"],[],"IconQuotes","2026-11-14T01:21:17.645Z","7fef52fcaf585494b2e0557a1eb2d24d260b3fa845add764f600daf975877485",true,2,null],
     ["580:357","fill=true","659:228","quotes",{"fill":"true"},"quotes-fill","quotes","quotes-fill-16.svg",["580-357.svg","quote-alt-fill","quote-alt-fill-16.svg"],[],"IconQuotesFill","2026-11-14T01:21:17.645Z","b8bb11dabd418ab092142c380c5b0577e8875108b2acecc55f7ebf60bf169756",true,2,null],
     ["286:19856","quote-block",null,null,null,"quote-block","quote-block","quote-block-16.svg",["286-19856.svg","block-quote","block-quote-16.svg","blockquote","blockquote-16.svg"],[],"IconQuoteBlock","2026-11-24T14:04:07.352Z","6890994fe50b623edba0cda36ab2fdb8a3fd21d85701157c1bebcfc76329e320",false,1,null],
@@ -2183,10 +2243,10 @@
     ["1323:11763","fill=true","1368:1364","emoji-scared",{"fill":"true"},"emoji-scared-fill","emoji-scared","emoji-scared-fill-16.svg",["1323-11763.svg"],[],"IconEmojiScaredFill","2026-11-04T00:50:54.581Z","8a2242a5cc421710113c820eddb980406604790c3f1584cc5476c151e1744d08",true,2,"2026-11-04T00:50:54.581Z"],
     ["356:10108","fill=false","1368:1365","emoji-smile",{"fill":"false"},"emoji-smile","emoji-smile","emoji-smile-16.svg",["356-10108.svg"],[],"IconEmojiSmile","2026-12-05T09:12:05.119Z","91d6df72e30adaf1b550bf388e6861cecfc7b94d31ab70f4cde25221b163f7b6",true,2,null],
     ["1350:3009","fill=true","1368:1365","emoji-smile",{"fill":"true"},"emoji-smile-fill","emoji-smile","emoji-smile-fill-16.svg",["1350-3009.svg"],[],"IconEmojiSmileFill","2026-12-05T09:12:05.119Z","1a5c3690e7271249889cb4fc616e22ea14d868bacf3b937f37731cb26c164c4e",true,2,"2026-11-04T00:50:54.581Z"],
-    ["747:3661","emoji-add",null,null,null,"emoji-add","emoji-add","emoji-add-16.svg",["747-3661.svg"],[],"IconEmojiAdd","2026-11-25T07:24:24.443Z","ad48fd9607393c87317989508b3fd63cd6a909f56269a943647083f355d42353",false,1,null],
-    ["747:3750","image-add",null,null,null,"image-add","image-add","image-add-16.svg",["747-3750.svg"],[],"IconImageAdd","2026-12-05T07:09:32.597Z","0c3d59d2d79a832505ff87facaffd6eda3d906f1c8720af23ae0fd62d5d7cac6",false,1,null],
-    ["747:3749","folder-add",null,null,null,"folder-add","folder-add","folder-add-16.svg",["747-3749.svg"],[],"IconFolderAdd","2026-11-25T07:24:24.443Z","e5bc54f3596456b94d3f67cbcc63c8c52561b36147eb8b3997acdd89a38e57bf",false,1,null],
-    ["747:3944","folder-check",null,null,null,"folder-check","folder-check","folder-check-16.svg",["747-3944.svg","folder-verified","folder-verified-16.svg","folder-approve","folder-approve-16.svg"],[],"IconFolderCheck","2026-11-25T07:24:24.443Z","bd1f0273be1d174e458b2d0b08f7a8a7431554fed28bf3c835ccbda7abba3f9b",false,1,null],
+    ["747:3661","emoji-badge-plus",null,null,null,"emoji-badge-plus","emoji-badge-plus","emoji-badge-plus-16.svg",["747-3661.svg","emoji-add","emoji-add-16.svg"],[],"IconEmojiBadgePlus","2026-12-05T09:12:05.052Z","7ed212b7cea7a1de973c41d6f83fe31919903f4badbac1e5ed2c6e98149ae5c9",false,1,null],
+    ["747:3750","image-badge-plus",null,null,null,"image-badge-plus","image-badge-plus","image-badge-plus-16.svg",["747-3750.svg","image-add","image-add-16.svg"],[],"IconImageBadgePlus","2026-12-05T09:12:05.052Z","3fc641d75f9bf99c8adf06cfb2b151c884bdc908ef6f9bb012e15ea2d520142f",false,1,null],
+    ["747:3749","folder-badge-plus",null,null,null,"folder-badge-plus","folder-badge-plus","folder-badge-plus-16.svg",["747-3749.svg","folder-add","folder-add-16.svg"],[],"IconFolderBadgePlus","2026-12-05T09:12:05.052Z","1926473140ef9dd2ababc598d6c062b36bcebd006a331d3496c8db94acedb280",false,1,null],
+    ["747:3944","folder-badge-check",null,null,null,"folder-badge-check","folder-badge-check","folder-badge-check-16.svg",["747-3944.svg","folder-verified","folder-verified-16.svg","folder-approve","folder-approve-16.svg","folder-check","folder-check-16.svg"],[],"IconFolderBadgeCheck","2026-12-05T09:12:05.052Z","edce98194a797375dab8673625b2676e7c25804c1ad2aa2419e7370d6d1d7d25",false,1,null],
     ["820:11297","folder-check-simple",null,null,null,"folder-check-simple","folder-check-simple","folder-check-simple-16.svg",["820-11297.svg","folder-check","folder-check-16.svg","folder-checkmark","folder-checkmark-16.svg"],[],"IconFolderCheckSimple","2026-12-01T19:15:51.910Z","2d006442a8ea469abc3ae043b1ea814389dfa9659ab5080fa1148130af4c32db",false,1,null],
     ["845:14204","folder-plus",null,null,null,"folder-plus","folder-plus","folder-plus-16.svg",["845-14204.svg"],[],"IconFolderPlus","2026-11-04T00:50:54.581Z","428e5035a26f82f1ebb49e61d5b1a1e615472970ce914a5f42278ab39e85b1af",false,1,null],
     ["820:11406","folder-dashed",null,null,null,"folder-dashed","folder-dashed","folder-dashed-16.svg",["820-11406.svg"],[],"IconFolderDashed","2026-11-04T00:50:54.581Z","64674e27087ae861e6e89fdba6ffaa2a9621ff97f8cc6f4b5c7431bc4b862d6c",false,1,null],
@@ -2250,7 +2310,7 @@
     ["828:11575","file-diff",null,null,null,"file-diff","file-diff","file-diff-16.svg",["828-11575.svg"],[],"IconFileDiff","2026-11-24T14:04:07.352Z","27bd3ec91e10e429189e4b64a5f9583c64f103e87825862ca47a33c48aa4986c",false,1,null],
     ["841:12902","file-search",null,null,null,"file-search","file-search","file-search-16.svg",["841-12902.svg"],[],"IconFileSearch","2026-11-24T14:04:07.352Z","02e7b82654d55f39af307473c68f4fe7471a9dfd4f00a4214206e7b3c906bf9d",false,1,null],
     ["698:772","file-edit",null,null,null,"file-edit","file-edit","file-edit-16.svg",["698-772.svg"],[],"IconFileEdit","2026-11-24T14:04:07.352Z","66e12906e9bf1a54f4c92a65dbdfa8d3d009b2c9e73467d4520b259967a05258",false,1,null],
-    ["698:799","file-add",null,null,null,"file-add","file-add","file-add-16.svg",["698-799.svg","file-new","file-new-16.svg"],[],"IconFileAdd","2026-11-25T07:24:24.443Z","cd641530360787706db0abcab4d64c29d8439f7a8f4d1d2bf08eb9fcaa5f6e75",false,1,null],
+    ["698:799","file-badge-plus",null,null,null,"file-badge-plus","file-badge-plus","file-badge-plus-16.svg",["698-799.svg","file-new","file-new-16.svg","file-add","file-add-16.svg"],[],"IconFileBadgePlus","2026-12-05T09:12:05.052Z","d2c0bea06d35382f477452b87c49fc71fa0dbaf7eed92b731493e820c1546acd",false,1,null],
     ["548:8661","file-code",null,null,null,"file-code","file-code","file-code-16.svg",["548-8661.svg"],[],"IconFileCode","2026-11-28T06:10:43.885Z","8967bd56e6b17a05f6d73fde72665f839a5497e26457510788c2dda3af21144a",false,1,null],
     ["358:10802","file-duplicate",null,null,null,"file-duplicate","file-duplicate","file-duplicate-16.svg",["358-10802.svg","file-copy","file-copy-16.svg"],[],"IconFileDuplicate","2026-10-28T06:48:53.832Z","81cd6cefdf2a3b1ed39f32f3d43b11aaea971461c0eed737b3bc219d8e499101",false,1,null],
     ["505:556","file-image",null,null,null,"file-image","file-image","file-image-16.svg",["505-556.svg"],[],"IconFileImage","2026-11-28T06:10:43.885Z","6856aa6b3e87fde82b8d18676c8d673a6ccbd736dbdb97c08af9b2225cbd1ec3",false,1,null],
@@ -2279,7 +2339,7 @@
     ["1179:2502","journal",null,null,null,"journal","journal","journal-16.svg",["1179-2502.svg"],[],"IconJournal","2026-11-11T02:14:21.664Z","aca382560b00b242e42dc57fd27ecee4ca78a739b7b47c3fea623a2c0b1131b2",false,1,"2026-10-26T07:30:08.936Z"],
     ["1179:2503","journal-open",null,null,null,"journal-open","journal-open","journal-open-16.svg",["1179-2503.svg"],[],"IconJournalOpen","2026-11-24T14:04:07.352Z","1b4ff085b78c4312b7bab5e363ce0641a71082a61b6b21cf98fc590d53891e85",false,1,"2026-10-26T07:30:08.936Z"],
     ["101:4342","note",null,null,null,"note","note","note-16.svg",["101-4342.svg"],[],"IconNote","2026-11-04T00:50:54.581Z","125eb9a3af99a364398e7ebc4f487ca54066bd73a89a265973e937f5189da960",false,1,null],
-    ["599:4487","note-pad",null,null,null,"note-pad","note-pad","note-pad-16.svg",["note","599-4487.svg","note-1","note-1-16.svg"],[],"IconNotePad","2026-10-28T06:48:53.832Z","f0f319b6743ca0f2b4e9dadd8c8d8ff0b76286cb46b2ed3dc758d0eecbeba73c",false,1,null],
+    ["599:4487","notepad",null,null,null,"notepad","notepad","notepad-16.svg",["note","599-4487.svg","note-1","note-1-16.svg","note-pad","note-pad-16.svg"],[],"IconNotepad","2026-12-05T09:12:05.052Z","bb0ea9c10393b4506aae6619d3fb03ede7e96939625703114dfbe365dad05ae8",false,1,null],
     ["60:2296","sticky-note",null,null,null,"sticky-note","sticky-note","sticky-note-16.svg",["60-2296.svg"],[],"IconStickyNote","2026-11-04T00:50:54.581Z","4ee0c8108e817838a32c1ca4070fca3b410959f6851ca511b97723dff2b061d5",false,1,null],
     ["392:10963","sticky-note-alt",null,null,null,"sticky-note-alt","sticky-note-alt","sticky-note-alt-16.svg",["392-10963.svg","sticky-note-2","sticky-note-2-16.svg"],[],"IconStickyNoteAlt","2026-10-28T06:48:53.832Z","092b4efdf4d4d0b7a5fda2444be9417f6b513c27f363a56a716039c9bab191fd",false,1,null],
     ["578:3025","paperclip",null,null,null,"paperclip","paperclip","paperclip-16.svg",["578-3025.svg","paperclip-1","paperclip-1-16.svg"],[],"IconPaperclip","2026-11-16T09:24:06.578Z","8db294ccf30fe011643f0c91bbb676f19ca4645848970c3398ec5ce06d790e05",false,1,null],
@@ -2322,7 +2382,7 @@
     ["748:4506","heading-4",null,null,null,"heading-4","heading-4","heading-4-16.svg",["748-4506.svg"],[],"IconHeading4","2026-11-14T05:06:25.731Z","b9597bd8edb13de04c5fe7ad8cedac436a4c4eae87b534ef716484db26bf75e3",false,1,null],
     ["748:4522","heading-5",null,null,null,"heading-5","heading-5","heading-5-16.svg",["748-4522.svg"],[],"IconHeading5","2026-10-28T06:48:53.832Z","72b049e71a2d2388f50825b854249b7668d621fe0d0e941303b46ee4b25f22e8",false,1,null],
     ["748:4540","heading-6",null,null,null,"heading-6","heading-6","heading-6-16.svg",["748-4540.svg"],[],"IconHeading6","2026-10-28T06:48:53.832Z","1a7b29fae330a202e821e0be3ef0309711cc0f623e000bf605ecd80161a0cbb8",false,1,null],
-    ["748:4560","heading-add",null,null,null,"heading-add","heading-add","heading-add-16.svg",["748-4560.svg"],[],"IconHeadingAdd","2026-11-25T07:24:24.443Z","29a44bb9c7438df70d45c77ef75691cc19051e253e7d2ff59e4fa40ed7c18fb7",false,1,null],
+    ["748:4560","heading-badge-plus",null,null,null,"heading-badge-plus","heading-badge-plus","heading-badge-plus-16.svg",["748-4560.svg","heading-add","heading-add-16.svg"],[],"IconHeadingBadgePlus","2026-12-05T09:12:05.052Z","1bf31b18f6d93303203409be3020f8f2fdd5d25ad6e8fcdbea1755fba13fa86b",false,1,null],
     ["129:6693","highlighter",null,null,null,"highlighter","highlighter","highlighter-16.svg",["129-6693.svg"],[],"IconHighlighter","2026-12-05T07:11:28.264Z","b7e95e75d3a4819cb6b38c2918d81c2d8bba4f84167b86af5911c472ab5580c7",false,1,null],
     ["148:6841","list-bullet",null,null,null,"list-bullet","list-bullet","list-bullet-16.svg",["148-6841.svg"],[],"IconListBullet","2026-10-28T06:48:53.832Z","3dab67e23232403b48170a680b3fa315039b487cb4763400a4d88e78388852b1",false,1,null],
     ["101:4338","checklist",null,null,null,"checklist","checklist","checklist-16.svg",["101-4338.svg","list-task","list-task-16.svg"],[],"IconChecklist","2026-12-05T07:09:32.602Z","4b58e1ce764310b42e3b31acecd6f99e04160a9ec63c85f209a03148dfae0911",false,1,null],
@@ -2334,7 +2394,7 @@
     ["1138:924","paragraph-thumbnail-inline",null,null,null,"paragraph-thumbnail-inline","paragraph-thumbnail-inline","paragraph-thumbnail-inline-16.svg",["1138-924.svg","paragraph-thumbnail","paragraph-thumbnail-16.svg","paragraph-thumbnail-1","paragraph-thumbnail-1-16.svg"],[],"IconParagraphThumbnailInline","2026-11-25T07:24:24.443Z","6397d6d118f8f2a82edd634e9224897d28077ade9506c7725da98ae3759643e5",false,1,"2026-10-24T09:44:30.696Z"],
     ["741:8159","queue-play",null,null,null,"queue-play","queue-play","queue-play-16.svg",["741-8159.svg","queue","queue-16.svg"],[],"IconQueuePlay","2026-12-05T09:12:05.119Z","5cb081fd7a31daf7e0d2beadce20e03fb0b8ed2effeb869871821561c202d0ec",false,1,null],
     ["828:11718","queue",null,null,null,"queue","queue","queue-16.svg",["828-11718.svg"],[],"IconQueue","2026-10-28T06:48:53.832Z","158a700ff94ec3c28feea079355a2b2cab69813f4d7818d3e1298fa8344f099f",false,1,null],
-    ["748:4580","queue-add",null,null,null,"queue-add","queue-add","queue-add-16.svg",["748-4580.svg"],[],"IconQueueAdd","2026-10-28T06:48:53.832Z","3bf6f41ab50c78950e4ef57a019ce14f2b07f0c081a01064dc36e580378cb63e",false,1,null],
+    ["748:4580","queue-plus",null,null,null,"queue-plus","queue-plus","queue-plus-16.svg",["748-4580.svg","queue-add","queue-add-16.svg"],[],"IconQueuePlus","2026-12-05T09:12:05.052Z","a7b2baba66a13ad3a9dc3584ab1fa7f95f7c56c618318bdbb0560f2b8c45df0b",false,1,null],
     ["578:3059","menu",null,null,null,"menu","menu","menu-16.svg",["578-3059.svg","list-menu","list-menu-16.svg"],[],"IconMenu","2026-11-17T07:08:16.027Z","2a80646d0c1829cadc49a1df13275e470c18d096a9beaeffd375aa663a1e70a4",false,1,null],
     ["132:2732","list-ordered",null,null,null,"list-ordered","list-ordered","list-ordered-16.svg",["132-2732.svg"],[],"IconListOrdered","2026-11-16T09:24:06.578Z","d88725d68b159c15316aa7879dfd8e4c5b396f2570716b765d8c0daf5e47f8d9",false,1,null],
     ["101:4337","checklist-checked",null,null,null,"checklist-checked","checklist-checked","checklist-checked-16.svg",["101-4337.svg","list-task-done","list-task-done-16.svg","checklist-done","checklist-done-16.svg"],[],"IconChecklistChecked","2026-12-05T07:09:32.602Z","fcb5d52032e0c99e27a389f1c034e63c86e26ac64a4ff74cfadc81eecfccd3fc",false,1,null],
@@ -2485,7 +2545,7 @@
     ["97:1821","panel-left",null,null,null,"panel-left","panel-left","panel-left-16.svg",["97-1821.svg","panel-left-closed","panel-left-closed-16.svg","panel-left-docked","panel-left-docked-16.svg","panel-left-open","panel-left-open-16.svg"],[],"IconPanelLeft","2026-11-04T00:50:54.581Z","4c3e0a37bafdcab44005d31a8034f0a7ef7552aa16c9453a786d0148b3684aa6",false,1,null],
     ["97:1818","fill=true","1322:985","sidebar-right",{"fill":"true"},"sidebar-right-fill","sidebar-right","sidebar-right-fill-16.svg",["97-1818.svg","panel-right-open","panel-right-open-16.svg","sidebar-right-open","sidebar-right-open-16.svg"],[],"IconSidebarRightFill","2026-11-04T00:50:54.581Z","60f128ae218d4c6e7141054c0e3737ed9d0dd32fe3db3d6e48e297bb987d8cb1",true,2,null],
     ["97:1819","fill=false","1322:985","sidebar-right",{"fill":"false"},"sidebar-right","sidebar-right","sidebar-right-16.svg",["97-1819.svg","panel-right","panel-right-16.svg"],[],"IconSidebarRight","2026-11-04T00:50:54.581Z","87e7d5ecad4b15ca8058a8327a1a3c63a4101129014ae592393f4be06260e8ba",true,2,null],
-    ["282:17288","panel-right-open",null,null,null,"panel-right-open","panel-right-open","panel-right-open-16.svg",["282-17288.svg","panel-right-closed","panel-right-closed-16.svg","panel-right-docked","panel-right-docked-16.svg"],[],"IconPanelRightOpen","2026-10-28T06:48:53.832Z","d84fb1add4269caed736fc94e1c5ceefa45473052f14f4324f41690da1a69b14",false,1,null],
+    ["282:17288","panel-right",null,null,null,"panel-right","panel-right","panel-right-16.svg",["282-17288.svg","panel-right-closed","panel-right-closed-16.svg","panel-right-docked","panel-right-docked-16.svg","panel-right-open","panel-right-open-16.svg"],[],"IconPanelRight","2026-12-05T09:12:05.052Z","0a6f7f35a6bf15779a5f9a8659fb76efc4da2dfe8c68209b7fff941fdac02f12",false,1,null],
     ["845:14105","picture-in-picture-enter",null,null,null,"picture-in-picture-enter","picture-in-picture-enter","picture-in-picture-enter-16.svg",["845-14105.svg","picture-in-picture","picture-in-picture-16.svg"],[],"IconPictureInPictureEnter","2026-11-13T18:21:21.566Z","512ffe6f2298a6641fe05a7dac80f3e29e9cd9fffc9e2a16ba1a6c39b70f290a",false,1,null],
     ["1112:1687","picture-in-picture-exit",null,null,null,"picture-in-picture-exit","picture-in-picture-exit","picture-in-picture-exit-16.svg",["1112-1687.svg"],[],"IconPictureInPictureExit","2026-11-08T22:27:12.607Z","becba1f2842fd4d6e118d030e83a771dc8bffbe2755e7301d6ae122f239f0c88",false,1,"2026-10-23T02:14:05.730Z"],
     ["996:34275","picture-in-picture",null,null,null,"picture-in-picture","picture-in-picture","picture-in-picture-16.svg",["996-34275.svg","picture-in-picture-active","picture-in-picture-active-16.svg"],[],"IconPictureInPicture","2026-11-28T06:10:43.885Z","811114ee442064e45df75f6923233828f6c4e2ff3c5f450e605b64a7a7c4eb39",false,1,null],
@@ -2825,7 +2885,7 @@
     ["340:7861","meter-high",null,null,null,"meter-high","meter-high","meter-high-16.svg",["340-7861.svg","gauge-high-2","gauge-high-2-16.svg","gauge-high","gauge-high-16.svg"],[],"IconMeterHigh","2026-11-06T00:41:40.347Z","5549737bba13b4b1ad89d090bc83baedfb2dfbf6c1cf491f668c320eaff45043",false,1,null],
     ["375:6430","gauge-low",null,null,null,"gauge-low","gauge-low","gauge-low-16.svg",["375-6430.svg","gauge-simple-low","gauge-simple-low-16.svg"],[],"IconGaugeLow","2026-11-24T14:04:07.352Z","00736b53068e7af2bf2e7fb6495bea3f3b3719040c658565187ddb36db448219",false,1,null],
     ["375:6359","meter-low",null,null,null,"meter-low","meter-low","meter-low-16.svg",["375-6359.svg","gauge-low-2","gauge-low-2-16.svg","gauge-low","gauge-low-16.svg"],[],"IconMeterLow","2026-11-06T00:41:40.347Z","c8229d55acdd5d2d3ec472598bd3cb214ef117e595f616aff3948e8f69959d8c",false,1,null],
-    ["375:6428","gauge-simple",null,null,null,"gauge-simple","gauge-simple","gauge-simple-16.svg",["375-6428.svg","gauge-medium","gauge-medium-16.svg"],[],"IconGaugeSimple","2026-11-25T07:24:24.443Z","0257578965e67b18ad08ddbc6f216dee4084e32aac2a4b851dd801598ad22e99",false,1,null],
+    ["375:6428","gauge",null,null,null,"gauge","gauge","gauge-16.svg",["375-6428.svg","gauge-medium","gauge-medium-16.svg","gauge-simple","gauge-simple-16.svg"],[],"IconGauge","2026-12-05T09:12:05.052Z","d6794c7bd3c131e572ea4972710f88d5bc473bae74844c273266b2e82f972c3f",false,1,null],
     ["375:6233","meter",null,null,null,"meter","meter","meter-16.svg",["375-6233.svg","gauge-medium-2","gauge-medium-2-16.svg","gauge","gauge-16.svg"],[],"IconMeter","2026-11-06T00:41:40.347Z","d28ac3492195e13c7700bd20528a83ed3dcb599a08531d984b203b7bd7ec43ce",false,1,null],
     ["378:8264","fill=false","569:567","heart-alt",{"fill":"false"},"heart-alt","heart-alt","heart-alt-16.svg",["378-8264.svg","heart","heart-16.svg"],[],"IconHeartAlt","2026-11-24T14:04:07.352Z","c390fc951fafde459ede777d1806fe286453ca2f4c4e598d06b9abd3623915ab",true,2,null],
     ["378:8265","fill=true","569:567","heart-alt",{"fill":"true"},"heart-alt-fill","heart-alt","heart-alt-fill-16.svg",["378-8265.svg","heart-filled","heart-filled-16.svg"],[],"IconHeartAltFill","2026-10-28T06:48:53.832Z","31b92581fd59ad951c7a235ab6b5cd716f6552992340d3f664aa55a4ff37daf5",true,2,null],
@@ -2885,7 +2945,7 @@
     ["518:4790","target-reticle",null,null,null,"target-reticle","target-reticle","target-reticle-16.svg",["518-4790.svg","reticle","reticle-16.svg"],[],"IconTargetReticle","2026-12-05T09:12:05.119Z","b5b661d227da8fbf4883157cedaf16e0750927b1d6b0e2f323b1085f011f0507",false,1,null],
     ["698:618","target-crosshair",null,null,null,"target-crosshair","target-crosshair","target-crosshair-16.svg",["698-618.svg"],[],"IconTargetCrosshair","2026-11-04T00:50:54.581Z","f95a30faad3e566eb2be55078de345cdaa29b3a8b35a2a91edbd456fc51b3d64",false,1,null],
     ["221:14206","shield",null,null,null,"shield","shield","shield-16.svg",["221-14206.svg"],[],"IconShield","2026-12-05T07:09:32.597Z","5f08df2a650c7dbe9b71ba2fc8cbc4867e97ad36fbee9b503361f346685649b8",false,1,null],
-    ["841:12743","shield-warning",null,null,null,"shield-warning","shield-warning","shield-warning-16.svg",["841-12743.svg"],[],"IconShieldWarning","2026-12-05T07:09:32.597Z","6598f29fe42e20b2ecba0d468251289b88e3956157a1c52215ebebbdf3960963",false,1,null],
+    ["841:12743","shield-alert",null,null,null,"shield-alert","shield-alert","shield-alert-16.svg",["841-12743.svg","shield-warning","shield-warning-16.svg"],[],"IconShieldAlert","2026-12-05T09:12:05.052Z","1f511413c0af8dd50bdfed3d3fcd606326915a84017337722a543836933d546b",false,1,null],
     ["193:13671","shield-check",null,null,null,"shield-check","shield-check","shield-check-16.svg",["193-13671.svg"],[],"IconShieldCheck","2026-12-05T07:09:32.597Z","50aa17eaa8d7760f2e0833028e0df484bce5373649236db233708e3e5e14d390",false,1,null],
     ["193:13727","shield-code",null,null,null,"shield-code","shield-code","shield-code-16.svg",["193-13727.svg"],[],"IconShieldCode","2026-12-05T07:09:32.597Z","9479a7cc04a0aaf33bb0121cbeab86ed00ad24d61d306c44b8eeedaf6d817433",false,1,null],
     ["193:12943","shield-keyhole",null,null,null,"shield-keyhole","shield-keyhole","shield-keyhole-16.svg",["193-12943.svg"],[],"IconShieldKeyhole","2026-12-05T07:09:32.597Z","91eaf966fe7e249b50f6b32b0addff9f76c28c358bc7f0326881e304c6c51bc9",false,1,null],
@@ -2964,7 +3024,7 @@
     ["506:4118","tags",null,null,null,"tags","tags","tags-16.svg",["506-4118.svg"],[],"IconTags","2026-10-28T06:48:53.832Z","eb22f152ab9c2877fd9fc999942ee24a662c8010ebd86de4c5f46ae341cffece",false,1,null],
     ["101:4355","ticket",null,null,null,"ticket","ticket","ticket-16.svg",["101-4355.svg"],[],"IconTicket","2026-11-16T09:23:41.503Z","2f910ae45e265f9292301299156ee496e8622cf45b426184b4622a55a3421110",false,1,null],
     ["114:2120","airplane",null,null,null,"airplane","airplane","airplane-16.svg",["114-2120.svg"],[],"IconAirplane","2026-12-05T07:09:32.597Z","72949f60e3abf3cf3300ad5eaaa4cfd4c81868cfa4fee18f3f8f2edb09ba1f7f",false,1,null],
-    ["154:11379","airplane-diagonal",null,null,null,"airplane-diagonal","airplane-diagonal","airplane-diagonal-16.svg",["154-11379.svg"],[],"IconAirplaneDiagonal","2026-12-05T07:09:32.597Z","9cb9414971a492c5e3ff4672970b57404aa79f8b327c5c45c60198467fab840b",false,1,null],
+    ["154:11379","airplane-tilt",null,null,null,"airplane-tilt","airplane-tilt","airplane-tilt-16.svg",["154-11379.svg","airplane-diagonal","airplane-diagonal-16.svg"],[],"IconAirplaneTilt","2026-12-05T09:12:05.052Z","0b8f11d80d2e8eabb64b563525f18a1416be01012e154658a3dc6da25448ca1e",false,1,null],
     ["322:6085","compass-simple",null,null,null,"compass-simple","compass-simple","compass-simple-16.svg",["322-6085.svg","compass","compass-16.svg","compass-alt","compass-alt-16.svg"],[],"IconCompassSimple","2026-11-11T02:14:21.664Z","998f48db1625e804dd9d118d2ccd13a433721d5c790b1a130089913aa74a8e93",false,1,null],
     ["344:9605","fill=false","1368:1367","compass",{"fill":"false"},"compass","compass","compass-16.svg",["344-9605.svg","compass-2","compass-2-16.svg"],[],"IconCompass","2026-11-04T00:50:54.581Z","00b83c20c9f64d3553714ee62cac7092b53b97c65b9554229feee84d86425ea2",true,2,null],
     ["1350:2761","fill=true","1368:1367","compass",{"fill":"true"},"compass-fill","compass","compass-fill-16.svg",["1350-2761.svg"],[],"IconCompassFill","2026-11-04T00:50:54.581Z","19131df978bc184a5b5856e3aa82b5c6f4b003d0013568d11613a6ebc75ee82e",true,2,"2026-11-04T00:50:54.581Z"],
@@ -3020,7 +3080,8 @@
     ["716:3727","zoom-out",null,null,null,"zoom-out","zoom-out","zoom-out-16.svg",["716-3727.svg"],[],"IconZoomOut","2026-10-28T06:48:53.832Z","2031cb59d440f249daeaf99d5379eb3a08d1859945ba4335dbff18c090ef12c3",false,1,null],
     ["811:9110","search-sm",null,null,null,"search-sm","search-sm","search-sm-16.svg",["811-9110.svg"],[],"IconSearchSm","2026-11-24T14:04:07.352Z","dd03096c34e5e57a64cb627b727fde9779b192b45de8fa39694e22269604ba49",false,1,null],
     ["608:10324","stamp",null,null,null,"stamp","stamp","stamp-16.svg",["608-10324.svg"],[],"IconStamp","2026-11-24T14:04:07.352Z","cbc4d051ec219af6259dc125696c4397c9be89330852d46209b307f478363b71",false,1,null],
-    ["100:2287","trash",null,null,null,"trash","trash","trash-16.svg",["100-2287.svg"],[],"IconTrash","2026-12-05T09:12:05.119Z","8666b9c862132770b1e02d851265341ac2497fd058f2d0551027ca768f63f7ff",false,1,null],
+    ["100:2287","fill=false","2064:2458","trash",{"fill":"false"},"trash","trash","trash-16.svg",["100-2287.svg"],[],"IconTrash","2026-12-05T09:12:05.831Z","8666b9c862132770b1e02d851265341ac2497fd058f2d0551027ca768f63f7ff",true,2,null],
+    ["2064:2459","fill=true","2064:2458","trash",{"fill":"true"},"trash-fill","trash","trash-fill-16.svg",["2064-2459.svg"],[],"IconTrashFill","2026-12-05T09:02:10.228Z","feffc05c2fc091c50decac7ce45b16eec7e45f2596376617b4857069d077cfb6",true,2,"2026-12-05T09:02:10.228Z"],
     ["486:1748","wheel",null,null,null,"wheel","wheel","wheel-16.svg",["486-1748.svg"],[],"IconWheel","2026-10-28T06:48:53.832Z","c122bff46f27e81b9ac3a886266f37eb3590b5e110b94e348651f5f04171316f",false,1,null],
     ["617:12487","ampersand",null,null,null,"ampersand","ampersand","ampersand-16.svg",["617-12487.svg"],[],"IconAmpersand","2026-11-04T00:50:54.581Z","b43363404e6001220eaf04e6863d456da3bc15925641c35dcc35c5e0404f9ef5",false,1,null],
     ["378:8045","asterisk",null,null,null,"asterisk","asterisk","asterisk-16.svg",["378-8045.svg","asterisk-6","asterisk-6-16.svg"],[],"IconAsterisk","2026-12-05T09:12:05.119Z","ee5287f95329caebb7799fab7d07e9eae6b7354cbfc34b09930b5015a0c31449",false,1,null],
@@ -3060,15 +3121,17 @@
     ["1588:13937","fill=true","1588:13936","square",{"fill":"true"},"square-fill","square","square-fill-16.svg",["1588-13937.svg"],null,"IconSquareFill","2026-11-16T08:50:25.145Z","bc7bd52f6c0be7141a2242465a79ecf5f3b3c17f9f01af415f429e646037e552",true,2,"2026-11-16T08:50:25.145Z"],
     ["288:20060","square-dashed",null,null,null,"square-dashed","square-dashed","square-dashed-16.svg",["288-20060.svg"],[],"IconSquareDashed","2026-10-28T06:48:53.832Z","a793c293a9533de16d3c753902029953c71fede90cc064a521e95a6efd8a3d49",false,1,null],
     ["360:10877","squares",null,null,null,"squares","squares","squares-16.svg",["360-10877.svg","square-stack","square-stack-16.svg"],[],"IconSquares","2026-11-24T14:04:07.352Z","3128632ce260e5696a7df36d6c0605d5dcaf8366e4786f021f19bd63fddb82f8",false,1,null],
-    ["245:15234","square-x",null,null,null,"square-x","square-x","square-x-16.svg",["245-15234.svg"],[],"IconSquareX","2026-12-05T07:11:28.264Z","c506b871c4a4ac32454d3cb37cc2527ce274fcb836e1a9aa6517ca1108f91787",false,1,null],
-    ["667:882","square-plus",null,null,null,"square-plus","square-plus","square-plus-16.svg",["667-882.svg"],[],"IconSquarePlus","2026-12-05T07:11:28.264Z","4e52380556c6d929741186840b9155607c41fbcde49e086f8389e34aeb23822c",false,1,null],
+    ["245:15234","fill=false","1967:12301","square-x",{"fill":"false"},"square-x","square-x","square-x-16.svg",["245-15234.svg"],[],"IconSquareX","2026-12-05T09:12:05.831Z","c506b871c4a4ac32454d3cb37cc2527ce274fcb836e1a9aa6517ca1108f91787",true,2,null],
+    ["1967:12300","fill=true","1967:12301","square-x",{"fill":"true"},"square-x-fill","square-x","square-x-fill-16.svg",["1967-12300.svg"],[],"IconSquareXFill","2026-12-05T09:02:10.228Z","54c4ca9b9c2217464bfb02118633a8efedbda872f7d8cde9cf2979026730af9c",true,2,"2026-12-05T09:02:10.228Z"],
+    ["667:882","fill=false","1965:12133","square-plus",{"fill":"false"},"square-plus","square-plus","square-plus-16.svg",["667-882.svg"],[],"IconSquarePlus","2026-12-05T09:12:05.831Z","4e52380556c6d929741186840b9155607c41fbcde49e086f8389e34aeb23822c",true,2,null],
+    ["1965:12132","fill=true","1965:12133","square-plus",{"fill":"true"},"square-plus-fill","square-plus","square-plus-fill-16.svg",["1965-12132.svg"],[],"IconSquarePlusFill","2026-12-05T09:02:10.228Z","d918e8806733a25d7ef50287c9e705983c1a92bb895145d3e9c40f3238da1816",true,2,"2026-12-05T09:02:10.228Z"],
     ["667:1125","square-division",null,null,null,"square-division","square-division","square-division-16.svg",["667-1125.svg"],[],"IconSquareDivision","2026-11-10T05:13:31.958Z","dc4f85f0f8ef8fbc6458185c3b87bdbb1dafe14afd1e51f2709e972194cab0f2",false,1,null],
     ["1170:2216","square-percent",null,null,null,"square-percent","square-percent","square-percent-16.svg",["1170-2216.svg"],[],"IconSquarePercent","2026-10-28T06:48:53.832Z","c6a7e702a26417e70e0d4adc6275250d7bc0817c6b4ce9d7d53e8984c6b064b5",false,1,"2026-10-25T21:05:47.178Z"],
     ["679:3567","fill=false","1588:14018","square-asterisk",{"fill":"false"},"square-asterisk","square-asterisk","square-asterisk-16.svg",["679-3567.svg"],[],"IconSquareAsterisk","2026-12-05T09:12:05.119Z","3e15ebe78e7073da795ec02e641d9d948171469651b457346754c2e5882e865e",true,2,null],
     ["1588:14014","fill=true","1588:14018","square-asterisk",{"fill":"true"},"square-asterisk-fill","square-asterisk","square-asterisk-fill-16.svg",["1588-14014.svg"],[],"IconSquareAsteriskFill","2026-12-05T09:12:05.119Z","790090fc974e8fdfbf323a062962c3b4f566f10c9c1a7f533ab58c6b22513713",true,2,"2026-11-16T08:50:25.145Z"],
     ["667:891","fill=false","1935:2385","square-minus",{"fill":"false"},"square-minus","square-minus","square-minus-16.svg",["667-891.svg"],[],"IconSquareMinus","2026-12-05T09:12:05.119Z","9db3bd6393342d4639fe31cc0ca9063835694c1fbe1890566274378d63f0d47d",true,2,null],
-    ["1470:13112","fill=true","1935:2385","square-minus",{"fill":"true"},"square-minus-fill","square-minus","square-minus-fill-16.svg",["1470-13112.svg"],[],"IconSquareMinusFill","2026-12-05T09:12:05.119Z","45685acf0bc34dea7a72add1cb6e8200802102d8998b0fa063a96aeecfeefe61",true,2,"2026-11-07T09:04:04.547Z"],
-    ["732:4593","square-dot",null,null,null,"square-dot","square-dot","square-dot-16.svg",["732-4593.svg"],[],"IconSquareDot","2026-12-05T07:11:28.264Z","dfa349648aaf1ab8128c2c23fb94d4e5b41d78bda89f62918bde8af0638a8bee",false,1,null],
+    ["732:4593","fill=false","1935:2381","square-dot",{"fill":"false"},"square-dot","square-dot","square-dot-16.svg",["732-4593.svg"],[],"IconSquareDot","2026-12-05T09:12:05.831Z","dfa349648aaf1ab8128c2c23fb94d4e5b41d78bda89f62918bde8af0638a8bee",true,2,null],
+    ["1935:2380","fill=true","1935:2381","square-dot",{"fill":"true"},"square-dot-fill","square-dot","square-dot-fill-16.svg",["1935-2380.svg"],[],"IconSquareDotFill","2026-12-05T09:02:10.228Z","112d5b6aaf5b9d7346a8270ad560a329183f3fe7985c9664ca02ad5fd4a0f9ad",true,2,"2026-12-05T09:02:10.228Z"],
     ["1880:3169","letter-m",null,null,null,"letter-m","letter-m","letter-m-16.svg",["1880-3169.svg"],null,"IconLetterM","2026-11-24T08:23:54.817Z","60b8fe52025cd4e76467108478b53a14d5a50e37cb1cf8126a09c23c3b2dd915",false,1,"2026-11-24T08:23:54.817Z"],
     ["1880:3176","letter-r",null,null,null,"letter-r","letter-r","letter-r-16.svg",["1880-3176.svg"],null,"IconLetterR","2026-11-24T08:23:54.817Z","cb3a44e294aa97e6781512c9cb6ecbc224658a0084818884fa03f704df5fae55",false,1,"2026-11-24T08:23:54.817Z"],
     ["1880:3157","letter-a",null,null,null,"letter-a","letter-a","letter-a-16.svg",["1880-3157.svg"],null,"IconLetterA","2026-11-24T08:23:54.817Z","87670dbdde520819a32572a9ddab19510639b781fbf04f8cec43369c36fd5465",false,1,"2026-11-24T08:23:54.817Z"],
@@ -3303,7 +3366,7 @@
     ["1170:2297","mouse",null,null,null,"mouse","mouse","mouse-16.svg",["1170-2297.svg"],[],"IconMouse","2026-11-24T14:04:07.352Z","a494e48f19d97664a429dc738d441f8e83c691734e2bffa243afe835561d31b8",false,1,"2026-10-25T21:05:47.178Z"],
     ["1170:2299","watch-smart",null,null,null,"watch-smart","watch-smart","watch-smart-16.svg",["1170-2299.svg"],[],"IconWatchSmart","2026-11-24T14:04:07.352Z","0722380a4d9c1daed626161c476f2fb97990db5879b5c6a7179b276a38d761d0",false,1,"2026-10-25T21:05:47.178Z"],
     ["1170:2291","music-note",null,null,null,"music-note","music-note","music-note-16.svg",["1170-2291.svg"],[],"IconMusicNote","2026-11-24T14:04:07.352Z","34faf8be1f8f30520f729db101fc4130197861aaebf51cb14473e0b0a48dbaa8",false,1,"2026-10-25T21:05:47.178Z"],
-    ["1170:2292","app-notification",null,null,null,"app-notification","app-notification","app-notification-16.svg",["1170-2292.svg","notification","notification-16.svg"],[],"IconAppNotification","2026-10-28T06:48:53.832Z","3e9a5f22b67b72930b69f83961a764955efbf2a5502236434adcec42eab4e82e",false,1,"2026-10-25T21:05:47.178Z"],
+    ["1170:2292","app-dot",null,null,null,"app-dot","app-dot","app-dot-16.svg",["1170-2292.svg","notification","notification-16.svg","app-notification","app-notification-16.svg"],[],"IconAppDot","2026-12-05T09:12:05.052Z","31898c85ab165fe15c3bcfa21a6ebea2750f2aa58f61b542ccb34677cab7b949",false,1,"2026-10-25T21:05:47.178Z"],
     ["1195:1338","fill=false","1195:1337","volume-x",{"fill":"false"},"volume-x","volume-x","volume-x-16.svg",["1195-1338.svg"],[],"IconVolumeX","2026-11-24T14:04:07.352Z","db47bedec1d761c7bef4ae41bc608986b96c9af946b7533f58350dc95c57bf51",true,2,"2026-10-26T19:54:02.618Z"],
     ["1195:1341","fill=true","1195:1337","volume-x",{"fill":"true"},"volume-x-fill","volume-x","volume-x-fill-16.svg",["1195-1341.svg"],[],"IconVolumeXFill","2026-11-24T14:04:07.352Z","478552981b9885e67c9d9528e87f39decf257ced2b640d4ef209f5f3669a1b2e",true,2,"2026-10-26T19:54:02.618Z"],
     ["1195:1355","fill=false","1195:1354","volume-medium",{"fill":"false"},"volume-medium","volume-medium","volume-medium-16.svg",["1195-1355.svg"],[],"IconVolumeMedium","2026-10-28T06:48:53.832Z","0c24434343e87a7b7729e1025a36e9414da3906b257acf8b1bea4d612b7f7baa",true,2,"2026-10-26T19:54:02.618Z"],
@@ -3312,7 +3375,7 @@
     ["1205:10963","book-repository",null,null,null,"book-repository","book-repository","book-repository-16.svg",["1205-10963.svg"],[],"IconBookRepository","2026-11-10T05:13:31.958Z","40efce9c4f02002642e7576d894902f14be5a562935ebeb45676c11d504c7745",false,1,"2026-10-27T22:24:21.235Z"],
     ["1205:998","folder-star",null,null,null,"folder-star","folder-star","folder-star-16.svg",["1205-998.svg"],[],"IconFolderStar","2026-11-13T18:21:21.566Z","8e58bc6f87df4ebb4d39dad076867674095a67dc3ad52055cfe4db1eb5047a1c",false,1,"2026-10-27T22:24:21.235Z"],
     ["1209:11285","broom",null,null,null,"broom","broom","broom-16.svg",["1209-11285.svg"],[],"IconBroom","2026-12-05T09:12:05.119Z","c051c869266228f3b9c7805afb3744c0a54fe82acbed7eb1423c0e40697bca00",false,1,"2026-10-27T22:24:21.235Z"],
-    ["1211:11145","emoji-add-simple",null,null,null,"emoji-add-simple","emoji-add-simple","emoji-add-simple-16.svg",["1211-11145.svg"],[],"IconEmojiAddSimple","2026-11-14T01:21:14.483Z","c1c08007aad649d6a226d849f1dab628858415b11fbfe75e8019946dbd920c5f",false,1,"2026-10-27T22:24:21.235Z"],
+    ["1211:11145","emoji-plus",null,null,null,"emoji-plus","emoji-plus","emoji-plus-16.svg",["1211-11145.svg","emoji-add-simple","emoji-add-simple-16.svg"],[],"IconEmojiPlus","2026-12-05T09:12:05.052Z","0e403a1c073b6be340182ef0966d88d854658d0867b2c69fc597a41894d78883",false,1,"2026-10-27T22:24:21.235Z"],
     ["1211:11163","intelligence-cupertino",null,null,null,"intelligence-cupertino","intelligence-cupertino","intelligence-cupertino-16.svg",["1211-11163.svg","intelligence","intelligence-16.svg"],[],"IconIntelligenceCupertino","2026-11-24T14:04:07.352Z","aa71be80d4bf1cfab18ec4bebad8a0bb0fd15be4fb28a089e50d5e292f7531b6",false,1,"2026-10-27T22:24:21.235Z"],
     ["1211:11182","arrow-up-arrow-down",null,null,null,"arrow-up-arrow-down","arrow-up-arrow-down","arrow-up-arrow-down-16.svg",["1211-11182.svg"],[],"IconArrowUpArrowDown","2026-11-24T14:04:07.352Z","abe80b8302a52b7db4277c5800c28b1e69c79f1b9597725062f404c4f32573ed",false,1,"2026-10-27T22:24:21.235Z"],
     ["1211:11261","vector-svg",null,null,null,"vector-svg","vector-svg","vector-svg-16.svg",["1211-11261.svg"],[],"IconVectorSvg","2026-11-04T00:50:54.581Z","8b541c490a1d40eba8bf1317406a0c0b080891d4cf215b6e7ceaebcb9ee27cd6",false,1,"2026-10-27T22:24:21.235Z"],
@@ -3375,7 +3438,7 @@
     ["1426:10041","pencil-tip-duo",null,null,null,"pencil-tip-duo","pencil-tip-duo","pencil-tip-duo-16.svg",[],[],"IconPencilTipDuo","2026-11-06T00:41:40.347Z","241cbbab228573dc3b77e0ee9d77092b00466a5fa6873ade41cf6b45f116a763",false,1,"2026-11-06T00:41:40.347Z"],
     ["1426:10076","pen-tip-duo",null,null,null,"pen-tip-duo","pen-tip-duo","pen-tip-duo-16.svg",[],[],"IconPenTipDuo","2026-11-06T00:41:40.347Z","259946d76cc2a009e1b6324a1350d38c3452bae21f0bddc6032d1a10ea6fab07",false,1,"2026-11-06T00:41:40.347Z"],
     ["1426:10089","marker-tip-duo",null,null,null,"marker-tip-duo","marker-tip-duo","marker-tip-duo-16.svg",[],[],"IconMarkerTipDuo","2026-11-13T18:09:19.720Z","4fc26e03fc339fd9bc62b26c0de2da1128146acc1785b7d87ec3aac0f0e9446e",false,1,"2026-11-06T00:41:40.347Z"],
-    ["1426:10242","spell-check",null,null,null,"spell-check","spell-check","spell-check-16.svg",["1426-10242.svg"],[],"IconSpellCheck","2026-11-24T14:04:07.352Z","881d756d16af1df311ad351ec48679843fbcd552eda8f35ae42ad1cd2122bd23",false,1,"2026-11-06T00:41:40.347Z"],
+    ["1426:10242","spelling",null,null,null,"spelling","spelling","spelling-16.svg",["1426-10242.svg","spell-check","spell-check-16.svg"],[],"IconSpelling","2026-12-05T09:12:05.052Z","99ad2ff2249a99308b7383bbe16ce71e7b9c81bb3f797c07e9282889e832ca49",false,1,"2026-11-06T00:41:40.347Z"],
     ["1431:10332","video-camera-slash",null,null,null,"video-camera-slash","video-camera-slash","video-camera-slash-16.svg",[],[],"IconVideoCameraSlash","2026-11-25T07:24:24.443Z","e5119443cc2f4731623fa4c55c5e9f77e04d501241801f4d6c93be0bebff5a58",false,1,"2026-11-06T00:41:40.347Z"],
     ["1431:10340","arrow-down-right",null,null,null,"arrow-down-right","arrow-down-right","arrow-down-right-16.svg",["1431-10340.svg"],[],"IconArrowDownRight","2026-11-24T14:04:07.352Z","6f8c823596025af4114aa6cc8c80e000fd4c08530311f94f7a0a40cb99f4ea04",false,1,"2026-11-06T00:41:40.347Z"],
     ["1431:10347","arrow-down-left",null,null,null,"arrow-down-left","arrow-down-left","arrow-down-left-16.svg",["1431-10347.svg"],[],"IconArrowDownLeft","2026-11-24T14:04:07.352Z","37be3f4729e090292bd7c84c593f0391fc39d4e089a249de4c5331b16059de9c",false,1,"2026-11-06T00:41:40.347Z"],
@@ -3389,18 +3452,19 @@
     ["1431:12756","progress-pie-40",null,null,null,"progress-pie-40","progress-pie-40","progress-pie-40-16.svg",[],[],"IconProgressPie40","2026-11-06T00:41:40.347Z","504ad44348f02ae79ccd45ff7a19e1410bf281c5f403db95e21bafb97328adbc",false,1,"2026-11-06T00:41:40.347Z"],
     ["1431:12801","layout-measure",null,null,null,"layout-measure","layout-measure","layout-measure-16.svg",[],[],"IconLayoutMeasure","2026-11-06T00:41:40.347Z","c5d487b8e053f55d4dfc82f0b233ac8b92297751935825fc176218db293afcaa",false,1,"2026-11-06T00:41:40.347Z"],
     ["1440:12917","comment-reply",null,null,null,"comment-reply","comment-reply","comment-reply-16.svg",["1440-12917.svg"],null,"IconCommentReply","2026-11-24T14:04:07.352Z","21ba70edcc15c9e02725a20d17d942016b37160a742f5e2f81b19a6b7ac2c5f3",false,1,"2026-11-07T09:04:04.547Z"],
-    ["1440:12866","comment-notification",null,null,null,"comment-notification","comment-notification","comment-notification-16.svg",["1440-12866.svg"],null,"IconCommentNotification","2026-11-07T09:04:04.547Z","79c90699c617ddb5bd9fa117c23e1203824edc62a373825a9da513f9779f6ee2",false,1,"2026-11-07T09:04:04.547Z"],
+    ["1440:12866","comment-dot",null,null,null,"comment-dot","comment-dot","comment-dot-16.svg",["1440-12866.svg","comment-notification","comment-notification-16.svg"],[],"IconCommentDot","2026-12-05T09:12:05.052Z","0c94d55a335ace0ffff265b9635db9eb07f3eb121c306ea9af985dd293b75679",false,1,"2026-11-07T09:04:04.547Z"],
     ["1470:13121","quill",null,null,null,"quill","quill","quill-16.svg",["1470-13121.svg"],null,"IconQuill","2026-11-14T05:06:25.731Z","9f5d872b0f6b36c59e3c617d93d6028cc35e9c35567f90d72b59209b3395b343",false,1,"2026-11-07T09:04:04.547Z"],
     ["1470:13089","chart-line-axes",null,null,null,"chart-line-axes","chart-line-axes","chart-line-axes-16.svg",["1470-13089.svg"],null,"IconChartLineAxes","2026-11-10T05:13:31.958Z","3a9c009587fc49f05ca0778a8cc7ad33ffb4a2963f47b926f85d3649b6f769bb",false,1,"2026-11-07T09:04:04.547Z"],
     ["1440:13008","fill=false","1440:13007","circle-dollar",{"fill":"false"},"circle-dollar","circle-dollar","circle-dollar-16.svg",["1440-13008.svg"],null,"IconCircleDollar","2026-11-24T14:04:07.352Z","7d04b8a4c24374f02f307b840890ebf6b79b51d3e531e5644f6278cd20c7b902",true,2,"2026-11-07T09:04:04.547Z"],
     ["1440:13015","fill=true","1440:13007","circle-dollar",{"fill":"true"},"circle-dollar-fill","circle-dollar","circle-dollar-fill-16.svg",["1440-13015.svg"],null,"IconCircleDollarFill","2026-11-07T09:04:04.547Z","63f447fb6955a2adec87efaba0ebd5b5d467a9f1d779778f87bea624938caa4e",true,2,"2026-11-07T09:04:04.547Z"],
+    ["1470:13112","fill=true","1935:2385","square-minus",{"fill":"true"},"square-minus-fill","square-minus","square-minus-fill-16.svg",["1470-13112.svg"],[],"IconSquareMinusFill","2026-12-05T09:12:05.119Z","45685acf0bc34dea7a72add1cb6e8200802102d8998b0fa063a96aeecfeefe61",true,2,"2026-11-07T09:04:04.547Z"],
     ["1480:13262","comment-reply-plus",null,null,null,"comment-reply-plus","comment-reply-plus","comment-reply-plus-16.svg",["1480-13262.svg"],null,"IconCommentReplyPlus","2026-11-08T22:31:35.249Z","9bd99e16a2d64f822e01885bfbb77d3b9bef679eaff2feafe3eaab98071ebbd8",false,1,"2026-11-08T22:31:35.249Z"],
     ["1480:13260","comment-reply-edit",null,null,null,"comment-reply-edit","comment-reply-edit","comment-reply-edit-16.svg",["1480-13260.svg"],null,"IconCommentReplyEdit","2026-11-24T14:04:07.352Z","5bf449d5257ee86eee76d5c051f222df3528fd93d76a7019460b69a057fe8b46",false,1,"2026-11-08T22:31:35.249Z"],
     ["1480:13259","comment-reply-check",null,null,null,"comment-reply-check","comment-reply-check","comment-reply-check-16.svg",["1480-13259.svg"],null,"IconCommentReplyCheck","2026-11-24T14:04:07.352Z","b769b97d8ee74132fdbd8bfbfbe76387c0be80d0ef5d6f56fc8fbe5e1f700601",false,1,"2026-11-08T22:31:35.249Z"],
     ["1480:13268","comments",null,null,null,"comments","comments","comments-16.svg",["1480-13268.svg"],null,"IconComments","2026-11-10T05:13:31.958Z","94fb91fc8743957178a8e973534518da7bc8888fcb607fe6d209d923db8588d8",false,1,"2026-11-08T22:31:35.249Z"],
     ["1480:13281","bell-narrow-fill",null,null,null,"bell-narrow-fill","bell-narrow-fill","bell-narrow-fill-16.svg",["1480-13281.svg","bell-2-fill","bell-2-fill-16.svg"],null,"IconBellNarrowFill","2026-12-01T19:15:51.910Z","341f0d922db6d30b59e0d9fa75daf085851d1a144f8aec736841b5f9d23f7607",false,1,"2026-11-08T22:31:35.249Z"],
     ["1482:13297","fan",null,null,null,"fan","fan","fan-16.svg",["1482-13297.svg"],null,"IconFan","2026-11-24T14:04:07.352Z","479848aac0b3c863a6ce1c90f80f8812c8178a1e6a7899703ef5f403e90fb0fe",false,1,"2026-11-08T22:31:35.249Z"],
-    ["1480:13261","comment-reply-notification",null,null,null,"comment-reply-notification","comment-reply-notification","comment-reply-notification-16.svg",["1480-13261.svg"],null,"IconCommentReplyNotification","2026-11-16T09:24:06.578Z","94c5fb26015538817df8133c9f1bf2f6417b4ccda0816100b1447aaff79a63f0",false,1,"2026-11-08T22:31:35.249Z"],
+    ["1480:13261","comment-reply-dot",null,null,null,"comment-reply-dot","comment-reply-dot","comment-reply-dot-16.svg",["1480-13261.svg","comment-reply-notification","comment-reply-notification-16.svg"],[],"IconCommentReplyDot","2026-12-05T09:12:05.052Z","879a9be7b3a4618f918bb61cb3b7d81df1b4c243925496b27af478d48d279fdb",false,1,"2026-11-08T22:31:35.249Z"],
     ["1479:13246","snooze",null,null,null,"snooze","snooze","snooze-16.svg",["1479-13246.svg","zzz","zzz-16.svg","snooze.svg"],null,"IconSnooze","2026-11-24T14:04:07.352Z","6f8131f2e5b736dc66f5c8fcb5beae0d631dbd1366600ee8c3151336cf45ce1d",false,1,"2026-11-08T22:31:35.249Z"],
     ["1494:9372","ban-fill",null,null,null,"ban-fill","ban-fill","ban-fill-16.svg",["1494-9372.svg"],null,"IconBanFill","2026-11-08T22:31:35.249Z","cda80e9d61397e66ccfabad5689545afa904533f1c6d8f758341fadeec038f34",false,1,"2026-11-08T22:31:35.249Z"],
     ["1482:13330","array",null,null,null,"array","array","array-16.svg",["1482-13330.svg"],null,"IconArray","2026-11-24T14:04:07.352Z","a84ee56062f67caa40b97b1c90dd7ac1a15efc32e9fec1f8b894ec395f11b175",false,1,"2026-11-08T22:31:35.249Z"],
@@ -3416,12 +3480,12 @@
     ["1546:2336","fill=true","1546:2330","4k",{"fill":"true"},"4k-fill","4k","4k-fill-16.svg",["1546-2336.svg"],null,"Icon4kFill","2026-11-11T02:14:21.664Z","22512b608602969b6cfe069425dddb2f270029e07fe6b9dac0dff5038d457912",true,2,"2026-11-10T05:13:31.958Z"],
     ["1546:2352","fill=false","1546:2351","id",{"fill":"false"},"id","id","id-16.svg",["1546-2352.svg"],null,"IconId","2026-11-14T04:55:17.910Z","83414daf8da192fc6d1215d3a2559cd676b7b1616fdb3269b7e553802970cb03",true,2,"2026-11-10T05:13:31.958Z"],
     ["1546:2358","fill=true","1546:2351","id",{"fill":"true"},"id-fill","id","id-fill-16.svg",["1546-2358.svg"],null,"IconIdFill","2026-11-14T04:55:17.910Z","b39cdc8879b32c981af7db8090de19f047bc66492dad45e24ae9f54fceba548a",true,2,"2026-11-10T05:13:31.958Z"],
-    ["1546:2398","page-add",null,null,null,"page-add","page-add","page-add-16.svg",["1546-2398.svg"],null,"IconPageAdd","2026-11-25T07:24:24.443Z","07551b090d8df792f0d2c81ce22faae862b168c029c69027552c8611797ae6e4",false,1,"2026-11-10T05:13:31.958Z"],
+    ["1546:2398","page-badge-plus",null,null,null,"page-badge-plus","page-badge-plus","page-badge-plus-16.svg",["1546-2398.svg","page-add","page-add-16.svg"],[],"IconPageBadgePlus","2026-12-05T09:12:05.052Z","f20db2ee39b6b344b57230ff5fca0b02f2875d7bb16ea8ea7a5375e569e30acd",false,1,"2026-11-10T05:13:31.958Z"],
     ["1546:2528","fill=false","1546:2527","user-card",{"fill":"false"},"user-card","user-card","user-card-16.svg",["1546-2528.svg","user-id","user-id-16.svg"],[],"IconUserCard","2026-12-05T09:12:05.119Z","c2f3de2d95e1fe75126382aabe2eca4d64f65e8c1b5ed9999d11d77c1a148382",true,2,"2026-11-10T05:13:31.958Z"],
     ["1546:2533","fill=true","1546:2527","user-card",{"fill":"true"},"user-card-fill","user-card","user-card-fill-16.svg",["1546-2533.svg","user-id-fill","user-id-fill-16.svg"],null,"IconUserCardFill","2026-12-05T07:09:32.597Z","fb0daec43216eaae5dbadbfdcd63b0e48e0440d5103bcf92de4558c22b4c3195",true,2,"2026-11-10T05:13:31.958Z"],
     ["1569:11487","megaphone",null,null,null,"megaphone","megaphone","megaphone-16.svg",["1569-11487.svg"],null,"IconMegaphone","2026-11-11T02:14:21.664Z","65ca18b1a1632f79ee9c11188152b7989a7c4459578772f0658478d7b21f4f66",false,1,"2026-11-11T02:14:21.664Z"],
-    ["1569:11563","user-add",null,null,null,"user-add","user-add","user-add-16.svg",["1569-11563.svg"],null,"IconUserAdd","2026-11-25T07:24:24.443Z","517cf8f55a8625f259a8600395a35068dba0fbf97811486eee4ea2abfd69290d",false,1,"2026-11-11T02:14:21.664Z"],
-    ["1569:11601","user-subtract",null,null,null,"user-subtract","user-subtract","user-subtract-16.svg",["1569-11601.svg"],null,"IconUserSubtract","2026-12-05T07:09:32.597Z","366315536008d3db5f90d02468ef9c92de06ad9f16b8c5435f390c45cfdd15ae",false,1,"2026-11-11T02:14:21.664Z"],
+    ["1569:11563","user-badge-plus",null,null,null,"user-badge-plus","user-badge-plus","user-badge-plus-16.svg",["1569-11563.svg","user-add","user-add-16.svg"],[],"IconUserBadgePlus","2026-12-05T09:12:05.052Z","d2ee7b40cee3547775bce40b3f5f3d415f7c95d014713fedc5bee8c057bc61f3",false,1,"2026-11-11T02:14:21.664Z"],
+    ["1569:11601","user-badge-minus",null,null,null,"user-badge-minus","user-badge-minus","user-badge-minus-16.svg",["1569-11601.svg","user-subtract","user-subtract-16.svg"],[],"IconUserBadgeMinus","2026-12-05T09:12:05.052Z","4e01771a492227e8cc9e3041e3e057ca085f846096c12d10a6ec53d4a201ea76",false,1,"2026-11-11T02:14:21.664Z"],
     ["1569:11523","user-key",null,null,null,"user-key","user-key","user-key-16.svg",["1569-11523.svg"],null,"IconUserKey","2026-11-24T14:04:07.352Z","5929605c7471addaead397ccb3e8784a0b1c29a04a8d161fe8a1eedb3e2a7759",false,1,"2026-11-11T02:14:21.664Z"],
     ["1569:11691","battery-min",null,null,null,"battery-min","battery-min","battery-min-16.svg",["1569-11691.svg"],null,"IconBatteryMin","2026-11-11T02:14:21.664Z","deb27c31d466a3144d090c7ba26ed4ce9ad52e4a161801278ee84c0f554f6fba",false,1,"2026-11-11T02:14:21.664Z"],
     ["1569:11702","battery-high",null,null,null,"battery-high","battery-high","battery-high-16.svg",["1569-11702.svg"],null,"IconBatteryHigh","2026-11-11T02:14:21.664Z","007fa64df2f5f969566703d5ce57a7310dd1cea6650c035a614c66eb0b537fe2",false,1,"2026-11-11T02:14:21.664Z"],
@@ -3437,7 +3501,7 @@
     ["1584:12167","earbuds",null,null,null,"earbuds","earbuds","earbuds-16.svg",["1584-12167.svg"],null,"IconEarbuds","2026-11-24T14:04:07.352Z","bc2028de7241957cac1d6d37baf77b0f27dce4496583265c44f66d51b8070c7f",false,1,"2026-11-11T08:10:45.858Z"],
     ["1720:12541","fill=false","1720:12540","bookmark-check",{"fill":"false"},"bookmark-check","bookmark-check","bookmark-check-16.svg",["1720-12541.svg"],null,"IconBookmarkCheck","2026-11-28T06:10:43.885Z","9bafd50b0e612cba73922f842ec40b2e11e5799945c0d8d8328a932bdd73928f",true,2,"2026-11-16T08:50:25.145Z"],
     ["1720:12544","fill=true","1720:12540","bookmark-check",{"fill":"true"},"bookmark-check-fill","bookmark-check","bookmark-check-fill-16.svg",["1720-12544.svg"],null,"IconBookmarkCheckFill","2026-11-24T14:04:07.352Z","367e35129b29d1b3c96c9a17473b925aec7da77af1508642e423adf546f7ed8b",true,2,"2026-11-16T08:50:25.145Z"],
-    ["1641:11684","spell-checked",null,null,null,"spell-checked","spell-checked","spell-checked-16.svg",["1641-11684.svg"],null,"IconSpellChecked","2026-11-24T14:04:07.352Z","f66546a964cfed8550c6dde332a48da7b8d580bd8d0cd90a76a71d6399613037",false,1,"2026-11-16T08:50:25.145Z"],
+    ["1641:11684","spelling-checked",null,null,null,"spelling-checked","spelling-checked","spelling-checked-16.svg",["1641-11684.svg","spell-checked","spell-checked-16.svg"],[],"IconSpellingChecked","2026-12-05T09:12:05.052Z","ee6903f1dd7109822124593bb1e4d3121083308ecbd04a568b54700eed58b625",false,1,"2026-11-16T08:50:25.145Z"],
     ["1726:12970","brightness-medium",null,null,null,"brightness-medium","brightness-medium","brightness-medium-16.svg",["1726-12970.svg"],null,"IconBrightnessMedium","2026-12-05T07:09:32.597Z","d55beeaee6c9c8ef3b84d3dcc8a3cacec200c13b688afead89c4c2242eb75c3c",false,1,"2026-11-16T08:50:25.145Z"],
     ["1647:12009","projector-on",null,null,null,"projector-on","projector-on","projector-on-16.svg",["1647-12009.svg"],null,"IconProjectorOn","2026-11-28T06:10:43.885Z","d062e9213a4bed6b9abcc878c1bfc4c37c45799c84cfb773222423c84a527c9b",false,1,"2026-11-16T08:50:25.145Z"],
     ["1588:13804","parentheses-type",null,null,null,"parentheses-type","parentheses-type","parentheses-type-16.svg",["1588-13804.svg"],null,"IconParenthesesType","2026-11-16T08:50:25.145Z","f6427140c430da9e3412c07fd665b92fbd92317b320fc43c5f330f3fe167e99d",false,1,"2026-11-16T08:50:25.145Z"],
@@ -3452,8 +3516,8 @@
     ["1894:1451","feather",null,null,null,"feather","feather","feather-16.svg",["1894-1451.svg"],null,"IconFeather","2026-11-24T08:23:54.817Z","95e5e11dd308aa17af69b021be59d010b5e90c0305c8be3a052fb46882d3229d",false,1,"2026-11-24T08:23:54.817Z"],
     ["1755:1453","scales",null,null,null,"scales","scales","scales-16.svg",["1755-1453.svg"],null,"IconScales","2026-12-05T07:09:32.597Z","6d3205c806c00bf3ff33eeaa519dad8f12e59214cb1636cbab1bd9443976efe7",false,1,"2026-11-17T06:30:35.627Z"],
     ["1762:13155","search-sparkle",null,null,null,"search-sparkle","search-sparkle","search-sparkle-16.svg",["1762-13155.svg"],null,"IconSearchSparkle","2026-11-17T06:30:35.627Z","6405a9c5f9fdb3001a48e872dca033c380b86bdd7c107e48ed41fcde44fbc356",false,1,"2026-11-17T06:30:35.627Z"],
-    ["1757:1555","circle-dashed-2",null,null,null,"circle-dashed-2","circle-dashed-2","circle-dashed-2-16.svg",["1757-1555.svg"],null,"IconCircleDashed2","2026-11-17T06:30:35.627Z","0550c88bcd8e563dd9cc6bee2abe26ca6ca1d3becf254b7da517b2d626492110",false,1,"2026-11-17T06:30:35.627Z"],
-    ["1880:3186","lady-bug",null,null,null,"lady-bug","lady-bug","lady-bug-16.svg",["1880-3186.svg"],null,"IconLadyBug","2026-12-05T07:09:32.597Z","428e73cd3e337e7b894731b837e9b73528ae5757a3cb60aa80c12432037e7835",false,1,"2026-11-24T08:23:54.817Z"],
+    ["1757:1555","circle-dashed-wide",null,null,null,"circle-dashed-wide","circle-dashed-wide","circle-dashed-wide-16.svg",["1757-1555.svg","circle-dashed-2","circle-dashed-2-16.svg"],[],"IconCircleDashedWide","2026-12-05T09:12:05.052Z","40208006eec27fcc3e0659de0a98a2b0afa3800e9b17e1bbe7a1c22bd81fc42a",false,1,"2026-11-17T06:30:35.627Z"],
+    ["1880:3186","ladybug",null,null,null,"ladybug","ladybug","ladybug-16.svg",["1880-3186.svg","lady-bug","lady-bug-16.svg"],[],"IconLadybug","2026-12-05T09:12:05.052Z","b885ad5dde7feecb7b969016d7d496cbc6108790210631369465cab5e7b0d526",false,1,"2026-11-24T08:23:54.817Z"],
     ["1878:2486","rocket-launch",null,null,null,"rocket-launch","rocket-launch","rocket-launch-16.svg",["1878-2486.svg"],null,"IconRocketLaunch","2026-11-24T08:23:54.817Z","f35c14bf85741694711272bd2f2754266c9fec6bb7959a2e368cb60abbc4ad53",false,1,"2026-11-24T08:23:54.817Z"],
     ["1763:1515","cursor-default-solid",null,null,null,"cursor-default-solid","cursor-default-solid","cursor-default-solid-16.svg",["1763-1515.svg"],null,"IconCursorDefaultSolid","2026-11-28T06:20:51.611Z","bec1e5e1d22d0b14eb60d41765d1cae573a7babc7e73b2864564bcb5ec36d599",false,1,"2026-11-17T06:30:35.627Z"],
     ["1877:1489","fill=false","1877:1507","emoji-alien",{"fill":"false"},"emoji-alien","emoji-alien","emoji-alien-16.svg",["1877-1489.svg"],null,"IconEmojiAlien","2026-11-24T08:23:54.817Z","f8ce3f52c37fa30b5ca492c0c7824210ce0e3a3fb43464ccb15954df1c8d1611",true,2,"2026-11-24T08:23:54.817Z"],
@@ -3560,6 +3624,87 @@
     ["1899:1543","fish",null,null,null,"fish","fish","fish-16.svg",["1899-1543.svg"],null,"IconFish","2026-12-05T07:09:32.597Z","ba1630ba70e5925bf279119cf7235f54c5c7174a753699b36dcb18b5b2b776df",false,1,"2026-11-24T08:23:54.817Z"],
     ["1900:1551","fox-face",null,null,null,"fox-face","fox-face","fox-face-16.svg",["1900-1551.svg"],null,"IconFoxFace","2026-12-05T07:09:32.597Z","3cf2e8eb6af3daeda741c573595ce89d3bb44b721e15041a8d5f8a9953b7aa27",false,1,"2026-11-24T08:23:54.817Z"],
     ["1988:12105","suitcase-rolling",null,null,null,"suitcase-rolling","suitcase-rolling","suitcase-rolling-16.svg",["1988-12105.svg"],[],"IconSuitcaseRolling","2026-12-05T01:45:52.895Z","611a5b641e5436a490bad23d239c5c57853f71e57ebb1df1f5e2debcfd9e0514",false,1,"2026-12-05T01:45:52.895Z"],
-    ["1988:12141","luggage",null,null,null,"luggage","luggage","luggage-16.svg",["1988-12141.svg"],[],"IconLuggage","2026-12-05T01:45:52.895Z","52c46430b6fa6c83f35dd5660d3dc82f49987c00e93f51f57b031b56ca6edf4e",false,1,"2026-12-05T01:45:52.895Z"]
+    ["1988:12141","luggage",null,null,null,"luggage","luggage","luggage-16.svg",["1988-12141.svg"],[],"IconLuggage","2026-12-05T01:45:52.895Z","52c46430b6fa6c83f35dd5660d3dc82f49987c00e93f51f57b031b56ca6edf4e",false,1,"2026-12-05T01:45:52.895Z"],
+    ["1913:1431","page-hero",null,null,null,"page-hero","page-hero","page-hero-16.svg",["1913-1431.svg"],[],"IconPageHero","2026-12-05T09:02:10.228Z","67357176f0d6e79f60725c562c785cb8064b57deb8cabed2bc44d30265238775",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1914:1446","mailbox-flag",null,null,null,"mailbox-flag","mailbox-flag","mailbox-flag-16.svg",["1914-1446.svg"],[],"IconMailboxFlag","2026-12-05T09:02:10.228Z","571dbc458cc7e326de536822acb267c54b378f9b3249ab8b264ae17d4516fa19",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1916:1479","summary",null,null,null,"summary","summary","summary-16.svg",["1916-1479.svg"],[],"IconSummary","2026-12-05T09:02:10.228Z","43899fe4abb13cb1e25a702a207ae4d4094210e06ef1e219140242fe390128f3",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1935:1853","capsule",null,null,null,"capsule","capsule","capsule-16.svg",["1935-1853.svg"],[],"IconCapsule","2026-12-05T09:02:10.228Z","d08f04b48205e358277683706843e661a48768fb6138c0b68ee7c5cb93376595",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1935:1857","utensils",null,null,null,"utensils","utensils","utensils-16.svg",["1935-1857.svg"],[],"IconUtensils","2026-12-05T09:02:10.228Z","ee92a87eb70ef9acd7df068754b2132c1fb18eed0882b2accab04619d680cf83",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1935:1999","bluetooth-slash",null,null,null,"bluetooth-slash","bluetooth-slash","bluetooth-slash-16.svg",["1935-1999.svg"],[],"IconBluetoothSlash","2026-12-05T09:02:10.228Z","03e44fac412edee4f34e7f1b87202696c2eb6370f4e89d3d9d16c1c71af1ac9e",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1935:2227","wifi-slash",null,null,null,"wifi-slash","wifi-slash","wifi-slash-16.svg",["1935-2227.svg"],[],"IconWifiSlash","2026-12-05T09:02:10.228Z","0544c721dd1d0bd70704a7bf10109753132531a2968b888410f5137b7895c401",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1935:2233","exclamation",null,null,null,"exclamation","exclamation","exclamation-16.svg",["1935-2233.svg"],[],"IconExclamation","2026-12-05T09:02:10.228Z","bfd1103b654adcc994c8f662152609bf26e037ffca138171b8ff27c54d648c26",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1935:2457","flag-fill",null,null,null,"flag-fill","flag-fill","flag-fill-16.svg",["1935-2457.svg"],[],"IconFlagFill","2026-12-05T09:02:10.228Z","8baf5b621b0b14705052f210b72ab2f65a63e86c5e5c9f9591ec3926975e367c",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1935:2460","qr-code",null,null,null,"qr-code","qr-code","qr-code-16.svg",["1935-2460.svg"],[],"IconQrCode","2026-12-05T09:02:10.228Z","6a5a9388cc55f029bed133e0766d09c5d675a2a5bccdaeb3c5a02a84f6f94bfa",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1935:2472","scan",null,null,null,"scan","scan","scan-16.svg",["1935-2472.svg"],[],"IconScan","2026-12-05T09:02:10.228Z","a6d7140152b1179b9f6e128c60ec6afe269f2b31120b1f1c27bad5df4e6eec04",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1935:2478","receipt-front",null,null,null,"receipt-front","receipt-front","receipt-front-16.svg",["1935-2478.svg"],[],"IconReceiptFront","2026-12-05T09:02:10.228Z","ccec69c76003ba603db98cdca179911a76cad17835b907631ea7c50499186995",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1935:2483","phone-down",null,null,null,"phone-down","phone-down","phone-down-16.svg",["1935-2483.svg"],[],"IconPhoneDown","2026-12-05T09:02:10.228Z","7e1ffea4a36421f8de7f29279ab1ad7da1a615214406d4fe194469608a22ffb4",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1935:2485","bus",null,null,null,"bus","bus","bus-16.svg",["1935-2485.svg"],[],"IconBus","2026-12-05T09:02:10.228Z","14766132d45ef4bd65c169f663e946b8239839fde86d731a482b0e118879dead",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1935:2495","train",null,null,null,"train","train","train-16.svg",["1935-2495.svg"],[],"IconTrain","2026-12-05T09:02:10.228Z","5419abc930f106310b3605f3ea2b0011ec57e89563c18d669785dd2eef05eb07",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1935:2544","trend-up",null,null,null,"trend-up","trend-up","trend-up-16.svg",["1935-2544.svg"],[],"IconTrendUp","2026-12-05T09:02:10.228Z","b1dffbd6dc01e9600cdc84b2d66d9c4e23d8714bda65e8f27308403c554daece",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1935:2547","trend-down",null,null,null,"trend-down","trend-down","trend-down-16.svg",["1935-2547.svg"],[],"IconTrendDown","2026-12-05T09:02:10.228Z","bb6254e06dd1eb3cd055a35397493737352052f8f2377a6a2b308bd8d65c788b",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1935:2550","chevrons-right",null,null,null,"chevrons-right","chevrons-right","chevrons-right-16.svg",["1935-2550.svg"],[],"IconChevronsRight","2026-12-05T09:02:10.228Z","b23df973a65312561ba2635dc46e1f10e3d2672583418f7622bebdc50572bbe9",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1935:2553","calendar-badge-plus",null,null,null,"calendar-badge-plus","calendar-badge-plus","calendar-badge-plus-16.svg",["1935-2553.svg"],[],"IconCalendarBadgePlus","2026-12-05T09:02:10.228Z","512508a2fb3e30aeb86285d3788d935c4452eb2db73d768c9cff615b8392cb63",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1935:2558","calendar-badge-check",null,null,null,"calendar-badge-check","calendar-badge-check","calendar-badge-check-16.svg",["1935-2558.svg"],[],"IconCalendarBadgeCheck","2026-12-05T09:02:10.228Z","8e0a655c4d2164db583f11bf3848a092a8d33f918e0cca10111965c2d0e319ca",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1935:2626","chevrons-left",null,null,null,"chevrons-left","chevrons-left","chevrons-left-16.svg",["1935-2626.svg"],[],"IconChevronsLeft","2026-12-05T09:02:10.228Z","c8f93c07b6e018b5c158ae5352f199ec16a1dfeae1623e888c2809c97727f6ff",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1935:2633","bug-spider",null,null,null,"bug-spider","bug-spider","bug-spider-16.svg",["1935-2633.svg"],[],"IconBugSpider","2026-12-05T09:02:10.228Z","b27598f1766dc0e5d76e767cda8d69520554865c0682c34e75fa209d95319f01",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1935:2652","envelope-fill",null,null,null,"envelope-fill","envelope-fill","envelope-fill-16.svg",["1935-2652.svg"],[],"IconEnvelopeFill","2026-12-05T09:02:10.228Z","e7e07f008e342edd54c10ed9a679e3bfd79506fefc870babb92886a45fa8a71a",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1935:2662","chat-fill",null,null,null,"chat-fill","chat-fill","chat-fill-16.svg",["1935-2662.svg"],[],"IconChatFill","2026-12-05T09:02:10.228Z","7fb58cc59f7ee332cd87733d0084d6998684476d3184010237b9bb98ca89b9a1",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1935:2666","chat-round-fill",null,null,null,"chat-round-fill","chat-round-fill","chat-round-fill-16.svg",["1935-2666.svg"],[],"IconChatRoundFill","2026-12-05T09:02:10.228Z","479ee991f8835fc69d70e57a6bd5384c1e8a0d681d77b3b05c08ced35be53326",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1935:2671","lighthouse",null,null,null,"lighthouse","lighthouse","lighthouse-16.svg",["1935-2671.svg"],[],"IconLighthouse","2026-12-05T09:02:10.228Z","799a5a8e1f20b36470eafc13d14422e64a1f82f7e071a1eb36ca4acfee12df99",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1936:2688","cloud-moon",null,null,null,"cloud-moon","cloud-moon","cloud-moon-16.svg",["1936-2688.svg"],[],"IconCloudMoon","2026-12-05T09:02:10.228Z","057940055a92c26b51b93dbbee0bc142ba70041f6d9b4ecdda935b6fe53ceda6",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1939:2730","file-music",null,null,null,"file-music","file-music","file-music-16.svg",["1939-2730.svg"],[],"IconFileMusic","2026-12-05T09:02:10.228Z","2e902c99662d02077148ff57e67ba64f4121de472a25f09389f7c2e8ffd259b9",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1941:2959","fill=false","1941:2967","moon-star",{"fill":"false"},"moon-star","moon-star","moon-star-16.svg",["1941-2959.svg"],[],"IconMoonStar","2026-12-05T09:02:10.228Z","c2f61d25ce85f3b0bb6507ede0cc724dfbfb0c33555ae0c38bc50bbb0f6179c0",true,2,"2026-12-05T09:02:10.228Z"],
+    ["1941:2968","fill=true","1941:2967","moon-star",{"fill":"true"},"moon-star-fill","moon-star","moon-star-fill-16.svg",["1941-2968.svg"],[],"IconMoonStarFill","2026-12-05T09:02:10.228Z","4505c2817184ccc77ebaf64096483fce86658887086c1740a84c674951619aa1",true,2,"2026-12-05T09:02:10.228Z"],
+    ["1942:1426","popcorn",null,null,null,"popcorn","popcorn","popcorn-16.svg",["1942-1426.svg"],[],"IconPopcorn","2026-12-05T09:02:10.228Z","4b921c3c38ee9e0e71af51380e7119e7dc578aeda8c5e94930914d2baec2bf45",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1942:1436","stethoscope",null,null,null,"stethoscope","stethoscope","stethoscope-16.svg",["1942-1436.svg"],[],"IconStethoscope","2026-12-05T09:02:10.228Z","c5f460d40732cd3d8b36956d74f4fa67e879d07e7d0dcb817c022a021318b424",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1942:1757","receipt",null,null,null,"receipt","receipt","receipt-16.svg",["1942-1757.svg"],[],"IconReceipt","2026-12-05T09:02:10.228Z","05e44bc8cd7581c11293128a2a0d745397359290b8c34ada8e792d6dcfe3d406",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1942:1762","fire-fill",null,null,null,"fire-fill","fire-fill","fire-fill-16.svg",["1942-1762.svg"],[],"IconFireFill","2026-12-05T09:02:10.228Z","2102197fb322781d47ec6f04d3c8a44981cbf82d364aa0d78ac57972b5a60ddb",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1942:1773","pin-slash",null,null,null,"pin-slash","pin-slash","pin-slash-16.svg",["1942-1773.svg"],[],"IconPinSlash","2026-12-05T09:02:10.228Z","ab43a16771d3246acca150972957a02db45dbcc780e458166e4719c3f5da7d8c",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1942:1816","book-user",null,null,null,"book-user","book-user","book-user-16.svg",["1942-1816.svg"],[],"IconBookUser","2026-12-05T09:02:10.228Z","203b22edd9a01235fa5d3636fc0b0100ee9fd64600f6d226cec52c6c08df1d5c",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1950:11894","menorah",null,null,null,"menorah","menorah","menorah-16.svg",["1950-11894.svg"],[],"IconMenorah","2026-12-05T09:02:10.228Z","2d81473f088892060c00ea8480d74236f93d5390a3fc3947b872c563aaf112b7",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1963:12024","kbd-space",null,null,null,"kbd-space","kbd-space","kbd-space-16.svg",["1963-12024.svg"],[],"IconKbdSpace","2026-12-05T09:02:10.228Z","676dc985db2126389cc368d4b796992f7c3ba80bb36230e52425933fa0680aae",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1965:12044","football",null,null,null,"football","football","football-16.svg",["1965-12044.svg"],[],"IconFootball","2026-12-05T09:02:10.228Z","465c0ce19e94d269b3edd0c6784d3d8a2f47536bd27c411b9e7199a54709a4d1",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1965:12063","basketball",null,null,null,"basketball","basketball","basketball-16.svg",["1965-12063.svg"],[],"IconBasketball","2026-12-05T09:02:10.228Z","d7390823aa3f50b42f56e0454569e62d78c6e846a60620b416b81e5ff46eabcb",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1965:12149","beer",null,null,null,"beer","beer","beer-16.svg",["1965-12149.svg"],[],"IconBeer","2026-12-05T09:02:10.228Z","51ed9ac962fd7d9b7e109df56f0d3c94b0e8d5e0bd09981ac59d64cea3cc9760",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1966:12238","first-aid-kit",null,null,null,"first-aid-kit","first-aid-kit","first-aid-kit-16.svg",["1966-12238.svg"],[],"IconFirstAidKit","2026-12-05T09:02:10.228Z","16c0202dfaf233a6da3badecc930c77a742d62eeeaca3dafcb999b0bdb17eb2b",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1968:12338","screwdriver",null,null,null,"screwdriver","screwdriver","screwdriver-16.svg",["1968-12338.svg"],[],"IconScrewdriver","2026-12-05T09:02:10.228Z","27d5a53061a27d3864e8210d2b4247b3dd2c4355edab8a2b3eda0efc66c3257f",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1968:12351","euro-sign",null,null,null,"euro-sign","euro-sign","euro-sign-16.svg",["1968-12351.svg"],[],"IconEuroSign","2026-12-05T09:02:10.228Z","c0c7fb49489d6f236c0b63d3afc71ec1acc97f636d7064a5fd0175f142ece821",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1968:12367","pound-sterling-sign",null,null,null,"pound-sterling-sign","pound-sterling-sign","pound-sterling-sign-16.svg",["1968-12367.svg"],[],"IconPoundSterlingSign","2026-12-05T09:02:10.228Z","fe5d24640abc519217de8f54adc6e5c933b1f9894a9feb767f4429fa225604bf",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1968:12369","markup",null,null,null,"markup","markup","markup-16.svg",["1968-12369.svg"],[],"IconMarkup","2026-12-05T09:02:10.228Z","ee52b938ae0fab9a5baedc6ba9da61fba43d88c4cbba95b4e25534c47ece8836",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1968:12421","sort-a-to-z",null,null,null,"sort-a-to-z","sort-a-to-z","sort-a-to-z-16.svg",["1968-12421.svg"],[],"IconSortAToZ","2026-12-05T09:02:10.228Z","4b127bc4d1ad5a2926e9cb2580ab39fa86b62521e1afff426e16a8a5ac035ef3",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1968:12422","sort-z-to-a",null,null,null,"sort-z-to-a","sort-z-to-a","sort-z-to-a-16.svg",["1968-12422.svg"],[],"IconSortZToA","2026-12-05T09:02:10.228Z","7850e59c70424d2284a834e7f10e6f849e807ce3459a64fced457f0324cdd015",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1970:12433","hanger",null,null,null,"hanger","hanger","hanger-16.svg",["1970-12433.svg"],[],"IconHanger","2026-12-05T09:02:10.228Z","49894fe917be55aa5327643bd1714e188c4d2216ad6f23589cc204826b1ed0ee",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1971:12437","couch",null,null,null,"couch","couch","couch-16.svg",["1971-12437.svg"],[],"IconCouch","2026-12-05T09:02:10.228Z","568b9322d1fe1c96ebb40d4967ba289b459ddfc78b2f4ad130e9b5276fc9c69e",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1972:12444","bed",null,null,null,"bed","bed","bed-16.svg",["1972-12444.svg"],[],"IconBed","2026-12-05T09:02:10.228Z","201e4632c04c7c38e9842fb653c80197e5fe95a7e80dc524dd9251a4091ce5ac",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1976:1477","soccer",null,null,null,"soccer","soccer","soccer-16.svg",["1976-1477.svg"],[],"IconSoccer","2026-12-05T09:02:10.228Z","99b7468d2df500701a0e3c95242b3086622659ef674cb8002e61520858934bfb",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1977:1518","navigation-arrow",null,null,null,"navigation-arrow","navigation-arrow","navigation-arrow-16.svg",["1977-1518.svg"],[],"IconNavigationArrow","2026-12-05T09:02:10.228Z","48c9731808da3a8410db549cfa8fe03954ff0eb6595ed0e243f232cafbef8162",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1977:1529","compass-arrow",null,null,null,"compass-arrow","compass-arrow","compass-arrow-16.svg",["1977-1529.svg"],[],"IconCompassArrow","2026-12-05T09:02:10.228Z","bb1eac6d14abe15b90d0f5358bc3206c0f1e59fb78b1c8fe60f76072c9a25be7",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1978:11657","interface",null,null,null,"interface","interface","interface-16.svg",["1978-11657.svg"],[],"IconInterface","2026-12-05T09:02:10.228Z","277bd1acd28cb7f0ef2a3c9052ddcc957bff8756b82882cf7528812f605b9883",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1978:1532","navigation-arrow-fill",null,null,null,"navigation-arrow-fill","navigation-arrow-fill","navigation-arrow-fill-16.svg",["1978-1532.svg"],[],"IconNavigationArrowFill","2026-12-05T09:02:10.228Z","837a6bd20d9b2800b31963d11cb32bd7313ca96108527f956ac78b9e374175d9",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1980:11906","film-reel",null,null,null,"film-reel","film-reel","film-reel-16.svg",["1980-11906.svg"],[],"IconFilmReel","2026-12-05T09:02:10.228Z","9c6ace0fb35a9ea17db2d95368450ca5389dc0f5ea9fd8ecb6bd0cf34551daec",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1980:11925","director-chair",null,null,null,"director-chair","director-chair","director-chair-16.svg",["1980-11925.svg"],[],"IconDirectorChair","2026-12-05T09:02:10.228Z","cb45fe191a04d137c2d048266322a6ebb2bb53fc0d215ddf2c4abf19520f7da2",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1982:1485","tap",null,null,null,"tap","tap","tap-16.svg",["1982-1485.svg"],[],"IconTap","2026-12-05T09:02:10.228Z","6d779a474511c2281cb4640cf35156f9c4de061b1556a4bf731eef7fc8f3c910",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1983:12056","seek-back-10",null,null,null,"seek-back-10","seek-back-10","seek-back-10-16.svg",["1983-12056.svg"],[],"IconSeekBack10","2026-12-05T09:02:10.228Z","0aa5867ab1a2e78af254fa682b3d4d853df856cf9c0d113e01e1c208a1024a72",false,1,"2026-12-05T09:02:10.228Z"],
+    ["1983:12057","seek-10",null,null,null,"seek-10","seek-10","seek-10-16.svg",["1983-12057.svg"],[],"IconSeek10","2026-12-05T09:02:10.228Z","e76d8c367bf1035a1d3759000df33e22e72c37726b3590dd523f69acd2c9a4d2",false,1,"2026-12-05T09:02:10.228Z"],
+    ["2005:1525","emoji-eyes",null,null,null,"emoji-eyes","emoji-eyes","emoji-eyes-16.svg",["2005-1525.svg"],[],"IconEmojiEyes","2026-12-05T09:02:10.228Z","d2e5bc40485c78ff171601770b3f52bc2a71dd9aae6241bb1d53b52cfff5e940",false,1,"2026-12-05T09:02:10.228Z"],
+    ["2006:1573","snowman",null,null,null,"snowman","snowman","snowman-16.svg",["2006-1573.svg"],[],"IconSnowman","2026-12-05T09:02:10.228Z","72683f193b0a45af396c55bf58c401051758c53e098e82591c01e355874202d7",false,1,"2026-12-05T09:02:10.228Z"],
+    ["2013:1494","arrows-from-center",null,null,null,"arrows-from-center","arrows-from-center","arrows-from-center-16.svg",["2013-1494.svg"],[],"IconArrowsFromCenter","2026-12-05T09:02:10.228Z","23a5ec1e672f7129cec1968b410f4c4cb810b09b69ae3c8fbef6080cb265201f",false,1,"2026-12-05T09:02:10.228Z"],
+    ["2013:1505","arrows-from-middle",null,null,null,"arrows-from-middle","arrows-from-middle","arrows-from-middle-16.svg",["2013-1505.svg"],[],"IconArrowsFromMiddle","2026-12-05T09:02:10.228Z","4eb04f5a4dedb2b1b17e70170724f703a3b128518bf136855c01a0df8769befc",false,1,"2026-12-05T09:02:10.228Z"],
+    ["2013:1975","vector-edit",null,null,null,"vector-edit","vector-edit","vector-edit-16.svg",["2013-1975.svg"],[],"IconVectorEdit","2026-12-05T09:02:10.228Z","b07843c2d12150f86bf0e750dede2d1854ab1a8ad178b7215ed6c461ea695945",false,1,"2026-12-05T09:02:10.228Z"],
+    ["2015:12211","peso-sign",null,null,null,"peso-sign","peso-sign","peso-sign-16.svg",["2015-12211.svg"],[],"IconPesoSign","2026-12-05T09:02:10.228Z","7266bca625d2680108b7cd33daa6b2b989b6586c1edb9b875b8b8cbaedeaaf7c",false,1,"2026-12-05T09:02:10.228Z"],
+    ["2015:2041","flag-pennant-fill",null,null,null,"flag-pennant-fill","flag-pennant-fill","flag-pennant-fill-16.svg",["2015-2041.svg"],[],"IconFlagPennantFill","2026-12-05T09:02:10.228Z","284668785e6a7ba3a4c616fa40a1d8980811dfe3f8424ba8dddbc6384283af8c",false,1,"2026-12-05T09:02:10.228Z"],
+    ["2039:1631","hotel",null,null,null,"hotel","hotel","hotel-16.svg",["2039-1631.svg"],[],"IconHotel","2026-12-05T09:02:10.228Z","6f0a95478ed6dcbaa5ba58c47339d36a7f0fe09fb94a9e2954d7191a52bafa6b",false,1,"2026-12-05T09:02:10.228Z"],
+    ["2044:1657","checks",null,null,null,"checks","checks","checks-16.svg",["2044-1657.svg"],[],"IconChecks","2026-12-05T09:02:10.228Z","3a6d5d8bce207f873e66b71c2b41865705cbcd25b3307f572c56e60ee10cedde",false,1,"2026-12-05T09:02:10.228Z"],
+    ["2060:1999","apple",null,null,null,"apple","apple","apple-16.svg",["2060-1999.svg"],[],"IconApple","2026-12-05T09:02:10.228Z","ea251b04dddd413455227eb5b732649784346ef69938158d8fbc36da9937332d",false,1,"2026-12-05T09:02:10.228Z"],
+    ["2062:2005","emoji-dashed",null,null,null,"emoji-dashed","emoji-dashed","emoji-dashed-16.svg",["2062-2005.svg"],[],"IconEmojiDashed","2026-12-05T09:02:10.228Z","4c34597221d6ef4d29cc8649a03992265e674dbfa635dbeba130c169fab5d7c5",false,1,"2026-12-05T09:02:10.228Z"],
+    ["2062:2160","fill=false","2062:2159","emoji-slight",{"fill":"false"},"emoji-slight","emoji-slight","emoji-slight-16.svg",["2062-2160.svg"],[],"IconEmojiSlight","2026-12-05T09:02:10.228Z","121cb61b489acf5c783b2e8195a54db92a4c0488cdf308b8d4cfeab1f542e607",true,2,"2026-12-05T09:02:10.228Z"],
+    ["2062:2168","fill=true","2062:2159","emoji-slight",{"fill":"true"},"emoji-slight-fill","emoji-slight","emoji-slight-fill-16.svg",["2062-2168.svg"],[],"IconEmojiSlightFill","2026-12-05T09:02:10.228Z","64e0ded0112272c1abf653b7a225f2f4277b5664da4b9ddbba3680efd1045b77",true,2,"2026-12-05T09:02:10.228Z"],
+    ["2062:2340","circle-dotted",null,null,null,"circle-dotted","circle-dotted","circle-dotted-16.svg",["2062-2340.svg"],[],"IconCircleDotted","2026-12-05T09:02:10.228Z","1ec08dae95b368be934caf25e9d148a9b2fd6264b936efccd542de7f193bd02d",false,1,"2026-12-05T09:02:10.228Z"],
+    ["2064:2410","trash-full",null,null,null,"trash-full","trash-full","trash-full-16.svg",["2064-2410.svg"],[],"IconTrashFull","2026-12-05T09:02:10.228Z","a389cba29005d6d00ceb076ca325c18a5c30944a1f51355637a32f969f268fe3",false,1,"2026-12-05T09:02:10.228Z"],
+    ["2072:2520","zoom-reset",null,null,null,"zoom-reset","zoom-reset","zoom-reset-16.svg",["2072-2520.svg"],[],"IconZoomReset","2026-12-05T09:02:10.228Z","507b12fdb8dd515ea3aaa22ffbc6bae72307f30f29f2118d7de26d721e13737e",false,1,"2026-12-05T09:02:10.228Z"],
+    ["2072:2566","cast",null,null,null,"cast","cast","cast-16.svg",["2072-2566.svg"],[],"IconCast","2026-12-05T09:02:10.228Z","079ad0a73a33a947ea17c86d60b0e68f6ef3b68974002c236cd330efd405717a",false,1,"2026-12-05T09:02:10.228Z"],
+    ["2072:2588","air-play",null,null,null,"air-play","air-play","air-play-16.svg",["2072-2588.svg"],[],"IconAirPlay","2026-12-05T09:02:10.228Z","9a97eca28b14db16e650c3aa0e6d59edb510017a6c6a3d5ba67333d2b5fb6696",false,1,"2026-12-05T09:02:10.228Z"],
+    ["2072:2606","wind",null,null,null,"wind","wind","wind-16.svg",["2072-2606.svg"],[],"IconWind","2026-12-05T09:02:10.228Z","bb5e8411d4fbea6712d7eec3428e1ffd19605063e7ef4367a787d8f395ecf944",false,1,"2026-12-05T09:02:10.228Z"],
+    ["2072:2616","air",null,null,null,"air","air","air-16.svg",["2072-2616.svg"],[],"IconAir","2026-12-05T09:02:10.228Z","ffbb7dbd7e8ebfc67258878314124457e3738c54526f4b382b2b610efc773984",false,1,"2026-12-05T09:02:10.228Z"]
   ]
 }

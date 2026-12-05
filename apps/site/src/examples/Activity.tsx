@@ -33,7 +33,7 @@ import {
   IconArrowCounterClockwise,
   IconBellDot,
   IconBell,
-  IconUserAdd,
+  IconUserBadgePlus,
   IconGitPullRequest,
   IconChatRound,
   IconCalendar,
@@ -199,7 +199,7 @@ export function Uploads() {
 }
 
 const initialNotes = [
-  ['Ada joined your workspace', 'now', IconUserAdd, 'bg-lime-200'],
+  ['Ada joined your workspace', 'now', IconUserBadgePlus, 'bg-lime-200'],
   ['Pull request #212 was merged', '2m', IconGitPullRequest, 'bg-violet-200'],
   ['Sam replied to your comment', '1h', IconChatRound, 'bg-pink-200'],
   ['Icon review starts in 10 minutes', '1h', IconCalendar, 'bg-sky-200'],

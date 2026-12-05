@@ -94,7 +94,8 @@
         "squirrel",
         "turtle",
         "whale"
-      ]
+      ],
+      "exactNames": ["ladybug"]
     },
     {
       "id": "arrows",
@@ -150,7 +151,14 @@
         "vector-svg",
         "network"
       ],
-      "exactNames": ["letter-a", "letter-m", "letter-r", "array", "letter-u"]
+      "exactNames": [
+        "letter-a",
+        "letter-m",
+        "letter-r",
+        "array",
+        "letter-u",
+        "ladybug"
+      ]
     },
     {
       "id": "commerce",
@@ -187,7 +195,14 @@
         "square-percent",
         "box-taped",
         "circle-dollar",
-        "circle-dollar-fill"
+        "circle-dollar-fill",
+        "receipt-front",
+        "trend-up",
+        "trend-down",
+        "receipt",
+        "euro-sign",
+        "pound-sterling-sign",
+        "peso-sign"
       ]
     },
     {
@@ -263,7 +278,7 @@
         "bucket",
         "edit"
       ],
-      "exactNames": ["height", "scale", "width", "quill"]
+      "exactNames": ["height", "scale", "width", "quill", "markup"]
     },
     {
       "id": "devices",
@@ -301,8 +316,8 @@
       "icon": "emoji-smile",
       "keywords": [],
       "exactNames": [
-        "emoji-add",
-        "emoji-add-simple",
+        "emoji-badge-plus",
+        "emoji-plus",
         "emoji-angry",
         "emoji-angry-fill",
         "emoji-beam",
@@ -362,7 +377,11 @@
         "emoji-alien-fill",
         "emoji-pray",
         "emoji-heart-eyes",
-        "emoji-heart-eyes-fill"
+        "emoji-heart-eyes-fill",
+        "emoji-eyes",
+        "emoji-dashed",
+        "emoji-slight",
+        "emoji-slight-fill"
       ]
     },
     {
@@ -400,7 +419,8 @@
         "journal",
         "attachment",
         "attachments"
-      ]
+      ],
+      "exactNames": ["summary", "notepad"]
     },
     {
       "id": "layout-interface",
@@ -433,7 +453,7 @@
         "widget",
         "tabs"
       ],
-      "exactNames": ["line-overflow", "line-wrap", "view-center"]
+      "exactNames": ["line-overflow", "line-wrap", "view-center", "interface"]
     },
     {
       "id": "letters-numbers",
@@ -521,7 +541,8 @@
         "headset",
         "earbuds",
         "4k"
-      ]
+      ],
+      "exactNames": ["director-chair", "cast"]
     },
     {
       "id": "navigation-actions",
@@ -599,7 +620,9 @@
         "x",
         "x-lg",
         "x-sm",
-        "arrow-down-arrow-up"
+        "arrow-down-arrow-up",
+        "scan",
+        "tap"
       ]
     },
     {
@@ -659,7 +682,18 @@
         "sign",
         "fan",
         "scales",
-        "bench"
+        "bench",
+        "utensils",
+        "popcorn",
+        "menorah",
+        "football",
+        "basketball",
+        "beer",
+        "hanger",
+        "couch",
+        "bed",
+        "soccer",
+        "apple"
       ]
     },
     {
@@ -718,7 +752,7 @@
         "turtle",
         "leaf-monstera",
         "feather",
-        "lady-bug",
+        "ladybug",
         "snowflake",
         "sunrise",
         "sunset",
@@ -740,7 +774,13 @@
         "squirrel",
         "penguin",
         "fish",
-        "fox-face"
+        "fox-face",
+        "capsule",
+        "stethoscope",
+        "first-aid-kit",
+        "snowman",
+        "wind",
+        "air"
       ]
     },
     {
@@ -886,9 +926,10 @@
         "square-fill",
         "rays-corner",
         "equals",
-        "circle-dashed-2",
+        "circle-dashed-wide",
         "squircle",
-        "squircle-fill"
+        "squircle-fill",
+        "circle-dotted"
       ]
     },
     {
@@ -911,7 +952,7 @@
         "thumbs",
         "trophy",
         "error",
-        "app-notification",
+        "app-dot",
         "gauge",
         "progress-task",
         "progress-pie"
@@ -934,7 +975,9 @@
         "x",
         "x-lg",
         "x-sm",
-        "check-thick-xs"
+        "check-thick-xs",
+        "exclamation",
+        "checks"
       ]
     },
     {
@@ -965,7 +1008,7 @@
         "wifi",
         "zoom",
         "extensions",
-        "app-notification",
+        "app-dot",
         "network"
       ],
       "exactNames": ["square-command", "letter-k"]
@@ -1020,7 +1063,8 @@
         "wand-spell-fill",
         "wand-star",
         "wrench-side",
-        "wrench-tilt"
+        "wrench-tilt",
+        "screwdriver"
       ]
     },
     {
@@ -1052,7 +1096,7 @@
         "home-chimney",
         "campfire"
       ],
-      "exactNames": ["sign"]
+      "exactNames": ["sign", "bus", "train", "lighthouse", "hotel"]
     },
     {
       "id": "typography",
@@ -1096,7 +1140,7 @@
         "text-append",
         "text-submit",
         "bounding-box-heading",
-        "spell-check"
+        "spelling"
       ],
       "exactNames": [
         "at-sign",
@@ -1110,7 +1154,7 @@
         "ellipsis-v-sm",
         "text-title",
         "text-title-fill",
-        "spell-checked"
+        "spelling-checked"
       ]
     }
   ]
