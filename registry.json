@@ -1097,14 +1097,14 @@
       "type": "registry:component"
     },
     {
-      "name": "bell-2-slash",
-      "title": "IconBell2Slash",
-      "description": "The bell-2-slash icon from FYIcons 0.7.1.",
+      "name": "bell-narrow-slash",
+      "title": "IconBellNarrowSlash",
+      "description": "The bell-narrow-slash icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconBell2Slash.tsx",
+          "path": "packages/fyicons/src/IconBellNarrowSlash.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconBell2Slash.tsx"
+          "target": "@components/fyicons/IconBellNarrowSlash.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -2301,14 +2301,14 @@
       "type": "registry:component"
     },
     {
-      "name": "emoji-add",
-      "title": "IconEmojiAdd",
-      "description": "The emoji-add icon from FYIcons 0.7.1.",
+      "name": "emoji-badge-plus",
+      "title": "IconEmojiBadgePlus",
+      "description": "The emoji-badge-plus icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconEmojiAdd.tsx",
+          "path": "packages/fyicons/src/IconEmojiBadgePlus.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconEmojiAdd.tsx"
+          "target": "@components/fyicons/IconEmojiBadgePlus.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -2329,14 +2329,14 @@
       "type": "registry:component"
     },
     {
-      "name": "image-add",
-      "title": "IconImageAdd",
-      "description": "The image-add icon from FYIcons 0.7.1.",
+      "name": "image-badge-plus",
+      "title": "IconImageBadgePlus",
+      "description": "The image-badge-plus icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconImageAdd.tsx",
+          "path": "packages/fyicons/src/IconImageBadgePlus.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconImageAdd.tsx"
+          "target": "@components/fyicons/IconImageBadgePlus.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -2357,14 +2357,14 @@
       "type": "registry:component"
     },
     {
-      "name": "folder-add",
-      "title": "IconFolderAdd",
-      "description": "The folder-add icon from FYIcons 0.7.1.",
+      "name": "folder-badge-plus",
+      "title": "IconFolderBadgePlus",
+      "description": "The folder-badge-plus icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconFolderAdd.tsx",
+          "path": "packages/fyicons/src/IconFolderBadgePlus.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconFolderAdd.tsx"
+          "target": "@components/fyicons/IconFolderBadgePlus.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -2385,14 +2385,14 @@
       "type": "registry:component"
     },
     {
-      "name": "folder-check",
-      "title": "IconFolderCheck",
-      "description": "The folder-check icon from FYIcons 0.7.1.",
+      "name": "folder-badge-check",
+      "title": "IconFolderBadgeCheck",
+      "description": "The folder-badge-check icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconFolderCheck.tsx",
+          "path": "packages/fyicons/src/IconFolderBadgeCheck.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconFolderCheck.tsx"
+          "target": "@components/fyicons/IconFolderBadgeCheck.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -4177,14 +4177,14 @@
       "type": "registry:component"
     },
     {
-      "name": "file-add",
-      "title": "IconFileAdd",
-      "description": "The file-add icon from FYIcons 0.7.1.",
+      "name": "file-badge-plus",
+      "title": "IconFileBadgePlus",
+      "description": "The file-badge-plus icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconFileAdd.tsx",
+          "path": "packages/fyicons/src/IconFileBadgePlus.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconFileAdd.tsx"
+          "target": "@components/fyicons/IconFileBadgePlus.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -4989,14 +4989,14 @@
       "type": "registry:component"
     },
     {
-      "name": "note-pad",
-      "title": "IconNotePad",
-      "description": "The note-pad icon from FYIcons 0.7.1.",
+      "name": "notepad",
+      "title": "IconNotepad",
+      "description": "The notepad icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconNotePad.tsx",
+          "path": "packages/fyicons/src/IconNotepad.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconNotePad.tsx"
+          "target": "@components/fyicons/IconNotepad.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -6193,14 +6193,14 @@
       "type": "registry:component"
     },
     {
-      "name": "heading-add",
-      "title": "IconHeadingAdd",
-      "description": "The heading-add icon from FYIcons 0.7.1.",
+      "name": "heading-badge-plus",
+      "title": "IconHeadingBadgePlus",
+      "description": "The heading-badge-plus icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconHeadingAdd.tsx",
+          "path": "packages/fyicons/src/IconHeadingBadgePlus.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconHeadingAdd.tsx"
+          "target": "@components/fyicons/IconHeadingBadgePlus.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -6529,14 +6529,14 @@
       "type": "registry:component"
     },
     {
-      "name": "queue-add",
-      "title": "IconQueueAdd",
-      "description": "The queue-add icon from FYIcons 0.7.1.",
+      "name": "queue-plus",
+      "title": "IconQueuePlus",
+      "description": "The queue-plus icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconQueueAdd.tsx",
+          "path": "packages/fyicons/src/IconQueuePlus.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconQueueAdd.tsx"
+          "target": "@components/fyicons/IconQueuePlus.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -10757,14 +10757,14 @@
       "type": "registry:component"
     },
     {
-      "name": "panel-right-open",
-      "title": "IconPanelRightOpen",
-      "description": "The panel-right-open icon from FYIcons 0.7.1.",
+      "name": "panel-right",
+      "title": "IconPanelRight",
+      "description": "The panel-right icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconPanelRightOpen.tsx",
+          "path": "packages/fyicons/src/IconPanelRight.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconPanelRightOpen.tsx"
+          "target": "@components/fyicons/IconPanelRight.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -20277,14 +20277,14 @@
       "type": "registry:component"
     },
     {
-      "name": "gauge-simple",
-      "title": "IconGaugeSimple",
-      "description": "The gauge-simple icon from FYIcons 0.7.1.",
+      "name": "gauge",
+      "title": "IconGauge",
+      "description": "The gauge icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconGaugeSimple.tsx",
+          "path": "packages/fyicons/src/IconGauge.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconGaugeSimple.tsx"
+          "target": "@components/fyicons/IconGauge.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -21957,14 +21957,14 @@
       "type": "registry:component"
     },
     {
-      "name": "shield-warning",
-      "title": "IconShieldWarning",
-      "description": "The shield-warning icon from FYIcons 0.7.1.",
+      "name": "shield-alert",
+      "title": "IconShieldAlert",
+      "description": "The shield-alert icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconShieldWarning.tsx",
+          "path": "packages/fyicons/src/IconShieldAlert.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconShieldWarning.tsx"
+          "target": "@components/fyicons/IconShieldAlert.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -24169,14 +24169,14 @@
       "type": "registry:component"
     },
     {
-      "name": "airplane-diagonal",
-      "title": "IconAirplaneDiagonal",
-      "description": "The airplane-diagonal icon from FYIcons 0.7.1.",
+      "name": "airplane-tilt",
+      "title": "IconAirplaneTilt",
+      "description": "The airplane-tilt icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconAirplaneDiagonal.tsx",
+          "path": "packages/fyicons/src/IconAirplaneTilt.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconAirplaneDiagonal.tsx"
+          "target": "@components/fyicons/IconAirplaneTilt.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -33745,14 +33745,14 @@
       "type": "registry:component"
     },
     {
-      "name": "app-notification",
-      "title": "IconAppNotification",
-      "description": "The app-notification icon from FYIcons 0.7.1.",
+      "name": "app-dot",
+      "title": "IconAppDot",
+      "description": "The app-dot icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconAppNotification.tsx",
+          "path": "packages/fyicons/src/IconAppDot.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconAppNotification.tsx"
+          "target": "@components/fyicons/IconAppDot.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -33997,14 +33997,14 @@
       "type": "registry:component"
     },
     {
-      "name": "emoji-add-simple",
-      "title": "IconEmojiAddSimple",
-      "description": "The emoji-add-simple icon from FYIcons 0.7.1.",
+      "name": "emoji-plus",
+      "title": "IconEmojiPlus",
+      "description": "The emoji-plus icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconEmojiAddSimple.tsx",
+          "path": "packages/fyicons/src/IconEmojiPlus.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconEmojiAddSimple.tsx"
+          "target": "@components/fyicons/IconEmojiPlus.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -35761,14 +35761,14 @@
       "type": "registry:component"
     },
     {
-      "name": "spell-check",
-      "title": "IconSpellCheck",
-      "description": "The spell-check icon from FYIcons 0.7.1.",
+      "name": "spelling",
+      "title": "IconSpelling",
+      "description": "The spelling icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconSpellCheck.tsx",
+          "path": "packages/fyicons/src/IconSpelling.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconSpellCheck.tsx"
+          "target": "@components/fyicons/IconSpelling.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -36153,14 +36153,14 @@
       "type": "registry:component"
     },
     {
-      "name": "comment-notification",
-      "title": "IconCommentNotification",
-      "description": "The comment-notification icon from FYIcons 0.7.1.",
+      "name": "comment-dot",
+      "title": "IconCommentDot",
+      "description": "The comment-dot icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconCommentNotification.tsx",
+          "path": "packages/fyicons/src/IconCommentDot.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconCommentNotification.tsx"
+          "target": "@components/fyicons/IconCommentDot.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -36489,14 +36489,14 @@
       "type": "registry:component"
     },
     {
-      "name": "comment-reply-notification",
-      "title": "IconCommentReplyNotification",
-      "description": "The comment-reply-notification icon from FYIcons 0.7.1.",
+      "name": "comment-reply-dot",
+      "title": "IconCommentReplyDot",
+      "description": "The comment-reply-dot icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconCommentReplyNotification.tsx",
+          "path": "packages/fyicons/src/IconCommentReplyDot.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconCommentReplyNotification.tsx"
+          "target": "@components/fyicons/IconCommentReplyDot.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -36937,14 +36937,14 @@
       "type": "registry:component"
     },
     {
-      "name": "page-add",
-      "title": "IconPageAdd",
-      "description": "The page-add icon from FYIcons 0.7.1.",
+      "name": "page-badge-plus",
+      "title": "IconPageBadgePlus",
+      "description": "The page-badge-plus icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconPageAdd.tsx",
+          "path": "packages/fyicons/src/IconPageBadgePlus.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconPageAdd.tsx"
+          "target": "@components/fyicons/IconPageBadgePlus.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -37049,14 +37049,14 @@
       "type": "registry:component"
     },
     {
-      "name": "user-add",
-      "title": "IconUserAdd",
-      "description": "The user-add icon from FYIcons 0.7.1.",
+      "name": "user-badge-plus",
+      "title": "IconUserBadgePlus",
+      "description": "The user-badge-plus icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconUserAdd.tsx",
+          "path": "packages/fyicons/src/IconUserBadgePlus.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconUserAdd.tsx"
+          "target": "@components/fyicons/IconUserBadgePlus.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -37077,14 +37077,14 @@
       "type": "registry:component"
     },
     {
-      "name": "user-subtract",
-      "title": "IconUserSubtract",
-      "description": "The user-subtract icon from FYIcons 0.7.1.",
+      "name": "user-badge-minus",
+      "title": "IconUserBadgeMinus",
+      "description": "The user-badge-minus icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconUserSubtract.tsx",
+          "path": "packages/fyicons/src/IconUserBadgeMinus.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconUserSubtract.tsx"
+          "target": "@components/fyicons/IconUserBadgeMinus.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -37525,14 +37525,14 @@
       "type": "registry:component"
     },
     {
-      "name": "spell-checked",
-      "title": "IconSpellChecked",
-      "description": "The spell-checked icon from FYIcons 0.7.1.",
+      "name": "spelling-checked",
+      "title": "IconSpellingChecked",
+      "description": "The spelling-checked icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconSpellChecked.tsx",
+          "path": "packages/fyicons/src/IconSpellingChecked.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconSpellChecked.tsx"
+          "target": "@components/fyicons/IconSpellingChecked.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -37945,14 +37945,14 @@
       "type": "registry:component"
     },
     {
-      "name": "circle-dashed-2",
-      "title": "IconCircleDashed2",
-      "description": "The circle-dashed-2 icon from FYIcons 0.7.1.",
+      "name": "circle-dashed-wide",
+      "title": "IconCircleDashedWide",
+      "description": "The circle-dashed-wide icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconCircleDashed2.tsx",
+          "path": "packages/fyicons/src/IconCircleDashedWide.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconCircleDashed2.tsx"
+          "target": "@components/fyicons/IconCircleDashedWide.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -37973,14 +37973,14 @@
       "type": "registry:component"
     },
     {
-      "name": "lady-bug",
-      "title": "IconLadyBug",
-      "description": "The lady-bug icon from FYIcons 0.7.1.",
+      "name": "ladybug",
+      "title": "IconLadybug",
+      "description": "The ladybug icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconLadyBug.tsx",
+          "path": "packages/fyicons/src/IconLadybug.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconLadyBug.tsx"
+          "target": "@components/fyicons/IconLadybug.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",

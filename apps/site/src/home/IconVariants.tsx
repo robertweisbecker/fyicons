@@ -1,7 +1,7 @@
 import { createIconLookup } from '@/components/icon-lookup';
 import { IconExampleCard } from '@/home/IconExampleCard';
 import {
-  IconAppNotification,
+  IconAppDot,
   IconAppearance,
   IconBolt,
   IconBoltFill,
@@ -40,10 +40,10 @@ import {
   IconEye,
   IconEyeFill,
   IconEyedropper,
-  IconFileAdd,
+  IconFileBadgePlus,
   IconFireAlt,
   IconFolder,
-  IconFolderCheck,
+  IconFolderBadgeCheck,
   IconFolderFill,
   IconGradient,
   IconGridMasonry,
@@ -94,7 +94,7 @@ import {
 } from 'fyicons';
 
 const Icon = createIconLookup({
-  'app-notification': IconAppNotification,
+  'app-dot': IconAppDot,
   appearance: IconAppearance,
   bolt: IconBolt,
   'bolt-fill': IconBoltFill,
@@ -133,10 +133,10 @@ const Icon = createIconLookup({
   eye: IconEye,
   'eye-fill': IconEyeFill,
   eyedropper: IconEyedropper,
-  'file-add': IconFileAdd,
+  'file-badge-plus': IconFileBadgePlus,
   'fire-alt': IconFireAlt,
   folder: IconFolder,
-  'folder-check': IconFolderCheck,
+  'folder-badge-check': IconFolderBadgeCheck,
   'folder-fill': IconFolderFill,
   gradient: IconGradient,
   'grid-masonry': IconGridMasonry,
@@ -226,10 +226,10 @@ const mixedIcons = [
   'gradient',
   'shadow',
   'shadow-inner',
-  'app-notification',
+  'app-dot',
   'edit-solid',
-  'file-add',
-  'folder-check',
+  'file-badge-plus',
+  'folder-badge-check',
   'image-solid',
   'picture-frame',
   'compass',

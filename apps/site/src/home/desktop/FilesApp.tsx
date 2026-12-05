@@ -27,7 +27,7 @@ import {
   IconFileZip,
   IconFilterLines,
   IconFolderOpen,
-  IconGaugeSimple,
+  IconGauge,
   IconGrid,
   IconHardDrive,
   IconHomeSimple,
@@ -70,7 +70,7 @@ const Icon = createIconLookup({
   'file-zip': IconFileZip,
   'filter-lines': IconFilterLines,
   'folder-open': IconFolderOpen,
-  'gauge-simple': IconGaugeSimple,
+  'gauge': IconGauge,
   grid: IconGrid,
   'hard-drive': IconHardDrive,
   'home-simple': IconHomeSimple,
@@ -142,7 +142,7 @@ function DriveLocations() {
         <Badge
           variant="elevated"
           size="sm"
-          icon={<Icon name="gauge-simple" className="-my-1 size-3" />}
+          icon={<Icon name="gauge" className="-my-1 size-3" />}
           className="ms-auto -me-2 @max-2xl:hidden"
         >
           50%

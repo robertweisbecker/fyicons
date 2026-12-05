@@ -11,7 +11,7 @@ const additionalIcons = new Set([
   'key',
   'leaf',
   'tag-tilt',
-  'airplane-diagonal',
+  'airplane-tilt',
   'link',
   'link-unlink',
   'link-slash',

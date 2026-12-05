@@ -199,7 +199,7 @@ export const iconGroups = [
       ['briefcase', 'shop', 'box-taped', 'truck', 'car'],
       ['calculator', 'credit-card', 'cash', 'coin', 'coins'],
       ['ticket', 'top-hat', 'cowboy-hat', 'hat', 'hat-side'],
-      ['airplane-diagonal', 'bullhorn', 'office', 'institution', 'archway'],
+      ['airplane-tilt', 'bullhorn', 'office', 'institution', 'archway'],
     ],
   },
   {
@@ -224,7 +224,7 @@ export const iconGroups = [
       'bg-lime-100 text-lime-800 dark:bg-lime-950 dark:text-lime-300',
     rows: [
       ['spinner', 'meter-low', 'meter', 'meter-high', 'loader'],
-      ['gauge-min', 'gauge-low', 'gauge-simple', 'gauge-high', 'gauge-max'],
+      ['gauge-min', 'gauge-low', 'gauge', 'gauge-high', 'gauge-max'],
       [
         'battery-charging',
         'battery-empty',

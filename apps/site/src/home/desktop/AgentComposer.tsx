@@ -28,7 +28,7 @@ import {
   IconLightbulbOn,
   IconLineVertical,
   IconMicrophone,
-  IconNotePad,
+  IconNotepad,
   IconPencil,
   IconPlug,
   IconPlusSm,
@@ -62,7 +62,7 @@ const Icon = createIconLookup({
   'lightbulb-on': IconLightbulbOn,
   'line-vertical': IconLineVertical,
   microphone: IconMicrophone,
-  'note-pad': IconNotePad,
+  'notepad': IconNotepad,
   pencil: IconPencil,
   plug: IconPlug,
   'plus-sm': IconPlusSm,
@@ -121,7 +121,7 @@ export function AgentActivity({
             ['book-reading', 'Read 4 files'],
             ['plug', 'Used a plugin'],
             ['file-skill', 'Read a skill'],
-            ['note-pad', 'Referenced memory'],
+            ['notepad', 'Referenced memory'],
             ['wrench-tilt', 'Used tool'],
           ] as const
         ).map(([icon, label]) => (

@@ -16,7 +16,7 @@ import {
   IconProgressTask75,
   IconProgressTaskDone,
   IconGaugeMax,
-  IconGaugeSimple,
+  IconGauge,
   IconGaugeMin,
   IconGaugeLow,
   IconGaugeHigh,
@@ -111,7 +111,7 @@ export const levelSteps: {
       IconBatteryMedium,
       IconSignalFour2,
       IconProgressTask50,
-      IconGaugeSimple,
+      IconGauge,
     },
     landingIcons: {
       IconSignalThree2,
