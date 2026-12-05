@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { deflateSync } from 'node:zlib';
 import { decodeCatalog } from '../../apps/site/src/lib/catalog-codec.ts';
 
-function pack(value) {
-  return deflateSync(Buffer.from(JSON.stringify(value))).toString('base64');
+// Round-trip fixtures through JSON text, as the site imports the generated file.
+function plain(value) {
+  return JSON.parse(JSON.stringify(value));
 }
 
 test('production decoder preserves metadata, Unicode, optional omissions and row order', () => {
@@ -14,9 +14,9 @@ test('production decoder preserves metadata, Unicode, optional omissions and row
     '<svg/>\n',
   ];
   const decoded = decodeCatalog({
-    metadataArchive: pack(metadata),
+    metadata: plain(metadata),
     iconFields: ['filename', 'id', 'aliases', 'variantProperties', 'addedAt'],
-    iconArchive: pack([
+    iconRows: plain([
       [
         'café-16.svg',
         '12:34',
@@ -55,9 +55,9 @@ test('production decoder preserves metadata, Unicode, optional omissions and row
 
 test('production decoder discards legacy private provenance and never reconstructs links', () => {
   const compact = {
-    metadataArchive: pack({ source: { fileKey: 'fixture-file' } }),
+    metadata: plain({ source: { fileKey: 'fixture-file' } }),
     iconFields: ['id', 'filename', 'sourceUrl'],
-    iconArchive: pack([
+    iconRows: plain([
       [
         '1:2',
         'custom-16.svg',
@@ -66,7 +66,7 @@ test('production decoder discards legacy private provenance and never reconstruc
       ['3:4', 'default-16.svg', null],
       ['5:6', 'empty-16.svg', ''],
     ]),
-    svgArchive: pack(['<svg/>', '<svg/>', '<svg/>']),
+    svgArchive: 'Legacy SVG payloads are ignored',
   };
   const decoded = decodeCatalog(compact);
   assert.deepEqual(decoded.source, { id: '' });

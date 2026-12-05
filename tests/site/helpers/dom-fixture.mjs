@@ -2,26 +2,17 @@ import { decodeCatalog } from '../../../apps/site/src/lib/catalog-codec.ts';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { act } from 'react';
-import { readFile } from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
 import { transformSync } from 'rolldown/utils';
 
 const sourceRoot = new URL('../../../apps/site/src/', import.meta.url);
+// The catalog imports the category rules from here.
+const publicRoot = new URL('../../../apps/site/public/', import.meta.url);
 let moduleId = 0;
-const categoryConfig = JSON.parse(
-  await readFile(
-    new URL('../../../apps/site/public/icon-categories.json', import.meta.url),
-  ),
-);
 
 // Adapt the production module graph and browser APIs for Node. Application
 // behavior remains in the imported modules. Each fixture gets fresh state.
-export function createDomFixture(
-  t,
-  url,
-  { pending = false, mobile = false } = {},
-) {
+export function createDomFixture(t, url, { mobile = false } = {}) {
   const dom = new JSDOM('<div id="root"></div>', {
     url,
     pretendToBeVisual: true,
@@ -78,7 +69,6 @@ export function createDomFixture(
     'MutationObserver',
   ])
     globals[name] = dom.window[name];
-  const categories = Promise.withResolvers();
   const requests = [];
   globals.fetch = async (input, options) => {
     const url = new URL(
@@ -90,8 +80,6 @@ export function createDomFixture(
     requests.push(`${method} ${url.href}`);
     if (method !== 'GET' || url.origin !== dom.window.location.origin)
       throw new Error(`Unexpected request: ${method} ${url.href}`);
-    if (url.pathname + url.search === '/icon-categories.json')
-      return pending ? categories.promise : Response.json(categoryConfig);
     const match = (url.pathname + url.search).match(
       /^\/icon-sources\/([a-f0-9]{64})\.svg$/,
     );
@@ -158,7 +146,8 @@ export function createDomFixture(
           source: `export default ${JSON.stringify(readFileSync(new URL(url), 'utf8'))}`,
           shortCircuit: true,
         };
-      if (!url.startsWith(sourceRoot.href)) return nextLoad(url, context);
+      if (!url.startsWith(sourceRoot.href) && !url.startsWith(publicRoot.href))
+        return nextLoad(url, context);
       const filename = fileURLToPath(url);
       if (filename.endsWith('.css'))
         return { format: 'module', source: '', shortCircuit: true };
@@ -202,15 +191,5 @@ export function createDomFixture(
     window: dom.window,
     load: (relative) => import(new URL(`${relative}?${graph}`, sourceRoot)),
     requests,
-    async resolveCategories(config = categoryConfig) {
-      await act(async () => {
-        categories.resolve(Response.json(config));
-      });
-    },
-    async rejectCategories() {
-      await act(async () => {
-        categories.reject(new Error('Category request failed'));
-      });
-    },
   };
 }

@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { IconArrowUpRight } from 'fyicons';
 
+import { SiteLink } from '@/components/site/IconsLink';
+
 import {
   githubHref,
   npmHref,
@@ -51,15 +53,14 @@ export function SiteFooter() {
       >
         {[{ href: '/', label: 'Home' }, ...siteNavigation].map(
           ({ href, label }) => (
-            <Link
-              prefetch={false}
+            <SiteLink
               key={href}
               href={href}
               aria-current={isActiveRoute(pathname, href) ? 'page' : undefined}
               className={linkClassName}
             >
               {label}
-            </Link>
+            </SiteLink>
           ),
         )}
         <a

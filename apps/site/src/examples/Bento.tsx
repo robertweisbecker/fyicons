@@ -38,8 +38,7 @@ const examples: Example[] = [
     title: 'Player',
     Content: Player,
     wide: true,
-    field:
-      "bg-[#34294f] text-white [--spec-veil:#34294f] [font-variation-settings:'ROND'_0]",
+    field: 'bg-[#34294f] font-system text-white [--spec-veil:#34294f]',
     dot: 'bg-pink-300',
   },
   { title: 'Sidebar', Content: Sidebar, tall: true, dot: 'bg-sky-500' },

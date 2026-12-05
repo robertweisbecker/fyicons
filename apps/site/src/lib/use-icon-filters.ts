@@ -1,37 +1,39 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
-import { byId, categories, icons } from '@/lib/catalog';
 import {
-  getCategoryReadiness,
-  useCategoryReadiness,
-} from '@/lib/category-readiness';
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type RefObject,
+} from 'react';
+import { byId, categories, icons } from '@/lib/catalog';
 import { assetPath } from '@/lib/navigation';
 import { useIconInspection, type IconShareLink } from '@/lib/icon-inspection';
 import {
   emptyIconFilters,
   iconFilterSearch,
+  iconsPendingKey,
   readIconFilters,
   type IconFilters,
 } from '@/lib/icon-filters';
 
 const names = new Set(icons.map(({ name }) => name));
-function read(search: string) {
-  return readIconFilters(
-    search,
-    getCategoryReadiness().status === 'loading'
-      ? null
-      : new Set(categories.map(({ id }) => id)),
-    names,
-  );
-}
+const categoryIds = new Set(categories.map(({ id }) => id));
+const read = (search: string) => readIconFilters(search, categoryIds, names);
 
-/** Next owns routes; the browser history stores this page's filter choices. */
-export function useIconFilters() {
-  const searchParams = useSearchParams();
-  const categoryReadiness = useCategoryReadiness();
-  const state = read(searchParams.toString());
+/**
+ * Next owns routes; the browser history stores this page's filter choices.
+ * `searchInput` is the page's search field, which visitors can type in before
+ * the page becomes interactive.
+ */
+export function useIconFilters(
+  searchInput: RefObject<HTMLInputElement | null>,
+) {
+  // Null until IconFilterParams reports the URL. Prerendered HTML and the first
+  // render show the unfiltered icons.
+  const [search, setSearch] = useState<string | null>(null);
+  const state = read(search ?? '');
   const [query, setQuery] = useState(state.query);
   const inspection = useIconInspection();
   const previousUrlIcon = useRef<string | null | undefined>(undefined);
@@ -39,6 +41,7 @@ export function useIconFilters() {
   const pending = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
+    if (search === null) return;
     const previous = previousUrlIcon.current;
     previousUrlIcon.current = state.icon;
     if (previous === state.icon) return;
@@ -53,17 +56,42 @@ export function useIconFilters() {
         icons.find(({ name }) => name === state.icon)?.id ?? null,
       );
     }
-  }, [state.icon, inspection.inspect]);
+  }, [search, state.icon, inspection.inspect]);
 
-  useEffect(() => {
+  // Text typed before the page became interactive is in the field but not in
+  // React state. Adopt it, and do not let the first URL report clear it.
+  useLayoutEffect(() => {
+    const typed = searchInput.current?.value;
+    if (typed) changeQuery(typed);
+  }, []);
+  const urlQueryRead = useRef(false);
+  useLayoutEffect(() => {
+    if (search === null) return;
+    const urlQuery = read(search).query;
+    const keepTyped = !urlQueryRead.current && !urlQuery;
+    urlQueryRead.current = true;
+    if (keepTyped) return;
     clearTimeout(pending.current);
-    setQuery(read(searchParams.toString()).query);
-    return () => clearTimeout(pending.current);
-  }, [searchParams]);
+    setQuery(urlQuery);
+  }, [search]);
+  useEffect(() => () => clearTimeout(pending.current), []);
+
+  // The root layout marks filtered links before the first paint. Reveal the
+  // icons in the commit that applies the URL filters.
+  useLayoutEffect(() => {
+    if (search !== null)
+      delete document.documentElement.dataset[iconsPendingKey];
+  }, [search]);
 
   function hrefFor(patch: Partial<IconFilters>) {
     const next = { ...read(location.search), query, ...patch };
     return assetPath('/icons/') + iconFilterSearch(next);
+  }
+
+  function changeQuery(value: string) {
+    setQuery(value);
+    clearTimeout(pending.current);
+    pending.current = setTimeout(() => update({ query: value }), 200);
   }
 
   function update(
@@ -82,13 +110,9 @@ export function useIconFilters() {
   return {
     ...state,
     query,
-    categoryReadiness,
+    onSearchParams: setSearch,
     inspectedId: inspection.id,
-    setQuery: (value: string) => {
-      setQuery(value);
-      clearTimeout(pending.current);
-      pending.current = setTimeout(() => update({ query: value }), 200);
-    },
+    setQuery: changeQuery,
     setCategory: (category: string) => {
       update({ category, query: '' }, 'push');
       window.scrollTo({ top: 0, behavior: 'instant' });

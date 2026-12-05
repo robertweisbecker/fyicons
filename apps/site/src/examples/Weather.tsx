@@ -45,19 +45,16 @@ function Temperature({
   value: number;
   className?: string;
 }) {
-  // Interpolate from frozen at 25°F to fully rounded at 80°F.
+  // Interpolate from the lightest weight at 25°F to the heaviest at 80°F.
   const warmth = Math.min(1, Math.max(0, (value - 25) / 55));
-  // The axes affect glyph widths even with tabular figures. Leave room for two digits and °.
+  // Weight affects glyph widths even with tabular figures. Leave room for two digits and °.
   return (
     <span
       className={cn(
-        'inline-block min-w-[1.9em] tabular-nums motion-safe:transition-[font-weight,font-variation-settings] motion-safe:duration-200 motion-safe:ease-out',
+        'inline-block min-w-[1.9em] tabular-nums motion-safe:transition-[font-weight] motion-safe:duration-200 motion-safe:ease-out',
         className,
       )}
-      style={{
-        fontWeight: Math.round(275 + warmth * 600),
-        fontVariationSettings: `'ROND' ${Math.round(warmth * 100)}`,
-      }}
+      style={{ fontWeight: Math.round(400 + warmth * 400) }}
     >
       {value}°
     </span>

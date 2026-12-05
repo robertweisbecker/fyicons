@@ -50,6 +50,7 @@ import {
   InspectorActions,
 } from '@/components/browser/InspectorActions';
 import { InspectorLink } from '@/components/browser/InspectorLink';
+import { inspectorGapClassName } from '@/components/browser/browser-layout';
 import '@/components/browser/MobileInspector.css';
 
 type Props = {
@@ -547,7 +548,7 @@ function InspectorView(
       <div
         aria-hidden
         data-slot="inspector-gap"
-        className="hidden [--inspector-resting-gap:0px] md:block lg:[--inspector-resting-gap:calc(var(--sidebar-width)+1.5rem)]"
+        className={inspectorGapClassName}
         style={
           {
             '--inspector-width': `${width}px`,

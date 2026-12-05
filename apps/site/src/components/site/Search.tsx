@@ -8,21 +8,18 @@ import { Button } from '@/components/ui/button';
 import type { IconRecord } from '@/lib/catalog';
 import { getIconDisplayName } from '@/lib/icon-names';
 import catalogSummary from '@/data/catalog-summary.json';
-type SearchCatalog = Awaited<
-  ReturnType<
-    typeof import('@/components/site/search-catalog').loadSearchCatalog
-  >
->;
+type SearchCatalog = typeof import('@/components/site/search-catalog');
 let catalogRequest: Promise<SearchCatalog> | undefined;
 function requestCatalog() {
-  return (catalogRequest ??= import('@/components/site/search-catalog')
-    .then((module) => module.loadSearchCatalog())
-    .catch((error) => {
+  return (catalogRequest ??= import('@/components/site/search-catalog').catch(
+    (error) => {
       catalogRequest = undefined;
       throw error;
-    }));
+    },
+  ));
 }
-import Link from 'next/link';
+import { IconsLink } from '@/components/site/IconsLink';
+import { searchFieldClassName } from '@/components/layout-classes';
 
 const searchPlaceholder = `Search ${catalogSummary.count.toLocaleString('en-US')} icons…`;
 // Divisible by every responsive column count: 3, 4, 6, and 8.
@@ -37,10 +34,7 @@ export function IconSearch({
   inputRef: RefObject<HTMLInputElement | null>;
 }) {
   return (
-    <div
-      role="search"
-      className="flex h-11 min-w-0 items-center gap-3 rounded-xl bg-surface ps-3 pe-2 shadow-sm outline-1 outline-offset-[--surface-outline-offset] outline-line focus-within:ring-2 focus-within:ring-focus hover:not-focus-within:outline-border"
-    >
+    <div role="search" className={searchFieldClassName}>
       <UIIcon name="search" />
       <input
         ref={inputRef}
@@ -101,7 +95,10 @@ function Search({
   }, [attempt]);
   const [limit, setLimit] = useState(searchPageSize);
   const [highlightedIcon, setHighlightedIcon] = useState<IconRecord>();
-  const matches = useMemo(() => catalog?.search(value) ?? [], [catalog, value]);
+  const matches = useMemo(
+    () => catalog?.searchAllIcons(value) ?? [],
+    [catalog, value],
+  );
   const shownCount = Math.min(limit, matches.length);
   const moreCount = Math.min(searchPageSize, matches.length - shownCount);
   return (
@@ -158,13 +155,9 @@ function Search({
             </h3>
             <p className="">
               Try another search, or{' '}
-              <Link
-                prefetch={false}
-                href="/icons"
-                className="text-ink underline decoration-1 underline-offset-4 hover:text-focus"
-              >
+              <IconsLink className="text-ink underline decoration-1 underline-offset-4 hover:text-focus">
                 view all icons
-              </Link>
+              </IconsLink>
               .
             </p>
           </div>
@@ -190,11 +183,6 @@ function Search({
           )}
         </div>
       )}
-      {catalog?.warning && (
-        <p role="status" className="px-6 text-sm text-muted">
-          {catalog.warning}
-        </p>
-      )}
       <ScrollArea.Root className="flex flex-1 flex-col">
         <ScrollArea.Viewport className="flex-1">
           <ScrollArea.Content className="min-w-0!">
@@ -202,7 +190,7 @@ function Search({
               aria-label="Icon search results"
               className="p-3 empty:hidden sm:p-4"
             >
-              {catalog && <catalog.Results select={select} />}
+              {catalog && <catalog.SearchResults select={select} />}
             </Autocomplete.List>
             {matches.length > searchPageSize && (
               <div className="flex justify-center px-4 pb-4">

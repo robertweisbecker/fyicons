@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 import { createGlyph, panel } from '@/home/Study';
 import { createIconLookup } from '@/components/icon-lookup';
 import {
-  IconTextBold,
+  IconBold,
   IconItalic,
   IconTextUnderline,
   IconTextStrikethrough,
@@ -61,7 +61,7 @@ export function FormatControls({
       >
         {(
           [
-            ['bold', 'text-bold', 'Bold'],
+            ['bold', 'bold', 'Bold'],
             ['italic', 'italic', 'Italic'],
             ['underline', 'text-underline', 'Underline'],
             ['strike', 'text-strikethrough', 'Strikethrough'],
@@ -196,7 +196,7 @@ export function TextAlignment({
 }
 
 const Icon = createIconLookup({
-  'text-bold': IconTextBold,
+  bold: IconBold,
   italic: IconItalic,
   'text-underline': IconTextUnderline,
   'text-strikethrough': IconTextStrikethrough,
