@@ -3,6 +3,6 @@ import type { IconProps } from './types';
 import SvgRoot, { useIdPrefix } from './base';
 const IconShieldUserSolid = /* @__PURE__ */React.forwardRef<SVGSVGElement, IconProps>(function IconShieldUserSolid(props, ref) {
   const idPrefix = useIdPrefix();
-  return <SvgRoot fill="none" viewBox="0 0 16 16" {...props} ref={ref} idPrefix={idPrefix} iconName="shield-user-solid"><path fill="currentColor" d="M7.325 1.242a2 2 0 0 1 1.352 0l4.262 1.53c.628.226 1.032.841.99 1.508l-.242 3.776a6.5 6.5 0 0 1-2.5 4.721l-2.573 1.997-.141.092c-.294.157-.65.157-.944 0l-.141-.092-2.573-1.997a6.5 6.5 0 0 1-2.47-4.374l-.03-.347-.242-3.776a1.5 1.5 0 0 1 .875-1.46l.115-.048zm1.014.941a1 1 0 0 0-.676 0l-4.262 1.53a.5.5 0 0 0-.33.503l.241 3.777a5.5 5.5 0 0 0 1.852 3.774C5.588 10.804 6.777 10 8 10s2.411.805 2.835 1.768a5.5 5.5 0 0 0 1.854-3.775l.242-3.777a.5.5 0 0 0-.33-.502zM8 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4" />{props.children}</SvgRoot>;
+  return <SvgRoot fill="none" viewBox="0 0 16 16" {...props} ref={ref} idPrefix={idPrefix} iconName="shield-user-solid"><path fill="currentColor" d="M7.324 1.243a2 2 0 0 1 1.352 0l4.33 1.555A1.5 1.5 0 0 1 14 4.21v3.419a6.5 6.5 0 0 1-2.731 5.297L8.58 14.839l-.136.08a.99.99 0 0 1-.888 0l-.136-.08-2.689-1.914A6.5 6.5 0 0 1 2 7.63V4.21c0-.632.398-1.197.993-1.411zm1.014.941a1 1 0 0 0-.676 0L3.331 3.74A.5.5 0 0 0 3 4.21v3.42a5.5 5.5 0 0 0 2.097 4.317C5.444 10.906 6.702 10 8 10s2.555.907 2.902 1.947A5.5 5.5 0 0 0 13 7.629v-3.42a.5.5 0 0 0-.331-.47zM8 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4" />{props.children}</SvgRoot>;
 });
 export default IconShieldUserSolid;
