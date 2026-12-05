@@ -18,6 +18,7 @@ import {
 } from '../../scripts/lib/icon-diff-images.mjs';
 import { renderHtml } from '../../scripts/lib/icon-diff-html.mjs';
 import { PNG } from 'pngjs';
+import { JSDOM } from 'jsdom';
 
 let renderer;
 before(async () => {
@@ -185,6 +186,46 @@ test('identity survives a rename and flags reassigned names and exports', () => 
   );
 });
 
+test('report approvals stay separate when Figma sources reuse a component ID', (t) => {
+  const report = compareSnapshots(
+    snapshot([icon('1:2', 'Sun')]),
+    snapshot([icon('1:2', 'Sun')], 'other-file'),
+  );
+  const html = renderHtml(report, []);
+  function openReport(savedApprovals = {}) {
+    const { window } = new JSDOM(html, {
+      url: 'http://localhost/report.html',
+      runScripts: 'dangerously',
+      beforeParse(window) {
+        for (const [key, value] of Object.entries(savedApprovals))
+          window.localStorage.setItem(key, value);
+      },
+    });
+    t.after(() => window.close());
+    return window;
+  }
+
+  const first = openReport();
+  first.document.querySelector('[data-status="removed"] input').click();
+
+  const { document } = openReport(first.localStorage);
+  assert.equal(
+    document.querySelector('[data-status="removed"] input').checked,
+    true,
+  );
+  assert.equal(
+    document.querySelector('[data-status="new"] input').checked,
+    false,
+  );
+
+  const copy = document.querySelector('#copy');
+  assert.equal(copy.textContent, 'Copy approved (1)');
+  copy.click();
+  assert.match(
+    document.querySelector('#handoff').value,
+    /Approved \(1 of 2\):\n- Sun \(removed\)\n\nNot approved \(1\):\n- Sun \(new\)$/,
+  );
+});
 test('legacy source keys match opaque identities without leaking into reports', () => {
   const fileKey = 'private-fixture-file';
   const before = snapshot(
