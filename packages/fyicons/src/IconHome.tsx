@@ -3,6 +3,6 @@ import type { IconProps } from './types';
 import SvgRoot, { useIdPrefix } from './base';
 const IconHome = /* @__PURE__ */React.forwardRef<SVGSVGElement, IconProps>(function IconHome(props, ref) {
   const idPrefix = useIdPrefix();
-  return <SvgRoot fill="none" viewBox="0 0 16 16" {...props} ref={ref} idPrefix={idPrefix} iconName="home"><path fill="currentColor" d="M6.707 1.438a2 2 0 0 1 2.585 0l5.047 4.271A1.866 1.866 0 0 1 13.133 9H13v3.5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 12.5L3.001 9h-.135A1.866 1.866 0 0 1 1.66 5.71zm1.939.764a1 1 0 0 0-1.292 0l-5.047 4.27A.867.867 0 0 0 2.867 8H4v4.5a.5.5 0 0 0 .5.5H6V9.994a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V13h1.5a.5.5 0 0 0 .5-.5v-4l-.001-.5h1.134a.866.866 0 0 0 .56-1.528zM7 12.995h2v-3H7z" />{props.children}</SvgRoot>;
+  return <SvgRoot fill="none" viewBox="0 0 16 16" {...props} ref={ref} idPrefix={idPrefix} iconName="home"><path stroke="currentColor" strokeLinecap="round" d="M12.5 8.5v4a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1l.001-4H2.207a.707.707 0 0 1-.5-1.207l5.232-5.232a1.5 1.5 0 0 1 2.121 0l5.232 5.232a.707.707 0 0 1-.5 1.206z" /><path stroke="currentColor" d="M9.5 13.5V10a1.5 1.5 0 1 0-3 0v3.5z" />{props.children}</SvgRoot>;
 });
 export default IconHome;
