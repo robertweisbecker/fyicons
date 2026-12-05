@@ -25,6 +25,8 @@ Read the relevant guide when the task needs it:
 
 - [Contributing](CONTRIBUTING.md): package setup, checks, and contribution conventions.
 - [Website contributions](apps/site/CONTRIBUTING.md): website setup, checks, UI changes, and deployment.
+- [Icon naming](docs/naming.md): name grammar, tokens, and rules for new or renamed icons.
+- [Artwork conventions](docs/artwork.md): pixel snap, styles, mirrored pairs, and intended optical adjustments.
 - [Icon sources](docs/icon-sources.md): generation, imports, identity, dates, and categories.
 - [Releases](docs/releases.md): package boundaries, registry, changesets, diff reports, and publication.
 
