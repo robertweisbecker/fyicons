@@ -4,7 +4,23 @@ import test from 'node:test';
 import { act } from 'react';
 import { unzipSync, strFromU8 } from 'fflate';
 import releaseHistory from '../../apps/site/src/data/icon-releases.json' with { type: 'json' };
-import { mountApp } from './helpers/app-readiness-harness.mjs';
+import categoryRules from '../../apps/site/public/icon-categories.json' with { type: 'json' };
+import { mountApp } from './helpers/app-harness.mjs';
+
+// A category of the current rules that has some of the icons, not all of them.
+function pickCategory(catalog, id) {
+  const iconsIn = (categoryId) =>
+    catalog.icons.filter(({ categories }) => categories.includes(categoryId));
+  const category = catalog.categories.find(
+    (category) =>
+      (id === undefined || category.id === id) &&
+      iconsIn(category.id).length >= 2 &&
+      iconsIn(category.id).length < catalog.icons.length,
+  );
+  assert.ok(category);
+  return { ...category, icons: iconsIn(category.id) };
+}
+const tileIds = (h) => h.tiles.map((tile) => tile.dataset.id).sort();
 
 function captureDownloads(t, window) {
   const blobs = new Map();
@@ -103,7 +119,6 @@ for (const [sort, label, field] of [
 ]) {
   test(`${label} keeps all icons and orders them by descending ${field} release`, async (t) => {
     const h = await mountApp(t, 'https://example.test/icons/');
-    await h.resolveCategories();
     const allIds = h.tiles.map((tile) => tile.dataset.id);
     const recentIds = h.tiles
       .filter((tile) => tile.hasAttribute('aria-description'))
@@ -144,7 +159,6 @@ for (const [sort, label, field] of [
 for (const mobile of [false, true]) {
   test(`${mobile ? 'mobile' : 'desktop'} users can find, inspect, copy and download an icon`, async (t) => {
     const h = await mountApp(t, 'https://example.test/icons/', { mobile });
-    await h.resolveCategories();
     const { downloads } = captureDownloads(t, h.window);
     const copied = [];
     Object.defineProperty(h.window.navigator, 'clipboard', {
@@ -243,7 +257,6 @@ for (const mobile of [false, true]) {
 
 test('the grid context menu copies from the tile that opened it', async (t) => {
   const h = await mountApp(t, 'https://example.test/icons/?q=home');
-  await h.resolveCategories();
   const copied = [];
   Object.defineProperty(h.window.navigator, 'clipboard', {
     configurable: true,
@@ -280,7 +293,6 @@ test('the grid context menu copies from the tile that opened it', async (t) => {
 
 test('a pending SVG copy closes the menu and retries from the same toast', async (t) => {
   const h = await mountApp(t, 'https://example.test/icons/?q=home');
-  await h.resolveCategories();
   const tile = h.tiles[0];
   const icon = h.catalog.byId.get(tile.dataset.id);
   const expected = await readFile(
@@ -367,13 +379,46 @@ test('a pending SVG copy closes the menu and retries from the same toast', async
   assert.doesNotMatch(toast.textContent, /Retry/);
 });
 
+test('a category link shows its icons without a request', async (t) => {
+  const [{ id }] = categoryRules.categories;
+  const h = await mountApp(t, `https://example.test/icons/?category=${id}`);
+  const category = pickCategory(h.catalog, id);
+  assert.deepEqual(h.requests, []);
+  assert.deepEqual(tileIds(h), category.icons.map(({ id }) => id).sort());
+  assert.equal(
+    h.document.querySelector(
+      `[aria-label="Icon categories"] button[aria-label="${category.name}"]`,
+    ).textContent,
+    `${category.name}${category.icons.length}`,
+  );
+});
+
+test('a link to an unknown category shows all icons', async (t) => {
+  const h = await mountApp(
+    t,
+    'https://example.test/icons/?category=not-a-category',
+  );
+  assert.equal(h.tiles.length, h.catalog.icons.length);
+});
+
+test('a search for a category name finds the icons of that category', async (t) => {
+  const [{ id, name }] = categoryRules.categories;
+  const query = name.toLowerCase();
+  const h = await mountApp(
+    t,
+    `https://example.test/icons/?${new URLSearchParams({ q: query })}`,
+  );
+  const shown = new Set(tileIds(h));
+  assert.ok(pickCategory(h.catalog, id).icons.every(({ id }) => shown.has(id)));
+  assert.equal(
+    h.document.querySelector('input[aria-label="Search icons"]').value,
+    query,
+  );
+});
+
 test('users can filter, save and remove icons, then export the selection or full library', async (t) => {
   const h = await mountApp(t, 'https://example.test/icons/', { actions: true });
-  await h.resolveCategories({
-    categories: [
-      { id: 'buildings', name: 'Buildings', icon: 'home', keywords: ['home'] },
-    ],
-  });
+  const category = pickCategory(h.catalog);
   const { downloads, nextDownload } = captureDownloads(t, h.window);
   let copiedCommand;
   Object.defineProperty(h.window.navigator, 'clipboard', {
@@ -386,14 +431,14 @@ test('users can filter, save and remove icons, then export the selection or full
   });
   await click(
     h.document.querySelector(
-      '[aria-label="Icon categories"] button[aria-label="Buildings"]',
+      `[aria-label="Icon categories"] button[aria-label="${category.name}"]`,
     ),
   );
   assert.equal(
     new URLSearchParams(h.window.location.search).get('category'),
-    'buildings',
+    category.id,
   );
-  assert.ok(h.tiles.length >= 2 && h.tiles.length < h.catalog.icons.length);
+  assert.equal(h.tiles.length, category.icons.length);
   const selected = h.tiles
     .slice(0, 2)
     .map((tile) => h.catalog.byId.get(tile.dataset.id));
@@ -460,7 +505,7 @@ test('users can filter, save and remove icons, then export the selection or full
   const manifest = JSON.parse(strFromU8(archive['manifest.json']));
   assert.ok(!Object.hasOwn(manifest, 'categories'));
   const { categories, ...expectedIcon } = selected[1];
-  assert.deepEqual(categories, ['buildings']);
+  assert.ok(categories.includes(category.id));
   assert.deepEqual(manifest.icons, [expectedIcon]);
   const fullDownload = nextDownload();
   await click(h.document.querySelector('button[data-download-icons="all"]'));

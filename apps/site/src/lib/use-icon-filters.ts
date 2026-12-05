@@ -8,10 +8,6 @@ import {
   type RefObject,
 } from 'react';
 import { byId, categories, icons } from '@/lib/catalog';
-import {
-  getCategoryReadiness,
-  useCategoryReadiness,
-} from '@/lib/category-readiness';
 import { assetPath } from '@/lib/navigation';
 import { useIconInspection, type IconShareLink } from '@/lib/icon-inspection';
 import {
@@ -23,15 +19,8 @@ import {
 } from '@/lib/icon-filters';
 
 const names = new Set(icons.map(({ name }) => name));
-function read(search: string) {
-  return readIconFilters(
-    search,
-    getCategoryReadiness().status === 'loading'
-      ? null
-      : new Set(categories.map(({ id }) => id)),
-    names,
-  );
-}
+const categoryIds = new Set(categories.map(({ id }) => id));
+const read = (search: string) => readIconFilters(search, categoryIds, names);
 
 /**
  * Next owns routes; the browser history stores this page's filter choices.
@@ -44,7 +33,6 @@ export function useIconFilters(
   // Null until IconFilterParams reports the URL. Prerendered HTML and the first
   // render show the unfiltered icons.
   const [search, setSearch] = useState<string | null>(null);
-  const categoryReadiness = useCategoryReadiness();
   const state = read(search ?? '');
   const [query, setQuery] = useState(state.query);
   const inspection = useIconInspection();
@@ -89,18 +77,11 @@ export function useIconFilters(
   useEffect(() => () => clearTimeout(pending.current), []);
 
   // The root layout marks filtered links before the first paint. Reveal the
-  // icons when the filters and their category rules are known.
-  const filtersApplied =
-    search !== null &&
-    (categoryReadiness.status !== 'loading' || !iconFilterSearch(state));
-  const filtersPending =
-    search !== null &&
-    !filtersApplied &&
-    document.documentElement.dataset[iconsPendingKey] !== undefined;
+  // icons in the commit that applies the URL filters.
   useLayoutEffect(() => {
-    if (filtersApplied)
+    if (search !== null)
       delete document.documentElement.dataset[iconsPendingKey];
-  }, [filtersApplied]);
+  }, [search]);
 
   function hrefFor(patch: Partial<IconFilters>) {
     const next = { ...read(location.search), query, ...patch };
@@ -129,8 +110,6 @@ export function useIconFilters(
   return {
     ...state,
     query,
-    categoryReadiness,
-    filtersPending,
     onSearchParams: setSearch,
     inspectedId: inspection.id,
     setQuery: changeQuery,

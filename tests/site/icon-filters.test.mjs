@@ -63,17 +63,6 @@ test('unrecognized categories and icon names fall back independently', () => {
     assert.deepEqual(read(hash), emptyIconFilters);
 });
 
-test('category links retain the requested category until metadata arrives', () => {
-  assert.equal(
-    readIconFilters('?category=buildings', null, icons).category,
-    'buildings',
-  );
-  assert.equal(
-    readIconFilters('?category=buildings', categories, icons).category,
-    'all',
-  );
-});
-
 test('only links that narrow the list wait for their filters', () => {
   const icon = 'pencil-ruler';
   for (const [state, narrows] of [

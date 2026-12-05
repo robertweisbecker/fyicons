@@ -5,7 +5,7 @@ import type { IconRecord } from '@/lib/catalog';
 
 // The prerendered HTML holds about one large screen of tiles. The others mount
 // in interruptible batches after hydration, so input stays responsive.
-export const initialTileCount = 96;
+const initialTileCount = 96;
 const batchSize = 160;
 
 export function IconTiles({

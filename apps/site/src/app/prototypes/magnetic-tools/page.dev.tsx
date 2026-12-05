@@ -1,6 +1,4 @@
-import categoryRules from '../../../../public/icon-categories.json';
 import { icons } from '@/lib/catalog';
-import { categorizeIcons } from '@/lib/icon-categories';
 import { iconSourceUrl } from '@/lib/icon-source';
 import { MagneticTools } from '@/prototypes/magnetic-tools/MagneticTools';
 
@@ -51,8 +49,8 @@ const additionalIcons = new Set([
 ]);
 
 export default function MagneticToolsPage() {
-  const tools = categorizeIcons(icons, categoryRules)
-    .icons.filter(
+  const tools = icons
+    .filter(
       (icon) =>
         (icon.categories.includes('tools') && icon.name !== 'pencil-ruler') ||
         additionalIcons.has(icon.name),

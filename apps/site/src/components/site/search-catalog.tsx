@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react';
 import { CatalogIcon } from '@/components/CatalogIcon';
 import { icons, getIconDisplayName, type IconRecord } from '@/lib/catalog';
 import { searchIcons } from '@/lib/icon-search';
-import { loadCategories, getCategoryReadiness } from '@/lib/category-readiness';
 
 // Tailwind's lg, md, and sm viewport breakpoints. Base UI needs the same
 // column count for the rendered rows and arrow-key navigation.
@@ -70,11 +69,4 @@ export function SearchResults({
   ));
 }
 
-export async function loadSearchCatalog() {
-  await loadCategories();
-  return {
-    Results: SearchResults,
-    search: (query: string) => searchIcons(icons, query),
-    warning: getCategoryReadiness().error,
-  };
-}
+export const searchAllIcons = (query: string) => searchIcons(icons, query);
