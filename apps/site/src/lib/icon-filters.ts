@@ -12,14 +12,14 @@ export const emptyIconFilters: IconFilters = {
 
 export function readIconFilters(
   search: string,
-  categoryIds: ReadonlySet<string> | null,
+  categoryIds: ReadonlySet<string>,
   iconNames: ReadonlySet<string>,
 ): IconFilters {
   const params = new URLSearchParams(search);
   const category = params.get('category') ?? 'all';
   const icon = params.get('icon');
   return {
-    category: !categoryIds || categoryIds.has(category) ? category : 'all',
+    category: categoryIds.has(category) ? category : 'all',
     query: params.get('q') ?? '',
     icon: icon && iconNames.has(icon) ? icon : null,
   };

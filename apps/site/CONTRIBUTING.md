@@ -72,7 +72,7 @@ Development startup and production builds generate `public/downloads/fyicons.zip
 
 ## Edit category rules
 
-Follow [Icon sources](../../docs/icon-sources.md#category-rules) for rule syntax and generation. The browser fetches category rules on page load without caching. Save and refresh to use edited rules; a running dev or preview server needs no restart. If category loading fails, the library keeps all icons available and shows a notice. Production builds minify the category JSON without changing its data.
+Follow [Icon sources](../../docs/icon-sources.md#category-rules) for rule syntax and generation. The site applies the category rules when it builds; the browser does not request them. A running dev server shows saved rules without a restart. The static preview shows them only after a new `npm run build`. The export still includes the rules file, and production builds minify it without changing its data.
 
 ## Icon release history
 
@@ -106,6 +106,6 @@ Use named React imports from `fyicons` for fixed interface icons. The icon inspe
 
 The `/icons/` HTML contains the filters and the first 96 tiles. Keep `useSearchParams` in `IconFilterParams`, inside its own Suspense boundary. In any other place it removes the page from the static HTML. Do not put the page content in a Suspense boundary: React sends a large boundary hidden, and visitors see the fallback first. `NavigationBoundary` adds the boundary and the skeleton only for navigation within the site. It is in the route layout because the page waits for its own code. The build checks that the tiles are visible in the exported HTML.
 
-The other tiles mount in batches after hydration and replace placeholders of the same height. Placeholder keys are grid positions, which keep the scroll position stable. Tile checkboxes mount after hydration. Keep the tile props and handlers stable so that `IconTile` can skip renders. The page includes category filters from build time, then the browser fetches the current rules. The root layout marks links with a category or a search, and the grid shows placeholders until their filters apply. `IconsLink` starts to load the route on mouse hover or keyboard focus.
+The other tiles mount in batches after hydration and replace placeholders of the same height. Placeholder keys are grid positions, which keep the scroll position stable. Tile checkboxes mount after hydration. Keep the tile props and handlers stable so that `IconTile` can skip renders. The page includes the category filters, which the site resolves from the rules when it builds. The root layout marks links with a category or a search, and the grid shows placeholders until their filters apply. `IconsLink` starts to load the route on mouse hover or keyboard focus.
 
 GitHub Pages controls HTTP cache headers. Its current asset responses use `max-age=600`. Next.js response-header configuration does not apply to a static export, so it cannot remove the remaining cache-lifetime warning.

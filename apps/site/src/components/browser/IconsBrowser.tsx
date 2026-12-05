@@ -25,8 +25,7 @@ import { SelectedIconsDialog } from '@/components/browser/SelectedIconsDialog';
 import { IconSearch } from '@/components/site/Search';
 import { searchIcons } from '@/lib/icon-search';
 import { IconGrid } from '@/components/browser/IconGrid';
-import { IconTiles, initialTileCount } from '@/components/browser/IconTiles';
-import { TilePlaceholders } from '@/components/browser/TilePlaceholders';
+import { IconTiles } from '@/components/browser/IconTiles';
 import {
   browserColumnsClassName,
   browserRootClassName,
@@ -43,10 +42,7 @@ import {
 } from '@/components/browser/CategorySidebar';
 import { notify } from '@/components/ui/toast';
 import { byId, categories, icons, type IconRecord } from '@/lib/catalog';
-import {
-  getCategoryOptions,
-  type CategoryOption,
-} from '@/lib/category-options';
+import { getCategoryOptions } from '@/lib/category-options';
 import { downloadIcons } from '@/lib/downloads';
 import { isBoolean, isStringArray, usePreference } from '@/lib/preferences';
 import { useMobile } from '@/lib/use-media-query';
@@ -63,6 +59,7 @@ const sortItems = Object.entries(sortOptions).map(([value, option]) => ({
   ...option,
   value: value as IconSort,
 }));
+const categoryOptions = getCategoryOptions(icons, categories);
 
 // The inspector and its animation library load after the page becomes
 // interactive. The prerendered page keeps the inspector's markup.
@@ -72,32 +69,12 @@ const Inspector = lazy(() =>
   })),
 );
 
-export function IconsBrowser({
-  initialCategories,
-}: {
-  /** Build-time filters to show until the category rules load. */
-  initialCategories?: CategoryOption[];
-}) {
+export function IconsBrowser() {
   const mobile = useMobile();
   const search = useRef<HTMLInputElement>(null);
   const filters = useIconFilters(search);
-  const {
-    query,
-    category,
-    inspectedId,
-    setQuery,
-    setCategory,
-    categoryReadiness,
-  } = filters;
-  const activeCategory =
-    query.trim() || categoryReadiness.status === 'loading' ? 'all' : category;
-  const categoryOptions = useMemo(
-    () =>
-      categoryReadiness.status === 'loading' && initialCategories
-        ? initialCategories
-        : getCategoryOptions(icons, categories),
-    [categoryReadiness.version, initialCategories],
-  );
+  const { query, category, inspectedId, setQuery, setCategory } = filters;
+  const activeCategory = query.trim() ? 'all' : category;
   const [showFilled, setShowFilled] = useState(true);
   const [previewSize, setPreviewSize] = useState(defaultPreviewSize);
   const [sort, setSort] = useState<IconSort>('alphabetical');
@@ -133,7 +110,7 @@ export function IconsBrowser({
       (a, b) =>
         getIconReleaseOrder(b.id, field) - getIconReleaseOrder(a.id, field),
     );
-  }, [query, activeCategory, showFilled, categoryReadiness.version, sort]);
+  }, [query, activeCategory, showFilled, sort]);
   const selectedIcons = useMemo(
     () =>
       selectedIds.flatMap((id) => {
@@ -337,11 +314,6 @@ export function IconsBrowser({
             displayControls={displayOptions}
           />
           <div className="w-full min-w-0">
-            {categoryReadiness.error && (
-              <p role="alert" className="mb-4 text-sm text-muted">
-                {categoryReadiness.error}
-              </p>
-            )}
             <h1 className="sr-only">Icons</h1>
             <>
               <div className="icon-browser-tools sticky top-(--site-header-height) z-20 -mx-1 flex items-center gap-2 bg-canvas px-1 py-4">
@@ -420,21 +392,15 @@ export function IconsBrowser({
               </div>
             </>
             <IconGrid previewSize={previewSize}>
-              {/* A filtered link replaces the prerendered tiles. Tiles that move
-                  to their filtered positions would shift the layout. */}
-              {filters.filtersPending ? (
-                <TilePlaceholders count={initialTileCount} />
-              ) : (
-                <IconTiles
-                  icons={visible}
-                  inspectedId={inspectedId}
-                  selectedIds={selectedIdSet}
-                  inspect={inspectTile}
-                  toggleSelection={mobile ? undefined : toggleTile}
-                />
-              )}
+              <IconTiles
+                icons={visible}
+                inspectedId={inspectedId}
+                selectedIds={selectedIdSet}
+                inspect={inspectTile}
+                toggleSelection={mobile ? undefined : toggleTile}
+              />
             </IconGrid>
-            {!filters.filtersPending && !visible.length && (
+            {!visible.length && (
               <div
                 className={cn(
                   'flex min-h-70 flex-col items-center justify-center gap-4',

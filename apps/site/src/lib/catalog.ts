@@ -3,49 +3,26 @@ import { decodeCatalog } from '@/lib/catalog-codec';
 import {
   categorizeIcons,
   parseIconCategories,
-  uncategorized,
   type IconCategory,
 } from '@/lib/icon-categories';
-import { assetPath } from '@/lib/navigation';
+import categoryRules from '../../public/icon-categories.json';
 
 const { icons: catalogIcons, ...catalogMetadata } = decodeCatalog(compact);
 export { catalogMetadata };
 export { getIconDisplayName } from '@/lib/icon-names';
 
-export type IconRecord = (typeof catalogIcons)[number] & {
-  categories: string[];
-};
-export const icons: IconRecord[] = catalogIcons.map((icon) => ({
-  ...icon,
-  categories: [uncategorized.id],
-}));
-export let categories: IconCategory[] = [uncategorized];
+// The category rules are part of the bundle. The browser does not request them.
+const categorized = categorizeIcons(
+  catalogIcons,
+  parseIconCategories(categoryRules),
+);
+export type IconRecord = (typeof categorized.icons)[number];
+export const icons: IconRecord[] = categorized.icons;
+export const categories: IconCategory[] = categorized.categories;
 export function getIconCategoryLabel(icon: IconRecord) {
   return icon.categories
     .map((id) => categories.find((category) => category.id === id)?.name ?? id)
     .join(' · ');
-}
-
-// Existing maps and search indexes retain these canonical records.
-export async function loadIconCategories(
-  fetchCategories: typeof fetch = fetch,
-): Promise<string | undefined> {
-  try {
-    const response = await fetchCategories(assetPath('/icon-categories.json'), {
-      cache: 'no-store',
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!response.ok)
-      throw new Error(`Category request failed: ${response.status}`);
-    const config = parseIconCategories(await response.json());
-    const resolved = categorizeIcons(icons, config);
-    resolved.icons.forEach((icon, index) => {
-      icons[index].categories = icon.categories;
-    });
-    categories = resolved.categories;
-  } catch {
-    return 'Categories could not be loaded. All icons are still available. Refresh to try again.';
-  }
 }
 export const byId = new Map(icons.map((icon) => [icon.id, icon]));
 export const byName = new Map<string, IconRecord>();

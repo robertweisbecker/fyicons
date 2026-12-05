@@ -8,19 +8,15 @@ import { Button } from '@/components/ui/button';
 import type { IconRecord } from '@/lib/catalog';
 import { getIconDisplayName } from '@/lib/icon-names';
 import catalogSummary from '@/data/catalog-summary.json';
-type SearchCatalog = Awaited<
-  ReturnType<
-    typeof import('@/components/site/search-catalog').loadSearchCatalog
-  >
->;
+type SearchCatalog = typeof import('@/components/site/search-catalog');
 let catalogRequest: Promise<SearchCatalog> | undefined;
 function requestCatalog() {
-  return (catalogRequest ??= import('@/components/site/search-catalog')
-    .then((module) => module.loadSearchCatalog())
-    .catch((error) => {
+  return (catalogRequest ??= import('@/components/site/search-catalog').catch(
+    (error) => {
       catalogRequest = undefined;
       throw error;
-    }));
+    },
+  ));
 }
 import { IconsLink } from '@/components/site/IconsLink';
 import { searchFieldClassName } from '@/components/layout-classes';
@@ -99,7 +95,10 @@ function Search({
   }, [attempt]);
   const [limit, setLimit] = useState(searchPageSize);
   const [highlightedIcon, setHighlightedIcon] = useState<IconRecord>();
-  const matches = useMemo(() => catalog?.search(value) ?? [], [catalog, value]);
+  const matches = useMemo(
+    () => catalog?.searchAllIcons(value) ?? [],
+    [catalog, value],
+  );
   const shownCount = Math.min(limit, matches.length);
   const moreCount = Math.min(searchPageSize, matches.length - shownCount);
   return (
@@ -184,11 +183,6 @@ function Search({
           )}
         </div>
       )}
-      {catalog?.warning && (
-        <p role="status" className="px-6 text-sm text-muted">
-          {catalog.warning}
-        </p>
-      )}
       <ScrollArea.Root className="flex flex-1 flex-col">
         <ScrollArea.Viewport className="flex-1">
           <ScrollArea.Content className="min-w-0!">
@@ -196,7 +190,7 @@ function Search({
               aria-label="Icon search results"
               className="p-3 empty:hidden sm:p-4"
             >
-              {catalog && <catalog.Results select={select} />}
+              {catalog && <catalog.SearchResults select={select} />}
             </Autocomplete.List>
             {matches.length > searchPageSize && (
               <div className="flex justify-center px-4 pb-4">
