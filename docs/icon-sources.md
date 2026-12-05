@@ -52,11 +52,11 @@ Prefer plain paths for new artwork. Inline copies of an SVG with a mask, clip, o
 
 ## Identity and names
 
-Use Figma file keys and component IDs to identify icons through private imports. The public manifest stores `source.id` as `sha256:` followed by the SHA-256 hash of the file key. This opaque identity and the component ID keep rename comparisons stable without exposing the file link. Current Figma names determine library names and React exports. Keep previous names as lookup aliases. A current name takes precedence over an alias.
+Use Figma file keys and component IDs to identify icons through private imports. The public manifest stores `source.id` as `sha256:` followed by the SHA-256 hash of the file key. This opaque identity and the component ID keep rename comparisons stable without exposing the file link. Current Figma names determine library names and React exports; follow the [naming rules](naming.md). Keep previous names as lookup aliases. Aliases are only search hints: a current name takes precedence over an alias, and an alias never blocks a name.
 
 Keep raw file keys, source URLs, and export scope in ignored local files, such as `artifacts/figma-source.json`. Do not commit or attach these files to public releases. The importer removes private source details before writing the tracked manifest, catalog, and package metadata. Generation checks reject private source fields in the tracked manifest. Diff reports also remove them when reading older commits.
 
-Numeric suffixes resolve duplicate names in the current inventory. They can change when the inventory changes. An alias does not keep an old named React export available. Review name reassignments as well as renames when preparing release notes.
+Numeric suffixes resolve duplicate names in the current inventory. They can change when the inventory changes. An alias does not keep an old named React export available. Review name reassignments as well as renames when preparing release notes. A reassigned name is updated artwork, not a rename; see [Names and renames](releases.md#names-and-renames).
 
 ## Import a complete inventory
 
