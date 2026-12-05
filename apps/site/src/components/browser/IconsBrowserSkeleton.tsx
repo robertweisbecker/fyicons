@@ -14,6 +14,9 @@ import {
   iconGridClassName,
 } from '@/components/browser/browser-layout';
 
+// Enough placeholders to fill a large screen. The loaded page has more.
+const skeletonTileCount = 120;
+
 /** Shown only while a navigation within the site loads the icon browser. */
 export function IconsBrowserSkeleton() {
   return (
@@ -40,7 +43,7 @@ export function IconsBrowserSkeleton() {
                 { '--preview-size': `${defaultPreviewSize}px` } as CSSProperties
               }
             >
-              <TilePlaceholders count={120} />
+              <TilePlaceholders count={skeletonTileCount} />
             </div>
           </div>
           <InspectorGap />

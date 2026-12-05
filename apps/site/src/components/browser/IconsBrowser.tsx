@@ -35,7 +35,8 @@ import {
 } from '@/components/browser/browser-layout';
 import { InspectorGap } from '@/components/browser/InspectorGap';
 import { PreviewSizeControl } from '@/components/browser/PreviewSizeControl';
-import { IconFilterParams, useIconFilters } from '@/lib/use-icon-filters';
+import { IconFilterParams } from '@/components/browser/IconFilterParams';
+import { useIconFilters } from '@/lib/use-icon-filters';
 import {
   CategoryMenu,
   CategorySidebar,
@@ -233,13 +234,14 @@ export function IconsBrowser({
   }
   // Tiles are memoized. Give them handlers that keep their identity and read
   // the state of the latest render.
-  const latestTileHandlers = useRef({ inspect: select, toggleSelection });
+  const tileHandlers = {
+    inspect: (icon: IconRecord) =>
+      inspectedId === icon.id ? closeInspector() : select(icon),
+    toggleSelection,
+  };
+  const latestTileHandlers = useRef(tileHandlers);
   useLayoutEffect(() => {
-    latestTileHandlers.current = {
-      inspect: (icon) =>
-        inspectedId === icon.id ? closeInspector() : select(icon),
-      toggleSelection,
-    };
+    latestTileHandlers.current = tileHandlers;
   });
   const inspectTile = useCallback(
     (icon: IconRecord) => latestTileHandlers.current.inspect(icon),
@@ -420,7 +422,7 @@ export function IconsBrowser({
             <IconGrid previewSize={previewSize}>
               {/* A filtered link replaces the prerendered tiles. Tiles that move
                   to their filtered positions would shift the layout. */}
-              {filters.waiting ? (
+              {filters.filtersPending ? (
                 <TilePlaceholders count={initialTileCount} />
               ) : (
                 <IconTiles
@@ -432,7 +434,7 @@ export function IconsBrowser({
                 />
               )}
             </IconGrid>
-            {!filters.waiting && !visible.length && (
+            {!filters.filtersPending && !visible.length && (
               <div
                 className={cn(
                   'flex min-h-70 flex-col items-center justify-center gap-4',

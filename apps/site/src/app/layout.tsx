@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { SiteShell } from '@/components/site/SiteShell';
 import { assetPath, siteUrl } from '@/lib/navigation';
-import { hasListFilters } from '@/lib/icon-filters';
+import { hasListFilters, iconsPendingKey } from '@/lib/icon-filters';
 import { themeStorageKey } from '@/lib/theme';
 import { allo, alloObliques, paperMono } from '@/app/fonts';
 import '@/site.css';
@@ -50,7 +50,7 @@ export const viewport: Viewport = {
 
 // A link to filtered icons must not flash the unfiltered prerendered icons.
 // It runs in the head, which client navigation never renders again.
-const pendingScript = `if(location.pathname.replace(/\\/$/,'')===${JSON.stringify(assetPath('/icons'))}&&(${hasListFilters})(location.search))document.documentElement.dataset.iconsPending=''`;
+const pendingScript = `if(location.pathname.replace(/\\/$/,'')===${JSON.stringify(assetPath('/icons'))}&&(${hasListFilters})(location.search))document.documentElement.dataset.${iconsPendingKey}=''`;
 const themeScript = `try{var t=JSON.parse(localStorage.getItem('${themeStorageKey}')||'"light"');if(t==='dark'){document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content='#0a0a0a'}}catch{}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {

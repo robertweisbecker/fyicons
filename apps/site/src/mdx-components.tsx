@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { MDXComponents } from 'mdx/types';
 import type { ComponentProps, ReactNode } from 'react';
 import { GitHubIcon, NpmIcon } from '@/components/site/BrandIcons';
+import { IconsLink } from '@/components/site/IconsLink';
 import { CodeBlock } from '@/components/CodeBlock';
 import {
   TableOfContents,
@@ -74,7 +75,9 @@ const components: MDXComponents = {
     </div>
   ),
   a: ({ href, children, ...props }) =>
-    href?.startsWith('/') ? (
+    href === '/icons/' ? (
+      <IconsLink {...props}>{children}</IconsLink>
+    ) : href?.startsWith('/') ? (
       <Link
         {...props}
         href={href}

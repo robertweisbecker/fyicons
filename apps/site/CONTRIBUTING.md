@@ -52,7 +52,7 @@ All paths in this list are in `apps/site/src/`.
 
 Use PascalCase file names for components and kebab-case for other modules. Import site source with the `@/` alias, also from the same folder, so that a file can move without changes to its own imports. Use a relative path only for a file outside `apps/site/src/`. Vendored source in `vendor/` keeps its own imports.
 
-Use the shared controls in `apps/site/src/components/ui/`. Keep Tailwind utilities with their components. Keep conditional class names complete so Tailwind can detect them. `apps/site/src/styles.css` contains theme tokens and base rules. The root layout loads it through `site.css`, which does not scan the prototypes. The development-only prototypes layout loads `styles.css` directly, so prototype classes stay out of the website CSS.
+Use the shared controls in `apps/site/src/components/ui/`. Keep Tailwind utilities with their components. When a server-rendered placeholder must match the layout of a client component, put the classes that they share in a module without client code, such as `components/layout-classes.ts` or `components/browser/browser-layout.ts`. Keep conditional class names complete so Tailwind can detect them. `apps/site/src/styles.css` contains theme tokens and base rules. The root layout loads it through `site.css`, which does not scan the prototypes. The development-only prototypes layout loads `styles.css` directly, so prototype classes stay out of the website CSS.
 
 Use the shared Badge as a button or link for interactive category badges. Keep accessible names and keyboard behavior when changing controls.
 

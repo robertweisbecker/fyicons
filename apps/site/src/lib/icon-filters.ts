@@ -26,6 +26,13 @@ export function readIconFilters(
 }
 
 /**
+ * The `dataset` key of the root element's `data-icons-pending` attribute. The
+ * root layout sets it on a filtered link, and `useIconFilters` removes it. The
+ * `in-data-icons-pending` and `tile-placeholder` styles read the attribute.
+ */
+export const iconsPendingKey = 'iconsPending';
+
+/**
  * True when a URL search narrows the icon list, as `iconFilterSearch` writes
  * it. The root layout also runs this function inline before hydration, so it
  * uses only browser globals.

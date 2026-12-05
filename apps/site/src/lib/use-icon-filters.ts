@@ -7,7 +7,6 @@ import {
   useState,
   type RefObject,
 } from 'react';
-import { useSearchParams } from 'next/navigation';
 import { byId, categories, icons } from '@/lib/catalog';
 import {
   getCategoryReadiness,
@@ -18,6 +17,7 @@ import { useIconInspection, type IconShareLink } from '@/lib/icon-inspection';
 import {
   emptyIconFilters,
   iconFilterSearch,
+  iconsPendingKey,
   readIconFilters,
   type IconFilters,
 } from '@/lib/icon-filters';
@@ -31,21 +31,6 @@ function read(search: string) {
       : new Set(categories.map(({ id }) => id)),
     names,
   );
-}
-
-/**
- * Reports the URL filters to `useIconFilters`. A static export cannot
- * prerender `useSearchParams`, so this component keeps that limit out of the
- * icon browser. Render it in its own Suspense boundary.
- */
-export function IconFilterParams({
-  onChange,
-}: {
-  onChange: (search: string) => void;
-}) {
-  const search = useSearchParams().toString();
-  useLayoutEffect(() => onChange(search), [search, onChange]);
-  return null;
 }
 
 /**
@@ -91,12 +76,12 @@ export function useIconFilters(
     const typed = searchInput.current?.value;
     if (typed) changeQuery(typed);
   }, []);
-  const synced = useRef(false);
+  const urlQueryRead = useRef(false);
   useLayoutEffect(() => {
     if (search === null) return;
     const urlQuery = read(search).query;
-    const keepTyped = !synced.current && !urlQuery;
-    synced.current = true;
+    const keepTyped = !urlQueryRead.current && !urlQuery;
+    urlQueryRead.current = true;
     if (keepTyped) return;
     clearTimeout(pending.current);
     setQuery(urlQuery);
@@ -105,16 +90,17 @@ export function useIconFilters(
 
   // The root layout marks filtered links before the first paint. Reveal the
   // icons when the filters and their category rules are known.
-  const settled =
+  const filtersApplied =
     search !== null &&
     (categoryReadiness.status !== 'loading' || !iconFilterSearch(state));
-  const waiting =
+  const filtersPending =
     search !== null &&
-    !settled &&
-    document.documentElement.dataset.iconsPending !== undefined;
+    !filtersApplied &&
+    document.documentElement.dataset[iconsPendingKey] !== undefined;
   useLayoutEffect(() => {
-    if (settled) delete document.documentElement.dataset.iconsPending;
-  }, [settled]);
+    if (filtersApplied)
+      delete document.documentElement.dataset[iconsPendingKey];
+  }, [filtersApplied]);
 
   function hrefFor(patch: Partial<IconFilters>) {
     const next = { ...read(location.search), query, ...patch };
@@ -144,7 +130,7 @@ export function useIconFilters(
     ...state,
     query,
     categoryReadiness,
-    waiting,
+    filtersPending,
     onSearchParams: setSearch,
     inspectedId: inspection.id,
     setQuery: changeQuery,

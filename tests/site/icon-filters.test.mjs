@@ -75,15 +75,15 @@ test('category links retain the requested category until metadata arrives', () =
 });
 
 test('only links that narrow the list wait for their filters', () => {
-  for (const category of ['all', 'design'])
-    for (const query of ['', 'pen'])
-      for (const icon of [null, 'pencil-ruler']) {
-        const state = { category, query, icon };
-        assert.equal(
-          hasListFilters(iconFilterSearch(state)),
-          category !== 'all' || query !== '',
-        );
-      }
+  const icon = 'pencil-ruler';
+  for (const [state, narrows] of [
+    [{ category: 'all', query: '', icon: null }, false],
+    [{ category: 'all', query: '', icon }, false],
+    [{ category: 'design', query: '', icon: null }, true],
+    [{ category: 'all', query: 'pen', icon: null }, true],
+    [{ category: 'design', query: 'pen', icon }, true],
+  ])
+    assert.equal(hasListFilters(iconFilterSearch(state)), narrows);
   assert.equal(hasListFilters('?category=all&q='), false);
   // The root layout runs the function's source inline, before hydration.
   const inline = new Function('search', `return (${hasListFilters})(search)`);

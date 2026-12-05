@@ -29,20 +29,22 @@ export type Catalog = {
   duplicatePolicy: string;
   icons: CatalogIcon[];
 };
+type CatalogMetadata = Omit<Catalog, 'icons' | 'source'> & {
+  source?: { id: string };
+};
 export type CompactCatalog = {
-  metadata: unknown;
+  metadata: CatalogMetadata;
   iconFields: readonly string[];
   iconRows: readonly (readonly unknown[])[];
 };
-type ArchivedIcon = Omit<CatalogIcon, 'width' | 'height' | 'file'> & {
+type StoredIcon = Omit<CatalogIcon, 'width' | 'height' | 'file'> & {
   sourceUrl?: string;
 };
 
 // Icon rows store values in `iconFields` order; null marks an absent optional field.
 // Plain JSON compresses well over HTTP and needs no decompressor in the page.
 export function decodeCatalog(compact: CompactCatalog): Catalog {
-  const { iconFields, iconRows } = compact;
-  const metadata = compact.metadata as Omit<Catalog, 'icons'>;
+  const { metadata, iconFields, iconRows } = compact;
   return {
     ...metadata,
     source: { id: metadata.source?.id ?? '' },
@@ -51,7 +53,7 @@ export function decodeCatalog(compact: CompactCatalog): Catalog {
         iconFields.flatMap((field, index) =>
           row[index] === null ? [] : [[field, row[index]]],
         ),
-      ) as ArchivedIcon;
+      ) as StoredIcon;
       return {
         ...icon,
         width: 16,
