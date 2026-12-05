@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Tooltip } from '@/components/ui/tooltip';
 import { notify } from '@/components/ui/toast';
 import { isBoolean, usePreference } from '@/lib/preferences';
-import { play, setEnabled, unlock } from '@/lib/sounds';
+import { play, preloadSounds, setEnabled, unlock } from '@/lib/sounds';
 
 export function SoundToggle() {
   const [enabled, setPreference] = usePreference(
@@ -53,6 +53,10 @@ export function SoundToggle() {
         variant="ghost"
         size="icon"
         className="max-sm:size-9"
+        // Load the engine before the click, so it can start audio within it.
+        onPointerEnter={preloadSounds}
+        onPointerDown={preloadSounds}
+        onFocus={preloadSounds}
         onClick={toggleSound}
       >
         {enabled ? <IconVolumeHighFill /> : <IconVolumeNone />}

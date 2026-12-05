@@ -4,6 +4,7 @@ import { createContext, useContext } from 'react';
 import { IconSearch, IconKbdCommandK } from 'fyicons';
 
 import { Button } from '@/components/ui/button';
+import { preloadGlobalSearch } from '@/components/site/Search';
 
 export const SearchTriggerContext = createContext<
   ((trigger: HTMLElement) => void) | null
@@ -22,6 +23,9 @@ export function SearchTrigger({ iconCount }: { iconCount: number }) {
       aria-haspopup="dialog"
       aria-keyshortcuts="Meta+K Control+K"
       className="w-full justify-start text-muted"
+      onPointerEnter={preloadGlobalSearch}
+      onPointerDown={preloadGlobalSearch}
+      onFocus={preloadGlobalSearch}
       onClick={(event) => openSearch(event.currentTarget)}
     >
       <IconSearch />
