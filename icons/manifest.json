@@ -6768,35 +6768,39 @@
     },
     {
       "id": "849:16277",
-      "originalName": "luggage",
+      "originalName": "suitcase-tag",
       "width": 16,
       "height": 16,
-      "name": "luggage",
-      "baseName": "luggage",
-      "filename": "luggage-16.svg",
+      "name": "suitcase-tag",
+      "baseName": "suitcase-tag",
+      "filename": "suitcase-tag-16.svg",
       "file": "svgs/849-16277.svg",
       "aliases": [
-        "849-16277.svg"
+        "849-16277.svg",
+        "luggage",
+        "luggage-16.svg"
       ],
       "notes": [],
-      "componentName": "IconLuggage",
-      "updatedAt": "2026-11-11T02:14:21.664Z"
+      "updatedAt": "2026-12-05T01:45:52.895Z",
+      "componentName": "IconSuitcaseTag"
     },
     {
       "id": "849:16278",
-      "originalName": "luggage-rolling",
+      "originalName": "suitcase-rolling-tag",
       "width": 16,
       "height": 16,
-      "name": "luggage-rolling",
-      "baseName": "luggage-rolling",
-      "filename": "luggage-rolling-16.svg",
+      "name": "suitcase-rolling-tag",
+      "baseName": "suitcase-rolling-tag",
+      "filename": "suitcase-rolling-tag-16.svg",
       "file": "svgs/849-16278.svg",
       "aliases": [
-        "849-16278.svg"
+        "849-16278.svg",
+        "luggage-rolling",
+        "luggage-rolling-16.svg"
       ],
       "notes": [],
-      "componentName": "IconLuggageRolling",
-      "updatedAt": "2026-11-14T04:55:17.910Z"
+      "updatedAt": "2026-12-05T01:45:52.895Z",
+      "componentName": "IconSuitcaseRollingTag"
     },
     {
       "id": "731:274",
@@ -26786,6 +26790,40 @@
       "componentName": "IconFoxFace",
       "addedAt": "2026-11-24T08:23:54.817Z",
       "updatedAt": "2026-11-28T06:10:43.885Z"
+    },
+    {
+      "id": "1988:12105",
+      "originalName": "suitcase-rolling",
+      "width": 16,
+      "height": 16,
+      "name": "suitcase-rolling",
+      "baseName": "suitcase-rolling",
+      "filename": "suitcase-rolling-16.svg",
+      "file": "svgs/1988-12105.svg",
+      "aliases": [
+        "1988-12105.svg"
+      ],
+      "notes": [],
+      "addedAt": "2026-12-05T01:45:52.895Z",
+      "updatedAt": "2026-12-05T01:45:52.895Z",
+      "componentName": "IconSuitcaseRolling"
+    },
+    {
+      "id": "1988:12141",
+      "originalName": "luggage",
+      "width": 16,
+      "height": 16,
+      "name": "luggage",
+      "baseName": "luggage",
+      "filename": "luggage-16.svg",
+      "file": "svgs/1988-12141.svg",
+      "aliases": [
+        "1988-12141.svg"
+      ],
+      "notes": [],
+      "addedAt": "2026-12-05T01:45:52.895Z",
+      "updatedAt": "2026-12-05T01:45:52.895Z",
+      "componentName": "IconLuggage"
     }
   ]
 }
