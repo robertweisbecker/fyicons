@@ -3,6 +3,6 @@ import type { IconProps } from './types';
 import SvgRoot, { useIdPrefix } from './base';
 const IconTree = /* @__PURE__ */React.forwardRef<SVGSVGElement, IconProps>(function IconTree(props, ref) {
   const idPrefix = useIdPrefix();
-  return <SvgRoot fill="none" viewBox="0 0 16 16" {...props} ref={ref} idPrefix={idPrefix} iconName="tree"><path fill="currentColor" d="M7 14h2v-1h1v1a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-1h1zm.15-12.57c.368-.594 1.2-.63 1.626-.11l.079.111v.001l3.106 5.046a.998.998 0 0 1-.641 1.5l1.75 3.167v.001A1.25 1.25 0 0 1 11.977 13H4.02a1.25 1.25 0 0 1-1.094-1.855l1.751-3.17a1 1 0 0 1-.63-1.497L7.15 1.431m.852.526L4.896 7h.613a.5.5 0 0 1 .438.743L3.8 11.628a.25.25 0 0 0 .219.37h7.957a.25.25 0 0 0 .219-.37l-2.148-3.885A.5.5 0 0 1 10.485 7h.623L8.002 1.955" />{props.children}</SvgRoot>;
+  return <SvgRoot fill="none" viewBox="0 0 16 16" {...props} ref={ref} idPrefix={idPrefix} iconName="tree"><path stroke="currentColor" strokeLinecap="round" d="m10.75 7.5 1.717 4.185a.5.5 0 0 1-.463.69H3.997a.5.5 0 0 1-.463-.69L5.25 7.5H4.178a.6.6 0 0 1-.485-.953L7.03 1.96a1.2 1.2 0 0 1 1.94 0l3.337 4.588a.6.6 0 0 1-.485.953z" /><path stroke="currentColor" strokeLinejoin="round" d="M6.5 12.5V14a.5.5 0 0 0 .5.5h2a.5.5 0 0 0 .5-.5v-1.5" />{props.children}</SvgRoot>;
 });
 export default IconTree;

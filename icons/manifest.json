@@ -622,6 +622,11 @@
       "originalName": "fill=false",
       "width": 16,
       "height": 16,
+      "variantSetId": "1322:969",
+      "variantSetName": "bell",
+      "variantProperties": {
+        "fill": "false"
+      },
       "name": "bell",
       "baseName": "bell",
       "filename": "bell-16.svg",
@@ -633,18 +638,18 @@
       ],
       "notes": [],
       "componentName": "IconBell",
-      "variantSetId": "1322:969",
-      "variantSetName": "bell",
-      "variantProperties": {
-        "fill": "false"
-      },
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "1205:10916",
       "originalName": "fill=true",
       "width": 16,
       "height": 16,
+      "variantSetId": "1322:969",
+      "variantSetName": "bell",
+      "variantProperties": {
+        "fill": "true"
+      },
       "name": "bell-fill",
       "baseName": "bell",
       "filename": "bell-fill-16.svg",
@@ -654,13 +659,8 @@
       ],
       "notes": [],
       "componentName": "IconBellFill",
-      "variantSetId": "1322:969",
-      "variantSetName": "bell",
-      "variantProperties": {
-        "fill": "true"
-      },
       "addedAt": "2026-10-27T22:24:21.235Z",
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "705:2000",
@@ -676,7 +676,7 @@
       ],
       "notes": [],
       "componentName": "IconBellSlash",
-      "updatedAt": "2026-11-14T01:21:16.081Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "101:4283",
@@ -694,7 +694,7 @@
       ],
       "notes": [],
       "componentName": "IconBellNarrow",
-      "updatedAt": "2026-12-01T19:15:51.910Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "705:2021",
@@ -1226,7 +1226,7 @@
       "notes": [],
       "componentName": "IconEmojiDiagonalFill",
       "addedAt": "2026-11-04T00:50:54.581Z",
-      "updatedAt": "2026-11-04T00:50:54.581Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "356:9956",
@@ -1292,7 +1292,7 @@
       ],
       "notes": [],
       "componentName": "IconEmojiHappy",
-      "updatedAt": "2026-11-14T01:21:14.483Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "1323:11767",
@@ -1314,7 +1314,7 @@
       "notes": [],
       "componentName": "IconEmojiHappyFill",
       "addedAt": "2026-11-04T00:50:54.581Z",
-      "updatedAt": "2026-11-14T01:21:14.483Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "356:10032",
@@ -1557,7 +1557,7 @@
       ],
       "notes": [],
       "componentName": "IconEmojiSmile",
-      "updatedAt": "2026-11-14T01:21:14.483Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "1350:3009",
@@ -1579,7 +1579,7 @@
       "notes": [],
       "componentName": "IconEmojiSmileFill",
       "addedAt": "2026-11-04T00:50:54.581Z",
-      "updatedAt": "2026-11-14T01:21:14.483Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "747:3661",
@@ -2120,6 +2120,11 @@
       "originalName": "fill=true",
       "width": 16,
       "height": 16,
+      "variantSetId": "606:5305",
+      "variantSetName": "users-three",
+      "variantProperties": {
+        "fill": "true"
+      },
       "name": "users-three-fill",
       "baseName": "users-three",
       "filename": "users-three-fill-16.svg",
@@ -2133,12 +2138,7 @@
       ],
       "notes": [],
       "componentName": "IconUsersThreeFill",
-      "variantSetId": "606:5305",
-      "variantSetName": "users-three",
-      "variantProperties": {
-        "fill": "true"
-      },
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "469:1440",
@@ -3178,7 +3178,7 @@
       ],
       "notes": [],
       "componentName": "IconFolderFull",
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "59:9596",
@@ -3673,7 +3673,7 @@
       ],
       "notes": [],
       "componentName": "IconEyedropper",
-      "updatedAt": "2026-11-04T00:50:54.581Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "1000:34302",
@@ -3989,7 +3989,7 @@
       ],
       "notes": [],
       "componentName": "IconFontSerif",
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "343:8037",
@@ -4310,7 +4310,7 @@
       ],
       "notes": [],
       "componentName": "IconQueuePlay",
-      "updatedAt": "2026-10-28T06:48:53.832Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "828:11718",
@@ -6651,7 +6651,7 @@
       ],
       "notes": [],
       "componentName": "IconHook",
-      "updatedAt": "2026-11-14T05:06:25.731Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "702:1828",
@@ -6719,13 +6719,13 @@
     },
     {
       "id": "727:401",
-      "originalName": "Property 1=false",
+      "originalName": "fill=false",
       "width": 16,
       "height": 16,
       "variantSetId": "1350:2934",
       "variantSetName": "skull",
       "variantProperties": {
-        "Property 1": "false"
+        "fill": "false"
       },
       "name": "skull",
       "baseName": "skull",
@@ -6736,17 +6736,17 @@
       ],
       "notes": [],
       "componentName": "IconSkull",
-      "updatedAt": "2026-11-04T00:50:54.581Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "1350:2860",
-      "originalName": "Property 1=true",
+      "originalName": "fill=true",
       "width": 16,
       "height": 16,
       "variantSetId": "1350:2934",
       "variantSetName": "skull",
       "variantProperties": {
-        "Property 1": "true"
+        "fill": "true"
       },
       "name": "skull-fill",
       "baseName": "skull",
@@ -6758,7 +6758,7 @@
       "notes": [],
       "componentName": "IconSkullFill",
       "addedAt": "2026-11-04T00:50:54.581Z",
-      "updatedAt": "2026-11-04T00:50:54.581Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "726:598",
@@ -6791,8 +6791,8 @@
         "luggage-16.svg"
       ],
       "notes": [],
-      "updatedAt": "2026-12-05T01:45:52.895Z",
-      "componentName": "IconSuitcaseTag"
+      "componentName": "IconSuitcaseTag",
+      "updatedAt": "2026-12-05T01:45:52.895Z"
     },
     {
       "id": "849:16278",
@@ -6809,8 +6809,8 @@
         "luggage-rolling-16.svg"
       ],
       "notes": [],
-      "updatedAt": "2026-12-05T01:45:52.895Z",
-      "componentName": "IconSuitcaseRollingTag"
+      "componentName": "IconSuitcaseRollingTag",
+      "updatedAt": "2026-12-05T01:45:52.895Z"
     },
     {
       "id": "731:274",
@@ -8864,13 +8864,18 @@
       ],
       "notes": [],
       "componentName": "IconChartBarAxes",
-      "updatedAt": "2026-11-06T00:41:40.347Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "498:490",
       "originalName": "fill=false",
       "width": 16,
       "height": 16,
+      "variantSetId": "659:250",
+      "variantSetName": "wifi",
+      "variantProperties": {
+        "fill": "false"
+      },
       "name": "wifi",
       "baseName": "wifi",
       "filename": "wifi-16.svg",
@@ -8880,12 +8885,7 @@
       ],
       "notes": [],
       "componentName": "IconWifi",
-      "variantSetId": "659:250",
-      "variantSetName": "wifi",
-      "variantProperties": {
-        "fill": "false"
-      },
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "498:491",
@@ -10100,6 +10100,11 @@
       "originalName": "fill=false",
       "width": 16,
       "height": 16,
+      "variantSetId": "659:218",
+      "variantSetName": "fast-backward",
+      "variantProperties": {
+        "fill": "false"
+      },
       "name": "fast-backward",
       "baseName": "fast-backward",
       "filename": "fast-backward-16.svg",
@@ -10109,18 +10114,18 @@
       ],
       "notes": [],
       "componentName": "IconFastBackward",
-      "variantSetId": "659:218",
-      "variantSetName": "fast-backward",
-      "variantProperties": {
-        "fill": "false"
-      },
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "125:2607",
       "originalName": "fill=false",
       "width": 16,
       "height": 16,
+      "variantSetId": "659:219",
+      "variantSetName": "fast-forward",
+      "variantProperties": {
+        "fill": "false"
+      },
       "name": "fast-forward",
       "baseName": "fast-forward",
       "filename": "fast-forward-16.svg",
@@ -10130,12 +10135,7 @@
       ],
       "notes": [],
       "componentName": "IconFastForward",
-      "variantSetId": "659:219",
-      "variantSetName": "fast-forward",
-      "variantProperties": {
-        "fill": "false"
-      },
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "129:6652",
@@ -11491,7 +11491,7 @@
       ],
       "notes": [],
       "componentName": "IconRepeatOne",
-      "updatedAt": "2026-12-05T07:09:32.597Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "959:33673",
@@ -11509,7 +11509,7 @@
       ],
       "notes": [],
       "componentName": "IconRepeatAltOne",
-      "updatedAt": "2026-12-05T07:09:32.597Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "959:33674",
@@ -13156,7 +13156,7 @@
       ],
       "notes": [],
       "componentName": "IconCircleArrowLeft",
-      "updatedAt": "2026-11-04T00:50:54.581Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "721:360",
@@ -13177,7 +13177,7 @@
       ],
       "notes": [],
       "componentName": "IconCircleArrowLeftFill",
-      "updatedAt": "2026-11-04T00:50:54.581Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "721:367",
@@ -14231,7 +14231,7 @@
       ],
       "notes": [],
       "componentName": "IconRadar",
-      "updatedAt": "2026-11-13T18:21:21.566Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "1001:832",
@@ -14375,7 +14375,7 @@
       ],
       "notes": [],
       "componentName": "IconEyeCheck",
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "849:16253",
@@ -14484,7 +14484,7 @@
       ],
       "notes": [],
       "componentName": "IconTargetReticle",
-      "updatedAt": "2026-12-05T07:09:32.597Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "698:618",
@@ -15756,19 +15756,19 @@
     },
     {
       "id": "154:11390",
-      "name": "basket",
       "originalName": "basket",
       "width": 16,
       "height": 16,
+      "name": "basket",
+      "baseName": "basket",
+      "filename": "basket-16.svg",
       "file": "svgs/154-11390.svg",
       "aliases": [
         "154-11390.svg"
       ],
       "notes": [],
-      "baseName": "basket",
-      "filename": "basket-16.svg",
       "componentName": "IconBasket",
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "60:2333",
@@ -16640,7 +16640,7 @@
       ],
       "notes": [],
       "componentName": "IconLightbulbSm",
-      "updatedAt": "2026-10-28T06:48:53.832Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "58:9555",
@@ -16933,7 +16933,7 @@
       ],
       "notes": [],
       "componentName": "IconTrash",
-      "updatedAt": "2026-10-28T06:48:53.832Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "486:1748",
@@ -16983,7 +16983,7 @@
       ],
       "notes": [],
       "componentName": "IconAsterisk",
-      "updatedAt": "2026-10-28T06:48:53.832Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "378:8067",
@@ -17052,7 +17052,7 @@
       "notes": [],
       "componentName": "IconController",
       "addedAt": "2026-10-23T02:14:05.730Z",
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "502:429",
@@ -17698,9 +17698,14 @@
     },
     {
       "id": "679:3567",
-      "originalName": "Property 1=false",
+      "originalName": "fill=false",
       "width": 16,
       "height": 16,
+      "variantSetId": "1588:14018",
+      "variantSetName": "square-asterisk",
+      "variantProperties": {
+        "fill": "false"
+      },
       "name": "square-asterisk",
       "baseName": "square-asterisk",
       "filename": "square-asterisk-16.svg",
@@ -17710,39 +17715,40 @@
       ],
       "notes": [],
       "componentName": "IconSquareAsterisk",
-      "variantSetId": "1588:14018",
-      "variantSetName": "square-asterisk",
-      "variantProperties": {
-        "Property 1": "false"
-      },
-      "updatedAt": "2026-11-14T05:06:25.731Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "1588:14014",
-      "name": "square-asterisk-fill",
-      "baseName": "square-asterisk",
-      "originalName": "Property 1=true",
+      "originalName": "fill=true",
       "width": 16,
       "height": 16,
+      "variantSetId": "1588:14018",
+      "variantSetName": "square-asterisk",
+      "variantProperties": {
+        "fill": "true"
+      },
+      "name": "square-asterisk-fill",
+      "baseName": "square-asterisk",
       "filename": "square-asterisk-fill-16.svg",
       "file": "svgs/1588-14014.svg",
       "aliases": [
         "1588-14014.svg"
       ],
-      "variantSetId": "1588:14018",
-      "variantSetName": "square-asterisk",
-      "variantProperties": {
-        "Property 1": "true"
-      },
+      "notes": [],
       "componentName": "IconSquareAsteriskFill",
       "addedAt": "2026-11-16T08:50:25.145Z",
-      "updatedAt": "2026-11-16T08:50:25.145Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "667:891",
-      "originalName": "square-minus",
+      "originalName": "fill=false",
       "width": 16,
       "height": 16,
+      "variantSetId": "1935:2385",
+      "variantSetName": "square-minus",
+      "variantProperties": {
+        "fill": "false"
+      },
       "name": "square-minus",
       "baseName": "square-minus",
       "filename": "square-minus-16.svg",
@@ -17752,7 +17758,29 @@
       ],
       "notes": [],
       "componentName": "IconSquareMinus",
-      "updatedAt": "2026-12-05T07:11:28.264Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
+    },
+    {
+      "id": "1470:13112",
+      "originalName": "fill=true",
+      "width": 16,
+      "height": 16,
+      "variantSetId": "1935:2385",
+      "variantSetName": "square-minus",
+      "variantProperties": {
+        "fill": "true"
+      },
+      "name": "square-minus-fill",
+      "baseName": "square-minus",
+      "filename": "square-minus-fill-16.svg",
+      "file": "svgs/1470-13112.svg",
+      "aliases": [
+        "1470-13112.svg"
+      ],
+      "notes": [],
+      "componentName": "IconSquareMinusFill",
+      "addedAt": "2026-11-07T09:04:04.547Z",
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "732:4593",
@@ -19371,7 +19399,7 @@
       "width": 16,
       "height": 16,
       "variantSetId": "716:3693",
-      "variantSetName": "Clock",
+      "variantSetName": "clock",
       "variantProperties": {
         "fill": "false"
       },
@@ -19384,7 +19412,7 @@
       ],
       "notes": [],
       "componentName": "IconClock",
-      "updatedAt": "2026-11-04T00:50:54.581Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "716:3694",
@@ -19392,7 +19420,7 @@
       "width": 16,
       "height": 16,
       "variantSetId": "716:3693",
-      "variantSetName": "Clock",
+      "variantSetName": "clock",
       "variantProperties": {
         "fill": "true"
       },
@@ -19405,11 +19433,11 @@
       ],
       "notes": [],
       "componentName": "IconClockFill",
-      "updatedAt": "2026-11-04T00:50:54.581Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "716:3738",
-      "originalName": "ClockSolid",
+      "originalName": "clock-solid",
       "width": 16,
       "height": 16,
       "name": "clock-solid",
@@ -19423,7 +19451,7 @@
       ],
       "notes": [],
       "componentName": "IconClockSolid",
-      "updatedAt": "2026-11-04T00:50:54.581Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "299:6105",
@@ -19648,7 +19676,7 @@
       ],
       "notes": [],
       "componentName": "IconCalendarSimple",
-      "updatedAt": "2026-11-08T22:27:12.607Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "736:7112",
@@ -19664,7 +19692,7 @@
       ],
       "notes": [],
       "componentName": "IconCalendarSimpleDays",
-      "updatedAt": "2026-12-05T07:09:32.597Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "102:5518",
@@ -20324,13 +20352,13 @@
     },
     {
       "id": "193:13627",
-      "originalName": "Property 1=false",
+      "originalName": "fill=false",
       "width": 16,
       "height": 16,
       "variantSetId": "752:4269",
       "variantSetName": "lock-open",
       "variantProperties": {
-        "Property 1": "false"
+        "fill": "false"
       },
       "name": "lock-open",
       "baseName": "lock-open",
@@ -20341,17 +20369,17 @@
       ],
       "notes": [],
       "componentName": "IconLockOpen",
-      "updatedAt": "2026-11-04T00:50:54.581Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "752:4267",
-      "originalName": "Property 1=true",
+      "originalName": "fill=true",
       "width": 16,
       "height": 16,
       "variantSetId": "752:4269",
       "variantSetName": "lock-open",
       "variantProperties": {
-        "Property 1": "true"
+        "fill": "true"
       },
       "name": "lock-open-fill",
       "baseName": "lock-open",
@@ -20362,7 +20390,7 @@
       ],
       "notes": [],
       "componentName": "IconLockOpenFill",
-      "updatedAt": "2026-11-04T00:50:54.581Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "705:2147",
@@ -20378,7 +20406,7 @@
       ],
       "notes": [],
       "componentName": "IconCar",
-      "updatedAt": "2026-10-28T06:48:53.832Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "767:370",
@@ -22452,7 +22480,7 @@
       "notes": [],
       "componentName": "IconBroom",
       "addedAt": "2026-10-27T22:24:21.235Z",
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "1211:11145",
@@ -22539,7 +22567,7 @@
       "notes": [],
       "componentName": "IconBroomSweep",
       "addedAt": "2026-10-27T22:24:21.235Z",
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "1216:11646",
@@ -22679,7 +22707,7 @@
       "notes": [],
       "componentName": "IconCloudSimple",
       "addedAt": "2026-11-04T00:50:54.581Z",
-      "updatedAt": "2026-11-04T00:50:54.581Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "1304:11634",
@@ -22973,7 +23001,7 @@
       "notes": [],
       "componentName": "IconTree",
       "addedAt": "2026-11-04T00:50:54.581Z",
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "1330:12193",
@@ -23078,7 +23106,7 @@
     },
     {
       "id": "1353:11438",
-      "originalName": "shooting star",
+      "originalName": "shooting-star",
       "width": 16,
       "height": 16,
       "name": "shooting-star",
@@ -23091,7 +23119,7 @@
       "notes": [],
       "componentName": "IconShootingStar",
       "addedAt": "2026-11-04T00:50:54.581Z",
-      "updatedAt": "2026-12-05T07:09:32.597Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "1353:11496",
@@ -23108,7 +23136,7 @@
       "notes": [],
       "componentName": "IconCloudPlug",
       "addedAt": "2026-11-04T00:50:54.581Z",
-      "updatedAt": "2026-12-05T07:09:32.597Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "1354:11498",
@@ -23878,22 +23906,6 @@
       "updatedAt": "2026-11-07T09:04:04.547Z"
     },
     {
-      "id": "1470:13112",
-      "name": "square-minus-fill",
-      "baseName": "square-minus-fill",
-      "originalName": "square-minus-fill",
-      "width": 16,
-      "height": 16,
-      "filename": "square-minus-fill-16.svg",
-      "file": "svgs/1470-13112.svg",
-      "aliases": [
-        "1470-13112.svg"
-      ],
-      "componentName": "IconSquareMinusFill",
-      "addedAt": "2026-11-07T09:04:04.547Z",
-      "updatedAt": "2026-11-07T09:04:04.547Z"
-    },
-    {
       "id": "1480:13262",
       "name": "comment-reply-plus",
       "baseName": "comment-reply-plus",
@@ -24288,26 +24300,27 @@
     },
     {
       "id": "1546:2528",
-      "name": "user-card",
-      "baseName": "user-card",
       "originalName": "fill=false",
       "width": 16,
       "height": 16,
-      "filename": "user-card-16.svg",
-      "aliases": [
-        "1546-2528.svg",
-        "user-id",
-        "user-id-16.svg"
-      ],
-      "file": "svgs/1546-2528.svg",
-      "componentName": "IconUserCard",
       "variantSetId": "1546:2527",
       "variantSetName": "user-card",
       "variantProperties": {
         "fill": "false"
       },
+      "name": "user-card",
+      "baseName": "user-card",
+      "filename": "user-card-16.svg",
+      "file": "svgs/1546-2528.svg",
+      "aliases": [
+        "1546-2528.svg",
+        "user-id",
+        "user-id-16.svg"
+      ],
+      "notes": [],
+      "componentName": "IconUserCard",
       "addedAt": "2026-11-10T05:13:31.958Z",
-      "updatedAt": "2026-11-14T04:55:17.910Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "1546:2533",
@@ -24478,35 +24491,37 @@
     },
     {
       "id": "1569:11486",
-      "name": "bell-dot",
-      "baseName": "bell-dot",
       "originalName": "bell-dot",
       "width": 16,
       "height": 16,
+      "name": "bell-dot",
+      "baseName": "bell-dot",
       "filename": "bell-dot-16.svg",
+      "file": "svgs/1569-11486.svg",
       "aliases": [
         "1569-11486.svg"
       ],
-      "file": "svgs/1569-11486.svg",
+      "notes": [],
       "componentName": "IconBellDot",
       "addedAt": "2026-11-11T02:14:21.664Z",
-      "updatedAt": "2026-12-05T07:09:32.597Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "1569:11485",
-      "name": "bell-dot-fill",
-      "baseName": "bell-dot-fill",
       "originalName": "bell-dot-fill",
       "width": 16,
       "height": 16,
+      "name": "bell-dot-fill",
+      "baseName": "bell-dot-fill",
       "filename": "bell-dot-fill-16.svg",
+      "file": "svgs/1569-11485.svg",
       "aliases": [
         "1569-11485.svg"
       ],
-      "file": "svgs/1569-11485.svg",
+      "notes": [],
       "componentName": "IconBellDotFill",
       "addedAt": "2026-11-11T02:14:21.664Z",
-      "updatedAt": "2026-12-05T07:09:32.597Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "1583:12084",
@@ -24962,25 +24977,26 @@
       "updatedAt": "2026-11-24T08:23:54.817Z"
     },
     {
+      "id": "1877:1506",
+      "originalName": "fill=true",
+      "width": 16,
+      "height": 16,
       "variantSetId": "1877:1507",
       "variantSetName": "emoji-alien",
       "variantProperties": {
         "fill": "true"
       },
-      "id": "1877:1506",
       "name": "emoji-alien-fill",
       "baseName": "emoji-alien",
-      "originalName": "fill=true",
-      "width": 16,
-      "height": 16,
       "filename": "emoji-alien-fill-16.svg",
       "file": "svgs/1877-1506.svg",
       "aliases": [
         "1877-1506.svg"
       ],
+      "notes": [],
       "componentName": "IconEmojiAlienFill",
       "addedAt": "2026-11-24T08:23:54.817Z",
-      "updatedAt": "2026-11-24T08:23:54.817Z"
+      "updatedAt": "2026-12-05T09:12:05.119Z"
     },
     {
       "id": "1878:2009",
@@ -26890,9 +26906,9 @@
         "1988-12105.svg"
       ],
       "notes": [],
+      "componentName": "IconSuitcaseRolling",
       "addedAt": "2026-12-05T01:45:52.895Z",
-      "updatedAt": "2026-12-05T01:45:52.895Z",
-      "componentName": "IconSuitcaseRolling"
+      "updatedAt": "2026-12-05T01:45:52.895Z"
     },
     {
       "id": "1988:12141",
@@ -26907,9 +26923,9 @@
         "1988-12141.svg"
       ],
       "notes": [],
+      "componentName": "IconLuggage",
       "addedAt": "2026-12-05T01:45:52.895Z",
-      "updatedAt": "2026-12-05T01:45:52.895Z",
-      "componentName": "IconLuggage"
+      "updatedAt": "2026-12-05T01:45:52.895Z"
     }
   ]
 }

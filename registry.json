@@ -27053,6 +27053,34 @@
       "type": "registry:component"
     },
     {
+      "name": "square-minus-fill",
+      "title": "IconSquareMinusFill",
+      "description": "The square-minus-fill icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconSquareMinusFill.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconSquareMinusFill.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
       "name": "square-dot",
       "title": "IconSquareDot",
       "description": "The square-dot icon from FYIcons 0.7.1.",
@@ -36161,34 +36189,6 @@
           "path": "packages/fyicons/src/IconCircleDollarFill.tsx",
           "type": "registry:file",
           "target": "@components/fyicons/IconCircleDollarFill.tsx"
-        },
-        {
-          "path": "packages/fyicons/src/base.tsx",
-          "type": "registry:file",
-          "target": "@components/fyicons/base.tsx"
-        },
-        {
-          "path": "packages/fyicons/src/types.ts",
-          "type": "registry:file",
-          "target": "@components/fyicons/types.ts"
-        },
-        {
-          "path": "LICENSE",
-          "type": "registry:file",
-          "target": "@components/fyicons/LICENSE"
-        }
-      ],
-      "type": "registry:component"
-    },
-    {
-      "name": "square-minus-fill",
-      "title": "IconSquareMinusFill",
-      "description": "The square-minus-fill icon from FYIcons 0.7.1.",
-      "files": [
-        {
-          "path": "packages/fyicons/src/IconSquareMinusFill.tsx",
-          "type": "registry:file",
-          "target": "@components/fyicons/IconSquareMinusFill.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
