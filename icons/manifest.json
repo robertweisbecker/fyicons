@@ -6791,8 +6791,8 @@
         "luggage-16.svg"
       ],
       "notes": [],
-      "updatedAt": "2026-12-05T01:45:52.895Z",
-      "componentName": "IconSuitcaseTag"
+      "componentName": "IconSuitcaseTag",
+      "updatedAt": "2026-12-05T01:45:52.895Z"
     },
     {
       "id": "849:16278",
@@ -6809,8 +6809,8 @@
         "luggage-rolling-16.svg"
       ],
       "notes": [],
-      "updatedAt": "2026-12-05T01:45:52.895Z",
-      "componentName": "IconSuitcaseRollingTag"
+      "componentName": "IconSuitcaseRollingTag",
+      "updatedAt": "2026-12-05T01:45:52.895Z"
     },
     {
       "id": "731:274",
@@ -16921,9 +16921,14 @@
     },
     {
       "id": "100:2287",
-      "originalName": "trash",
+      "originalName": "fill=false",
       "width": 16,
       "height": 16,
+      "variantSetId": "2064:2458",
+      "variantSetName": "trash",
+      "variantProperties": {
+        "fill": "false"
+      },
       "name": "trash",
       "baseName": "trash",
       "filename": "trash-16.svg",
@@ -16933,7 +16938,29 @@
       ],
       "notes": [],
       "componentName": "IconTrash",
-      "updatedAt": "2026-10-28T06:48:53.832Z"
+      "updatedAt": "2026-12-05T09:12:05.831Z"
+    },
+    {
+      "id": "2064:2459",
+      "originalName": "fill=true",
+      "width": 16,
+      "height": 16,
+      "variantSetId": "2064:2458",
+      "variantSetName": "trash",
+      "variantProperties": {
+        "fill": "true"
+      },
+      "name": "trash-fill",
+      "baseName": "trash",
+      "filename": "trash-fill-16.svg",
+      "file": "svgs/2064-2459.svg",
+      "aliases": [
+        "2064-2459.svg"
+      ],
+      "notes": [],
+      "componentName": "IconTrashFill",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
     },
     {
       "id": "486:1748",
@@ -17633,9 +17660,14 @@
     },
     {
       "id": "245:15234",
-      "originalName": "square-x",
+      "originalName": "fill=false",
       "width": 16,
       "height": 16,
+      "variantSetId": "1967:12301",
+      "variantSetName": "square-x",
+      "variantProperties": {
+        "fill": "false"
+      },
       "name": "square-x",
       "baseName": "square-x",
       "filename": "square-x-16.svg",
@@ -17645,13 +17677,40 @@
       ],
       "notes": [],
       "componentName": "IconSquareX",
-      "updatedAt": "2026-12-05T07:11:28.264Z"
+      "updatedAt": "2026-12-05T09:12:05.831Z"
+    },
+    {
+      "id": "1967:12300",
+      "originalName": "fill=true",
+      "width": 16,
+      "height": 16,
+      "variantSetId": "1967:12301",
+      "variantSetName": "square-x",
+      "variantProperties": {
+        "fill": "true"
+      },
+      "name": "square-x-fill",
+      "baseName": "square-x",
+      "filename": "square-x-fill-16.svg",
+      "file": "svgs/1967-12300.svg",
+      "aliases": [
+        "1967-12300.svg"
+      ],
+      "notes": [],
+      "componentName": "IconSquareXFill",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
     },
     {
       "id": "667:882",
-      "originalName": "square-plus",
+      "originalName": "fill=false",
       "width": 16,
       "height": 16,
+      "variantSetId": "1965:12133",
+      "variantSetName": "square-plus",
+      "variantProperties": {
+        "fill": "false"
+      },
       "name": "square-plus",
       "baseName": "square-plus",
       "filename": "square-plus-16.svg",
@@ -17661,7 +17720,29 @@
       ],
       "notes": [],
       "componentName": "IconSquarePlus",
-      "updatedAt": "2026-12-05T07:11:28.264Z"
+      "updatedAt": "2026-12-05T09:12:05.831Z"
+    },
+    {
+      "id": "1965:12132",
+      "originalName": "fill=true",
+      "width": 16,
+      "height": 16,
+      "variantSetId": "1965:12133",
+      "variantSetName": "square-plus",
+      "variantProperties": {
+        "fill": "true"
+      },
+      "name": "square-plus-fill",
+      "baseName": "square-plus",
+      "filename": "square-plus-fill-16.svg",
+      "file": "svgs/1965-12132.svg",
+      "aliases": [
+        "1965-12132.svg"
+      ],
+      "notes": [],
+      "componentName": "IconSquarePlusFill",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
     },
     {
       "id": "667:1125",
@@ -17756,9 +17837,14 @@
     },
     {
       "id": "732:4593",
-      "originalName": "square-dot",
+      "originalName": "fill=false",
       "width": 16,
       "height": 16,
+      "variantSetId": "1935:2381",
+      "variantSetName": "square-dot",
+      "variantProperties": {
+        "fill": "false"
+      },
       "name": "square-dot",
       "baseName": "square-dot",
       "filename": "square-dot-16.svg",
@@ -17768,7 +17854,29 @@
       ],
       "notes": [],
       "componentName": "IconSquareDot",
-      "updatedAt": "2026-12-05T07:11:28.264Z"
+      "updatedAt": "2026-12-05T09:12:05.831Z"
+    },
+    {
+      "id": "1935:2380",
+      "originalName": "fill=true",
+      "width": 16,
+      "height": 16,
+      "variantSetId": "1935:2381",
+      "variantSetName": "square-dot",
+      "variantProperties": {
+        "fill": "true"
+      },
+      "name": "square-dot-fill",
+      "baseName": "square-dot",
+      "filename": "square-dot-fill-16.svg",
+      "file": "svgs/1935-2380.svg",
+      "aliases": [
+        "1935-2380.svg"
+      ],
+      "notes": [],
+      "componentName": "IconSquareDotFill",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
     },
     {
       "id": "1880:3169",
@@ -26890,9 +26998,9 @@
         "1988-12105.svg"
       ],
       "notes": [],
+      "componentName": "IconSuitcaseRolling",
       "addedAt": "2026-12-05T01:45:52.895Z",
-      "updatedAt": "2026-12-05T01:45:52.895Z",
-      "componentName": "IconSuitcaseRolling"
+      "updatedAt": "2026-12-05T01:45:52.895Z"
     },
     {
       "id": "1988:12141",
@@ -26907,9 +27015,1406 @@
         "1988-12141.svg"
       ],
       "notes": [],
+      "componentName": "IconLuggage",
       "addedAt": "2026-12-05T01:45:52.895Z",
-      "updatedAt": "2026-12-05T01:45:52.895Z",
-      "componentName": "IconLuggage"
+      "updatedAt": "2026-12-05T01:45:52.895Z"
+    },
+    {
+      "id": "1913:1431",
+      "originalName": "page-hero",
+      "width": 16,
+      "height": 16,
+      "name": "page-hero",
+      "baseName": "page-hero",
+      "filename": "page-hero-16.svg",
+      "file": "svgs/1913-1431.svg",
+      "aliases": [
+        "1913-1431.svg"
+      ],
+      "notes": [],
+      "componentName": "IconPageHero",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1914:1446",
+      "originalName": "mailbox-flag",
+      "width": 16,
+      "height": 16,
+      "name": "mailbox-flag",
+      "baseName": "mailbox-flag",
+      "filename": "mailbox-flag-16.svg",
+      "file": "svgs/1914-1446.svg",
+      "aliases": [
+        "1914-1446.svg"
+      ],
+      "notes": [],
+      "componentName": "IconMailboxFlag",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1916:1479",
+      "originalName": "summary",
+      "width": 16,
+      "height": 16,
+      "name": "summary",
+      "baseName": "summary",
+      "filename": "summary-16.svg",
+      "file": "svgs/1916-1479.svg",
+      "aliases": [
+        "1916-1479.svg"
+      ],
+      "notes": [],
+      "componentName": "IconSummary",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1935:1853",
+      "originalName": "capsule",
+      "width": 16,
+      "height": 16,
+      "name": "capsule",
+      "baseName": "capsule",
+      "filename": "capsule-16.svg",
+      "file": "svgs/1935-1853.svg",
+      "aliases": [
+        "1935-1853.svg"
+      ],
+      "notes": [],
+      "componentName": "IconCapsule",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1935:1857",
+      "originalName": "utensils",
+      "width": 16,
+      "height": 16,
+      "name": "utensils",
+      "baseName": "utensils",
+      "filename": "utensils-16.svg",
+      "file": "svgs/1935-1857.svg",
+      "aliases": [
+        "1935-1857.svg"
+      ],
+      "notes": [],
+      "componentName": "IconUtensils",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1935:1999",
+      "originalName": "bluetooth-slash",
+      "width": 16,
+      "height": 16,
+      "name": "bluetooth-slash",
+      "baseName": "bluetooth-slash",
+      "filename": "bluetooth-slash-16.svg",
+      "file": "svgs/1935-1999.svg",
+      "aliases": [
+        "1935-1999.svg"
+      ],
+      "notes": [],
+      "componentName": "IconBluetoothSlash",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1935:2227",
+      "originalName": "wifi-slash",
+      "width": 16,
+      "height": 16,
+      "name": "wifi-slash",
+      "baseName": "wifi-slash",
+      "filename": "wifi-slash-16.svg",
+      "file": "svgs/1935-2227.svg",
+      "aliases": [
+        "1935-2227.svg"
+      ],
+      "notes": [],
+      "componentName": "IconWifiSlash",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1935:2233",
+      "originalName": "exclamation",
+      "width": 16,
+      "height": 16,
+      "name": "exclamation",
+      "baseName": "exclamation",
+      "filename": "exclamation-16.svg",
+      "file": "svgs/1935-2233.svg",
+      "aliases": [
+        "1935-2233.svg"
+      ],
+      "notes": [],
+      "componentName": "IconExclamation",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1935:2457",
+      "originalName": "flag-fill",
+      "width": 16,
+      "height": 16,
+      "name": "flag-fill",
+      "baseName": "flag-fill",
+      "filename": "flag-fill-16.svg",
+      "file": "svgs/1935-2457.svg",
+      "aliases": [
+        "1935-2457.svg"
+      ],
+      "notes": [],
+      "componentName": "IconFlagFill",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1935:2460",
+      "originalName": "qr-code",
+      "width": 16,
+      "height": 16,
+      "name": "qr-code",
+      "baseName": "qr-code",
+      "filename": "qr-code-16.svg",
+      "file": "svgs/1935-2460.svg",
+      "aliases": [
+        "1935-2460.svg"
+      ],
+      "notes": [],
+      "componentName": "IconQrCode",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1935:2472",
+      "originalName": "scan",
+      "width": 16,
+      "height": 16,
+      "name": "scan",
+      "baseName": "scan",
+      "filename": "scan-16.svg",
+      "file": "svgs/1935-2472.svg",
+      "aliases": [
+        "1935-2472.svg"
+      ],
+      "notes": [],
+      "componentName": "IconScan",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1935:2478",
+      "originalName": "receipt-front",
+      "width": 16,
+      "height": 16,
+      "name": "receipt-front",
+      "baseName": "receipt-front",
+      "filename": "receipt-front-16.svg",
+      "file": "svgs/1935-2478.svg",
+      "aliases": [
+        "1935-2478.svg"
+      ],
+      "notes": [],
+      "componentName": "IconReceiptFront",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1935:2483",
+      "originalName": "phone-down",
+      "width": 16,
+      "height": 16,
+      "name": "phone-down",
+      "baseName": "phone-down",
+      "filename": "phone-down-16.svg",
+      "file": "svgs/1935-2483.svg",
+      "aliases": [
+        "1935-2483.svg"
+      ],
+      "notes": [],
+      "componentName": "IconPhoneDown",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1935:2485",
+      "originalName": "bus",
+      "width": 16,
+      "height": 16,
+      "name": "bus",
+      "baseName": "bus",
+      "filename": "bus-16.svg",
+      "file": "svgs/1935-2485.svg",
+      "aliases": [
+        "1935-2485.svg"
+      ],
+      "notes": [],
+      "componentName": "IconBus",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1935:2495",
+      "originalName": "train",
+      "width": 16,
+      "height": 16,
+      "name": "train",
+      "baseName": "train",
+      "filename": "train-16.svg",
+      "file": "svgs/1935-2495.svg",
+      "aliases": [
+        "1935-2495.svg"
+      ],
+      "notes": [],
+      "componentName": "IconTrain",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1935:2544",
+      "originalName": "trend-up",
+      "width": 16,
+      "height": 16,
+      "name": "trend-up",
+      "baseName": "trend-up",
+      "filename": "trend-up-16.svg",
+      "file": "svgs/1935-2544.svg",
+      "aliases": [
+        "1935-2544.svg"
+      ],
+      "notes": [],
+      "componentName": "IconTrendUp",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1935:2547",
+      "originalName": "trend-down",
+      "width": 16,
+      "height": 16,
+      "name": "trend-down",
+      "baseName": "trend-down",
+      "filename": "trend-down-16.svg",
+      "file": "svgs/1935-2547.svg",
+      "aliases": [
+        "1935-2547.svg"
+      ],
+      "notes": [],
+      "componentName": "IconTrendDown",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1935:2550",
+      "originalName": "chevrons-right",
+      "width": 16,
+      "height": 16,
+      "name": "chevrons-right",
+      "baseName": "chevrons-right",
+      "filename": "chevrons-right-16.svg",
+      "file": "svgs/1935-2550.svg",
+      "aliases": [
+        "1935-2550.svg"
+      ],
+      "notes": [],
+      "componentName": "IconChevronsRight",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1935:2553",
+      "originalName": "calendar-badge-plus",
+      "width": 16,
+      "height": 16,
+      "name": "calendar-badge-plus",
+      "baseName": "calendar-badge-plus",
+      "filename": "calendar-badge-plus-16.svg",
+      "file": "svgs/1935-2553.svg",
+      "aliases": [
+        "1935-2553.svg"
+      ],
+      "notes": [],
+      "componentName": "IconCalendarBadgePlus",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1935:2558",
+      "originalName": "calendar-badge-check",
+      "width": 16,
+      "height": 16,
+      "name": "calendar-badge-check",
+      "baseName": "calendar-badge-check",
+      "filename": "calendar-badge-check-16.svg",
+      "file": "svgs/1935-2558.svg",
+      "aliases": [
+        "1935-2558.svg"
+      ],
+      "notes": [],
+      "componentName": "IconCalendarBadgeCheck",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1935:2626",
+      "originalName": "chevrons-left",
+      "width": 16,
+      "height": 16,
+      "name": "chevrons-left",
+      "baseName": "chevrons-left",
+      "filename": "chevrons-left-16.svg",
+      "file": "svgs/1935-2626.svg",
+      "aliases": [
+        "1935-2626.svg"
+      ],
+      "notes": [],
+      "componentName": "IconChevronsLeft",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1935:2633",
+      "originalName": "bug-spider",
+      "width": 16,
+      "height": 16,
+      "name": "bug-spider",
+      "baseName": "bug-spider",
+      "filename": "bug-spider-16.svg",
+      "file": "svgs/1935-2633.svg",
+      "aliases": [
+        "1935-2633.svg"
+      ],
+      "notes": [],
+      "componentName": "IconBugSpider",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1935:2652",
+      "originalName": "envelope-fill",
+      "width": 16,
+      "height": 16,
+      "name": "envelope-fill",
+      "baseName": "envelope-fill",
+      "filename": "envelope-fill-16.svg",
+      "file": "svgs/1935-2652.svg",
+      "aliases": [
+        "1935-2652.svg"
+      ],
+      "notes": [],
+      "componentName": "IconEnvelopeFill",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1935:2662",
+      "originalName": "chat-fill",
+      "width": 16,
+      "height": 16,
+      "name": "chat-fill",
+      "baseName": "chat-fill",
+      "filename": "chat-fill-16.svg",
+      "file": "svgs/1935-2662.svg",
+      "aliases": [
+        "1935-2662.svg"
+      ],
+      "notes": [],
+      "componentName": "IconChatFill",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1935:2666",
+      "originalName": "chat-round-fill",
+      "width": 16,
+      "height": 16,
+      "name": "chat-round-fill",
+      "baseName": "chat-round-fill",
+      "filename": "chat-round-fill-16.svg",
+      "file": "svgs/1935-2666.svg",
+      "aliases": [
+        "1935-2666.svg"
+      ],
+      "notes": [],
+      "componentName": "IconChatRoundFill",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1935:2671",
+      "originalName": "lighthouse",
+      "width": 16,
+      "height": 16,
+      "name": "lighthouse",
+      "baseName": "lighthouse",
+      "filename": "lighthouse-16.svg",
+      "file": "svgs/1935-2671.svg",
+      "aliases": [
+        "1935-2671.svg"
+      ],
+      "notes": [],
+      "componentName": "IconLighthouse",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1936:2688",
+      "originalName": "cloud-moon",
+      "width": 16,
+      "height": 16,
+      "name": "cloud-moon",
+      "baseName": "cloud-moon",
+      "filename": "cloud-moon-16.svg",
+      "file": "svgs/1936-2688.svg",
+      "aliases": [
+        "1936-2688.svg"
+      ],
+      "notes": [],
+      "componentName": "IconCloudMoon",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1939:2730",
+      "originalName": "file-music",
+      "width": 16,
+      "height": 16,
+      "name": "file-music",
+      "baseName": "file-music",
+      "filename": "file-music-16.svg",
+      "file": "svgs/1939-2730.svg",
+      "aliases": [
+        "1939-2730.svg"
+      ],
+      "notes": [],
+      "componentName": "IconFileMusic",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1941:2959",
+      "originalName": "fill=false",
+      "width": 16,
+      "height": 16,
+      "variantSetId": "1941:2967",
+      "variantSetName": "moon-star",
+      "variantProperties": {
+        "fill": "false"
+      },
+      "name": "moon-star",
+      "baseName": "moon-star",
+      "filename": "moon-star-16.svg",
+      "file": "svgs/1941-2959.svg",
+      "aliases": [
+        "1941-2959.svg"
+      ],
+      "notes": [],
+      "componentName": "IconMoonStar",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1941:2968",
+      "originalName": "fill=true",
+      "width": 16,
+      "height": 16,
+      "variantSetId": "1941:2967",
+      "variantSetName": "moon-star",
+      "variantProperties": {
+        "fill": "true"
+      },
+      "name": "moon-star-fill",
+      "baseName": "moon-star",
+      "filename": "moon-star-fill-16.svg",
+      "file": "svgs/1941-2968.svg",
+      "aliases": [
+        "1941-2968.svg"
+      ],
+      "notes": [],
+      "componentName": "IconMoonStarFill",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1942:1426",
+      "originalName": "popcorn",
+      "width": 16,
+      "height": 16,
+      "name": "popcorn",
+      "baseName": "popcorn",
+      "filename": "popcorn-16.svg",
+      "file": "svgs/1942-1426.svg",
+      "aliases": [
+        "1942-1426.svg"
+      ],
+      "notes": [],
+      "componentName": "IconPopcorn",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1942:1436",
+      "originalName": "stethoscope",
+      "width": 16,
+      "height": 16,
+      "name": "stethoscope",
+      "baseName": "stethoscope",
+      "filename": "stethoscope-16.svg",
+      "file": "svgs/1942-1436.svg",
+      "aliases": [
+        "1942-1436.svg"
+      ],
+      "notes": [],
+      "componentName": "IconStethoscope",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1942:1757",
+      "originalName": "receipt",
+      "width": 16,
+      "height": 16,
+      "name": "receipt",
+      "baseName": "receipt",
+      "filename": "receipt-16.svg",
+      "file": "svgs/1942-1757.svg",
+      "aliases": [
+        "1942-1757.svg"
+      ],
+      "notes": [],
+      "componentName": "IconReceipt",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1942:1762",
+      "originalName": "fire-fill",
+      "width": 16,
+      "height": 16,
+      "name": "fire-fill",
+      "baseName": "fire-fill",
+      "filename": "fire-fill-16.svg",
+      "file": "svgs/1942-1762.svg",
+      "aliases": [
+        "1942-1762.svg"
+      ],
+      "notes": [],
+      "componentName": "IconFireFill",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1942:1773",
+      "originalName": "pin-slash",
+      "width": 16,
+      "height": 16,
+      "name": "pin-slash",
+      "baseName": "pin-slash",
+      "filename": "pin-slash-16.svg",
+      "file": "svgs/1942-1773.svg",
+      "aliases": [
+        "1942-1773.svg"
+      ],
+      "notes": [],
+      "componentName": "IconPinSlash",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1942:1816",
+      "originalName": "book-user",
+      "width": 16,
+      "height": 16,
+      "name": "book-user",
+      "baseName": "book-user",
+      "filename": "book-user-16.svg",
+      "file": "svgs/1942-1816.svg",
+      "aliases": [
+        "1942-1816.svg"
+      ],
+      "notes": [],
+      "componentName": "IconBookUser",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1950:11894",
+      "originalName": "menorah",
+      "width": 16,
+      "height": 16,
+      "name": "menorah",
+      "baseName": "menorah",
+      "filename": "menorah-16.svg",
+      "file": "svgs/1950-11894.svg",
+      "aliases": [
+        "1950-11894.svg"
+      ],
+      "notes": [],
+      "componentName": "IconMenorah",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1963:12024",
+      "originalName": "kbd-space",
+      "width": 16,
+      "height": 16,
+      "name": "kbd-space",
+      "baseName": "kbd-space",
+      "filename": "kbd-space-16.svg",
+      "file": "svgs/1963-12024.svg",
+      "aliases": [
+        "1963-12024.svg"
+      ],
+      "notes": [],
+      "componentName": "IconKbdSpace",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1965:12044",
+      "originalName": "football",
+      "width": 16,
+      "height": 16,
+      "name": "football",
+      "baseName": "football",
+      "filename": "football-16.svg",
+      "file": "svgs/1965-12044.svg",
+      "aliases": [
+        "1965-12044.svg"
+      ],
+      "notes": [],
+      "componentName": "IconFootball",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1965:12063",
+      "originalName": "basketball",
+      "width": 16,
+      "height": 16,
+      "name": "basketball",
+      "baseName": "basketball",
+      "filename": "basketball-16.svg",
+      "file": "svgs/1965-12063.svg",
+      "aliases": [
+        "1965-12063.svg"
+      ],
+      "notes": [],
+      "componentName": "IconBasketball",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1965:12149",
+      "originalName": "beer",
+      "width": 16,
+      "height": 16,
+      "name": "beer",
+      "baseName": "beer",
+      "filename": "beer-16.svg",
+      "file": "svgs/1965-12149.svg",
+      "aliases": [
+        "1965-12149.svg"
+      ],
+      "notes": [],
+      "componentName": "IconBeer",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1966:12238",
+      "originalName": "first-aid-kit",
+      "width": 16,
+      "height": 16,
+      "name": "first-aid-kit",
+      "baseName": "first-aid-kit",
+      "filename": "first-aid-kit-16.svg",
+      "file": "svgs/1966-12238.svg",
+      "aliases": [
+        "1966-12238.svg"
+      ],
+      "notes": [],
+      "componentName": "IconFirstAidKit",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1968:12338",
+      "originalName": "screwdriver",
+      "width": 16,
+      "height": 16,
+      "name": "screwdriver",
+      "baseName": "screwdriver",
+      "filename": "screwdriver-16.svg",
+      "file": "svgs/1968-12338.svg",
+      "aliases": [
+        "1968-12338.svg"
+      ],
+      "notes": [],
+      "componentName": "IconScrewdriver",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1968:12351",
+      "originalName": "euro-sign",
+      "width": 16,
+      "height": 16,
+      "name": "euro-sign",
+      "baseName": "euro-sign",
+      "filename": "euro-sign-16.svg",
+      "file": "svgs/1968-12351.svg",
+      "aliases": [
+        "1968-12351.svg"
+      ],
+      "notes": [],
+      "componentName": "IconEuroSign",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1968:12367",
+      "originalName": "pound-sterling-sign",
+      "width": 16,
+      "height": 16,
+      "name": "pound-sterling-sign",
+      "baseName": "pound-sterling-sign",
+      "filename": "pound-sterling-sign-16.svg",
+      "file": "svgs/1968-12367.svg",
+      "aliases": [
+        "1968-12367.svg"
+      ],
+      "notes": [],
+      "componentName": "IconPoundSterlingSign",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1968:12369",
+      "originalName": "markup",
+      "width": 16,
+      "height": 16,
+      "name": "markup",
+      "baseName": "markup",
+      "filename": "markup-16.svg",
+      "file": "svgs/1968-12369.svg",
+      "aliases": [
+        "1968-12369.svg"
+      ],
+      "notes": [],
+      "componentName": "IconMarkup",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1968:12421",
+      "originalName": "sort-a-to-z",
+      "width": 16,
+      "height": 16,
+      "name": "sort-a-to-z",
+      "baseName": "sort-a-to-z",
+      "filename": "sort-a-to-z-16.svg",
+      "file": "svgs/1968-12421.svg",
+      "aliases": [
+        "1968-12421.svg"
+      ],
+      "notes": [],
+      "componentName": "IconSortAToZ",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1968:12422",
+      "originalName": "sort-z-to-a",
+      "width": 16,
+      "height": 16,
+      "name": "sort-z-to-a",
+      "baseName": "sort-z-to-a",
+      "filename": "sort-z-to-a-16.svg",
+      "file": "svgs/1968-12422.svg",
+      "aliases": [
+        "1968-12422.svg"
+      ],
+      "notes": [],
+      "componentName": "IconSortZToA",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1970:12433",
+      "originalName": "hanger",
+      "width": 16,
+      "height": 16,
+      "name": "hanger",
+      "baseName": "hanger",
+      "filename": "hanger-16.svg",
+      "file": "svgs/1970-12433.svg",
+      "aliases": [
+        "1970-12433.svg"
+      ],
+      "notes": [],
+      "componentName": "IconHanger",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1971:12437",
+      "originalName": "couch",
+      "width": 16,
+      "height": 16,
+      "name": "couch",
+      "baseName": "couch",
+      "filename": "couch-16.svg",
+      "file": "svgs/1971-12437.svg",
+      "aliases": [
+        "1971-12437.svg"
+      ],
+      "notes": [],
+      "componentName": "IconCouch",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1972:12444",
+      "originalName": "bed",
+      "width": 16,
+      "height": 16,
+      "name": "bed",
+      "baseName": "bed",
+      "filename": "bed-16.svg",
+      "file": "svgs/1972-12444.svg",
+      "aliases": [
+        "1972-12444.svg"
+      ],
+      "notes": [],
+      "componentName": "IconBed",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1976:1477",
+      "originalName": "soccer",
+      "width": 16,
+      "height": 16,
+      "name": "soccer",
+      "baseName": "soccer",
+      "filename": "soccer-16.svg",
+      "file": "svgs/1976-1477.svg",
+      "aliases": [
+        "1976-1477.svg"
+      ],
+      "notes": [],
+      "componentName": "IconSoccer",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1977:1518",
+      "originalName": "navigation-arrow",
+      "width": 16,
+      "height": 16,
+      "name": "navigation-arrow",
+      "baseName": "navigation-arrow",
+      "filename": "navigation-arrow-16.svg",
+      "file": "svgs/1977-1518.svg",
+      "aliases": [
+        "1977-1518.svg"
+      ],
+      "notes": [],
+      "componentName": "IconNavigationArrow",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1977:1529",
+      "originalName": "compass-arrow",
+      "width": 16,
+      "height": 16,
+      "name": "compass-arrow",
+      "baseName": "compass-arrow",
+      "filename": "compass-arrow-16.svg",
+      "file": "svgs/1977-1529.svg",
+      "aliases": [
+        "1977-1529.svg"
+      ],
+      "notes": [],
+      "componentName": "IconCompassArrow",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1978:11657",
+      "originalName": "interface",
+      "width": 16,
+      "height": 16,
+      "name": "interface",
+      "baseName": "interface",
+      "filename": "interface-16.svg",
+      "file": "svgs/1978-11657.svg",
+      "aliases": [
+        "1978-11657.svg"
+      ],
+      "notes": [],
+      "componentName": "IconInterface",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1978:1532",
+      "originalName": "navigation-arrow-fill",
+      "width": 16,
+      "height": 16,
+      "name": "navigation-arrow-fill",
+      "baseName": "navigation-arrow-fill",
+      "filename": "navigation-arrow-fill-16.svg",
+      "file": "svgs/1978-1532.svg",
+      "aliases": [
+        "1978-1532.svg"
+      ],
+      "notes": [],
+      "componentName": "IconNavigationArrowFill",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1980:11906",
+      "originalName": "film-reel",
+      "width": 16,
+      "height": 16,
+      "name": "film-reel",
+      "baseName": "film-reel",
+      "filename": "film-reel-16.svg",
+      "file": "svgs/1980-11906.svg",
+      "aliases": [
+        "1980-11906.svg"
+      ],
+      "notes": [],
+      "componentName": "IconFilmReel",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1980:11925",
+      "originalName": "director-chair",
+      "width": 16,
+      "height": 16,
+      "name": "director-chair",
+      "baseName": "director-chair",
+      "filename": "director-chair-16.svg",
+      "file": "svgs/1980-11925.svg",
+      "aliases": [
+        "1980-11925.svg"
+      ],
+      "notes": [],
+      "componentName": "IconDirectorChair",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1982:1485",
+      "originalName": "tap",
+      "width": 16,
+      "height": 16,
+      "name": "tap",
+      "baseName": "tap",
+      "filename": "tap-16.svg",
+      "file": "svgs/1982-1485.svg",
+      "aliases": [
+        "1982-1485.svg"
+      ],
+      "notes": [],
+      "componentName": "IconTap",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1983:12056",
+      "originalName": "seek-back-10",
+      "width": 16,
+      "height": 16,
+      "name": "seek-back-10",
+      "baseName": "seek-back-10",
+      "filename": "seek-back-10-16.svg",
+      "file": "svgs/1983-12056.svg",
+      "aliases": [
+        "1983-12056.svg"
+      ],
+      "notes": [],
+      "componentName": "IconSeekBack10",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "1983:12057",
+      "originalName": "seek-10",
+      "width": 16,
+      "height": 16,
+      "name": "seek-10",
+      "baseName": "seek-10",
+      "filename": "seek-10-16.svg",
+      "file": "svgs/1983-12057.svg",
+      "aliases": [
+        "1983-12057.svg"
+      ],
+      "notes": [],
+      "componentName": "IconSeek10",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "2005:1525",
+      "originalName": "emoji-eyes",
+      "width": 16,
+      "height": 16,
+      "name": "emoji-eyes",
+      "baseName": "emoji-eyes",
+      "filename": "emoji-eyes-16.svg",
+      "file": "svgs/2005-1525.svg",
+      "aliases": [
+        "2005-1525.svg"
+      ],
+      "notes": [],
+      "componentName": "IconEmojiEyes",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "2006:1573",
+      "originalName": "snowman",
+      "width": 16,
+      "height": 16,
+      "name": "snowman",
+      "baseName": "snowman",
+      "filename": "snowman-16.svg",
+      "file": "svgs/2006-1573.svg",
+      "aliases": [
+        "2006-1573.svg"
+      ],
+      "notes": [],
+      "componentName": "IconSnowman",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "2013:1494",
+      "originalName": "arrows-from-center",
+      "width": 16,
+      "height": 16,
+      "name": "arrows-from-center",
+      "baseName": "arrows-from-center",
+      "filename": "arrows-from-center-16.svg",
+      "file": "svgs/2013-1494.svg",
+      "aliases": [
+        "2013-1494.svg"
+      ],
+      "notes": [],
+      "componentName": "IconArrowsFromCenter",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "2013:1505",
+      "originalName": "arrows-from-middle",
+      "width": 16,
+      "height": 16,
+      "name": "arrows-from-middle",
+      "baseName": "arrows-from-middle",
+      "filename": "arrows-from-middle-16.svg",
+      "file": "svgs/2013-1505.svg",
+      "aliases": [
+        "2013-1505.svg"
+      ],
+      "notes": [],
+      "componentName": "IconArrowsFromMiddle",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "2013:1975",
+      "originalName": "vector-edit",
+      "width": 16,
+      "height": 16,
+      "name": "vector-edit",
+      "baseName": "vector-edit",
+      "filename": "vector-edit-16.svg",
+      "file": "svgs/2013-1975.svg",
+      "aliases": [
+        "2013-1975.svg"
+      ],
+      "notes": [],
+      "componentName": "IconVectorEdit",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "2015:12211",
+      "originalName": "peso-sign",
+      "width": 16,
+      "height": 16,
+      "name": "peso-sign",
+      "baseName": "peso-sign",
+      "filename": "peso-sign-16.svg",
+      "file": "svgs/2015-12211.svg",
+      "aliases": [
+        "2015-12211.svg"
+      ],
+      "notes": [],
+      "componentName": "IconPesoSign",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "2015:2041",
+      "originalName": "flag-pennant-fill",
+      "width": 16,
+      "height": 16,
+      "name": "flag-pennant-fill",
+      "baseName": "flag-pennant-fill",
+      "filename": "flag-pennant-fill-16.svg",
+      "file": "svgs/2015-2041.svg",
+      "aliases": [
+        "2015-2041.svg"
+      ],
+      "notes": [],
+      "componentName": "IconFlagPennantFill",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "2039:1631",
+      "originalName": "hotel",
+      "width": 16,
+      "height": 16,
+      "name": "hotel",
+      "baseName": "hotel",
+      "filename": "hotel-16.svg",
+      "file": "svgs/2039-1631.svg",
+      "aliases": [
+        "2039-1631.svg"
+      ],
+      "notes": [],
+      "componentName": "IconHotel",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "2044:1657",
+      "originalName": "checks",
+      "width": 16,
+      "height": 16,
+      "name": "checks",
+      "baseName": "checks",
+      "filename": "checks-16.svg",
+      "file": "svgs/2044-1657.svg",
+      "aliases": [
+        "2044-1657.svg"
+      ],
+      "notes": [],
+      "componentName": "IconChecks",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "2060:1999",
+      "originalName": "apple",
+      "width": 16,
+      "height": 16,
+      "name": "apple",
+      "baseName": "apple",
+      "filename": "apple-16.svg",
+      "file": "svgs/2060-1999.svg",
+      "aliases": [
+        "2060-1999.svg"
+      ],
+      "notes": [],
+      "componentName": "IconApple",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "2062:2005",
+      "originalName": "emoji-dashed",
+      "width": 16,
+      "height": 16,
+      "name": "emoji-dashed",
+      "baseName": "emoji-dashed",
+      "filename": "emoji-dashed-16.svg",
+      "file": "svgs/2062-2005.svg",
+      "aliases": [
+        "2062-2005.svg"
+      ],
+      "notes": [],
+      "componentName": "IconEmojiDashed",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "2062:2160",
+      "originalName": "fill=false",
+      "width": 16,
+      "height": 16,
+      "variantSetId": "2062:2159",
+      "variantSetName": "emoji-slight",
+      "variantProperties": {
+        "fill": "false"
+      },
+      "name": "emoji-slight",
+      "baseName": "emoji-slight",
+      "filename": "emoji-slight-16.svg",
+      "file": "svgs/2062-2160.svg",
+      "aliases": [
+        "2062-2160.svg"
+      ],
+      "notes": [],
+      "componentName": "IconEmojiSlight",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "2062:2168",
+      "originalName": "fill=true",
+      "width": 16,
+      "height": 16,
+      "variantSetId": "2062:2159",
+      "variantSetName": "emoji-slight",
+      "variantProperties": {
+        "fill": "true"
+      },
+      "name": "emoji-slight-fill",
+      "baseName": "emoji-slight",
+      "filename": "emoji-slight-fill-16.svg",
+      "file": "svgs/2062-2168.svg",
+      "aliases": [
+        "2062-2168.svg"
+      ],
+      "notes": [],
+      "componentName": "IconEmojiSlightFill",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "2062:2340",
+      "originalName": "circle-dotted",
+      "width": 16,
+      "height": 16,
+      "name": "circle-dotted",
+      "baseName": "circle-dotted",
+      "filename": "circle-dotted-16.svg",
+      "file": "svgs/2062-2340.svg",
+      "aliases": [
+        "2062-2340.svg"
+      ],
+      "notes": [],
+      "componentName": "IconCircleDotted",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "2064:2410",
+      "originalName": "trash-full",
+      "width": 16,
+      "height": 16,
+      "name": "trash-full",
+      "baseName": "trash-full",
+      "filename": "trash-full-16.svg",
+      "file": "svgs/2064-2410.svg",
+      "aliases": [
+        "2064-2410.svg"
+      ],
+      "notes": [],
+      "componentName": "IconTrashFull",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "2072:2520",
+      "originalName": "zoom-reset",
+      "width": 16,
+      "height": 16,
+      "name": "zoom-reset",
+      "baseName": "zoom-reset",
+      "filename": "zoom-reset-16.svg",
+      "file": "svgs/2072-2520.svg",
+      "aliases": [
+        "2072-2520.svg"
+      ],
+      "notes": [],
+      "componentName": "IconZoomReset",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "2072:2566",
+      "originalName": "cast",
+      "width": 16,
+      "height": 16,
+      "name": "cast",
+      "baseName": "cast",
+      "filename": "cast-16.svg",
+      "file": "svgs/2072-2566.svg",
+      "aliases": [
+        "2072-2566.svg"
+      ],
+      "notes": [],
+      "componentName": "IconCast",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "2072:2588",
+      "originalName": "air-play",
+      "width": 16,
+      "height": 16,
+      "name": "air-play",
+      "baseName": "air-play",
+      "filename": "air-play-16.svg",
+      "file": "svgs/2072-2588.svg",
+      "aliases": [
+        "2072-2588.svg"
+      ],
+      "notes": [],
+      "componentName": "IconAirPlay",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "2072:2606",
+      "originalName": "wind",
+      "width": 16,
+      "height": 16,
+      "name": "wind",
+      "baseName": "wind",
+      "filename": "wind-16.svg",
+      "file": "svgs/2072-2606.svg",
+      "aliases": [
+        "2072-2606.svg"
+      ],
+      "notes": [],
+      "componentName": "IconWind",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
+    },
+    {
+      "id": "2072:2616",
+      "originalName": "air",
+      "width": 16,
+      "height": 16,
+      "name": "air",
+      "baseName": "air",
+      "filename": "air-16.svg",
+      "file": "svgs/2072-2616.svg",
+      "aliases": [
+        "2072-2616.svg"
+      ],
+      "notes": [],
+      "componentName": "IconAir",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-05T09:02:10.228Z"
     }
   ]
 }

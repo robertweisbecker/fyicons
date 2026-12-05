@@ -25765,6 +25765,34 @@
       "type": "registry:component"
     },
     {
+      "name": "trash-fill",
+      "title": "IconTrashFill",
+      "description": "The trash-fill icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconTrashFill.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconTrashFill.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
       "name": "wheel",
       "title": "IconWheel",
       "description": "The wheel icon from FYIcons 0.7.1.",
@@ -26885,6 +26913,34 @@
       "type": "registry:component"
     },
     {
+      "name": "square-x-fill",
+      "title": "IconSquareXFill",
+      "description": "The square-x-fill icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconSquareXFill.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconSquareXFill.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
       "name": "square-plus",
       "title": "IconSquarePlus",
       "description": "The square-plus icon from FYIcons 0.7.1.",
@@ -26893,6 +26949,34 @@
           "path": "packages/fyicons/src/IconSquarePlus.tsx",
           "type": "registry:file",
           "target": "@components/fyicons/IconSquarePlus.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "square-plus-fill",
+      "title": "IconSquarePlusFill",
+      "description": "The square-plus-fill icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconSquarePlusFill.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconSquarePlusFill.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -27061,6 +27145,34 @@
           "path": "packages/fyicons/src/IconSquareDot.tsx",
           "type": "registry:file",
           "target": "@components/fyicons/IconSquareDot.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "square-dot-fill",
+      "title": "IconSquareDotFill",
+      "description": "The square-dot-fill icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconSquareDotFill.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconSquareDotFill.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -40865,6 +40977,2274 @@
           "path": "packages/fyicons/src/IconLuggage.tsx",
           "type": "registry:file",
           "target": "@components/fyicons/IconLuggage.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "page-hero",
+      "title": "IconPageHero",
+      "description": "The page-hero icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconPageHero.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconPageHero.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "mailbox-flag",
+      "title": "IconMailboxFlag",
+      "description": "The mailbox-flag icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconMailboxFlag.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconMailboxFlag.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "summary",
+      "title": "IconSummary",
+      "description": "The summary icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconSummary.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconSummary.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "capsule",
+      "title": "IconCapsule",
+      "description": "The capsule icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconCapsule.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconCapsule.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "utensils",
+      "title": "IconUtensils",
+      "description": "The utensils icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconUtensils.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconUtensils.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "bluetooth-slash",
+      "title": "IconBluetoothSlash",
+      "description": "The bluetooth-slash icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconBluetoothSlash.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconBluetoothSlash.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "wifi-slash",
+      "title": "IconWifiSlash",
+      "description": "The wifi-slash icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconWifiSlash.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconWifiSlash.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "exclamation",
+      "title": "IconExclamation",
+      "description": "The exclamation icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconExclamation.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconExclamation.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "flag-fill",
+      "title": "IconFlagFill",
+      "description": "The flag-fill icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconFlagFill.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconFlagFill.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "qr-code",
+      "title": "IconQrCode",
+      "description": "The qr-code icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconQrCode.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconQrCode.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "scan",
+      "title": "IconScan",
+      "description": "The scan icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconScan.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconScan.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "receipt-front",
+      "title": "IconReceiptFront",
+      "description": "The receipt-front icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconReceiptFront.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconReceiptFront.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "phone-down",
+      "title": "IconPhoneDown",
+      "description": "The phone-down icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconPhoneDown.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconPhoneDown.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "bus",
+      "title": "IconBus",
+      "description": "The bus icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconBus.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconBus.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "train",
+      "title": "IconTrain",
+      "description": "The train icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconTrain.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconTrain.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "trend-up",
+      "title": "IconTrendUp",
+      "description": "The trend-up icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconTrendUp.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconTrendUp.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "trend-down",
+      "title": "IconTrendDown",
+      "description": "The trend-down icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconTrendDown.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconTrendDown.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "chevrons-right",
+      "title": "IconChevronsRight",
+      "description": "The chevrons-right icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconChevronsRight.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconChevronsRight.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "calendar-badge-plus",
+      "title": "IconCalendarBadgePlus",
+      "description": "The calendar-badge-plus icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconCalendarBadgePlus.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconCalendarBadgePlus.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "calendar-badge-check",
+      "title": "IconCalendarBadgeCheck",
+      "description": "The calendar-badge-check icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconCalendarBadgeCheck.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconCalendarBadgeCheck.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "chevrons-left",
+      "title": "IconChevronsLeft",
+      "description": "The chevrons-left icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconChevronsLeft.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconChevronsLeft.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "bug-spider",
+      "title": "IconBugSpider",
+      "description": "The bug-spider icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconBugSpider.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconBugSpider.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "envelope-fill",
+      "title": "IconEnvelopeFill",
+      "description": "The envelope-fill icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconEnvelopeFill.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconEnvelopeFill.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "chat-fill",
+      "title": "IconChatFill",
+      "description": "The chat-fill icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconChatFill.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconChatFill.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "chat-round-fill",
+      "title": "IconChatRoundFill",
+      "description": "The chat-round-fill icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconChatRoundFill.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconChatRoundFill.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "lighthouse",
+      "title": "IconLighthouse",
+      "description": "The lighthouse icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconLighthouse.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconLighthouse.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "cloud-moon",
+      "title": "IconCloudMoon",
+      "description": "The cloud-moon icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconCloudMoon.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconCloudMoon.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "file-music",
+      "title": "IconFileMusic",
+      "description": "The file-music icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconFileMusic.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconFileMusic.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "moon-star",
+      "title": "IconMoonStar",
+      "description": "The moon-star icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconMoonStar.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconMoonStar.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "moon-star-fill",
+      "title": "IconMoonStarFill",
+      "description": "The moon-star-fill icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconMoonStarFill.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconMoonStarFill.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "popcorn",
+      "title": "IconPopcorn",
+      "description": "The popcorn icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconPopcorn.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconPopcorn.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "stethoscope",
+      "title": "IconStethoscope",
+      "description": "The stethoscope icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconStethoscope.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconStethoscope.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "receipt",
+      "title": "IconReceipt",
+      "description": "The receipt icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconReceipt.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconReceipt.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "fire-fill",
+      "title": "IconFireFill",
+      "description": "The fire-fill icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconFireFill.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconFireFill.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "pin-slash",
+      "title": "IconPinSlash",
+      "description": "The pin-slash icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconPinSlash.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconPinSlash.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "book-user",
+      "title": "IconBookUser",
+      "description": "The book-user icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconBookUser.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconBookUser.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "menorah",
+      "title": "IconMenorah",
+      "description": "The menorah icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconMenorah.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconMenorah.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "kbd-space",
+      "title": "IconKbdSpace",
+      "description": "The kbd-space icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconKbdSpace.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconKbdSpace.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "football",
+      "title": "IconFootball",
+      "description": "The football icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconFootball.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconFootball.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "basketball",
+      "title": "IconBasketball",
+      "description": "The basketball icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconBasketball.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconBasketball.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "beer",
+      "title": "IconBeer",
+      "description": "The beer icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconBeer.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconBeer.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "first-aid-kit",
+      "title": "IconFirstAidKit",
+      "description": "The first-aid-kit icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconFirstAidKit.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconFirstAidKit.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "screwdriver",
+      "title": "IconScrewdriver",
+      "description": "The screwdriver icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconScrewdriver.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconScrewdriver.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "euro-sign",
+      "title": "IconEuroSign",
+      "description": "The euro-sign icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconEuroSign.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconEuroSign.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "pound-sterling-sign",
+      "title": "IconPoundSterlingSign",
+      "description": "The pound-sterling-sign icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconPoundSterlingSign.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconPoundSterlingSign.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "markup",
+      "title": "IconMarkup",
+      "description": "The markup icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconMarkup.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconMarkup.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "sort-a-to-z",
+      "title": "IconSortAToZ",
+      "description": "The sort-a-to-z icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconSortAToZ.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconSortAToZ.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "sort-z-to-a",
+      "title": "IconSortZToA",
+      "description": "The sort-z-to-a icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconSortZToA.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconSortZToA.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "hanger",
+      "title": "IconHanger",
+      "description": "The hanger icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconHanger.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconHanger.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "couch",
+      "title": "IconCouch",
+      "description": "The couch icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconCouch.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconCouch.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "bed",
+      "title": "IconBed",
+      "description": "The bed icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconBed.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconBed.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "soccer",
+      "title": "IconSoccer",
+      "description": "The soccer icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconSoccer.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconSoccer.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "navigation-arrow",
+      "title": "IconNavigationArrow",
+      "description": "The navigation-arrow icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconNavigationArrow.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconNavigationArrow.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "compass-arrow",
+      "title": "IconCompassArrow",
+      "description": "The compass-arrow icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconCompassArrow.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconCompassArrow.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "interface",
+      "title": "IconInterface",
+      "description": "The interface icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconInterface.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconInterface.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "navigation-arrow-fill",
+      "title": "IconNavigationArrowFill",
+      "description": "The navigation-arrow-fill icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconNavigationArrowFill.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconNavigationArrowFill.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "film-reel",
+      "title": "IconFilmReel",
+      "description": "The film-reel icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconFilmReel.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconFilmReel.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "director-chair",
+      "title": "IconDirectorChair",
+      "description": "The director-chair icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconDirectorChair.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconDirectorChair.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "tap",
+      "title": "IconTap",
+      "description": "The tap icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconTap.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconTap.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "seek-back-10",
+      "title": "IconSeekBack10",
+      "description": "The seek-back-10 icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconSeekBack10.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconSeekBack10.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "seek-10",
+      "title": "IconSeek10",
+      "description": "The seek-10 icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconSeek10.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconSeek10.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "emoji-eyes",
+      "title": "IconEmojiEyes",
+      "description": "The emoji-eyes icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconEmojiEyes.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconEmojiEyes.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "snowman",
+      "title": "IconSnowman",
+      "description": "The snowman icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconSnowman.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconSnowman.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "arrows-from-center",
+      "title": "IconArrowsFromCenter",
+      "description": "The arrows-from-center icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconArrowsFromCenter.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconArrowsFromCenter.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "arrows-from-middle",
+      "title": "IconArrowsFromMiddle",
+      "description": "The arrows-from-middle icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconArrowsFromMiddle.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconArrowsFromMiddle.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "vector-edit",
+      "title": "IconVectorEdit",
+      "description": "The vector-edit icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconVectorEdit.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconVectorEdit.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "peso-sign",
+      "title": "IconPesoSign",
+      "description": "The peso-sign icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconPesoSign.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconPesoSign.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "flag-pennant-fill",
+      "title": "IconFlagPennantFill",
+      "description": "The flag-pennant-fill icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconFlagPennantFill.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconFlagPennantFill.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "hotel",
+      "title": "IconHotel",
+      "description": "The hotel icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconHotel.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconHotel.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "checks",
+      "title": "IconChecks",
+      "description": "The checks icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconChecks.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconChecks.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "apple",
+      "title": "IconApple",
+      "description": "The apple icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconApple.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconApple.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "emoji-dashed",
+      "title": "IconEmojiDashed",
+      "description": "The emoji-dashed icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconEmojiDashed.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconEmojiDashed.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "emoji-slight",
+      "title": "IconEmojiSlight",
+      "description": "The emoji-slight icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconEmojiSlight.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconEmojiSlight.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "emoji-slight-fill",
+      "title": "IconEmojiSlightFill",
+      "description": "The emoji-slight-fill icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconEmojiSlightFill.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconEmojiSlightFill.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "circle-dotted",
+      "title": "IconCircleDotted",
+      "description": "The circle-dotted icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconCircleDotted.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconCircleDotted.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "trash-full",
+      "title": "IconTrashFull",
+      "description": "The trash-full icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconTrashFull.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconTrashFull.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "zoom-reset",
+      "title": "IconZoomReset",
+      "description": "The zoom-reset icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconZoomReset.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconZoomReset.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "cast",
+      "title": "IconCast",
+      "description": "The cast icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconCast.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconCast.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "air-play",
+      "title": "IconAirPlay",
+      "description": "The air-play icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconAirPlay.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconAirPlay.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "wind",
+      "title": "IconWind",
+      "description": "The wind icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconWind.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconWind.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "air",
+      "title": "IconAir",
+      "description": "The air icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconAir.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconAir.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
