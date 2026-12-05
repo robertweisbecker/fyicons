@@ -10,6 +10,7 @@ import {
   BrandWordmarkMobile,
 } from '@/components/site/BrandWordmark';
 import { GitHubIcon, NpmIcon } from '@/components/site/BrandIcons';
+import { SiteLink } from '@/components/site/IconsLink';
 import { SoundToggle } from '@/components/site/SoundToggle';
 import { Badge } from '@/components/ui/badge';
 import { Button, buttonVariants } from '@/components/ui/button';
@@ -77,22 +78,22 @@ export function SiteHeader({
           className={cn('flex min-w-0 flex-1 items-center justify-end gap-1')}
           aria-label="Main"
         >
-          {headerNavigation.map(({ href, label }) => (
-            <Link
-              prefetch={false}
-              key={href}
-              href={href}
-              aria-current={isActiveRoute(pathname, href) ? 'page' : undefined}
-              className={cn(
-                buttonVariants({
-                  variant: isActiveRoute(pathname, href) ? 'neutral' : 'ghost',
-                }),
-                'rounded-full max-sm:min-h-9',
-              )}
-            >
-              {label}
-            </Link>
-          ))}
+          {headerNavigation.map(({ href, label }) => {
+            const active = isActiveRoute(pathname, href);
+            return (
+              <SiteLink
+                key={href}
+                href={href}
+                aria-current={active ? 'page' : undefined}
+                className={cn(
+                  buttonVariants({ variant: active ? 'neutral' : 'ghost' }),
+                  'rounded-full max-sm:min-h-9',
+                )}
+              >
+                {label}
+              </SiteLink>
+            );
+          })}
           {isDevelopment && (
             <Tooltip label="Prototypes">
               <Link

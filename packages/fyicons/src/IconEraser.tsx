@@ -3,6 +3,6 @@ import type { IconProps } from './types';
 import SvgRoot, { useIdPrefix } from './base';
 const IconEraser = /* @__PURE__ */React.forwardRef<SVGSVGElement, IconProps>(function IconEraser(props, ref) {
   const idPrefix = useIdPrefix();
-  return <SvgRoot fill="none" viewBox="0 0 16 16" {...props} ref={ref} idPrefix={idPrefix} iconName="eraser"><path fill="currentColor" d="M8.794 1.5a1.707 1.707 0 0 1 2.414 0l3.293 3.293a1.71 1.71 0 0 1 0 2.414l-5.647 5.647a.5.5 0 0 1-.096.075l-1.367.82a2.25 2.25 0 0 1-2.697-.288l-2.048-1.92a2.25 2.25 0 0 1-.436-2.719l.852-1.561.038-.06.046-.054zm-4.89 6.304L3.087 9.3a1.25 1.25 0 0 0 .242 1.51l2.048 1.92a1.25 1.25 0 0 0 1.498.16l1.313-.787.104-.105L4 7.706zM10.5 2.207a.707.707 0 0 0-.999 0L4.707 7 9 11.292 13.793 6.5a.707.707 0 0 0 0-1z" />{props.children}</SvgRoot>;
+  return <SvgRoot fill="none" viewBox="0 0 16 16" {...props} ref={ref} idPrefix={idPrefix} iconName="eraser"><path stroke="currentColor" strokeLinejoin="round" d="m3.5 7.5-.851 1.561a1.75 1.75 0 0 0 .339 2.115l2.048 1.92a1.75 1.75 0 0 0 2.097.224L8.5 12.5l5.647-5.646a1.207 1.207 0 0 0 0-1.707l-3.293-3.293a1.207 1.207 0 0 0-1.707 0zM9.001 12l-5-5" />{props.children}</SvgRoot>;
 });
 export default IconEraser;

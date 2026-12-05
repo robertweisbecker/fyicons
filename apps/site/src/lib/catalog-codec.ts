@@ -1,4 +1,3 @@
-import { unzlibSync, strFromU8 } from 'fflate';
 export type CatalogIcon = {
   id: string;
   name: string;
@@ -30,37 +29,31 @@ export type Catalog = {
   duplicatePolicy: string;
   icons: CatalogIcon[];
 };
-export type CompactCatalog = {
-  metadataArchive: string;
-  iconFields: readonly string[];
-  iconArchive: string;
+type CatalogMetadata = Omit<Catalog, 'icons' | 'source'> & {
+  source?: { id: string };
 };
-type ArchivedIcon = Omit<CatalogIcon, 'width' | 'height' | 'file'> & {
+export type CompactCatalog = {
+  metadata: CatalogMetadata;
+  iconFields: readonly string[];
+  iconRows: readonly (readonly unknown[])[];
+};
+type StoredIcon = Omit<CatalogIcon, 'width' | 'height' | 'file'> & {
   sourceUrl?: string;
 };
 
-// Compression only affects transport; clipboard and downloads retain exact SVG bytes.
-function unpack(archive: string): unknown {
-  return JSON.parse(
-    strFromU8(
-      unzlibSync(Uint8Array.from(atob(archive), (char) => char.charCodeAt(0))),
-    ),
-  );
-}
-
+// Icon rows store values in `iconFields` order; null marks an absent optional field.
+// Plain JSON compresses well over HTTP and needs no decompressor in the page.
 export function decodeCatalog(compact: CompactCatalog): Catalog {
-  const { metadataArchive, iconFields, iconArchive } = compact;
-  const metadata = unpack(metadataArchive) as Omit<Catalog, 'icons'>;
-  const rows = unpack(iconArchive) as unknown[][];
+  const { metadata, iconFields, iconRows } = compact;
   return {
     ...metadata,
     source: { id: metadata.source?.id ?? '' },
-    icons: rows.map((row, index) => {
+    icons: iconRows.map((row) => {
       const { sourceUrl: _sourceUrl, ...icon } = Object.fromEntries(
         iconFields.flatMap((field, index) =>
           row[index] === null ? [] : [[field, row[index]]],
         ),
-      ) as ArchivedIcon;
+      ) as StoredIcon;
       return {
         ...icon,
         width: 16,

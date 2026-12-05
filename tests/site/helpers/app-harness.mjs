@@ -13,7 +13,7 @@ export async function mountApp(
   url,
   { mobile = false, actions = false } = {},
 ) {
-  const fixture = createDomFixture(t, url, { pending: true, mobile });
+  const fixture = createDomFixture(t, url, { mobile });
   const { IconsBrowser } = await fixture.load(
     'components/browser/IconsBrowser.tsx',
   );
@@ -77,8 +77,6 @@ export async function mountApp(
     get tiles() {
       return [...fixture.window.document.querySelectorAll('.icon-tile')];
     },
-    resolveCategories: fixture.resolveCategories,
-    rejectCategories: fixture.rejectCategories,
     async remount() {
       await act(() => root.unmount());
       root = createRoot(container);

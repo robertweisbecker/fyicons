@@ -32,6 +32,14 @@ for (const route of routes) {
       );
     }
   }
+  if (route === '/icons/') {
+    // React sends the content of a large Suspense boundary in a hidden element.
+    const tile = document.querySelector('main .icon-tile');
+    assert.ok(
+      tile && !tile.closest('[hidden]'),
+      `${route}: icons visible before JavaScript`,
+    );
+  }
   assert.equal(
     document.querySelector('a[href*="/library/"]'),
     null,
