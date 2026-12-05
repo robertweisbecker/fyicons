@@ -374,8 +374,8 @@ export const iconBySourceId: Record<string, ComponentType<IconProps>> = {
   "727:401": icons.IconSkull,
   "1350:2860": icons.IconSkullFill,
   "726:598": icons.IconSuitcase,
-  "849:16277": icons.IconLuggage,
-  "849:16278": icons.IconLuggageRolling,
+  "849:16277": icons.IconSuitcaseTag,
+  "849:16278": icons.IconSuitcaseRollingTag,
   "731:274": icons.IconBackpack,
   "679:539": icons.IconFileSkill,
   "604:5245": icons.IconLayoutPin,
@@ -1462,4 +1462,6 @@ export const iconBySourceId: Record<string, ComponentType<IconProps>> = {
   "1892:1417": icons.IconPenguin,
   "1899:1543": icons.IconFish,
   "1900:1551": icons.IconFoxFace,
+  "1988:12105": icons.IconSuitcaseRolling,
+  "1988:12141": icons.IconLuggage,
 };

@@ -10365,14 +10365,14 @@
       "type": "registry:component"
     },
     {
-      "name": "luggage",
-      "title": "IconLuggage",
-      "description": "The luggage icon from FYIcons 0.7.1.",
+      "name": "suitcase-tag",
+      "title": "IconSuitcaseTag",
+      "description": "The suitcase-tag icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconLuggage.tsx",
+          "path": "packages/fyicons/src/IconSuitcaseTag.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconLuggage.tsx"
+          "target": "@components/fyicons/IconSuitcaseTag.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -10393,14 +10393,14 @@
       "type": "registry:component"
     },
     {
-      "name": "luggage-rolling",
-      "title": "IconLuggageRolling",
-      "description": "The luggage-rolling icon from FYIcons 0.7.1.",
+      "name": "suitcase-rolling-tag",
+      "title": "IconSuitcaseRollingTag",
+      "description": "The suitcase-rolling-tag icon from FYIcons 0.7.1.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconLuggageRolling.tsx",
+          "path": "packages/fyicons/src/IconSuitcaseRollingTag.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconLuggageRolling.tsx"
+          "target": "@components/fyicons/IconSuitcaseRollingTag.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -40809,6 +40809,62 @@
           "path": "packages/fyicons/src/IconFoxFace.tsx",
           "type": "registry:file",
           "target": "@components/fyicons/IconFoxFace.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "suitcase-rolling",
+      "title": "IconSuitcaseRolling",
+      "description": "The suitcase-rolling icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconSuitcaseRolling.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconSuitcaseRolling.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "luggage",
+      "title": "IconLuggage",
+      "description": "The luggage icon from FYIcons 0.7.1.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconLuggage.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconLuggage.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",

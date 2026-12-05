@@ -6,8 +6,8 @@
     "source": {
       "id": "sha256:b727b72e59b4359b61b1a32b4e0dddabd8150bb2dab37491bb9353d5cc6aa618"
     },
-    "count": 1458,
-    "native16Count": 1458,
+    "count": 1460,
+    "native16Count": 1460,
     "duplicateGroups": {
       "chart-donut": [
         {
@@ -2461,8 +2461,8 @@
     ["727:401","Property 1=false","1350:2934","skull",{"Property 1":"false"},"skull","skull","skull-16.svg",["727-401.svg"],[],"IconSkull","2026-11-04T00:50:54.581Z","f64d0d8135dbe7eb155a2004537c59eb5fe99ba860faa731bebe150db1509f28",true,2,null],
     ["1350:2860","Property 1=true","1350:2934","skull",{"Property 1":"true"},"skull-fill","skull","skull-fill-16.svg",["1350-2860.svg"],[],"IconSkullFill","2026-11-04T00:50:54.581Z","60b8ec321f6a8f8444958b2d4093c4f96866a683e92bb2dd6af2f35f059877cf",true,2,"2026-11-04T00:50:54.581Z"],
     ["726:598","suitcase",null,null,null,"suitcase","suitcase","suitcase-16.svg",["726-598.svg"],[],"IconSuitcase","2026-12-05T07:09:32.602Z","2d5694ad7aa880abe75dc481d59afdedfe3752e7be15a55dad967e0e153779f8",false,1,null],
-    ["849:16277","luggage",null,null,null,"luggage","luggage","luggage-16.svg",["849-16277.svg"],[],"IconLuggage","2026-11-11T02:14:21.664Z","ff040b300bc25ea771cfa0bb72db207a135a12c3e3164f0867d6edbf157b80a7",false,1,null],
-    ["849:16278","luggage-rolling",null,null,null,"luggage-rolling","luggage-rolling","luggage-rolling-16.svg",["849-16278.svg"],[],"IconLuggageRolling","2026-11-14T04:55:17.910Z","fb5ad39d635b9bba884a6fc0824968eb594e47b2ccca4dc743d6d435cdfd7d13",false,1,null],
+    ["849:16277","suitcase-tag",null,null,null,"suitcase-tag","suitcase-tag","suitcase-tag-16.svg",["849-16277.svg","luggage","luggage-16.svg"],[],"IconSuitcaseTag","2026-12-05T01:45:52.895Z","601d9e3255de9b0c15c87d3dda6bcff704ba21faf417a658b3d41d50c64770df",false,1,null],
+    ["849:16278","suitcase-rolling-tag",null,null,null,"suitcase-rolling-tag","suitcase-rolling-tag","suitcase-rolling-tag-16.svg",["849-16278.svg","luggage-rolling","luggage-rolling-16.svg"],[],"IconSuitcaseRollingTag","2026-12-05T01:45:52.895Z","e62f81b74560cddc0df5222ae886d7d74a50a22983528c5ae67b75f26b7b2d42",false,1,null],
     ["731:274","backpack",null,null,null,"backpack","backpack","backpack-16.svg",["731-274.svg"],[],"IconBackpack","2026-11-24T14:04:07.352Z","0dbf9f1ba3a43cb184f6131ba5b1bb23633533fed922fd89310b1ff0960efdc0",false,1,null],
     ["679:539","file-skill",null,null,null,"file-skill","file-skill","file-skill-16.svg",["679-539.svg"],[],"IconFileSkill","2026-10-28T06:48:53.832Z","122e1933c5b9109e52b779829ce05b37d7791e05a23138ff10480d3d09f70fdb",false,1,null],
     ["604:5245","layout-pin",null,null,null,"layout-pin","layout-pin","layout-pin-16.svg",["604-5245.svg"],[],"IconLayoutPin","2026-11-24T14:04:07.352Z","12f352e8ca3fdbf9d170e52e62825d8fdb789d8aa1fa17c0a8cf336a0f9e0b76",false,1,null],
@@ -3548,6 +3548,8 @@
     ["1892:1416","squirrel",null,null,null,"squirrel","squirrel","squirrel-16.svg",["1892-1416.svg"],null,"IconSquirrel","2026-11-24T08:23:54.817Z","d03ef0b69a890d23b537e988ec7b773d585f7d665c6e126a5c02f20d9c054223",false,1,"2026-11-24T08:23:54.817Z"],
     ["1892:1417","penguin",null,null,null,"penguin","penguin","penguin-16.svg",["1892-1417.svg"],null,"IconPenguin","2026-11-28T06:20:51.611Z","335e03e9289ae487dda73c54cfc2105b2b3fb9a8f18de6f0459f828e172b2949",false,1,"2026-11-24T08:23:54.817Z"],
     ["1899:1543","fish",null,null,null,"fish","fish","fish-16.svg",["1899-1543.svg"],null,"IconFish","2026-12-05T07:09:32.597Z","ba1630ba70e5925bf279119cf7235f54c5c7174a753699b36dcb18b5b2b776df",false,1,"2026-11-24T08:23:54.817Z"],
-    ["1900:1551","fox-face",null,null,null,"fox-face","fox-face","fox-face-16.svg",["1900-1551.svg"],null,"IconFoxFace","2026-12-05T07:09:32.597Z","3cf2e8eb6af3daeda741c573595ce89d3bb44b721e15041a8d5f8a9953b7aa27",false,1,"2026-11-24T08:23:54.817Z"]
+    ["1900:1551","fox-face",null,null,null,"fox-face","fox-face","fox-face-16.svg",["1900-1551.svg"],null,"IconFoxFace","2026-12-05T07:09:32.597Z","3cf2e8eb6af3daeda741c573595ce89d3bb44b721e15041a8d5f8a9953b7aa27",false,1,"2026-11-24T08:23:54.817Z"],
+    ["1988:12105","suitcase-rolling",null,null,null,"suitcase-rolling","suitcase-rolling","suitcase-rolling-16.svg",["1988-12105.svg"],[],"IconSuitcaseRolling","2026-12-05T01:45:52.895Z","611a5b641e5436a490bad23d239c5c57853f71e57ebb1df1f5e2debcfd9e0514",false,1,"2026-12-05T01:45:52.895Z"],
+    ["1988:12141","luggage",null,null,null,"luggage","luggage","luggage-16.svg",["1988-12141.svg"],[],"IconLuggage","2026-12-05T01:45:52.895Z","52c46430b6fa6c83f35dd5660d3dc82f49987c00e93f51f57b031b56ca6edf4e",false,1,"2026-12-05T01:45:52.895Z"]
   ]
 }
