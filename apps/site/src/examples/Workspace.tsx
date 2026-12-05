@@ -45,7 +45,7 @@ import {
   IconSidebarLeftFill,
   IconUndo,
   IconRedo,
-  IconTextBold,
+  IconBold,
   IconItalic,
   IconTextUnderline,
   IconTextStrikethrough,
@@ -73,7 +73,7 @@ import {
   IconCircleDashed,
   IconProgressPie20,
   IconUserFill,
-  IconUserPersonFill,
+  IconUserAltFill,
   IconEasel,
   IconArchiveOpen,
   IconCircleQuestionFill,
@@ -174,7 +174,7 @@ const headings = [
 ] as const;
 const formatGroups = [
   [
-    ['Bold', IconTextBold],
+    ['Bold', IconBold],
     ['Italic', IconItalic],
     ['Underline', IconTextUnderline],
     ['Strikethrough', IconTextStrikethrough],
@@ -367,7 +367,7 @@ const states = {
   Paid: [IconCircleCheckFill, 'text-emerald-500'],
 } as const;
 const owners = {
-  Ada: [IconUserPersonFill, 'bg-violet-200 text-violet-900'],
+  Ada: [IconUserAltFill, 'bg-violet-200 text-violet-900'],
   Bob: [IconUserFill, 'bg-sky-200 text-sky-900'],
   Unknown: [IconCircleUserDashed, 'bg-hover text-muted'],
   Jo: [IconUserFill, 'bg-rose-200 text-rose-900'],
