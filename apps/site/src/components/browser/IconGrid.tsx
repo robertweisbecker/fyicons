@@ -13,6 +13,7 @@ import { notify } from '@/components/ui/toast';
 import { downloadIcon } from '@/lib/downloads';
 import { copy } from '@/lib/clipboard';
 import { CopiedTitle, clipboardUnavailable } from '@/components/copy-feedback';
+import { iconGridClassName } from '@/components/browser/browser-layout';
 import { copyMenuSvg } from '@/components/browser/copy-menu-svg';
 
 function tileFor(target: EventTarget | null) {
@@ -52,7 +53,7 @@ export function IconGrid({
         onTouchStart={(event) => {
           if (!tileFor(event.target)) event.preventBaseUIHandler();
         }}
-        className="icon-grid grid grid-cols-[repeat(auto-fill,minmax(min(100%,var(--tile-min-size)),1fr))] gap-2 [--tile-min-size:max(4rem,calc(var(--preview-size)+1rem))] md:[--tile-min-size:clamp(4rem,calc(var(--preview-size)*4),10rem)]"
+        className={iconGridClassName}
         style={
           {
             '--preview-size': `${previewSize}px`,

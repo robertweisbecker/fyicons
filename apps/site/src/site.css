@@ -1,0 +1,5 @@
+/* The website's stylesheet. Development prototypes are not scanned here: their
+   layout loads styles.css with every class they use. */
+@import './styles.css';
+@source not './prototypes';
+@source not './app/prototypes';

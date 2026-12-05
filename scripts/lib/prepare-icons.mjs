@@ -1,5 +1,4 @@
 import { createHash } from 'node:crypto';
-import { deflateSync } from 'node:zlib';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { renderReactIconFiles } from './react-icons.mjs';
@@ -308,30 +307,21 @@ export async function prepareIcons(input, categoryInput, readSvg) {
   if (compactIcons.some((icon) => Object.values(icon).includes(null)))
     throw new Error('Icon metadata cannot contain null values.');
   const { icons: _manifestIcons, ...runtimeMetadata } = generatedManifest;
+  // Plain JSON lets HTTP compression work and keeps a decompressor out of the
+  // page. Each icon row stays on one line so diffs show changed icons.
+  const iconRows = compactIcons.map(
+    (icon) =>
+      `    ${JSON.stringify(iconFields.map((field) => icon[field] ?? null))}`,
+  );
+  // Pretty-printed object without its closing "\n}".
+  const runtimeHeader = JSON.stringify(
+    { $comment: generatedComment, metadata: runtimeMetadata, iconFields },
+    null,
+    2,
+  ).slice(0, -2);
   expected.set(
     'apps/site/src/data/catalog-runtime.json',
-    JSON.stringify(
-      {
-        $comment: generatedComment,
-        metadataArchive: deflateSync(
-          Buffer.from(JSON.stringify(runtimeMetadata)),
-          { level: 9, memLevel: 9 },
-        ).toString('base64'),
-        iconFields,
-        iconArchive: deflateSync(
-          Buffer.from(
-            JSON.stringify(
-              compactIcons.map((icon) =>
-                iconFields.map((field) => icon[field] ?? null),
-              ),
-            ),
-          ),
-          { level: 9, memLevel: 9 },
-        ).toString('base64'),
-      },
-      null,
-      2,
-    ) + '\n',
+    `${runtimeHeader},\n  "iconRows": [\n${iconRows.join(',\n')}\n  ]\n}\n`,
   );
 
   expected.set(

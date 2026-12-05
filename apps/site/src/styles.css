@@ -4,12 +4,29 @@
 @import './typeset.css';
 
 @custom-variant dark (&:is([data-theme='dark'] *));
+/* Icon grid placeholders: placeholder elements, and every tile while a
+   filtered link waits for its filters (see browser-layout.ts). */
+@custom-variant tile-placeholder {
+  & > i,
+  :where([data-icons-pending]) & > * {
+    @slot;
+  }
+}
+
+/* Arial scaled to the average width of Allo on the website's text, measured at
+   weights 400-700. Measure again when the Allo subset or the body text changes. */
+@font-face {
+  font-family: 'Allo Fallback';
+  src: local('Arial');
+  ascent-override: 93.22%;
+  descent-override: 23.21%;
+  line-gap-override: 0%;
+  size-adjust: 103.93%;
+}
 
 @theme {
   --font-sans: var(--font-allo), ui-sans-serif, system-ui, sans-serif;
-  --font-sans--font-variation-settings: 'ROND' 100;
-  /* Single-storey a and open digits; Allo uses maximum roundness. */
-  --font-sans--font-feature-settings: 'ss01' 1, 'ss03' 1, 'liga' 1, 'calt' 1;
+  --font-system: system-ui, sans-serif;
   --font-mono:
     var(--font-paper-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   /* Single-storey a, duospace characters, narrow spaces. */

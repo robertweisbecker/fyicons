@@ -5,6 +5,7 @@ import Link from 'next/link';
 import type { ComponentProps, ReactNode } from 'react';
 import { UIIcon, type IconSlot } from '@/components/UIIcon';
 import { cn } from '@/lib/utils';
+import { sidebarClassName } from '@/components/layout-classes';
 
 export function Sidebar({
   className,
@@ -12,13 +13,7 @@ export function Sidebar({
   ...props
 }: ComponentProps<'aside'>) {
   return (
-    <aside
-      {...props}
-      className={cn(
-        'sticky top-[calc(var(--site-header-height)+1rem)] hidden max-h-[calc(100dvh-var(--site-header-height)-2rem)] w-(--sidebar-width) shrink-0 self-start overflow-y-auto overscroll-contain pt-4 pr-4 pl-1 lg:block',
-        className,
-      )}
-    >
+    <aside {...props} className={cn(sidebarClassName, className)}>
       {children}
     </aside>
   );

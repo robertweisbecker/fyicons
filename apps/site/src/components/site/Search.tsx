@@ -22,7 +22,8 @@ function requestCatalog() {
       throw error;
     }));
 }
-import Link from 'next/link';
+import { IconsLink } from '@/components/site/IconsLink';
+import { searchFieldClassName } from '@/components/layout-classes';
 
 const searchPlaceholder = `Search ${catalogSummary.count.toLocaleString('en-US')} icons…`;
 // Divisible by every responsive column count: 3, 4, 6, and 8.
@@ -37,10 +38,7 @@ export function IconSearch({
   inputRef: RefObject<HTMLInputElement | null>;
 }) {
   return (
-    <div
-      role="search"
-      className="flex h-11 min-w-0 items-center gap-3 rounded-xl bg-surface ps-3 pe-2 shadow-sm outline-1 outline-offset-[--surface-outline-offset] outline-line focus-within:ring-2 focus-within:ring-focus hover:not-focus-within:outline-border"
-    >
+    <div role="search" className={searchFieldClassName}>
       <UIIcon name="search" />
       <input
         ref={inputRef}
@@ -158,13 +156,9 @@ function Search({
             </h3>
             <p className="">
               Try another search, or{' '}
-              <Link
-                prefetch={false}
-                href="/icons"
-                className="text-ink underline decoration-1 underline-offset-4 hover:text-focus"
-              >
+              <IconsLink className="text-ink underline decoration-1 underline-offset-4 hover:text-focus">
                 view all icons
-              </Link>
+              </IconsLink>
               .
             </p>
           </div>
