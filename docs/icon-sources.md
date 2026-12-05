@@ -88,7 +88,7 @@ Supplied dates must be valid, and `addedAt` must not follow `updatedAt`. Catalog
 
 Each category has an `id`, display `name`, sidebar `icon`, and `keywords`. The site lists categories alphabetically by display name after All. An icon can match more than one category.
 
-A keyword matches complete, consecutive name segments. Matching ignores case and treats hyphens, underscores, and spaces as separators. `file` matches `file-add`, but not `profile` or `files`. List singular and plural forms separately. `arrow-up` matches `circle-arrow-up-fill`, but not `arrow-right-up`.
+A keyword matches complete, consecutive name segments. Matching ignores case and treats hyphens, underscores, and spaces as separators. `file` matches `file-badge-plus`, but not `profile` or `files`. List singular and plural forms separately. `arrow-up` matches `circle-arrow-up-fill`, but not `arrow-right-up`.
 
 For a narrow exception, use `exactNames`. These entries match a complete normalized name. They do not include variants automatically. A keyword match or an exact-name match adds the icon to the category. Aliases and Figma IDs do not affect category membership. The IDs `all` and `uncategorized` are reserved.
 

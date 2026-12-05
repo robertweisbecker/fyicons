@@ -12,7 +12,7 @@ export const statefulIconPairs = [
   ['folder', 'folder-open'],
   ['archive', 'archive-open'],
   ['panel-left-closed', 'panel-left'],
-  ['panel-right-closed', 'panel-right-open'],
+  ['panel-right-closed', 'panel-right'],
   ['header-collapsed', 'header-expanded'],
   ['footer-collapsed', 'footer-expanded'],
   ['lightbulb-simple', 'lightbulb-simple-on'],

@@ -94,7 +94,8 @@
         "squirrel",
         "turtle",
         "whale"
-      ]
+      ],
+      "exactNames": ["ladybug"]
     },
     {
       "id": "arrows",
@@ -150,7 +151,14 @@
         "vector-svg",
         "network"
       ],
-      "exactNames": ["letter-a", "letter-m", "letter-r", "array", "letter-u"]
+      "exactNames": [
+        "letter-a",
+        "letter-m",
+        "letter-r",
+        "array",
+        "letter-u",
+        "ladybug"
+      ]
     },
     {
       "id": "commerce",
@@ -301,8 +309,8 @@
       "icon": "emoji-smile",
       "keywords": [],
       "exactNames": [
-        "emoji-add",
-        "emoji-add-simple",
+        "emoji-badge-plus",
+        "emoji-plus",
         "emoji-angry",
         "emoji-angry-fill",
         "emoji-beam",
@@ -400,7 +408,8 @@
         "journal",
         "attachment",
         "attachments"
-      ]
+      ],
+      "exactNames": ["notepad"]
     },
     {
       "id": "layout-interface",
@@ -718,7 +727,7 @@
         "turtle",
         "leaf-monstera",
         "feather",
-        "lady-bug",
+        "ladybug",
         "snowflake",
         "sunrise",
         "sunset",
@@ -886,7 +895,7 @@
         "square-fill",
         "rays-corner",
         "equals",
-        "circle-dashed-2",
+        "circle-dashed-wide",
         "squircle",
         "squircle-fill"
       ]
@@ -911,7 +920,7 @@
         "thumbs",
         "trophy",
         "error",
-        "app-notification",
+        "app-dot",
         "gauge",
         "progress-task",
         "progress-pie"
@@ -965,7 +974,7 @@
         "wifi",
         "zoom",
         "extensions",
-        "app-notification",
+        "app-dot",
         "network"
       ],
       "exactNames": ["square-command", "letter-k"]
@@ -1096,7 +1105,7 @@
         "text-append",
         "text-submit",
         "bounding-box-heading",
-        "spell-check"
+        "spelling"
       ],
       "exactNames": [
         "at-sign",
@@ -1110,7 +1119,7 @@
         "ellipsis-v-sm",
         "text-title",
         "text-title-fill",
-        "spell-checked"
+        "spelling-checked"
       ]
     }
   ]

@@ -450,7 +450,7 @@ export function Gallery() {
               label="Mute notifications"
             />
             <IconToggle
-              icons={['bell-narrow', 'bell-2-slash']}
+              icons={['bell-narrow', 'bell-narrow-slash']}
               label="Silence alerts"
             />
           </div>
