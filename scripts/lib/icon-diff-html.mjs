@@ -7,160 +7,222 @@ const escape = (value) =>
       ],
   );
 
-const variants = (previews, render) =>
-  Object.entries(previews)
-    .map(
-      ([view, images]) =>
-        `<div class="view" data-view="${view}" style="--view-size:${view.split('-')[1]}px"><p class="render-label">${view.split('-')[1]} px</p>${render(images, view.split('-')[1])}</div>`,
+const themes = ['light', 'dark'];
+const sizes = [16, 64];
+const bytes = (value) => `${value.toLocaleString('en-US')} B`;
+const validSize = (value) => Number.isSafeInteger(value) && value >= 0;
+const revision = (value) =>
+  /^[0-9a-f]{40}$/.test(value) ? value.slice(0, 7) : value;
+
+const picture = (src, alt, size) =>
+  `<div class="cell" style="--size:${size}px">${src ? `<img src="${src}" alt="${escape(alt)}">` : ''}</div>`;
+
+// One row per render size: Overlay, Before, After, Pixel diff. The 16 px row
+// shows at 2x with unsmoothed pixels. The columns align across the two rows.
+function row(change, view, theme, size) {
+  const name = change.after?.name ?? change.before.name;
+  const compared = change.before && change.after;
+  const changed = compared && view.changedPixels;
+  const overlay = changed
+    ? `<div class="cell overlay" style="--size:${size}px" role="img" aria-label="Overlay for ${escape(name)}. Pink: before. Blue: after."><img class="old-layer" src="${view.overlayBefore}" alt=""><img class="new-layer" src="${view.overlayAfter}" alt=""></div>`
+    : picture(null, '', size);
+  const diff = changed
+    ? `<div class="cell" style="--size:${size}px"><img src="${view.diff}" alt="Changed pixels for ${escape(name)}"></div>`
+    : compared
+      ? `<p class="unchanged">No pixel change</p>`
+      : picture(null, '', size);
+  return `<div class="row" data-theme="${theme}" data-size="${size}"><span class="size">${size}</span>${overlay}${picture(view.before, `Before: ${name}`, size)}${picture(view.after, `After: ${name}`, size)}${diff}</div>`;
+}
+
+function pixelCounts(change, previews, theme) {
+  if (!change.before || !change.after) return '';
+  const counts = sizes
+    .map((size) => [size, previews[`${theme}-${size}`]?.changedPixels])
+    .filter(([, count]) => count)
+    .map(([size, count]) => `${count} at ${size} px`);
+  return counts.length
+    ? `<p class="pixel-count" data-theme="${theme}">Changed pixels: ${counts.join(' · ')}</p>`
+    : '';
+}
+
+function sourceLine(icon, label, size) {
+  if (!icon) return '';
+  return `<p>${label}: <code>${escape(icon.componentName)}</code> · ${escape(icon.filename)}${validSize(size) ? ` · ${bytes(size)}` : ''}</p>`;
+}
+
+function sizeChange(svgBytes) {
+  if (!validSize(svgBytes?.before) || !validSize(svgBytes?.after)) return '';
+  const delta = svgBytes.after - svgBytes.before;
+  if (delta === 0) return '<p>SVG size: no change</p>';
+  const percent =
+    svgBytes.before > 0
+      ? ` (${((Math.abs(delta) / svgBytes.before) * 100).toFixed(1)}%)`
+      : '';
+  return `<p>SVG size: ${bytes(Math.abs(delta))} ${delta < 0 ? 'smaller' : 'larger'}${percent}</p>`;
+}
+
+function card(change, previews = {}) {
+  const { before, after } = change;
+  const name = after?.name ?? before.name;
+  const search = [
+    name,
+    before?.name,
+    before?.componentName,
+    after?.componentName,
+    ...change.identity,
+  ]
+    .join(' ')
+    .toLowerCase();
+  const status = !before
+    ? 'new'
+    : !after
+      ? 'removed'
+      : (change.visualChange ?? '');
+  const rows = themes
+    .flatMap((theme) =>
+      sizes.map((size) => {
+        const view = previews[`${theme}-${size}`];
+        return view ? row(change, view, theme, size) : '';
+      }),
     )
     .join('');
-
-function sourceSize(svgBytes, side) {
-  const size = svgBytes?.[side];
-  if (!Number.isSafeInteger(size) || size < 0) return '';
-  let difference = '';
-  if (
-    side === 'after' &&
-    Number.isSafeInteger(svgBytes.before) &&
-    svgBytes.before >= 0
-  ) {
-    const delta = size - svgBytes.before;
-    const percent =
-      svgBytes.before > 0
-        ? ` (${((Math.abs(delta) / svgBytes.before) * 100).toFixed(1)}%)`
-        : '';
-    difference =
-      delta === 0
-        ? 'No size change'
-        : `${Math.abs(delta).toLocaleString('en-US')} B ${delta < 0 ? 'smaller' : 'larger'}${percent}`;
-  }
-  return `<p class="source-size">SVG · ${size.toLocaleString('en-US')} B${difference ? `<br><span>${difference}</span>` : ''}</p>`;
+  const id = after?.id ?? before?.id ?? name;
+  return `<article data-id="${escape(id)}" data-name="${escape(name)}" data-status="${escape(status)}" data-search="${escape(search)}" data-flags="${change.flags.map(escape).join(' ')}" data-visual="${escape(change.visualChange ?? '')}">
+  <div class="head"><h2>${before && after && before.name !== after.name ? `${escape(before.name)} → ` : ''}${escape(name)}</h2>${status ? `<span class="status" data-status="${escape(status)}">${escape(status)}</span>` : ''}<label class="approve"><input type="checkbox"> Approve</label></div>
+  ${rows ? `<div class="grid"><div class="row labels" aria-hidden="true"><span></span><span><i class="key old"></i><i class="key new"></i>Overlay</span><span>Before</span><span>After</span><span>Pixel diff</span></div>${rows}</div>` : ''}
+  ${themes.map((theme) => pixelCounts(change, previews, theme)).join('')}
+  <details><summary>Details</summary>
+    <p class="flags">${change.flags.map((flag) => `<span>${escape(flag)}</span>`).join(' ')}</p>
+    ${sourceLine(before, 'Before', change.svgBytes?.before)}${sourceLine(after, 'After', change.svgBytes?.after)}${sizeChange(change.svgBytes)}
+    <pre>${escape(JSON.stringify(change, null, 2))}</pre>
+  </details>
+</article>`;
 }
 
-function sourceCell(icon, previews, side, svgBytes) {
-  if (!icon) return '<td class="source"><p class="absent">No icon</p></td>';
-  return `<td class="source">${variants(
-    previews,
-    (images) =>
-      `<div class="canvas"><img src="${images[side]}" alt="${side === 'before' ? 'Before' : 'After'}: ${escape(icon.name)}"></div>`,
-  )}<p class="source-name"><code>${escape(icon.componentName)}</code><br>${escape(icon.filename)}</p>${sourceSize(svgBytes, side)}</td>`;
-}
+const styles = `
+  *{box-sizing:border-box}
+  :root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#101010);--panel:light-dark(#fff,#1a1a1a);--fg:light-dark(#202020,#f2f2f2);--muted:light-dark(#666,#9a9a9a);--line:light-dark(#dedede,#2e2e2e);--column:64px}
+  .row[data-size="16"]{--zoom:2}.row[data-size="64"]{--zoom:1}
+  @media(min-width:1260px){:root{--column:128px}.row[data-size="64"]{--zoom:2}}
+  body{font:14px/1.4 system-ui,sans-serif;margin:0;color:var(--fg);background:var(--bg);-webkit-text-size-adjust:100%}
+  h1,h2,p{margin:0}h1{font-size:18px}h2{font-size:14px;overflow-wrap:anywhere}
+  code,pre{font:12px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+  button,input,select{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid light-dark(#555,#bbb);outline-offset:2px}
+  header{padding:12px 12px 4px}
+  .title{display:flex;align-items:baseline;gap:8px}#count,.revisions{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+  .notice{margin-top:6px;border-left:3px solid var(--muted);padding-left:8px;font-size:12px}
+  .controls{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .find{display:flex;gap:8px;margin-top:10px}
+  .find input,.find select{min-height:40px;min-width:0;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-size:16px}
+  .find input{flex:2 1 150px}.find select{flex:1 1 110px}
+  .chips{display:flex;gap:6px;flex:1 1 100%;margin:0 -12px;padding:2px 12px;overflow-x:auto;scrollbar-width:none}
+  .chips button{flex:none;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--muted);cursor:pointer;white-space:nowrap}
+  .chips button[aria-pressed=true]{color:var(--bg);background:var(--fg);border-color:var(--fg)}.chips span{font-variant-numeric:tabular-nums;opacity:.7}
+  #copy{flex:1 1 auto;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);cursor:pointer;white-space:nowrap}#copy:disabled{color:var(--muted);cursor:default}
+  #handoff{flex:1 1 100%;min-height:120px;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font:12px/1.5 ui-monospace,monospace}
+  @media(min-width:760px){.chips{flex:1 1 0;margin:0;padding:2px 0}#copy{flex:none}}
+  .seg{display:inline-flex;padding:2px;border-radius:9px;background:color-mix(in srgb,var(--fg) 8%,transparent)}
+  .seg button{min-height:36px;padding:0 12px;border:0;border-radius:7px;background:none;color:var(--muted);cursor:pointer}
+  .seg button[aria-pressed=true]{color:var(--fg);background:var(--panel);box-shadow:0 1px 2px rgb(0 0 0/.14)}
+  main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(var(--column)*4 + 76px)),1fr));gap:10px;padding:10px 12px}
+  article{min-width:0;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  article[hidden]{display:none}
+  .head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .approve{display:flex;align-items:center;gap:6px;min-height:36px;margin-left:auto;font-size:12px;color:var(--muted);cursor:pointer;white-space:nowrap}.approve input{width:18px;height:18px;margin:0;accent-color:#00975a}
+  article.approved{border-color:#00975a}article.approved .approve{color:var(--fg)}
+  .status,.flags span{font-size:11px;color:var(--muted);background:color-mix(in srgb,var(--fg) 7%,transparent);border-radius:4px;padding:1px 6px;white-space:nowrap}
+  .status[data-status=significant]{color:light-dark(#8a4a00,#f0b060)}
+  .grid{display:grid;gap:8px}
+  .row{display:grid;grid-template-columns:16px repeat(4,var(--column));gap:8px;align-items:start}
+  .labels{font-size:11px;color:var(--muted);align-items:end}.labels span{white-space:nowrap}
+  .size{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .row[data-theme=light]{--canvas:#fff}.row[data-theme=dark]{--canvas:#171717}
+  body[data-theme=light] [data-theme=dark],body[data-theme=dark] [data-theme=light]{display:none}
+  .cell{position:relative;width:calc(var(--size)*var(--zoom));height:calc(var(--size)*var(--zoom));background:var(--canvas);outline:1px solid var(--line)}
+  .cell:empty{background:none;outline-style:dashed}
+  .cell img{display:block;width:100%;height:100%;image-rendering:pixelated}
+  .overlay img{position:absolute;inset:0;opacity:.5}
+  .unchanged{font-size:11px;line-height:1.3;color:var(--muted)}
+  .key{display:inline-block;width:7px;height:7px;margin-right:2px}.key.old,.key.new{border-radius:50%}
+  .key.old{background:#e03781}.key.new{background:#0079d7}.key.removed{background:#d23042}.key.other{background:#00975a}
+  .pixel-count{margin-top:8px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  details{margin-top:4px;font-size:12px;color:var(--muted)}summary{cursor:pointer;min-height:36px;padding-top:9px}
+  details p{margin:0 0 6px}.flags{display:flex;gap:4px;flex-wrap:wrap}
+  pre{white-space:pre-wrap;max-height:300px;overflow:auto;margin:0}
+  footer,.empty{padding:4px 12px 24px;font-size:12px;color:var(--muted)}footer span{white-space:nowrap}
+`;
 
-function comparisonCell(change, previews) {
-  if (!change.before)
-    return '<td class="comparison"><p><strong>New icon</strong><br>No previous image to compare.</p></td>';
-  if (!change.after)
-    return '<td class="comparison"><p><strong>Icon removed</strong><br>No new image to compare.</p></td>';
-  return `<td class="comparison">${variants(previews, (images, size) => {
-    if (!images.changedPixels)
-      return `<p class="unchanged">No pixel change at ${size} px.</p>`;
-    return `<div class="comparison-images">
-      <figure><div class="canvas"><img src="${images.diff}" alt="Changed pixels for ${escape(change.after.name)}"></div><figcaption>Pixel diff</figcaption></figure>
-      <figure><div class="canvas overlay" role="img" aria-label="Overlay for ${escape(change.after.name)}. Pink: before. Blue: after."><img class="old-layer" src="${images.overlayBefore}" alt=""><img class="new-layer" src="${images.overlayAfter}" alt=""></div><figcaption><span class="pink-dot" aria-hidden="true"></span>Before + <span class="blue-dot" aria-hidden="true"></span>After</figcaption></figure>
-      </div><p class="pixel-count">${images.changedPixels} changed pixels at ${size} px</p>`;
-  })}</td>`;
-}
+// Approvals stay in this browser (localStorage) for one base and head pair.
+// "Copy approved" makes a plain-text list to give to an agent.
+const script = `
+  const body=document.body,search=document.querySelector('#search'),flag=document.querySelector('#flag'),chips=[...document.querySelectorAll('[data-filter]')],cards=[...document.querySelectorAll('article')],count=document.querySelector('#count'),copy=document.querySelector('#copy'),handoff=document.querySelector('#handoff');
+  const key='fyicons-icon-review:'+body.dataset.base+':'+body.dataset.head;
+  let approved=new Set();try{approved=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
+  const box=(card)=>card.querySelector('.approve input');
+  let filter='';
+  function matches(card){if(flag.value&&!card.dataset.flags.split(' ').includes(flag.value))return false;if(filter==='review:approved')return box(card).checked;if(filter==='review:pending')return !box(card).checked;return !filter||card.dataset.visual===filter.slice(7)}
+  function update(){let shown=0;const query=search.value.trim().toLowerCase();for(const card of cards){card.hidden=!(card.dataset.search.includes(query)&&matches(card));if(!card.hidden)shown++}count.textContent=shown===cards.length?shown+' icons':shown+' of '+cards.length+' icons';document.querySelector('#empty').hidden=shown!==0}
+  function review(){const done=cards.filter((card)=>box(card).checked);for(const card of cards)card.classList.toggle('approved',box(card).checked);copy.textContent='Copy approved ('+done.length+')';copy.disabled=!done.length;document.querySelector('[data-filter="review:approved"] span').textContent=done.length;document.querySelector('[data-filter="review:pending"] span').textContent=cards.length-done.length;handoff.hidden=true;try{localStorage.setItem(key,JSON.stringify(done.map((card)=>card.dataset.id)))}catch{}}
+  function line(card){return '- '+card.dataset.name+(['new','removed'].includes(card.dataset.status)?' ('+card.dataset.status+')':'')}
+  function list(){const done=cards.filter((card)=>box(card).checked),open=cards.filter((card)=>!box(card).checked);return ['FYIcons icon review','Compared: '+body.dataset.base+' -> '+body.dataset.head,'','Approved ('+done.length+' of '+cards.length+'):',...done.map(line),...(open.length?['','Not approved ('+open.length+'):',...open.map(line)]:[])].join('\\n')}
+  for(const card of cards){box(card).checked=approved.has(card.dataset.id);box(card).addEventListener('change',()=>{review();update()})}
+  review();
+  copy.addEventListener('click',async()=>{const text=list();let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch{handoff.value=text;handoff.hidden=false;handoff.select();try{ok=document.execCommand('copy')}catch{}}copy.textContent=ok?'Copied':'Copy the text below';if(ok)handoff.hidden=true;setTimeout(()=>{const n=cards.filter((card)=>box(card).checked).length;copy.textContent='Copy approved ('+n+')'},1600)});
+  search.addEventListener('input',update);flag.addEventListener('change',update);
+  for(const chip of chips)chip.addEventListener('click',()=>{filter=chip.dataset.filter;for(const other of chips)other.setAttribute('aria-pressed',other===chip);update()});
+  for(const button of document.querySelectorAll('[data-set-theme]'))button.addEventListener('click',()=>{body.dataset.theme=button.dataset.setTheme;for(const other of document.querySelectorAll('[data-set-theme]'))other.setAttribute('aria-pressed',other===button)});
+`;
 
 export function renderHtml(report, previews) {
-  const rows = report.changes
-    .map((change, index) => {
-      const { before, after } = change;
-      const name = after?.name ?? before.name;
-      const search = [
-        name,
-        before?.name,
-        before?.componentName,
-        after?.componentName,
-        ...change.identity,
-      ]
-        .join(' ')
-        .toLowerCase();
-      return `<tr data-search="${escape(search)}" data-flags="${change.flags.map(escape).join(' ')}" data-visual="${escape(change.visualChange ?? '')}">
-      <th scope="row"><h2>${escape(name)}</h2><p class="flags">${change.visualChange ? `<span>rendering: ${escape(change.visualChange)}</span>` : ''}${change.flags.map((flag) => `<span>${escape(flag)}</span>`).join(' ')}</p>
-      <details><summary>Source details</summary><pre>${escape(JSON.stringify(change, null, 2))}</pre></details></th>
-      ${sourceCell(before, previews[index], 'before', change.svgBytes)}${sourceCell(after, previews[index], 'after', change.svgBytes)}${comparisonCell(change, previews[index])}
-    </tr>`;
-    })
+  const cards = report.changes
+    .map((change, index) => card(change, previews[index]))
     .join('\n');
   const flags = [
     ...new Set(report.changes.flatMap((change) => change.flags)),
   ].sort();
+  const visual = (type) =>
+    report.changes.filter((change) => change.visualChange === type).length;
+  const chips = [
+    ['', 'All', report.changes.length],
+    ['visual:significant', 'Significant', visual('significant')],
+    ['visual:subtle', 'Subtle', visual('subtle')],
+    ['visual:identical', 'Identical', visual('identical')],
+    ['review:approved', 'Approved', 0],
+    ['review:pending', 'Not approved', report.changes.length],
+  ]
+    .map(
+      ([value, label, total]) =>
+        `<button type="button" data-filter="${value}" aria-pressed="${value === ''}">${label} <span>${total}</span></button>`,
+    )
+    .join('');
+  const notices = [
+    report.reactGeneratorChanged &&
+      'The React generator changed. Do the package tests.',
+    report.categoriesChanged && 'Category rules changed.',
+    report.collectionChanged &&
+      'Collection metadata changed. Read changes.json.',
+  ]
+    .filter(Boolean)
+    .map((notice) => `<p class="notice">${notice}</p>`)
+    .join('');
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FYIcons — Icon changes</title>
-<style>
-  *{box-sizing:border-box}
-  :root{--render-size:64px;--zoom:2;--preview-size:calc(var(--render-size)*var(--zoom));--column-size:max(180px,calc(var(--preview-size) + 48px));--old-opacity:.5;--new-opacity:.5}
-  body{font:15px/1.5 system-ui,sans-serif;margin:0;color:#202020;background:#f4f4f2;-webkit-font-smoothing:antialiased}
-  header,main{padding:24px 32px}header{padding-bottom:0}main{padding-top:12px}
-  h1{font-size:30px;letter-spacing:-.04em;margin:0}h2{font-size:15px;line-height:1.4;margin:0;overflow-wrap:anywhere}
-  p{margin:8px 0}code,pre{font:12px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}
-  .revisions{overflow-wrap:anywhere;color:#666;font-size:12px}.summary{font-variant-numeric:tabular-nums}
-  .controls{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:end;margin:20px 0 12px}
-  .control{display:flex;flex-direction:column;gap:4px}.control label{font-size:12px;font-weight:600}
-  input,select{font:16px/1.4 system-ui,sans-serif;background:white;border:1px solid #bbb;border-radius:6px;padding:8px;max-width:100%;min-width:0;min-height:44px;touch-action:manipulation}
-  input[type=search]{width:260px}input[type=range]{width:160px;margin:0;padding:0;border:0;background:none;accent-color:#555}
-  .range{display:flex;gap:8px;align-items:center}.range output{font-variant-numeric:tabular-nums;min-width:4ch;font-size:12px}
-  :focus-visible{outline:3px solid #555;outline-offset:3px}
-  .legend{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:12px;color:#555}.legend p{margin:0}
-  .pink-dot,.blue-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.pink-dot{background:#e03781}.blue-dot{background:#0079d7}
-  .notice{border-left:3px solid #777;padding-left:12px;font-size:13px}.help{color:#666;font-size:12px}
-  .table-scroll{overflow:auto;max-height:75vh;min-height:260px;border:1px solid #d4d4d4;border-radius:10px;background:white;overscroll-behavior:contain}
-  table{width:100%;min-width:calc(220px + var(--column-size)*4);table-layout:fixed;border-spacing:0}
-  col.icon-column{width:220px}col.source-column{width:var(--column-size)}col.comparison-column{width:calc(var(--column-size)*2)}
-  th,td{padding:20px 24px;vertical-align:top;text-align:left;border-bottom:1px solid #e3e3e3}
-  thead th{position:sticky;top:0;z-index:3;background:#f8f8f7;padding:12px 24px;font-size:13px;box-shadow:0 1px 0 #d4d4d4}
-  tbody th{position:sticky;left:0;z-index:1;background:white;font-weight:400;border-right:1px solid #eee}
-  thead th:first-child{left:0;z-index:4}tbody tr:last-child>*{border-bottom:0}tr[hidden]{display:none}
-  .flags{display:flex;gap:4px;flex-wrap:wrap}.flags span{font-size:10px;color:#555;background:#f1f1ef;border-radius:3px;padding:2px 5px}
-  .canvas{position:relative;width:var(--preview-size);height:var(--preview-size);flex-shrink:0;background:var(--canvas,#fff);outline:1px solid #e5e5e5}
-  .canvas img{display:block;width:100%;height:100%;image-rendering:pixelated}
-  body[data-theme=dark]{--canvas:#171717}.overlay img{position:absolute;inset:0}.old-layer{opacity:var(--old-opacity)}.new-layer{opacity:var(--new-opacity)}
-  .source-name{font-size:11px;color:#666;overflow-wrap:anywhere;margin-top:12px}.absent,.unchanged{font-size:13px;color:#777}
-  .source-size{font-size:11px;color:#666;margin-top:4px;font-variant-numeric:tabular-nums}
-  .comparison-images{display:flex;gap:48px}figure{margin:0}figcaption{font-size:11px;color:#666;margin-top:8px}.pixel-count{font-size:12px;color:#666;margin-top:12px;font-variant-numeric:tabular-nums}
-  .view{display:none;--preview-size:calc(var(--view-size)*var(--zoom));min-height:calc(var(--preview-size) + 104px);padding-bottom:24px}
-  .render-label{font-size:11px;line-height:16px;color:#666;margin:0 0 8px}
-  .view .pixel-count{margin:12px 0 0}
-  ${['light-16', 'light-64', 'dark-16', 'dark-64'].map((view) => `body[data-view="${view}"] .view[data-view="${view}"],body[data-view="${view.split('-')[0]}-both"] .view[data-view="${view}"]{display:block}`).join('\n  ')}
-  details{margin-top:12px}summary{cursor:pointer;font-size:12px;min-height:44px;padding-top:12px}pre{white-space:pre-wrap;max-height:300px;overflow:auto;font-weight:400}
-  .empty{padding:24px;color:#666}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-  @media(max-width:760px){header,main{padding:16px}header{padding-bottom:0}.controls{gap:12px}.control{max-width:100%}input[type=search]{width:min(260px,100%)}tbody th{position:static}thead th:first-child{left:auto}.table-scroll{max-height:70vh}h1{font-size:26px}}
-</style></head>
-<body data-theme="light" data-view="light-both"><header>
-  <h1>Icon changes</h1><p class="revisions">${escape(report.base)} → ${escape(report.head)}</p>
-  <p class="summary">${report.totals.before} icons before · ${report.totals.after} icons after · ${report.totals.changed} icons with changes</p>
-  <p class="help">Pixel checks use source SVG files with foreground colors set for the preview theme. They do not compare generated React components.</p>
-  <p class="help">SVG sizes are uncompressed source-file bytes. Savings can support an optimization patch after artwork and compatibility review.</p>
-  ${report.reactGeneratorChanged ? '<p class="notice">The React generator changed. Do the package tests.</p>' : ''}
-  ${report.categoriesChanged ? '<p class="notice">Category rules changed.</p>' : ''}
-  ${report.collectionChanged ? '<p class="notice">Collection metadata changed. Read changes.json.</p>' : ''}
-  <div class="controls">
-    <div class="control"><label for="search">Search</label><input type="search" id="search" placeholder="Name, export, or source ID"></div>
-    <div class="control"><label for="filter">Change</label><select id="filter"><option value="">All changes</option><option value="visual:significant">Significant rendering</option><option value="visual:subtle">Subtle rendering</option><option value="visual:identical">Identical rendering</option>${flags.map((flag) => `<option>${escape(flag)}</option>`).join('')}</select></div>
-    <div class="control"><label for="theme">Background</label><select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select></div>
-    <div class="control"><label for="size">Render size</label><select id="size"><option value="both" selected>16 px and 64 px</option><option value="16">16 px</option><option value="64">64 px</option></select></div>
-    <div class="control"><label for="zoom">Zoom</label><select id="zoom"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option></select></div>
-    <div class="control"><label for="before-opacity"><span class="pink-dot" aria-hidden="true"></span>Before opacity</label><div class="range"><input type="range" id="before-opacity" min="0" max="100" value="50" aria-valuetext="50%"><output for="before-opacity" aria-hidden="true">50%</output></div></div>
-    <div class="control"><label for="after-opacity"><span class="blue-dot" aria-hidden="true"></span>After opacity</label><div class="range"><input type="range" id="after-opacity" min="0" max="100" value="50" aria-valuetext="50%"><output for="after-opacity" aria-hidden="true">50%</output></div></div>
-  </div>
-  <div class="legend"><p><strong>Overlay:</strong> <span class="pink-dot" aria-hidden="true"></span>Pink = before. <span class="blue-dot" aria-hidden="true"></span>Blue = after.</p><p><strong>Pixel diff:</strong> Red = more color before. Green = other pixel changes.</p></div>
-  <p class="help">Use the opacity controls to separate the layers. Added and removed icons have no pixel comparison.</p>
-  <p id="count" role="status">${report.totals.changed} icons shown</p>
-</header><main>
-  <p id="scroll-help" class="help">Scroll the table to see all columns and icons. Focus the table and use the arrow keys to scroll.</p>
-  <div class="table-scroll" tabindex="0" role="region" aria-label="Icon comparison table" aria-describedby="scroll-help">
-    <table><caption class="sr-only">One row per icon. Before, After, and Changes.</caption>
-      <colgroup><col class="icon-column"><col class="source-column"><col class="source-column"><col class="comparison-column"></colgroup>
-      <thead><tr><th scope="col">Icon</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Changes</th></tr></thead><tbody>${rows}</tbody>
-    </table><p id="empty" class="empty"${report.changes.length ? ' hidden' : ''}>No matching icons.</p>
-  </div>
-</main><script>
-  const search=document.querySelector('#search'),filter=document.querySelector('#filter'),rows=[...document.querySelectorAll('tbody tr')];
-  function update(){let count=0;for(const row of rows){const matchesFilter=!filter.value||(filter.value.startsWith('visual:')?row.dataset.visual===filter.value.slice(7):row.dataset.flags.split(' ').includes(filter.value));row.hidden=!(row.dataset.search.includes(search.value.toLowerCase())&&matchesFilter);if(!row.hidden)count++}document.querySelector('#count').textContent=count+' icons shown';document.querySelector('#empty').hidden=count!==0}
-  search.addEventListener('input',update);filter.addEventListener('change',update);
-  const theme=document.querySelector('#theme'),size=document.querySelector('#size'),zoom=document.querySelector('#zoom');
-  function updateView(){document.body.dataset.theme=theme.value;document.body.dataset.view=theme.value+'-'+size.value;document.documentElement.style.setProperty('--render-size',(size.value==='both'?'64':size.value)+'px');document.documentElement.style.setProperty('--zoom',zoom.value)}
-  for(const control of [theme,size,zoom])control.addEventListener('change',updateView);
-  for(const [id,property] of [['before-opacity','--old-opacity'],['after-opacity','--new-opacity']]){const control=document.getElementById(id);control.addEventListener('input',()=>{document.documentElement.style.setProperty(property,control.value/100);control.setAttribute('aria-valuetext',control.value+'%');document.querySelector('output[for="'+id+'"]').value=control.value+'%'})}
-</script></body></html>\n`;
+<style>${styles}</style></head>
+<body data-theme="light" data-base="${escape(report.base)}" data-head="${escape(report.head)}"><header>
+  <div class="title"><h1>Icon changes</h1><p id="count" role="status">${report.totals.changed} icons</p></div>
+  <p class="revisions" title="${escape(report.base)} → ${escape(report.head)}">${escape(revision(report.base))} → ${escape(revision(report.head))} · ${report.totals.before} → ${report.totals.after} icons</p>
+  ${notices}
+  <div class="find"><input type="search" id="search" placeholder="Search" aria-label="Search by name, export, or source ID" autocomplete="off"><select id="flag" aria-label="Flag"><option value="">Any flag</option>${flags.map((flag) => `<option>${escape(flag)}</option>`).join('')}</select></div>
+</header>
+<div class="controls">
+  <div class="chips" role="group" aria-label="Filter">${chips}</div>
+  <div class="seg" role="group" aria-label="Background"><button type="button" data-set-theme="light" aria-pressed="true">Light</button><button type="button" data-set-theme="dark" aria-pressed="false">Dark</button></div>
+  <button type="button" id="copy" disabled>Copy approved (0)</button>
+  <textarea id="handoff" aria-label="Approved icon list" readonly hidden></textarea>
+</div>
+<main>${cards}</main>
+<p id="empty" class="empty"${report.changes.length ? ' hidden' : ''}>No matching icons.</p>
+<footer><span><i class="key old"></i>Before</span> · <span><i class="key new"></i>After</span> · <span><i class="key removed"></i>More color before</span> · <span><i class="key other"></i>Other pixel change</span>. Pixel checks use the source SVG files, not the React components.</footer>
+<script>${script}</script></body></html>\n`;
 }

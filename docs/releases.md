@@ -61,7 +61,7 @@ SVG-byte changes and pixel changes are separate results. The pinned Sharp render
 
 Pixel counts and the `pixels-changed` flag remain exact. A separate review priority groups subtle raster differences and SVG-only edits for review. It marks a view as significant when at least one pixel per 16 × 16 area changes by 64 or more, or four pixels per area change by 32 or more, on the 0–255 channel scale. The report uses the highest priority from all four views and records the exact counts. This heuristic cannot prove why an icon changed: rounding, antialiasing, optimization, and small intentional edits can appear in the same group. Review the SVG diff and previews, including borderline changes.
 
-The table shows both sizes by default. The overlay uses pink for the old icon and blue for the new icon. Each layer starts at 50% opacity. Added and removed icons have no pixel comparison. Keep reports outside the website build and package tarball.
+Each icon card shows both sizes in one view, with the overlay first. On a narrow screen, the 16 px render shows at 2× and the 64 px render at 1×; on a wide screen, both show at 2×. Pixels are not smoothed. Filter chips select the visual change type or the approval state. The overlay uses pink for the old icon and blue for the new icon, each at 50% opacity. Each card has an Approve checkbox. Approvals stay in the browser for one base and head pair; they are not part of the report files. Copy approved puts a plain-text list of approved and not-approved icons on the clipboard for handoff to an agent. Added and removed icons have no pixel comparison. Keep reports outside the website build and package tarball.
 
 ### Review icons in a pull request
 
@@ -115,7 +115,7 @@ The registry fixture uses shadcn's source loader for two icons. It writes two te
 
 The Next.js fixture covers an async Server Component and a Client Component. Its tests make sure that title IDs are unique and static icons create no client references. These checks need network access for public dependencies. They do not need an account and do not publish. `artifacts/verification.json` records the tarball integrity and consumer results.
 
-After generating the icon report, open its HTML file in an existing browser. Review the 16 px and 64 px images, before/after overlays, and light/dark backgrounds. For report UI changes, also check search, filters, opacity controls, keyboard access, and horizontal scrolling on narrow and wide screens. Automated tests cover report data and image generation; browser review is a separate manual check.
+After generating the icon report, open its HTML file in an existing browser. Review the 16 px and 64 px images, before/after overlays, and light/dark backgrounds. For report UI changes, also check search, filters, approvals, the Copy approved action, keyboard access, and the layout on narrow and wide screens. Automated tests cover report data and image generation; browser review is a separate manual check.
 
 [The verification workflow](../.github/workflows/release-prep.yml) runs these checks and uploads artifacts with 14-day retention. It has read-only repository permissions. [The Pages workflow](../.github/workflows/pages.yml) owns website deployment separately.
 
