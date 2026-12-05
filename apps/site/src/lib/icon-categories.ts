@@ -28,7 +28,7 @@ function isNameList(value: unknown): value is string[] {
   );
 }
 
-/** Validate the editable runtime rules before categorizing the catalog. */
+/** Validate the editable rules before categorizing the catalog. */
 export function parseIconCategories(value: unknown): IconCategories {
   if (!value || typeof value !== 'object' || Array.isArray(value))
     throw new Error('Expected an icon-categories.json object.');
@@ -81,16 +81,22 @@ export function categorizeIcons<T extends { name: string }>(
 ) {
   const rules = config.categories.map(({ id, keywords, exactNames = [] }) => ({
     id,
-    keywords: keywords.map((keyword) => `-${normalizeName(keyword)}-`),
+    keywords: new Set(keywords.map(normalizeName)),
     exactNames: new Set(exactNames.map(normalizeName)),
   }));
   const categorized = icons.map((icon) => {
     const name = normalizeName(icon.name);
+    // Every run of complete, consecutive name segments.
+    const segments = name.split('-');
+    const runs: string[] = [];
+    for (let start = 0; start < segments.length; start++)
+      for (let end = start + 1; end <= segments.length; end++)
+        runs.push(segments.slice(start, end).join('-'));
     const memberships = rules
       .filter(
         (rule) =>
           rule.exactNames.has(name) ||
-          rule.keywords.some((keyword) => `-${name}-`.includes(keyword)),
+          runs.some((run) => rule.keywords.has(run)),
       )
       .map(({ id }) => id);
     return {
