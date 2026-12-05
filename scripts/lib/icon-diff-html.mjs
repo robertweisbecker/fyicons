@@ -86,7 +86,7 @@ function card(change, previews = {}) {
       }),
     )
     .join('');
-  const id = after?.id ?? before?.id ?? name;
+  const id = JSON.stringify(change.identity);
   return `<article data-id="${escape(id)}" data-name="${escape(name)}" data-status="${escape(status)}" data-search="${escape(search)}" data-flags="${change.flags.map(escape).join(' ')}" data-visual="${escape(change.visualChange ?? '')}">
   <div class="head"><h2>${before && after && before.name !== after.name ? `${escape(before.name)} → ` : ''}${escape(name)}</h2>${status ? `<span class="status" data-status="${escape(status)}">${escape(status)}</span>` : ''}<label class="approve"><input type="checkbox"> Approve</label></div>
   ${rows ? `<div class="grid"><div class="row labels" aria-hidden="true"><span></span><span><i class="key old"></i><i class="key new"></i>Overlay</span><span>Before</span><span>After</span><span>Pixel diff</span></div>${rows}</div>` : ''}
