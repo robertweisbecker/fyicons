@@ -15,6 +15,11 @@ await withSiteServer(async (base) => {
   for (const route of routes) {
     const response = await fetch(base + route, { redirect: 'manual' });
     assert.equal(response.status, 200, route);
+    assert.equal(
+      response.headers.get('referrer-policy'),
+      'strict-origin',
+      `${route}: referrer policy`,
+    );
     const html = await response.text();
     const { document } = new JSDOM(html).window;
     assert.ok(document.title.includes('FYIcons'), `${route}: page title`);

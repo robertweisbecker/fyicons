@@ -27,6 +27,14 @@ const config = {
   trailingSlash: true,
   basePath: process.env.NEXT_PUBLIC_BASE_PATH || '',
   pageExtensions: ['ts', 'tsx', 'mdx'],
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [{ key: 'Referrer-Policy', value: 'strict-origin' }],
+      },
+    ];
+  },
   async redirects() {
     return ['/library/', '/library/index.html'].map((source) => ({
       source,

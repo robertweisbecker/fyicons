@@ -96,7 +96,7 @@ Use Vercel’s Next.js preset with Node 24, the project root set to `apps/site`,
 
 Public pages are prerendered with trailing slashes. To serve them under a prefix, set `NEXT_PUBLIC_BASE_PATH` at build time and use the same value for preview and verification. The size report totals the uncompressed bytes in `public/`, `.next/static/`, and the prerendered HTML and RSC files in `.next/server/app/`, including segment payloads. It warns above 7.25 MiB.
 
-Enable Web Analytics and free Speed Insights in the Vercel project. The production layout loads both collectors. Both collectors send the page origin and pathname. They omit query parameters and fragments. Check a direct visit and a client-side navigation on production.
+Enable Web Analytics and free Speed Insights in the Vercel project. The production layout loads both collectors. Both collectors send the page origin and pathname. They omit query parameters and fragments. The site sends `Referrer-Policy: strict-origin` so the browser sends only the origin in the `Referer` header on HTTPS collector requests. Check the request header and the reported URL on a filtered production visit and after client-side navigation.
 
 Keep host credentials, DNS account details, and personal setup notes outside the repository. Use the host's documentation for domain setup.
 
