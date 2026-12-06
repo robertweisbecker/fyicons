@@ -7,8 +7,8 @@
     "predev": "npm --prefix ../.. run generate:icons && npm --prefix ../.. run build:package && node ../../scripts/build-site-archive.mjs",
     "dev": "node ../../scripts/dev-site.mjs",
     "prebuild": "npm --prefix ../.. run generate:icons && npm --prefix ../.. run build:package && node ../../scripts/build-site-archive.mjs",
-    "build": "next build && node ../../scripts/compact-build-json.mjs && node ../../scripts/verify-site-export.mjs && node ../../scripts/measure-build.mjs",
-    "preview": "node ../../scripts/preview-site.mjs",
+    "build": "next build && node ../../scripts/measure-build.mjs",
+    "preview": "next start --hostname 127.0.0.1 --port 4173",
     "typecheck": "next typegen && tsc --noEmit --incremental false"
   },
   "dependencies": {
@@ -16,6 +16,8 @@
     "@mdx-js/react": "3.1.1",
     "@ui-sdk/core": "0.1.0-beta.13",
     "@ui-sdk/react": "0.1.0-beta.13",
+    "@vercel/analytics": "2.0.1",
+    "@vercel/speed-insights": "2.1.1",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "cuelume": "^0.2.8",

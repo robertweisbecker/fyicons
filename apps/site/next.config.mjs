@@ -24,11 +24,16 @@ const withMDX = createMDX({
 /** @type {import('next').NextConfig} */
 const config = {
   agentRules: false,
-  output: 'export',
   trailingSlash: true,
   basePath: process.env.NEXT_PUBLIC_BASE_PATH || '',
   pageExtensions: ['ts', 'tsx', 'mdx'],
-  images: { unoptimized: true },
+  async redirects() {
+    return ['/library/', '/library/index.html'].map((source) => ({
+      source,
+      destination: '/icons/',
+      permanent: true,
+    }));
+  },
   turbopack: {
     root: fileURLToPath(new URL('../..', import.meta.url)),
     rules: {
