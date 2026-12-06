@@ -1,4 +1,4 @@
-name: Verify and publish
+name: Verify website
 
 on:
   push:

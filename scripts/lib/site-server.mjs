@@ -27,6 +27,7 @@ export async function withSiteServer(check) {
     for await (const line of lines) {
       const address = line.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];
       if (address) {
+        clearTimeout(timeout);
         const base = address + (process.env.NEXT_PUBLIC_BASE_PATH || '');
         return await check(base);
       }
@@ -35,7 +36,7 @@ export async function withSiteServer(check) {
   } finally {
     lines.close();
     child.kill();
-    await closed;
     clearTimeout(timeout);
+    await closed;
   }
 }
