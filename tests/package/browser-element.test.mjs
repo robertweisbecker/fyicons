@@ -15,7 +15,7 @@ const icons = [
   { name: 'moon-fill', svg: svg(moon), aliases: ['night'] },
 ];
 
-/** Run bundles in a page. jsdom has no constructed stylesheets, so add the two members the element calls. */
+/** Run bundles in a page. jsdom has no constructed stylesheets, so add the method the element calls. */
 function page(body, ...bundles) {
   const dom = new JSDOM(`<!doctype html><body>${body}</body>`, {
     runScripts: 'dangerously',
@@ -23,7 +23,6 @@ function page(body, ...bundles) {
   });
   const { window } = dom;
   window.CSSStyleSheet.prototype.replaceSync = () => {};
-  window.document.adoptedStyleSheets = [];
   const warnings = [];
   window.console.warn = (message) => warnings.push(message);
   for (const bundle of bundles) window.eval(bundle);

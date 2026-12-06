@@ -198,9 +198,8 @@ for (const reactVersion of ['18.3.1', sitePkg.dependencies.react]) {
   const page = new JSDOM('<!doctype html><body></body>', {
     runScripts: 'dangerously',
   });
-  // jsdom has no constructed stylesheets; the element calls these two members.
+  // jsdom has no constructed stylesheets; the element calls this method.
   page.window.CSSStyleSheet.prototype.replaceSync = () => {};
-  page.window.document.adoptedStyleSheets = [];
   page.window.eval(
     await readFile(path.join(installed, 'dist/fyicons.js'), 'utf8'),
   );

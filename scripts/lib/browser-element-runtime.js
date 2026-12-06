@@ -15,18 +15,14 @@ if (customElements.get('fy-icon')) {
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" aria-hidden="true">';
   const names = Object.keys(ICONS);
 
-  // Base styles have zero specificity, so any author rule wins.
+  // The defaults are in each element's shadow root. Page styles are in an outer
+  // context, so any page rule wins, including a rule in a cascade layer.
   const sheet = new CSSStyleSheet();
   sheet.replaceSync(
-    ':where(fy-icon){display:inline-block;width:var(--fy-icon-size,16px);height:var(--fy-icon-size,16px)}' +
-      ':where(fy-icon>svg){display:block;width:100%;height:100%}',
+    ':host{display:inline-block;width:var(--fy-icon-size,16px);height:var(--fy-icon-size,16px)}' +
+      ':host([hidden]){display:none}' +
+      '::slotted(svg){display:block;width:100%;height:100%}',
   );
-  const adopt = (root) => {
-    if (root.adoptedStyleSheets && !root.adoptedStyleSheets.includes(sheet)) {
-      root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
-    }
-  };
-  adopt(document);
 
   // Each distinct size becomes one rule, so the element needs no inline style.
   const sizes = new Set();
@@ -34,7 +30,7 @@ if (customElements.get('fy-icon')) {
     if (!/^\d+(\.\d+)?$/.test(value)) return false;
     if (!sizes.has(value)) {
       sheet.insertRule(
-        `:where(fy-icon[size="${value}"]){--fy-icon-size:${value}px}`,
+        `:host([size="${value}"]){--fy-icon-size:${value}px}`,
         sheet.cssRules.length,
       );
       sizes.add(value);
@@ -141,6 +137,10 @@ if (customElements.get('fy-icon')) {
 
     constructor() {
       super();
+      // The artwork stays in the light DOM and shows through the slot.
+      const root = this.attachShadow({ mode: 'open' });
+      root.adoptedStyleSheets = [sheet];
+      root.append(document.createElement('slot'));
       try {
         this.#internals = this.attachInternals();
       } catch {}
@@ -160,7 +160,6 @@ if (customElements.get('fy-icon')) {
     }
 
     connectedCallback() {
-      adopt(this.getRootNode());
       FYIconElement.#children.observe(this, { childList: true });
       this.#sync();
     }
