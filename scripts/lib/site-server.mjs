@@ -22,21 +22,26 @@ export async function withSiteServer(check) {
   );
   const closed = once(child, 'close');
   const lines = createInterface({ input: child.stdout });
-  const timeout = setTimeout(() => child.kill('SIGKILL'), 60_000);
+  const startupTimeout = setTimeout(() => child.kill('SIGKILL'), 60_000);
   try {
     for await (const line of lines) {
       const address = line.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];
       if (address) {
-        clearTimeout(timeout);
+        clearTimeout(startupTimeout);
         const base = address + (process.env.NEXT_PUBLIC_BASE_PATH || '');
         return await check(base);
       }
     }
     throw new Error('Next.js exited before publishing the preview address.');
   } finally {
+    clearTimeout(startupTimeout);
     lines.close();
-    child.kill();
-    clearTimeout(timeout);
-    await closed;
+    child.kill('SIGTERM');
+    const shutdownTimeout = setTimeout(() => child.kill('SIGKILL'), 5_000);
+    try {
+      await closed;
+    } finally {
+      clearTimeout(shutdownTimeout);
+    }
   }
 }
