@@ -12,6 +12,7 @@ Use an SVG wherever you need it, import a typed React component, or add editable
 | ----------------------------------------- | ----------------------------------------------------------------------------- |
 | [npm package](#use-with-react)            | React projects that want package updates, TypeScript types, and tree shaking. |
 | [shadcn registry](#add-icons-with-shadcn) | Projects that want selected icons as editable source files.                   |
+| [Script tag](#use-in-plain-html)          | Plain HTML pages and prototypes without a build step.                         |
 | [SVG downloads](#download-svg-icons)      | Other frameworks, plain HTML, and design tools.                               |
 
 ## Use with React
@@ -152,6 +153,32 @@ import IconSun from '@/components/fyicons/IconSun';
 ```
 
 Keep the release tag in the command so the icon and its helpers come from the same version. You can use a full commit SHA instead when you need a specific revision.
+
+## Use in plain HTML
+
+A page without React or a build step can load one script. The script includes every icon and defines the `<fy-icon>` element.
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/fyicons@0.9.0/dist/fyicons.js"></script>
+```
+
+```html
+<button type="button" aria-label="Light mode">
+  <fy-icon name="sun"></fy-icon>
+</button>
+```
+
+Put the script in the document head and keep the exact version in its URL. Icons then draw while the page loads. The script also works with `defer`; icons draw when it runs.
+
+- **Name.** Set `name` to an icon name from the [library](https://fyicons.com/icons/). An unknown name shows a dashed box. The browser console then suggests the closest name, or gives the new name of a renamed icon.
+- **Size.** Icons are 16 px. Set `size="24"` for another size in pixels, or set CSS `width` and `height` on the element. The `--fy-icon-size` custom property sets the size of all icons inside an element. Size the `fy-icon` element, not the SVG inside it.
+- **Color.** An icon takes the text color of the element around it.
+- **Accessibility.** An icon is decorative by default. Add `aria-label` or `aria-labelledby` when the icon conveys meaning on its own. The icon is then an image with that name.
+- **Changes.** Set the `name` attribute or property to show a different icon. Elements that a script or a library adds later draw automatically.
+
+`window.FYIcons` gives the loaded `version`, the list of `names`, and `has(name)`.
+
+The script is about 170 kB with Brotli compression because it includes every icon. In a React project, use the components; a bundler then includes only the icons that you import. A page that enforces Trusted Types must allow the `fyicons` policy.
 
 ## Download SVG icons
 

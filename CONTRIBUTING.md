@@ -69,7 +69,7 @@ git ls-files -z | xargs -0 node scripts/agent-hooks/check-private-content.mjs
 | Icon sources, generation, or imports | Run `npm test`, `npm run check:icons`, and `npm run build`. These changes also affect generated website data.       |
 | Package or registry                  | Use the [release checks](docs/releases.md#release-checks).                                                          |
 
-Run `npm run test:package` for React icons, SVG sources, import safety, generation, icon comparisons, and release notes. These tests are in `tests/package/`. Pipeline tests also check the generated catalog and preserved category rules.
+Run `npm run test:package` for React icons, the browser element, SVG sources, import safety, generation, icon comparisons, and release notes. These tests are in `tests/package/`. Pipeline tests also check the generated catalog and preserved category rules.
 
 Run `npm test` for both package and website tests when changing shared behavior. CI runs both suites. The [website contribution guide](apps/site/CONTRIBUTING.md#check-website-changes) covers site checks. Release consumer and icon-preview checks are documented in [Releases](docs/releases.md#release-checks).
 
