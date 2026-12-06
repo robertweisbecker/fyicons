@@ -127,7 +127,7 @@ The Next.js fixture covers an async Server Component and a Client Component. Its
 
 After generating the icon report, open its HTML file in an existing browser. Review the 16 px and 64 px images, before/after overlays, and light/dark backgrounds. For report UI changes, also check search, filters, approvals, the Copy approved action, keyboard access, and the layout on narrow and wide screens. Automated tests cover report data and image generation; browser review is a separate manual check.
 
-[The verification workflow](../.github/workflows/release-prep.yml) runs these checks and uploads artifacts with 14-day retention. It has read-only repository permissions. [The Pages workflow](../.github/workflows/pages.yml) owns website deployment separately.
+[The verification workflow](../.github/workflows/release-prep.yml) runs these checks and uploads artifacts with 14-day retention. It has read-only repository permissions. Vercel deploys the website separately.
 
 ## Publish a release
 

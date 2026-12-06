@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { withSiteServer } from './lib/site-server.mjs';
 import { JSDOM } from 'jsdom';
 
 const root = new URL('../', import.meta.url);
@@ -42,10 +43,11 @@ const changelog = await readFile(
 const releaseNotes = changelog.split(`## ${version}\n`)[1]?.split(/\n## /)[0];
 assert.ok(releaseNotes?.trim(), `Missing changelog notes for ${version}`);
 const { document } = new JSDOM(
-  await readFile(
-    new URL('apps/site/out/docs/changelog/index.html', root),
-    'utf8',
-  ),
+  await withSiteServer(async (base) => {
+    const response = await fetch(base + '/docs/changelog/');
+    assert.equal(response.status, 200, 'Changelog HTTP status');
+    return response.text();
+  }),
 ).window;
 const heading = [...document.querySelectorAll('article h2')].find(
   (element) =>
