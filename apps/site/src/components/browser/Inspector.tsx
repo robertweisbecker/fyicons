@@ -40,7 +40,7 @@ import {
   type IconRecord,
 } from '@/lib/catalog';
 import { arrowKeyStep, isEditableTarget } from '@/lib/keyboard';
-import { usePreference } from '@/lib/preferences';
+import { useStoredValue } from '@/lib/preferences';
 import { useMobile, useReducedMotionPreference } from '@/lib/use-media-query';
 import { useDrawerPresentation } from '@/lib/use-drawer-presentation';
 import type { IconShareLink } from '@/lib/icon-inspection';
@@ -322,7 +322,7 @@ function InspectorView(
   const [viewportWidth, setViewportWidth] = useState(1440);
   // Balance the shared 16rem sidebar column plus its 1.5rem gap on desktop.
   const defaultWidth = 280;
-  const [preferredWidth, setPreferredWidth] = usePreference<number | null>(
+  const [preferredWidth, setPreferredWidth] = useStoredValue<number | null>(
     inspectorWidthKey,
     null,
     isInspectorWidth,

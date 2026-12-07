@@ -5,15 +5,12 @@ import { IconVolumeHighFill, IconVolumeNone } from 'fyicons';
 import { Button } from '@/components/ui/button';
 import { Tooltip } from '@/components/ui/tooltip';
 import { notify } from '@/components/ui/toast';
-import { isBoolean, usePreference } from '@/lib/preferences';
+import { usePreference } from '@ui-sdk/react/preferences';
+import { soundPreference } from '@/lib/preferences';
 import { play, setEnabled, unlock } from '@/lib/sounds';
 
 export function SoundToggle() {
-  const [enabled, setPreference] = usePreference(
-    'fyicons-sound-v1',
-    false,
-    isBoolean,
-  );
+  const enabled = usePreference(soundPreference).value === 'true';
   const attempt = useRef(0);
 
   useEffect(() => {
@@ -32,7 +29,7 @@ export function SoundToggle() {
     const currentAttempt = ++attempt.current;
     const next = !enabled;
     setEnabled(next);
-    setPreference(next);
+    soundPreference.set(next ? 'true' : 'false');
     if (!next) return;
     const ready = await unlock();
     if (attempt.current !== currentAttempt) return;
@@ -40,7 +37,7 @@ export function SoundToggle() {
       play('toggle', { emphasis: 'subtle' });
     } else {
       setEnabled(false);
-      setPreference(false);
+      soundPreference.set('false');
       notify('Sound is unavailable in this browser. Try turning it on again.');
     }
   }

@@ -9,10 +9,11 @@ import { GlobalSearch } from '@/components/site/Search';
 import { SearchTriggerContext } from '@/components/site/SearchTrigger';
 import { ToastProvider } from '@/components/ui/toast';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { usePreference } from '@/lib/preferences';
+import { usePreference } from '@ui-sdk/react/preferences';
+import { themePreference } from '@/lib/preferences';
 import { isEditableTarget } from '@/lib/keyboard';
 import { isSameRoute } from '@/lib/navigation';
-import { isTheme, themeStorageKey, type Theme } from '@/lib/theme';
+import type { Theme } from '@/lib/theme';
 import {
   IconInspectionProvider,
   useIconInspection,
@@ -30,11 +31,7 @@ function SiteContent({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const inspection = useIconInspection();
-  const [theme, setTheme] = usePreference<Theme>(
-    themeStorageKey,
-    'light',
-    isTheme,
-  );
+  const { value: theme } = usePreference(themePreference);
   const [searchOpen, setSearchOpen] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const returnFocus = useRef<HTMLElement>(null);
@@ -51,11 +48,15 @@ function SiteContent({ children }: { children: ReactNode }) {
   }
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#0a0a0a' : '#f5f5f5');
-  }, [theme]);
+    const apply = ({ value }: { value: Theme }) => {
+      document.documentElement.dataset.theme = value;
+      document
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute('content', value === 'dark' ? '#0a0a0a' : '#f5f5f5');
+    };
+    apply(themePreference.get());
+    return themePreference.subscribe(apply);
+  }, []);
 
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
@@ -89,7 +90,9 @@ function SiteContent({ children }: { children: ReactNode }) {
           </a>
           <SiteHeader
             theme={theme}
-            toggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            toggleTheme={() =>
+              themePreference.set(theme === 'dark' ? 'light' : 'dark')
+            }
           />
           <GlobalSearch
             open={searchOpen}

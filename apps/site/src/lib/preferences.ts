@@ -1,48 +1,105 @@
-import { useEffect, useRef, useState } from 'react';
+import { createLocalStorage, createPreference } from '@ui-sdk/core';
+import { useSyncExternalStore, type SetStateAction } from 'react';
+import { themeStorageKey } from '@/lib/theme';
 
-export const isBoolean = (value: unknown): value is boolean =>
-  typeof value === 'boolean';
+export const themePreference = createPreference({
+  values: ['light', 'dark'],
+  defaultValue: 'light',
+  attribute: 'data-theme',
+  global: true,
+  storage: createLocalStorage(themeStorageKey),
+});
 
-export function isStringArray(value: unknown): value is string[] {
-  return (
-    Array.isArray(value) && value.every((item) => typeof item === 'string')
-  );
-}
+// Earlier versions saved these as JSON booleans, which are the same strings.
+export const soundPreference = createPreference({
+  values: ['false', 'true'],
+  defaultValue: 'false',
+  attribute: 'data-sound',
+  storage: createLocalStorage('fyicons-sound-v1'),
+});
 
-export function readPreference<T>(
+export const inspectorDockedPreference = createPreference({
+  values: ['false', 'true'],
+  defaultValue: 'false',
+  attribute: 'data-inspector-docked',
+  storage: createLocalStorage('fyicons-inspector-docked-v1'),
+});
+
+export const isStringArray = (value: unknown): value is string[] =>
+  Array.isArray(value) && value.every((item) => typeof item === 'string');
+
+type StoredValue<T> = {
+  fallback: T;
+  get: () => T;
+  set: (next: SetStateAction<T>) => void;
+  subscribe: (listener: () => void) => () => void;
+};
+
+export function createStoredValue<T>(
   key: string,
   fallback: T,
-  validate?: (value: unknown) => value is T,
-): T {
-  try {
-    const value: unknown = JSON.parse(localStorage.getItem(key) ?? 'null');
-    if (value == null || (validate && !validate(value))) return fallback;
-    return value as T;
-  } catch {
-    return fallback;
-  }
-}
-export function usePreference<T>(
-  key: string,
-  fallback: T,
-  validate?: (value: unknown) => value is T,
-) {
-  const defaults = useRef({ fallback, validate });
-  const [value, setValue] = useState<T>(fallback);
-  const [loaded, setLoaded] = useState(false);
-  useEffect(() => {
-    setValue(
-      readPreference(key, defaults.current.fallback, defaults.current.validate),
-    );
-    setLoaded(true);
-  }, [key]);
-  useEffect(() => {
-    if (!loaded) return;
+  validate: (value: unknown) => value is T,
+): StoredValue<T> {
+  const storage = createLocalStorage(key);
+  const listeners = new Set<() => void>();
+  let saved: string | null | undefined;
+  let value = fallback;
+  const load = (text: string | null) => {
+    saved = text;
     try {
-      localStorage.setItem(key, JSON.stringify(value));
+      const parsed: unknown = JSON.parse(text ?? 'null');
+      value = validate(parsed) ? parsed : fallback;
     } catch {
-      /* Storage is optional. */
+      value = fallback;
     }
-  }, [key, value, loaded]);
-  return [value, setValue] as const;
+    listeners.forEach((listener) => listener());
+  };
+  const store: StoredValue<T> = {
+    fallback,
+    get() {
+      if (saved !== undefined) return value;
+      load(storage.get());
+      // Follow other tabs for the life of the page. Keep the value in memory, so blocked storage still changes it.
+      storage.subscribe((text) => text !== saved && load(text));
+      return value;
+    },
+    set(next) {
+      const current = store.get();
+      const updated =
+        typeof next === 'function'
+          ? (next as (previous: T) => T)(current)
+          : next;
+      if (Object.is(updated, current)) return;
+      value = updated;
+      saved = JSON.stringify(updated);
+      listeners.forEach((listener) => listener());
+      storage.set(saved);
+    },
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+  };
+  return store;
+}
+
+const storedValues = new Map<string, StoredValue<unknown>>();
+
+// One value per key, shared by every reader. The first reader's fallback and validator apply.
+export function useStoredValue<T>(
+  key: string,
+  fallback: T,
+  validate: (value: unknown) => value is T,
+) {
+  let store = storedValues.get(key) as StoredValue<T> | undefined;
+  if (!store) {
+    store = createStoredValue(key, fallback, validate);
+    storedValues.set(key, store as StoredValue<unknown>);
+  }
+  const value = useSyncExternalStore(
+    store.subscribe,
+    store.get,
+    () => store.fallback,
+  );
+  return [value, store.set] as const;
 }
