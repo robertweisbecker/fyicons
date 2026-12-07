@@ -28,6 +28,7 @@
     "verify:release": "node scripts/verify-release.mjs",
     "changeset:icons": "node scripts/changeset-icons.mjs",
     "typecheck": "npm run build:package && npm run typecheck --workspace=@fyicons/site",
+    "lint": "oxlint --type-aware apps/site/src",
     "pretest": "npm run build:package",
     "verify:site": "node scripts/verify-site.mjs",
     "verify:site-release": "node scripts/generate-icon-releases.mjs --include-current --check && node scripts/verify-site-release.mjs"

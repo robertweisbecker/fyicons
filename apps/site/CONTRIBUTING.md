@@ -21,7 +21,7 @@ Website dependencies and Next.js settings stay in `apps/site`. The site imports 
 
 ## Check website changes
 
-For website behavior, run `npm run test:site` and `npm run build`. Check affected screen widths, keyboard controls, accessible names, and browser errors. Run `npm run verify:site` after the build to check routes and assets over HTTP.
+For website behavior, run `npm run test:site`, `npm run build`, and `npm run lint`. The lint step uses type information after `npm run build:package`. Check affected screen widths, keyboard controls, accessible names, and browser errors. Run `npm run verify:site` after the build to check routes and assets over HTTP.
 
 `tests/site/` protects finding and inspecting icons, copying SVGs, downloading individual icons and selections, working links, saved preferences, and catalog integrity. Its DOM helpers are in `tests/site/helpers/`. `npm run test:site` builds the icon package first because the site imports it. Category source validation and release-history generation tests live in `tests/package/`. Run `npm test` for both suites when changing shared behavior.
 
@@ -51,6 +51,8 @@ All paths in this list are in `apps/site/src/`.
 - `vendor/`: third-party source with its license.
 
 Use PascalCase file names for components and kebab-case for other modules. Import site source with the `@/` alias, also from the same folder, so that a file can move without changes to its own imports. Use a relative path only for a file outside `apps/site/src/`. Vendored source in `vendor/` keeps its own imports.
+
+`npm run lint` runs oxlint with type-aware rules from `.oxlintrc.json`. It rejects `any` flows, type assertions other than `as const`, non-null assertions, unhandled promises, nested ternaries, and incorrect hook dependencies. Narrow types with guards or `satisfies` instead of an assertion. Model exclusive states as a discriminated union, not as optional flags. Vendored code, prototypes, and generated files are excluded. Do not add a disable comment unless the rule is wrong for that line; explain the reason in the comment.
 
 Use the shared controls in `apps/site/src/components/ui/`. Keep Tailwind utilities with their components. When a server-rendered placeholder must match the layout of a client component, put the classes that they share in a module without client code, such as `components/layout-classes.ts` or `components/browser/browser-layout.ts`. Keep conditional class names complete so Tailwind can detect them. `apps/site/src/styles.css` contains theme tokens and base rules. The root layout loads it through `site.css`, which does not scan the prototypes. The development-only prototypes layout loads `styles.css` directly, so prototype classes stay out of the website CSS.
 
