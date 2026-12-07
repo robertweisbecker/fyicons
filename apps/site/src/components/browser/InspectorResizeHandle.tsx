@@ -1,5 +1,6 @@
 import { bindDrag, dragThreshold } from '@ui-sdk/core';
 import { useEffect, useRef } from 'react';
+import { hasModifier } from '@/lib/keyboard';
 import { cn } from '@/lib/utils';
 import { IconGripV } from 'fyicons';
 
@@ -85,7 +86,7 @@ export function InspectorResizeHandle({
       }}
       onDoubleClick={() => change(defaultValue)}
       onKeyDown={(event) => {
-        if (event.metaKey || event.ctrlKey || event.altKey) return;
+        if (hasModifier(event)) return;
         const step = event.shiftKey ? 40 : 10;
         if (event.key === 'ArrowLeft') change(value + step);
         else if (event.key === 'ArrowRight') change(value - step);

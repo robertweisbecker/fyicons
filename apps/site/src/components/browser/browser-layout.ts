@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils';
+import { cn, type CSSVariables } from '@/lib/utils';
 
 // The icon browser and its skeleton share these classes, so the icons take the
 // place of the skeleton without a layout shift.
@@ -20,6 +20,9 @@ export const iconGridClassName = cn(
   'in-data-icons-pending:[&_.icon-tile]:invisible',
 );
 export const defaultPreviewSize = 32;
+export const previewSizeStyle = (size: number): CSSVariables => ({
+  '--preview-size': `${size}px`,
+});
 
 // Balances the category rail. The inspector renders it, and so does the
 // placeholder that shows while the inspector loads.

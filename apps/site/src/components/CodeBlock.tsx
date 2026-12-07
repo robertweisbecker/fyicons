@@ -10,9 +10,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { IconCopySm, IconCheck } from 'fyicons';
 
 import { IconButton } from '@/components/IconButton';
-import { useCopied } from '@/components/copy-feedback';
-import { notify } from '@/components/ui/toast';
-import { copy } from '@/lib/clipboard';
+import { copyWithToast, useCopied } from '@/components/copy-feedback';
 import { cn } from '@/lib/utils';
 
 export function CodeBlock({
@@ -29,18 +27,13 @@ export function CodeBlock({
 
   async function copyCode() {
     if (!pre.current) return;
-    const success = await copy(pre.current.textContent ?? '');
-    if (!pre.current) return;
-    markCopied(success || null);
-    notify(
-      success
-        ? (copyToast?.title ?? 'Copied code')
-        : 'Clipboard unavailable. Select the code to copy it.',
-      {
-        id: `code-copy:${toastId}`,
-        icon: success ? copyToast?.icon : undefined,
-      },
-    );
+    const success = await copyWithToast(pre.current.textContent, {
+      title: copyToast?.title ?? 'Copied code',
+      id: `code-copy:${toastId}`,
+      icon: copyToast?.icon,
+      failure: 'Clipboard unavailable. Select the code to copy it.',
+    });
+    markCopied(success ? true : null);
   }
 
   return (
@@ -64,9 +57,9 @@ export function CodeBlock({
       <IconButton
         label={copied ? 'Copied' : 'Copy code'}
         icon={copied ? <IconCheck /> : <IconCopySm />}
-        onClick={copyCode}
+        onClick={() => void copyCode()}
         size="icon-sm"
-        data-copied={copied || undefined}
+        data-copied={copied ?? undefined}
         className="absolute top-1 right-1"
       />
     </ScrollArea.Root>

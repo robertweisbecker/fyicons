@@ -11,7 +11,8 @@ import {
 import '@/components/docs/docs-navigation.css';
 import { usePathname } from 'next/navigation';
 import { DocsMobileNavigation } from '@/components/docs/DocsMobileNavigation';
-import { isEditableTarget } from '@/lib/keyboard';
+import { isEditableTarget, isPlainClick } from '@/lib/keyboard';
+import { decodeHash } from '@/lib/navigation';
 
 export type DocHeading = { id: string; title: string; level: number };
 
@@ -80,15 +81,15 @@ export function TableOfContents({ headings }: { headings: DocHeading[] }) {
           previous.current.active !== active,
       );
     previous.current = { active, pathname };
-  }, [active, pathname, headings]);
+  }, [active, pathname]);
 
   useLayoutEffect(() => {
     const element = list.current;
-    if (!element) return;
+    if (!element) return undefined;
     const observer = new ResizeObserver(() => positionIndicator(element));
     observer.observe(element);
     return () => observer.disconnect();
-  }, [headings]);
+  }, []);
 
   useEffect(() => {
     selection.current = undefined;
@@ -132,12 +133,8 @@ export function TableOfContents({ headings }: { headings: DocHeading[] }) {
       schedule();
     };
     const selectHash = () => {
-      let id = window.location.hash.slice(1);
-      try {
-        id = decodeURIComponent(id);
-      } catch {
-        // Keep literal percent signs in existing heading fragments usable.
-      }
+      // An invalid escape stays literal, so existing fragments keep working.
+      const id = decodeHash();
       if (!sections.some((section) => section.id === id)) return false;
       // A click's matching hash event can arrive after scrolling has settled.
       if (selection.current?.id !== id) selectSection(id);
@@ -179,19 +176,10 @@ export function TableOfContents({ headings }: { headings: DocHeading[] }) {
       window.removeEventListener('touchmove', finishSelection);
       window.removeEventListener('keydown', keyDown);
     };
-  }, [headings, pathname, finishSelection, selectSection, waitForQuiet]);
+  }, [headings, finishSelection, selectSection, waitForQuiet]);
 
   function selectHeading(id: string, event: MouseEvent<HTMLAnchorElement>) {
-    if (
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey
-    )
-      return;
-    selectSection(id);
+    if (!event.defaultPrevented && isPlainClick(event)) selectSection(id);
   }
 
   const links = (

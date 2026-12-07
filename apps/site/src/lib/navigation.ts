@@ -10,7 +10,7 @@ export const siteNavigation = [
 // Next's Link and router apply basePath themselves. Plain fetches and History
 // API URLs need this prefix explicitly, including on nested docs pages.
 export const assetPath = (path: string) =>
-  `${process.env.NEXT_PUBLIC_BASE_PATH || ''}${path}`;
+  `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${path}`;
 
 const withoutTrailingSlash = (path: string) => path.replace(/\/$/, '');
 
@@ -21,3 +21,13 @@ export const isSameRoute = (pathname: string, href: string) =>
 /** The same page, or a page beneath `href`. */
 export const isActiveRoute = (pathname: string, href: string) =>
   isSameRoute(pathname, href) || (href !== '/' && pathname.startsWith(href));
+
+/** The location hash without `#`, decoded when it is valid. */
+export function decodeHash(hash = location.hash) {
+  const id = hash.slice(1);
+  try {
+    return decodeURIComponent(id);
+  } catch {
+    return id;
+  }
+}

@@ -5,10 +5,7 @@ import { usePathname } from 'next/navigation';
 import { IconSunFill, IconMoon, IconBeaker } from 'fyicons';
 
 import packageInfo from 'fyicons/package.json' with { type: 'json' };
-import {
-  BrandWordmark,
-  BrandWordmarkMobile,
-} from '@/components/site/BrandWordmark';
+import { BrandWordmark } from '@/components/site/BrandWordmark';
 import { GitHubIcon, NpmIcon } from '@/components/site/BrandIcons';
 import { SiteLink } from '@/components/site/IconsLink';
 import { SoundToggle } from '@/components/site/SoundToggle';
@@ -30,6 +27,16 @@ const iconLinkClassName = cn(
   buttonVariants({ variant: 'ghost', size: 'icon' }),
   'hidden md:inline-flex',
 );
+const externalLinks = [
+  { label: 'GitHub', href: githubHref, Icon: GitHubIcon },
+  { label: 'NPM', href: npmHref, Icon: NpmIcon },
+];
+const separator = (
+  <span
+    aria-hidden="true"
+    className="hidden h-4 w-px shrink-0 bg-ink/30 md:block"
+  />
+);
 
 // Keep Examples reachable while temporarily omitting it from the header.
 const headerNavigation = siteNavigation.filter(
@@ -44,17 +51,10 @@ export function SiteHeader({
   toggleTheme: () => void;
 }) {
   const pathname = usePathname();
+  const prototypesActive = isActiveRoute(pathname, '/prototypes/');
   return (
-    <header
-      className={cn(
-        'fixed inset-x-0 top-0 z-40 border-b border-line bg-canvas pt-[env(safe-area-inset-top)]',
-      )}
-    >
-      <div
-        className={cn(
-          'flex h-14 w-full items-center gap-0.5 pr-[max(.5rem,env(safe-area-inset-right))] pl-[max(.5rem,env(safe-area-inset-left))] sm:gap-6 sm:pr-[max(1.5rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))]',
-        )}
-      >
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-canvas pt-[env(safe-area-inset-top)]">
+      <div className="flex h-14 w-full items-center gap-0.5 pr-[max(.5rem,env(safe-area-inset-right))] pl-[max(.5rem,env(safe-area-inset-left))] sm:gap-6 sm:pr-[max(1.5rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))]">
         <Link
           prefetch={false}
           className={cn(
@@ -65,7 +65,7 @@ export function SiteHeader({
           href="/"
         >
           <BrandWordmark className="hidden sm:block" />
-          <BrandWordmarkMobile className="sm:hidden" />
+          <BrandWordmark variant="mobile" className="sm:hidden" />
           <Badge
             variant="outline"
             size="sm"
@@ -75,7 +75,7 @@ export function SiteHeader({
           </Badge>
         </Link>
         <nav
-          className={cn('flex min-w-0 flex-1 items-center justify-end gap-1')}
+          className="flex min-w-0 flex-1 items-center justify-end gap-1"
           aria-label="Main"
         >
           {headerNavigation.map(({ href, label }) => {
@@ -100,14 +100,10 @@ export function SiteHeader({
                 prefetch={false}
                 href="/prototypes/"
                 aria-label="Prototypes"
-                aria-current={
-                  isActiveRoute(pathname, '/prototypes/') ? 'page' : undefined
-                }
+                aria-current={prototypesActive ? 'page' : undefined}
                 className={cn(
                   buttonVariants({
-                    variant: isActiveRoute(pathname, '/prototypes/')
-                      ? 'neutral'
-                      : 'ghost',
+                    variant: prototypesActive ? 'neutral' : 'ghost',
                   }),
                   'rounded-full max-sm:size-9 max-sm:p-0',
                 )}
@@ -118,38 +114,23 @@ export function SiteHeader({
             </Tooltip>
           )}
         </nav>
-        <div className={cn('flex shrink-0 items-center gap-1 sm:gap-2')}>
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <TooltipGroup side="bottom">
-            <span
-              aria-hidden="true"
-              className="hidden h-4 w-px shrink-0 bg-ink/30 md:block"
-            />
-            <Tooltip label="GitHub">
-              <a
-                href={githubHref}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-                className={iconLinkClassName}
-              >
-                <GitHubIcon />
-              </a>
-            </Tooltip>
-            <Tooltip label="NPM">
-              <a
-                href={npmHref}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="NPM"
-                className={iconLinkClassName}
-              >
-                <NpmIcon />
-              </a>
-            </Tooltip>
-            <span
-              aria-hidden="true"
-              className="hidden h-4 w-px shrink-0 bg-ink/30 md:block"
-            />
+            {separator}
+            {externalLinks.map(({ label, href, Icon }) => (
+              <Tooltip key={label} label={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={label}
+                  className={iconLinkClassName}
+                >
+                  <Icon />
+                </a>
+              </Tooltip>
+            ))}
+            {separator}
             <SoundToggle />
             <Tooltip label={`${theme === 'dark' ? 'Light' : 'Dark'} mode`}>
               <Button

@@ -186,7 +186,8 @@ export function MediaStateExample() {
 
 export function LevelStateExample() {
   const [level, setLevel] = useState(50);
-  const currentStep = levelSteps.find(({ value }) => value === level)!;
+  const currentStep =
+    levelSteps.find(({ value }) => value === level) ?? levelSteps[0];
   const previews = Object.entries(currentStep.icons).map(([name, Icon]) => {
     const description = name
       .replace(/^Icon/, '')
@@ -234,7 +235,7 @@ export function LevelStateExample() {
           <div className="mb-2 flex items-center justify-between gap-4 text-xs">
             <Slider.Label>Level</Slider.Label>
             <Slider.Value className="text-muted tabular-nums">
-              {(value) => `${value}%`}
+              {([value]) => `${value}%`}
             </Slider.Value>
           </div>
           <SliderControl

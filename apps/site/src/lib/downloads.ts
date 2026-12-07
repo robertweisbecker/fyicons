@@ -24,9 +24,5 @@ export function downloadAll() {
 export async function downloadSelected(selection: IconRecord[]) {
   const { createSelectedArchive } = await import('@/lib/download-selection');
   const bytes = await createSelectedArchive(selection);
-  download(
-    bytes.buffer as ArrayBuffer,
-    'fyicons-selected.zip',
-    'application/zip',
-  );
+  download(bytes.buffer, 'fyicons-selected.zip', 'application/zip');
 }

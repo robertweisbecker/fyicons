@@ -1,9 +1,11 @@
-import { clipboardUnavailable, useCopied } from '@/components/copy-feedback';
+import {
+  CopySwapIcon,
+  copyWithToast,
+  useCopied,
+} from '@/components/copy-feedback';
 import { createIconLookup } from '@/components/icon-lookup';
 import { IconButton } from '@/components/IconButton';
 import { Button, type ButtonProps } from '@/components/ui/button';
-import { notify } from '@/components/ui/toast';
-import { copy } from '@/lib/clipboard';
 import { cn } from '@/lib/utils';
 import * as fy from 'fyicons';
 
@@ -31,37 +33,29 @@ export function InstallCommand({
   const copied = copiedCommand === command;
 
   async function copyCommand() {
-    const success = await copy(command);
-    notify(success ? 'Copied command' : clipboardUnavailable, {
+    const success = await copyWithToast(command, {
+      title: 'Copied command',
       id: `install:${command}`,
-      icon: success ? <Icon name="terminal-square" /> : undefined,
+      icon: <Icon name="terminal-square" />,
     });
     markCopied(success ? command : null);
   }
+  const onClick = () => void copyCommand();
 
   const copyIcon = (
-    <span className="grid" aria-hidden="true">
-      <Icon
-        name="copy"
-        className={cn(
-          'col-start-1 row-start-1 transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none',
-          copied && 'scale-75 opacity-0 blur-[2px]',
-        )}
-      />
-      <Icon
-        name="copied-fill"
-        className={cn(
-          'col-start-1 row-start-1 transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none',
-          !copied && 'scale-75 opacity-0 blur-[2px]',
-        )}
-      />
-    </span>
+    <CopySwapIcon
+      icon={Icon}
+      from="copy"
+      to="copied-fill"
+      copied={copied}
+      hiddenClassName="scale-75 opacity-0 blur-[2px]"
+    />
   );
 
   if (appearance === 'button') {
     return (
       <Button
-        onClick={copyCommand}
+        onClick={onClick}
         aria-label={`Copy ${label} install command`}
         data-copied={copied || undefined}
         className={className}
@@ -88,7 +82,7 @@ export function InstallCommand({
       <IconButton
         label={`Copy ${label} install command`}
         size="icon-xs"
-        onClick={copyCommand}
+        onClick={onClick}
         data-copied={copied || undefined}
         icon={copyIcon}
       />

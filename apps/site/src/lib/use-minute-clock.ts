@@ -4,7 +4,7 @@ export function useMinuteClock(active = true) {
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
-    if (!active) return;
+    if (!active) return undefined;
     let timer: number;
     function update() {
       window.clearTimeout(timer);

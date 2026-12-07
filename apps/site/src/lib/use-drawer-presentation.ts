@@ -9,7 +9,7 @@ export function useDrawerPresentation(
   previewHeight: number,
 ) {
   useLayoutEffect(() => {
-    if (!enabled || !element) return;
+    if (!enabled || !element) return undefined;
     let previous = -1;
     let height = element.getBoundingClientRect().height;
     const update = () => {

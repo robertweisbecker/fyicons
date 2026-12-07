@@ -2,6 +2,7 @@
 
 import {
   useEffect,
+  useEffectEvent,
   useLayoutEffect,
   useRef,
   useState,
@@ -35,7 +36,7 @@ export function useIconFilters(
   const [search, setSearch] = useState<string | null>(null);
   const state = read(search ?? '');
   const [query, setQuery] = useState(state.query);
-  const inspection = useIconInspection();
+  const { id: inspectedId, inspect } = useIconInspection();
   const previousUrlIcon = useRef<string | null | undefined>(undefined);
   const publishedIcon = useRef<string | null | undefined>(undefined);
   const pending = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -52,18 +53,17 @@ export function useIconFilters(
     // Deep links and browser navigation select an icon. A plain library entry
     // preserves a selection handed over by global search in the shared shell.
     if (state.icon || previous !== undefined) {
-      inspection.inspect(
-        icons.find(({ name }) => name === state.icon)?.id ?? null,
-      );
+      inspect(icons.find(({ name }) => name === state.icon)?.id ?? null);
     }
-  }, [search, state.icon, inspection.inspect]);
+  }, [search, state.icon, inspect]);
 
   // Text typed before the page became interactive is in the field but not in
   // React state. Adopt it, and do not let the first URL report clear it.
-  useLayoutEffect(() => {
+  const adoptTypedQuery = useEffectEvent(() => {
     const typed = searchInput.current?.value;
     if (typed) changeQuery(typed);
-  }, []);
+  });
+  useLayoutEffect(() => adoptTypedQuery(), []);
   const urlQueryRead = useRef(false);
   useLayoutEffect(() => {
     if (search === null) return;
@@ -111,13 +111,13 @@ export function useIconFilters(
     ...state,
     query,
     onSearchParams: setSearch,
-    inspectedId: inspection.id,
+    inspectedId,
     setQuery: changeQuery,
     setCategory: (category: string) => {
       update({ category, query: '' }, 'push');
       window.scrollTo({ top: 0, behavior: 'instant' });
     },
-    inspect: inspection.inspect,
+    inspect,
     share: (id: string): IconShareLink => {
       const icon = byId.get(id)?.name ?? null;
       const href = hrefFor({ icon });

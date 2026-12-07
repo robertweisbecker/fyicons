@@ -71,9 +71,7 @@ export const IconTile = memo(function IconTile({
           checked={selected}
           aria-label={'Select ' + name}
           onCheckedChange={() => toggleSelection(icon.id)}
-          className={cn(
-            'absolute top-0 right-0 opacity-0 group-focus-within/tile:opacity-100 group-hover/tile:opacity-100 data-checked:opacity-100 [@media(hover:none)]:opacity-100',
-          )}
+          className="absolute top-0 right-0 opacity-0 group-focus-within/tile:opacity-100 group-hover/tile:opacity-100 data-checked:opacity-100 [@media(hover:none)]:opacity-100"
         />
       )}
     </div>

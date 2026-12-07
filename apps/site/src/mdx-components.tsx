@@ -51,8 +51,31 @@ function Callout({ className, ...props }: ComponentProps<'aside'>) {
   );
 }
 
+function MdxLink({ href, children, ...props }: ComponentProps<'a'>) {
+  if (href === '/icons/') return <IconsLink {...props}>{children}</IconsLink>;
+  if (!href?.startsWith('/'))
+    return (
+      <a {...props} href={href}>
+        {children}
+      </a>
+    );
+  return (
+    <Link
+      {...props}
+      href={href}
+      prefetch={
+        /^\/(icons|examples|docs\/react)(?:\/|\?|#|$)/.test(href)
+          ? false
+          : undefined
+      }
+    >
+      {children}
+    </Link>
+  );
+}
+
 const components: MDXComponents = {
-  wrapper: ({ children }) => children,
+  wrapper: ({ children }: { children?: ReactNode }) => children,
   DocsArticle,
   pre: CodeBlock,
   CodeBlock,
@@ -69,31 +92,13 @@ const components: MDXComponents = {
       className="typeset-scroll"
       role="region"
       aria-label="Scrollable table"
+      // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Keyboard users must be able to focus a scrollable table region to scroll it.
       tabIndex={0}
     >
       <table {...props} />
     </div>
   ),
-  a: ({ href, children, ...props }) =>
-    href === '/icons/' ? (
-      <IconsLink {...props}>{children}</IconsLink>
-    ) : href?.startsWith('/') ? (
-      <Link
-        {...props}
-        href={href}
-        prefetch={
-          /^\/(icons|examples|docs\/react)(?:\/|\?|#|$)/.test(href)
-            ? false
-            : undefined
-        }
-      >
-        {children}
-      </Link>
-    ) : (
-      <a {...props} href={href}>
-        {children}
-      </a>
-    ),
+  a: MdxLink,
 };
 
 export function useMDXComponents(): MDXComponents {

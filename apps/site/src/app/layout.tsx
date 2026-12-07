@@ -51,7 +51,7 @@ export const viewport: Viewport = {
 
 // A link to filtered icons must not flash the unfiltered prerendered icons.
 // It runs in the head, which client navigation never renders again.
-const pendingScript = `if(location.pathname.replace(/\\/$/,'')===${JSON.stringify(assetPath('/icons'))}&&(${hasListFilters})(location.search))document.documentElement.dataset.${iconsPendingKey}=''`;
+const pendingScript = `if(location.pathname.replace(/\\/$/,'')===${JSON.stringify(assetPath('/icons'))}&&(${hasListFilters.toString()})(location.search))document.documentElement.dataset.${iconsPendingKey}=''`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

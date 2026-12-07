@@ -4,6 +4,7 @@ import {
   lazy,
   useCallback,
   useEffect,
+  useId,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -51,7 +52,7 @@ import {
   useStoredValue,
 } from '@/lib/preferences';
 import { useMobile } from '@/lib/use-media-query';
-import { arrowKeyStep, isEditableTarget } from '@/lib/keyboard';
+import { arrowKeyStep, hasModifier, isEditableTarget } from '@/lib/keyboard';
 import { getIconReleaseOrder } from '@/lib/icon-releases';
 
 const sortOptions = {
@@ -60,10 +61,9 @@ const sortOptions = {
   updatedAt: { label: 'Last updated', icon: 'history' },
 };
 type IconSort = keyof typeof sortOptions;
-const sortItems = Object.entries(sortOptions).map(([value, option]) => ({
-  ...option,
-  value: value as IconSort,
-}));
+const sortItems = (['alphabetical', 'addedAt', 'updatedAt'] as const).map(
+  (value) => ({ ...sortOptions[value], value }),
+);
 const categoryOptions = getCategoryOptions(icons, categories);
 
 // The inspector and its animation library load after the page becomes
@@ -73,6 +73,23 @@ const Inspector = lazy(() =>
     default: module.Inspector,
   })),
 );
+
+// The sidebar and the display popover each render one, so each needs its own ID.
+function FilledVariantsSwitch(props: {
+  checked: boolean;
+  onCheckedChange: (checked: boolean) => void;
+}) {
+  const id = useId();
+  return (
+    <label
+      htmlFor={id}
+      className="flex items-center justify-between gap-3 text-xs text-ink"
+    >
+      Show filled variants
+      <Switch id={id} size="sm" {...props} />
+    </label>
+  );
+}
 
 export function IconsBrowser() {
   const mobile = useMobile();
@@ -108,10 +125,11 @@ export function IconsBrowser() {
     );
     if (sort === 'alphabetical') return results;
     const field = sort === 'addedAt' ? 'added' : 'updated';
-    return results.sort(
+    results.sort(
       (a, b) =>
         getIconReleaseOrder(b.id, field) - getIconReleaseOrder(a.id, field),
     );
+    return results;
   }, [query, activeCategory, showFilled, sort]);
   const selectedIcons = useMemo(
     () =>
@@ -147,6 +165,7 @@ export function IconsBrowser() {
         top: element.getBoundingClientRect().top,
       };
   }
+  // Apply a saved anchor in the commit that changes the columns.
   useLayoutEffect(() => {
     const anchor = gridAnchor.current;
     if (!anchor) return;
@@ -156,7 +175,7 @@ export function IconsBrowser() {
         0,
         anchor.element.getBoundingClientRect().top - anchor.top,
       );
-  }, [current, inspectorDocked]);
+  });
   function closeInspector() {
     if (inspectorDocked) preserveGridPosition();
     filters.inspect(null);
@@ -172,15 +191,14 @@ export function IconsBrowser() {
   }
   function navigate(step: number) {
     const index = visible.findIndex((icon) => icon.id === inspectedId);
-    if (index < 0) return;
-    const next = visible[index + step];
-    if (next) {
-      select(next);
-      if (!mobile)
-        document
-          .querySelector<HTMLElement>('[data-id="' + next.id + '"]')
-          ?.scrollIntoView({ block: 'nearest' });
-    }
+    const nextIndex = index + step;
+    if (index < 0 || nextIndex < 0 || nextIndex >= visible.length) return;
+    const next = visible[nextIndex];
+    select(next);
+    if (!mobile)
+      document
+        .querySelector<HTMLElement>('[data-id="' + next.id + '"]')
+        ?.scrollIntoView({ block: 'nearest' });
   }
   function toggleSelection(id: string) {
     if (mobile) return;
@@ -232,9 +250,7 @@ export function IconsBrowser() {
     const key = (event: KeyboardEvent) => {
       if (
         event.defaultPrevented ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.altKey ||
+        hasModifier(event) ||
         isEditableTarget(event.target)
       )
         return;
@@ -284,14 +300,10 @@ export function IconsBrowser() {
         {sortControl}
       </div>
       <PreviewSizeControl value={previewSize} onChange={setPreviewSize} />
-      <label className="flex items-center justify-between gap-3 text-xs text-ink">
-        Show filled variants
-        <Switch
-          size="sm"
-          checked={showFilled}
-          onCheckedChange={setShowFilled}
-        />
-      </label>
+      <FilledVariantsSwitch
+        checked={showFilled}
+        onCheckedChange={setShowFilled}
+      />
     </>
   );
   return (
@@ -314,82 +326,80 @@ export function IconsBrowser() {
           />
           <div className="w-full min-w-0">
             <h1 className="sr-only">Icons</h1>
-            <>
-              <div className="icon-browser-tools sticky top-(--site-header-height) z-20 -mx-1 flex items-center gap-2 bg-canvas px-1 py-4">
-                <div className="min-w-0 flex-1">
-                  <IconSearch
-                    value={query}
-                    onValueChange={setQuery}
-                    inputRef={search}
-                  />
-                </div>
-                <div className="shrink-0 lg:hidden">
-                  <Popover.Root>
-                    <Popover.Trigger
-                      aria-label="Display options"
-                      render={
-                        <Button
-                          variant="outline"
-                          size="icon"
-                          className="size-11 rounded-xl data-popup-open:bg-hover"
-                        />
-                      }
+            <div className="icon-browser-tools sticky top-(--site-header-height) z-20 -mx-1 flex items-center gap-2 bg-canvas px-1 py-4">
+              <div className="min-w-0 flex-1">
+                <IconSearch
+                  value={query}
+                  onValueChange={setQuery}
+                  inputRef={search}
+                />
+              </div>
+              <div className="shrink-0 lg:hidden">
+                <Popover.Root>
+                  <Popover.Trigger
+                    aria-label="Display options"
+                    render={
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        className="size-11 rounded-xl data-popup-open:bg-hover"
+                      />
+                    }
+                  >
+                    <CatalogIcon name="sliders" />
+                  </Popover.Trigger>
+                  <Popover.Portal>
+                    <Popover.Positioner
+                      align="end"
+                      sideOffset={8}
+                      collisionPadding={16}
+                      className="z-70"
                     >
-                      <CatalogIcon name="sliders" />
-                    </Popover.Trigger>
-                    <Popover.Portal>
-                      <Popover.Positioner
-                        align="end"
-                        sideOffset={8}
-                        collisionPadding={16}
-                        className="z-70"
+                      <Popover.Popup
+                        data-display-popover=""
+                        className="flex w-60 max-w-[calc(100vw-2rem)] flex-col gap-5 rounded-xl bg-surface p-4 text-ink shadow-xl outline-1 outline-ink/10 [&>div]:w-full"
                       >
-                        <Popover.Popup
-                          data-display-popover=""
-                          className="flex w-60 max-w-[calc(100vw-2rem)] flex-col gap-5 rounded-xl bg-surface p-4 text-ink shadow-xl outline-1 outline-ink/10 [&>div]:w-full"
-                        >
-                          <Popover.Title className="sr-only">
-                            Display options
-                          </Popover.Title>
-                          {displayOptions}
-                        </Popover.Popup>
-                      </Popover.Positioner>
-                    </Popover.Portal>
-                  </Popover.Root>
-                </div>
+                        <Popover.Title className="sr-only">
+                          Display options
+                        </Popover.Title>
+                        {displayOptions}
+                      </Popover.Popup>
+                    </Popover.Positioner>
+                  </Popover.Portal>
+                </Popover.Root>
               </div>
-              {/* The search row is h-11 with py-4, so this row sticks directly below it. */}
-              <div className="sticky top-[calc(var(--site-header-height)+4.75rem)] z-20 -mx-1 mb-4 flex min-h-9 items-center justify-between gap-x-2 bg-canvas px-1 pb-2 text-xs text-muted before:pointer-events-none before:absolute before:inset-x-0 before:top-full before:h-4 before:bg-linear-to-b before:from-canvas before:to-transparent">
-                <div className="flex min-w-0 flex-1 items-center gap-3">
-                  <div className="hidden shrink-0 md:block">{sortControl}</div>
-                  <CategoryMenu
-                    options={categoryOptions}
-                    value={activeCategory}
-                    onValueChange={setCategory}
+            </div>
+            {/* The search row is h-11 with py-4, so this row sticks directly below it. */}
+            <div className="sticky top-[calc(var(--site-header-height)+4.75rem)] z-20 -mx-1 mb-4 flex min-h-9 items-center justify-between gap-x-2 bg-canvas px-1 pb-2 text-xs text-muted before:pointer-events-none before:absolute before:inset-x-0 before:top-full before:h-4 before:bg-linear-to-b before:from-canvas before:to-transparent">
+              <div className="flex min-w-0 flex-1 items-center gap-3">
+                <div className="hidden shrink-0 md:block">{sortControl}</div>
+                <CategoryMenu
+                  options={categoryOptions}
+                  value={activeCategory}
+                  onValueChange={setCategory}
+                />
+              </div>
+              <p
+                role="status"
+                aria-label="Matching icons"
+                className="shrink-0 tabular-nums in-data-icons-pending:invisible"
+              >
+                {visible.length.toLocaleString('en-US')}{' '}
+                {visible.length === 1 ? 'icon' : 'icons'}
+              </p>
+              {/* CSS hides this in the prerendered HTML on small screens. */}
+              <div className="hidden md:contents">
+                {!mobile && (
+                  <SelectedIconsDialog
+                    icons={selectedIcons}
+                    onRemove={toggleSelection}
+                    onClear={() => setSelectedIds([])}
+                    onDownload={exportSelected}
+                    packing={packing}
                   />
-                </div>
-                <p
-                  role="status"
-                  aria-label="Matching icons"
-                  className="shrink-0 tabular-nums in-data-icons-pending:invisible"
-                >
-                  {visible.length.toLocaleString('en-US')}{' '}
-                  {visible.length === 1 ? 'icon' : 'icons'}
-                </p>
-                {/* CSS hides this in the prerendered HTML on small screens. */}
-                <div className="hidden md:contents">
-                  {!mobile && (
-                    <SelectedIconsDialog
-                      icons={selectedIcons}
-                      onRemove={toggleSelection}
-                      onClear={() => setSelectedIds([])}
-                      onDownload={exportSelected}
-                      packing={packing}
-                    />
-                  )}
-                </div>
+                )}
               </div>
-            </>
+            </div>
             <IconGrid previewSize={previewSize}>
               <IconTiles
                 icons={visible}
@@ -400,16 +410,10 @@ export function IconsBrowser() {
               />
             </IconGrid>
             {!visible.length && (
-              <div
-                className={cn(
-                  'flex min-h-70 flex-col items-center justify-center gap-4',
-                )}
-              >
+              <div className="flex min-h-70 flex-col items-center justify-center gap-4">
                 <CatalogIcon name="search" />
-                <h2 className={cn('text-lg font-semibold')}>
-                  No matching icons
-                </h2>
-                <p className={cn('text-sm text-muted')}>
+                <h2 className="text-lg font-semibold">No matching icons</h2>
+                <p className="text-sm text-muted">
                   Try another search or filter.
                 </p>
                 <Button variant="outline" onClick={reset}>
