@@ -10,6 +10,7 @@ import { SearchTriggerContext } from '@/components/site/SearchTrigger';
 import { ToastProvider } from '@/components/ui/toast';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { usePreference } from '@ui-sdk/react/preferences';
+import { useShortcut } from '@ui-sdk/react/shortcuts';
 import { themePreference } from '@/lib/preferences';
 import { isEditableTarget } from '@/lib/keyboard';
 import { isSameRoute } from '@/lib/navigation';
@@ -58,21 +59,20 @@ function SiteContent({ children }: { children: ReactNode }) {
     return themePreference.subscribe(apply);
   }, []);
 
-  useEffect(() => {
-    const key = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || isEditableTarget(event.target)) return;
-      const shortcut =
-        (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
-      const slash =
-        event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey;
-      if (!shortcut && !slash) return;
-      event.preventDefault();
-      if (shortcut && searchOpen) setSearchOpen(false);
-      else openSearch();
-    };
-    document.addEventListener('keydown', key);
-    return () => document.removeEventListener('keydown', key);
-  });
+  const outsideWidgets = () => !isEditableTarget(document.activeElement);
+  useShortcut(
+    'mod+k',
+    () => (searchOpen ? setSearchOpen(false) : openSearch()),
+    {
+      when: () => searchOpen || outsideWidgets(),
+      description: 'Open or close the icon search',
+    },
+  );
+  const slash = () => (searchOpen ? input.current?.focus() : openSearch());
+  const slashOptions = { when: outsideWidgets, description: 'Search icons' };
+  useShortcut('/', slash, slashOptions);
+  // Layouts such as German type a slash with Shift.
+  useShortcut('shift+/', slash, slashOptions);
 
   return (
     <ToastProvider>
