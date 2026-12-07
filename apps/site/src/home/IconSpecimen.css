@@ -1,44 +1,3 @@
-.icon-specimen {
-  min-width: 0;
-  width: 100%;
-  max-width: 450px;
-  margin-inline: auto;
-}
-
-.specimen-stage {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 64px;
-}
-
-.specimen-visual {
-  min-width: 0;
-}
-
-.specimen-grid-preview {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.specimen-notes {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  padding: 8px 0 8px 8px;
-}
-
-.specimen-notes::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 24px;
-  border-block: 1px solid var(--line);
-  pointer-events: none;
-}
-
 .specimen-art {
   opacity: 0;
   pointer-events: none;
@@ -52,22 +11,6 @@
 .specimen-art[data-active] {
   opacity: 1;
   transform: translateY(0) scale(1);
-}
-
-.specimen-choices {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  padding-top: 12px;
-  justify-content: center;
-}
-
-.specimen-cycle-track {
-  flex: 1;
-  height: 4px;
-  background: var(--line);
-  border-radius: 2px;
-  overflow: hidden;
 }
 
 .specimen-cycle-progress {
@@ -96,8 +39,5 @@
 @media (prefers-reduced-motion: reduce) {
   .specimen-art {
     transform: none;
-  }
-  .specimen-cycle-track {
-    display: none;
   }
 }

@@ -337,7 +337,9 @@ export function IconGroupCarousel() {
 
   return (
     <>
-      <ScrollArea.Root className="icon-group-carousel">
+      {/* The full-width page container excludes the browser scrollbar. Keep the
+          first and last cards aligned with the landing page's content gutter. */}
+      <ScrollArea.Root className="mx-[calc(50%-50cqw)] w-[100cqw] [--carousel-gutter:calc(var(--spacing)*4)] [--carousel-inset:max(var(--carousel-gutter),calc((100cqw-var(--container-7xl))/2+var(--carousel-gutter)))] sm:[--carousel-gutter:calc(var(--spacing)*6)]">
         <ScrollArea.Viewport
           ref={track}
           className="relative snap-x snap-mandatory scroll-px-(--carousel-inset)"

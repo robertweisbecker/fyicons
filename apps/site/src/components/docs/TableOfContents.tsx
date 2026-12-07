@@ -183,13 +183,13 @@ export function TableOfContents({ headings }: { headings: DocHeading[] }) {
   }
 
   const links = (
-    <ul ref={list} className="docs-toc-list border-s-2 border-border">
+    <ul ref={list} className="docs-toc-list relative border-s-2 border-border">
       {headings.map(({ id, title, level }) => (
         <li key={id}>
           <a
             href={`#${id}`}
             aria-current={active === id ? 'location' : undefined}
-            className="docs-toc-link"
+            className="relative block py-1 ps-3 pe-0 text-[13px] leading-normal text-muted no-underline focus-visible:rounded-[2px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus aria-[current=location]:text-ink data-[level=3]:ps-6 data-[level=4]:ps-9 [&:hover]:text-ink"
             data-level={level}
             onClick={(event) => selectHeading(id, event)}
           >
@@ -200,7 +200,7 @@ export function TableOfContents({ headings }: { headings: DocHeading[] }) {
     </ul>
   );
   return (
-    <aside className="docs-toc">
+    <aside className="sticky top-(--site-header-height) z-20 -mx-4 self-start bg-canvas px-4 lg:top-[calc(var(--site-header-height)+2rem)] lg:col-start-2 lg:row-start-1 lg:mx-0 lg:mt-7 lg:max-h-[calc(100dvh-var(--site-header-height)-4rem)] lg:bg-transparent lg:px-0 lg:pt-0">
       <DocsMobileNavigation
         headings={headings}
         active={active}

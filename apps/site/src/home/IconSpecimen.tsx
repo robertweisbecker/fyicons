@@ -268,7 +268,7 @@ function PixelSpecimen({
   const sample = samples[index];
   return (
     <svg
-      className="specimen-grid-preview"
+      className="block h-auto w-full overflow-visible"
       viewBox="0 0 16 16"
       role="img"
       aria-label={`${sample.label} on a 16 by 16 pixel grid; ${guides[inspectedGuide ?? sample.guide].label.toLowerCase()} guide ${inspectedGuide ? 'previewed' : 'highlighted'}`}
@@ -347,13 +347,13 @@ export function IconSpecimen() {
     : 'Resume automatic cycling';
   return (
     <section
-      className="icon-specimen group/specimen"
+      className="icon-specimen group/specimen mx-auto w-full max-w-[450px] min-w-0"
       aria-label="Icon spotlight"
       style={specimenMotionStyle}
       {...state.region}
     >
-      <div className="specimen-stage pt-7 pb-6 pl-8 md:py-10 md:pl-16">
-        <div className="specimen-visual relative" {...state.visual}>
+      <div className="grid grid-cols-[minmax(0,1fr)_64px] pt-7 pb-6 pl-8 md:py-10 md:pl-16">
+        <div className="relative min-w-0" {...state.visual}>
           <PixelSpecimen
             index={state.index}
             inspectedGuide={state.inspectedGuide}
@@ -386,7 +386,7 @@ export function IconSpecimen() {
             )}
           </div>
         </div>
-        <div className="specimen-notes">
+        <div className="relative flex flex-col items-start justify-between py-2 pl-2 before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-6 before:border-y before:border-y-line">
           <ul
             className="mt-auto flex w-full flex-col"
             aria-label="Construction guides"
@@ -437,7 +437,7 @@ export function IconSpecimen() {
         </div>
       </div>
       <div
-        className="specimen-choices"
+        className="flex flex-wrap justify-center gap-1 pt-3"
         role="group"
         aria-label="Preview an icon"
       >
@@ -472,7 +472,10 @@ export function IconSpecimen() {
           ))}
         </TooltipGroup>
       </div>
-      <div className="specimen-cycle-track mx-2 mt-2" aria-hidden="true">
+      <div
+        className="mx-2 mt-2 h-1 flex-1 overflow-hidden rounded-[2px] bg-line motion-reduce:hidden"
+        aria-hidden="true"
+      >
         <span
           key={state.cycle}
           className="specimen-cycle-progress"

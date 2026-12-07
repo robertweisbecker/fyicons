@@ -20,7 +20,6 @@ import { assetPath } from '@/lib/navigation';
 import { useReducedMotionPreference } from '@/lib/use-media-query';
 import { DesktopShowcase } from '@/home/desktop/DesktopShowcase';
 import { IconSpecimen } from '@/home/IconSpecimen';
-import '@/home/Landing.css';
 import * as fy from 'fyicons';
 
 const Icon = createIconLookup({
@@ -116,14 +115,18 @@ export default function Landing() {
         >
           <div className="hero-copy pt-8 pb-0 md:pt-13 md:pb-7">
             <h1 className="hero-headline text-[clamp(32px,7vw,48px)] leading-[1.125] tracking-[-0.035em] md:text-[clamp(28px,3.3vw,42px)]">
-              <span className="hero-headline-line font-normal">
+              <span className="block font-normal whitespace-nowrap">
                 Some icons I made{' '}
-                <span className="hero-pen-word">
+                <span className="relative inline-block">
                   for me,
-                  <Icon name="pen-tool-alt" className="hero-pen opacity-30" />
+                  {/* Match the Figma pen's arc to the f's terminal, in headline-relative units. */}
+                  <Icon
+                    name="pen-tool-alt"
+                    className="pointer-events-none absolute top-[-0.8631em] left-[-0.31em] size-[0.9524em] opacity-30"
+                  />
                 </span>
               </span>
-              <span className="hero-headline-line">
+              <span className="block whitespace-nowrap">
                 now <span className="font-bold text-ink">for you.</span>
                 {/* oxlint-disable-next-line nextjs/no-img-element -- A 16px static SVG; next/image would serve it unoptimized, so it saves no bandwidth. */}
                 <img
