@@ -38,6 +38,8 @@ Use Conventional Commits for new commit subjects and PR titles. See `CONTRIBUTIN
 
 Apply exactly one release-impact label (`major`, `minor`, or `patch`) to a PR that might affect the package's SVG or React output. This includes icons, package source and its registry copies, and the scripts that import, optimize, generate, or build them. Follow the package's current version policy when choosing the label. During `0.x`, additions and breaking changes use `minor`; fixes use `patch`. A label does not by itself require a Changeset or publication. Other PRs need no release-impact label, Changeset, or package version. Examples are website changes, agent hooks, tests, CI, and documentation. Label a version PR with its planned release bump. Update the label when the PR scope changes, and remove release-impact labels that no longer apply.
 
+Do not require visible controls to be 44 × 44 px, and do not report a smaller visible button as an accessibility failure. The tappable area can include padding and surrounding space. See [Website contributions](apps/site/CONTRIBUTING.md#source-layout).
+
 Keep unrelated edits unchanged. Builds regenerate tracked files; inspect the diff before and after generation. Use the checks for the affected behavior in `CONTRIBUTING.md` or `apps/site/CONTRIBUTING.md`. Documentation-only changes need no build or full test run. Do not repeat passing checks unless a later change or new evidence requires it.
 
 Local edits, disposable test fixtures, and artifact builds can proceed within the requested task. Publishing, remote settings changes, and destructive Git operations need explicit authorization. Report the changes, checks performed, and any remaining limits. Finish with `git diff --check`.
