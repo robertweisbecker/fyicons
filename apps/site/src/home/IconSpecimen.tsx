@@ -20,36 +20,20 @@ import {
   type Guide,
 } from '@/home/construction-guides';
 import '@/home/IconSpecimen.css';
-import {
-  IconBlocks,
-  IconChatRoundEdit,
-  IconCircle,
-  IconEnvelope,
-  IconFileZip,
-  IconPauseFill,
-  IconPlayFill,
-  IconPointDown,
-  IconScissors,
-  IconSkull,
-  IconSquare,
-  IconSquareAsterisk,
-  IconSwatches,
-} from 'fyicons';
+import * as fy from 'fyicons';
 
 const Icon = createIconLookup({
-  blocks: IconBlocks,
-  'chat-round-edit': IconChatRoundEdit,
-  circle: IconCircle,
-  envelope: IconEnvelope,
-  'file-zip': IconFileZip,
-  'pause-fill': IconPauseFill,
-  'play-fill': IconPlayFill,
-  'point-down': IconPointDown,
-  scissors: IconScissors,
-  skull: IconSkull,
-  square: IconSquare,
-  'square-asterisk': IconSquareAsterisk,
-  swatches: IconSwatches,
+  blocks: fy.IconBlocks,
+  'chat-round-edit': fy.IconChatRoundEdit,
+  envelope: fy.IconEnvelope,
+  'file-zip': fy.IconFileZip,
+  'pause-fill': fy.IconPauseFill,
+  'play-fill': fy.IconPlayFill,
+  'point-down': fy.IconPointDown,
+  scissors: fy.IconScissors,
+  skull: fy.IconSkull,
+  'square-asterisk': fy.IconSquareAsterisk,
+  swatches: fy.IconSwatches,
 });
 
 const specimenTransition = {
@@ -82,7 +66,6 @@ const samples: {
   { name: 'blocks', label: 'Blocks', guide: 'vertical' },
 ];
 const cycleDuration = 8000; // 8 seconds
-const showProgress = false;
 // In grid units, wide enough to fit both digits of the left ruler.
 const rulerGutter = 0.75;
 
@@ -145,12 +128,10 @@ function useSpecimen() {
 
   return {
     index,
-    cycle,
     sample: samples[index],
     playing: playing && !reducedMotion,
     reducedMotion,
     instant: instant || Boolean(reducedMotion),
-    running,
     inspectedGuide: hoveredGuide ?? focusedGuide ?? pinnedGuide,
     pinnedGuide,
     hoverGuide: (shape: Guide | null) => {
@@ -358,7 +339,6 @@ function PixelSpecimen({
 export function IconSpecimen() {
   const state = useSpecimen();
   const pointerLayoutId = useId();
-  const guide = guides[state.sample.guide];
   const playbackLabel = state.playing
     ? 'Pause automatic cycling'
     : 'Resume automatic cycling';
@@ -489,19 +469,6 @@ export function IconSpecimen() {
           ))}
         </TooltipGroup>
       </div>
-      {showProgress && (
-        <div className="specimen-cycle-track mx-2 mt-2" aria-hidden="true">
-          <span
-            key={state.cycle}
-            className="specimen-cycle-progress"
-            data-running={state.running || undefined}
-            style={{
-              animationDuration: `${cycleDuration}ms`,
-              background: guide.color,
-            }}
-          />
-        </div>
-      )}
     </section>
   );
 }

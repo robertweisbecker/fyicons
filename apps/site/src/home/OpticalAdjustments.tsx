@@ -6,22 +6,15 @@ import { ToggleGroup } from '@/components/ui/toggle-group';
 import { createDemoControls } from '@/home/DemoControls';
 import { OpticalStudy, StudyTile } from '@/home/optical/OpticalStudy';
 import { formatPixels } from '@/home/optical/OpticalDrawings';
-import {
-  IconApps,
-  IconFont,
-  IconGrid,
-  IconMath,
-  IconPointerSwarm,
-  IconShapes,
-} from 'fyicons';
+import * as fy from 'fyicons';
 
 const Icon = createIconLookup({
-  apps: IconApps,
-  font: IconFont,
-  grid: IconGrid,
-  math: IconMath,
-  'pointer-swarm': IconPointerSwarm,
-  shapes: IconShapes,
+  apps: fy.IconApps,
+  font: fy.IconFont,
+  grid: fy.IconGrid,
+  math: fy.IconMath,
+  'pointer-swarm': fy.IconPointerSwarm,
+  shapes: fy.IconShapes,
 });
 
 function OpticalGrid({ children }: { children: ReactNode }) {

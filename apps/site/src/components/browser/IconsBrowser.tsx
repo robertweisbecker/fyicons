@@ -43,7 +43,7 @@ import {
 import { notify } from '@/components/ui/toast';
 import { byId, categories, icons, type IconRecord } from '@/lib/catalog';
 import { getCategoryOptions } from '@/lib/category-options';
-import { downloadIcons } from '@/lib/downloads';
+import { downloadSelected } from '@/lib/downloads';
 import { usePreference } from '@ui-sdk/react/preferences';
 import {
   inspectorDockedPreference,
@@ -190,14 +190,11 @@ export function IconsBrowser() {
         : [...previous, id],
     );
   }
-  async function exportIcons(onlySelected = false) {
-    if (onlySelected && (mobile || !selectedIcons.length)) return false;
+  async function exportSelected() {
+    if (mobile || !selectedIcons.length) return false;
     setPacking(true);
     try {
-      await downloadIcons(
-        onlySelected ? selectedIcons : undefined,
-        onlySelected ? 'fyicons-selected.zip' : 'fyicons.zip',
-      );
+      await downloadSelected(selectedIcons);
       return true;
     } catch {
       notify('Download failed. Please try again.');
@@ -386,7 +383,7 @@ export function IconsBrowser() {
                       icons={selectedIcons}
                       onRemove={toggleSelection}
                       onClear={() => setSelectedIds([])}
-                      onDownload={() => exportIcons(true)}
+                      onDownload={exportSelected}
                       packing={packing}
                     />
                   )}

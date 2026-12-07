@@ -3,22 +3,15 @@ import { useEffect, useState } from 'react';
 import { createIconLookup } from '@/components/icon-lookup';
 import { cn } from '@/lib/utils';
 import { useMinuteClock } from '@/lib/use-minute-clock';
-import {
-  IconBattery,
-  IconBatteryCharging,
-  IconBatteryEmpty,
-  IconBatteryFullCharging,
-  IconBatteryLow,
-  IconBatteryMedium,
-} from 'fyicons';
+import * as fy from 'fyicons';
 
 const Icon = createIconLookup({
-  battery: IconBattery,
-  'battery-charging': IconBatteryCharging,
-  'battery-empty': IconBatteryEmpty,
-  'battery-full-charging': IconBatteryFullCharging,
-  'battery-low': IconBatteryLow,
-  'battery-medium': IconBatteryMedium,
+  battery: fy.IconBattery,
+  'battery-charging': fy.IconBatteryCharging,
+  'battery-empty': fy.IconBatteryEmpty,
+  'battery-full-charging': fy.IconBatteryFullCharging,
+  'battery-low': fy.IconBatteryLow,
+  'battery-medium': fy.IconBatteryMedium,
 });
 
 const dateTimeFormat = new Intl.DateTimeFormat(undefined, {

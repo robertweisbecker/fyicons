@@ -42,7 +42,7 @@ const initial: Scene = {
   liftY: 0,
   trace: 0,
 };
-export const poster: Scene = {
+const poster: Scene = {
   ...initial,
   phase: 'adjusted',
   adjustment: 1,
@@ -128,7 +128,7 @@ async function traceIcon(a: Act<Scene>, label: 'center' | 'warning') {
   }
 }
 
-export async function resizeWarningPart(
+async function resizeWarningPart(
   a: Act<Scene>,
   part: 'stem' | 'dot',
   from: number,
@@ -221,16 +221,10 @@ export const soloWarningStudy = study(360, 'warning');
 export function DrawingStage({
   className,
   script,
-  initialScene = initial,
-  play = 'once',
-  cursorTarget,
   children,
 }: {
   className: string;
   script?: (a: Act<Scene>) => Promise<void>;
-  initialScene?: Scene;
-  play?: 'once' | 'loop';
-  cursorTarget?: string;
   children: (scene: Scene) => ReactNode;
 }) {
   const active = useDemoActivity();
@@ -256,14 +250,12 @@ export function DrawingStage({
       <ThemedStage
         width={width}
         height={260}
-        initial={initialScene}
+        initial={initial}
         poster={poster}
         script={script}
-        play={play}
+        play="once"
         cursor={
-          script
-            ? { at: cursorTarget ?? { x: width - 30, y: 230 }, idle: 650 }
-            : undefined
+          script ? { at: { x: width - 30, y: 230 }, idle: 650 } : undefined
         }
         tokens={{
           '--ss-font': 'var(--font-sans)',
@@ -304,14 +296,12 @@ function MeasurementLabel({
   value,
   format = formatPixels,
   changing = false,
-  balance,
 }: {
   x: number;
   y: number;
   value: number;
   format?: (value: number) => string;
   changing?: boolean;
-  balance?: 'balanced' | 'unbalanced' | 'fixed';
 }) {
   return (
     <g className="font-mono text-[1.32px] tabular-nums">
@@ -329,11 +319,7 @@ function MeasurementLabel({
         textAnchor="end"
         className={cn(
           'fill-(--optical-accent) transition-[fill,font-weight] duration-140 ease-[ease]',
-          changing && 'font-bold',
-          changing && !balance && 'fill-blue-800 dark:fill-blue-200',
-          balance === 'unbalanced' && 'fill-red-800 dark:fill-red-300',
-          balance === 'balanced' && 'fill-green-800 dark:fill-green-300',
-          balance === 'fixed' && 'fill-neutral-600 dark:fill-neutral-400',
+          changing && 'fill-blue-800 font-bold dark:fill-blue-200',
         )}
       >
         {format(value)}
@@ -442,13 +428,7 @@ export function PlayDrawing({ scene }: { scene: Scene }) {
   );
 }
 
-export function WarningDrawing({
-  scene,
-  showBalance = false,
-}: {
-  scene: Scene;
-  showBalance?: boolean;
-}) {
+export function WarningDrawing({ scene }: { scene: Scene }) {
   const grid = useId();
   const inkMask = useId();
   const stemRadius =
@@ -594,33 +574,14 @@ export function WarningDrawing({
               y={19.1}
               value={2 * dotRadius}
               changing={dotMoving}
-              balance={
-                showBalance
-                  ? scene.dotAdjustment === 1
-                    ? 'balanced'
-                    : 'unbalanced'
-                  : undefined
-              }
             />
             <MeasurementLabel
               x={20.2}
               y={warningStem.top + 0.4}
               value={stemRadius * 2}
               changing={stemMoving}
-              balance={
-                showBalance
-                  ? scene.adjustment === 1
-                    ? 'balanced'
-                    : 'unbalanced'
-                  : undefined
-              }
             />
-            <MeasurementLabel
-              x={20.2}
-              y={8.9}
-              value={1}
-              balance={showBalance ? 'fixed' : undefined}
-            />
+            <MeasurementLabel x={20.2} y={8.9} value={1} />
           </g>
           <rect
             data-target="warning-rest"

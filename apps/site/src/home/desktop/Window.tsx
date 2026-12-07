@@ -2,36 +2,22 @@ import { type ReactNode } from 'react';
 import { createIconLookup } from '@/components/icon-lookup';
 import { cn } from '@/lib/utils';
 import { TooltipGroup } from '@/components/ui/tooltip';
-import {
-  IconArrowClockwise,
-  IconArrowLeft,
-  IconArrowRight,
-  IconCircleUserFill,
-  IconCircleXFill,
-  IconEllipsisV,
-  IconGas,
-  IconInfo,
-  IconPlus,
-  IconPuzzlePiece,
-  IconStarFill,
-  IconVideoFill,
-  IconZoomIn,
-} from 'fyicons';
+import * as fy from 'fyicons';
 
 const Icon = createIconLookup({
-  'arrow-clockwise': IconArrowClockwise,
-  'arrow-left': IconArrowLeft,
-  'arrow-right': IconArrowRight,
-  'circle-user-fill': IconCircleUserFill,
-  'circle-x-fill': IconCircleXFill,
-  'ellipsis-v': IconEllipsisV,
-  gas: IconGas,
-  info: IconInfo,
-  plus: IconPlus,
-  'puzzle-piece': IconPuzzlePiece,
-  'star-fill': IconStarFill,
-  'video-fill': IconVideoFill,
-  'zoom-in': IconZoomIn,
+  'arrow-clockwise': fy.IconArrowClockwise,
+  'arrow-left': fy.IconArrowLeft,
+  'arrow-right': fy.IconArrowRight,
+  'circle-user-fill': fy.IconCircleUserFill,
+  'circle-x-fill': fy.IconCircleXFill,
+  'ellipsis-v': fy.IconEllipsisV,
+  gas: fy.IconGas,
+  info: fy.IconInfo,
+  plus: fy.IconPlus,
+  'puzzle-piece': fy.IconPuzzlePiece,
+  'star-fill': fy.IconStarFill,
+  'video-fill': fy.IconVideoFill,
+  'zoom-in': fy.IconZoomIn,
 });
 
 export function Window({

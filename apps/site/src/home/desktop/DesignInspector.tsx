@@ -2,58 +2,34 @@ import { type ComponentProps } from 'react';
 import { createIconLookup } from '@/components/icon-lookup';
 import { Toggle } from '@/components/ui/toggle';
 import { ToggleGroup } from '@/components/ui/toggle-group';
-import { createDemoControls } from '@/home/DemoControls';
+import { createDemoControls, createGlyph } from '@/home/DemoControls';
 import { cn } from '@/lib/utils';
 import { FormatControls, TextAlignment } from '@/home/FormatStudy';
-import { createGlyph } from '@/home/Study';
-import {
-  IconAngle,
-  IconApps,
-  IconBorderRadius,
-  IconBucket,
-  IconCheckSm,
-  IconChevronDownSm,
-  IconComponent,
-  IconEye,
-  IconEyeSlash,
-  IconFont,
-  IconFrame,
-  IconHeight,
-  IconLetterSpacing,
-  IconLineHeight,
-  IconLinkUnlink,
-  IconLockOpen,
-  IconMinus,
-  IconPlus,
-  IconShadow,
-  IconSwatches,
-  IconTextTitle,
-  IconWidth,
-} from 'fyicons';
+import * as fy from 'fyicons';
 
 const Icon = createIconLookup({
-  angle: IconAngle,
-  apps: IconApps,
-  'border-radius': IconBorderRadius,
-  bucket: IconBucket,
-  'check-sm': IconCheckSm,
-  'chevron-down-sm': IconChevronDownSm,
-  component: IconComponent,
-  eye: IconEye,
-  'eye-slash': IconEyeSlash,
-  font: IconFont,
-  frame: IconFrame,
-  height: IconHeight,
-  'letter-spacing': IconLetterSpacing,
-  'line-height': IconLineHeight,
-  'link-unlink': IconLinkUnlink,
-  'lock-open': IconLockOpen,
-  minus: IconMinus,
-  plus: IconPlus,
-  shadow: IconShadow,
-  swatches: IconSwatches,
-  'text-title': IconTextTitle,
-  width: IconWidth,
+  angle: fy.IconAngle,
+  apps: fy.IconApps,
+  'border-radius': fy.IconBorderRadius,
+  bucket: fy.IconBucket,
+  'check-sm': fy.IconCheckSm,
+  'chevron-down-sm': fy.IconChevronDownSm,
+  component: fy.IconComponent,
+  eye: fy.IconEye,
+  'eye-slash': fy.IconEyeSlash,
+  font: fy.IconFont,
+  frame: fy.IconFrame,
+  height: fy.IconHeight,
+  'letter-spacing': fy.IconLetterSpacing,
+  'line-height': fy.IconLineHeight,
+  'link-unlink': fy.IconLinkUnlink,
+  'lock-open': fy.IconLockOpen,
+  minus: fy.IconMinus,
+  plus: fy.IconPlus,
+  shadow: fy.IconShadow,
+  swatches: fy.IconSwatches,
+  'text-title': fy.IconTextTitle,
+  width: fy.IconWidth,
 });
 
 export const designFills = [
@@ -168,14 +144,8 @@ export function DesignInspector({
             value="0%"
           />
         </dl>
-        <TextAlignment
-          compact
-          className="[&_svg]:size-3 @min-[9.5rem]/inspector:[&_svg]:size-4"
-        />
-        <FormatControls
-          compact
-          className="[&_svg]:size-3 @min-[9.5rem]/inspector:[&_svg]:size-4"
-        />
+        <TextAlignment className="[&_svg]:size-3 @min-[9.5rem]/inspector:[&_svg]:size-4" />
+        <FormatControls className="[&_svg]:size-3 @min-[9.5rem]/inspector:[&_svg]:size-4" />
       </div>
       <div className="space-y-2 border-b border-line p-2 @min-[13rem]/inspector:p-3">
         <div className="flex items-center justify-end gap-0.5">

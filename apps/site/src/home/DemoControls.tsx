@@ -135,3 +135,29 @@ export function createDemoControls<Name extends string>(
 
   return { DemoIconButton, DemoToggle };
 }
+
+/** Decorative controls in the static Figma specimens stay out of the tab order. */
+export function createGlyph<Name extends string>(
+  Icon: ComponentType<IconProps<Name>>,
+) {
+  return function Glyph({
+    name,
+    className,
+    size = 16,
+  }: {
+    name: Name;
+    className?: string;
+    size?: number;
+  }) {
+    return (
+      <span
+        className={cn(
+          'inline-flex size-6 shrink-0 items-center justify-center',
+          className,
+        )}
+      >
+        <Icon name={name} size={size} />
+      </span>
+    );
+  };
+}

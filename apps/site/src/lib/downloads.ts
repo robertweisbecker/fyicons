@@ -2,7 +2,7 @@ import type { IconRecord } from '@/lib/catalog';
 import { assetPath } from '@/lib/navigation';
 import { iconSourceUrl } from '@/lib/icon-source';
 
-export function downloadUrl(url: string, filename: string) {
+function downloadUrl(url: string, filename: string) {
   const link = document.createElement('a');
   link.href = url;
   link.download = filename;
@@ -18,15 +18,15 @@ export function download(content: BlobPart, filename: string, type: string) {
 export function downloadIcon(icon: IconRecord) {
   downloadUrl(iconSourceUrl(icon), icon.filename);
 }
-export async function downloadIcons(
-  selection?: IconRecord[],
-  filename = 'fyicons.zip',
-) {
-  if (!selection) {
-    downloadUrl(assetPath('/downloads/fyicons.zip'), filename);
-    return;
-  }
+export function downloadAll() {
+  downloadUrl(assetPath('/downloads/fyicons.zip'), 'fyicons.zip');
+}
+export async function downloadSelected(selection: IconRecord[]) {
   const { createSelectedArchive } = await import('@/lib/download-selection');
   const bytes = await createSelectedArchive(selection);
-  download(bytes.buffer as ArrayBuffer, filename, 'application/zip');
+  download(
+    bytes.buffer as ArrayBuffer,
+    'fyicons-selected.zip',
+    'application/zip',
+  );
 }

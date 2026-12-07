@@ -7,36 +7,27 @@ import {
   MessageContent,
   MessageFooter,
 } from '@/components/ui/message';
-import { createDemoControls, CopyButton } from '@/home/DemoControls';
-import { createGlyph } from '@/home/Study';
+import {
+  createDemoControls,
+  CopyButton,
+  createGlyph,
+} from '@/home/DemoControls';
 import { AgentActivity, AgentComposer } from '@/home/desktop/AgentComposer';
 import { BrowserWindow } from '@/home/desktop/Window';
-import {
-  IconChatRoundPlus,
-  IconEllipsis,
-  IconForkHorizontal,
-  IconNotebook,
-  IconPanelLeftClosed,
-  IconShare,
-  IconThumbsDown,
-  IconThumbsDownFill,
-  IconThumbsUp,
-  IconThumbsUpFill,
-  IconVolumeHigh,
-} from 'fyicons';
+import * as fy from 'fyicons';
 
 const Icon = createIconLookup({
-  'chat-round-plus': IconChatRoundPlus,
-  ellipsis: IconEllipsis,
-  'fork-horizontal': IconForkHorizontal,
-  notebook: IconNotebook,
-  'panel-left-closed': IconPanelLeftClosed,
-  share: IconShare,
-  'thumbs-down': IconThumbsDown,
-  'thumbs-down-fill': IconThumbsDownFill,
-  'thumbs-up': IconThumbsUp,
-  'thumbs-up-fill': IconThumbsUpFill,
-  'volume-high': IconVolumeHigh,
+  'chat-round-plus': fy.IconChatRoundPlus,
+  ellipsis: fy.IconEllipsis,
+  'fork-horizontal': fy.IconForkHorizontal,
+  notebook: fy.IconNotebook,
+  'panel-left-closed': fy.IconPanelLeftClosed,
+  share: fy.IconShare,
+  'thumbs-down': fy.IconThumbsDown,
+  'thumbs-down-fill': fy.IconThumbsDownFill,
+  'thumbs-up': fy.IconThumbsUp,
+  'thumbs-up-fill': fy.IconThumbsUpFill,
+  'volume-high': fy.IconVolumeHigh,
 });
 
 const response = "It'll take two weeks to skirt the wall of mountains.";

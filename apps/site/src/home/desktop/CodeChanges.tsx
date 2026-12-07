@@ -9,24 +9,16 @@ import { Button } from '@/components/ui/button';
 import { createDemoControls } from '@/home/DemoControls';
 import { cn } from '@/lib/utils';
 import { reviewChanges } from '@/home/desktop/code-review-data';
-import {
-  IconArrowRight,
-  IconChevronDownSm,
-  IconChevronRightSm,
-  IconEye,
-  IconEyeCheck,
-  IconGitBranch,
-  IconGitCommit,
-} from 'fyicons';
+import * as fy from 'fyicons';
 
 const Icon = createIconLookup({
-  'arrow-right': IconArrowRight,
-  'chevron-down-sm': IconChevronDownSm,
-  'chevron-right-sm': IconChevronRightSm,
-  eye: IconEye,
-  'eye-check': IconEyeCheck,
-  'git-branch': IconGitBranch,
-  'git-commit': IconGitCommit,
+  'arrow-right': fy.IconArrowRight,
+  'chevron-down-sm': fy.IconChevronDownSm,
+  'chevron-right-sm': fy.IconChevronRightSm,
+  eye: fy.IconEye,
+  'eye-check': fy.IconEyeCheck,
+  'git-branch': fy.IconGitBranch,
+  'git-commit': fy.IconGitCommit,
 });
 
 export function CodeChanges({

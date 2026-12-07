@@ -59,35 +59,7 @@
   flex-wrap: wrap;
   gap: 4px;
   padding-top: 12px;
-  margin-left: 0 auto;
   justify-content: center;
-}
-
-.specimen-cycle-track {
-  flex: 1;
-  height: 4px;
-  background: var(--line);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.specimen-cycle-progress {
-  display: block;
-  height: 100%;
-  transform: scaleX(0);
-  transform-origin: left;
-  opacity: 0.5;
-  animation: specimen-cycle linear forwards paused;
-}
-
-.specimen-cycle-progress[data-running] {
-  animation-play-state: running;
-}
-
-@keyframes specimen-cycle {
-  to {
-    transform: scaleX(1);
-  }
 }
 
 .icon-specimen[data-instant] .specimen-art {
@@ -97,8 +69,5 @@
 @media (prefers-reduced-motion: reduce) {
   .specimen-art {
     transform: none;
-  }
-  .specimen-cycle-track {
-    display: none;
   }
 }

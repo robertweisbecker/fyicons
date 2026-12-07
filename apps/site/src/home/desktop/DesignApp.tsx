@@ -1,44 +1,28 @@
 import { useState } from 'react';
 import { createIconLookup } from '@/components/icon-lookup';
 import { ToggleGroup } from '@/components/ui/toggle-group';
-import { createDemoControls } from '@/home/DemoControls';
+import { createDemoControls, createGlyph } from '@/home/DemoControls';
 import { cn } from '@/lib/utils';
-import { createGlyph } from '@/home/Study';
 import { DesignInspector, designFills } from '@/home/desktop/DesignInspector';
 import { DesignRail } from '@/home/desktop/DesignRail';
 import { Window } from '@/home/desktop/Window';
-import {
-  IconAppsPlus,
-  IconChatRound,
-  IconCode,
-  IconFrame,
-  IconGlobeSimple,
-  IconHome,
-  IconPenTool,
-  IconPlus,
-  IconPointer,
-  IconRulersPointer,
-  IconScribble,
-  IconSquare,
-  IconTextTitle,
-  IconX,
-} from 'fyicons';
+import * as fy from 'fyicons';
 
 const Icon = createIconLookup({
-  'apps-plus': IconAppsPlus,
-  'chat-round': IconChatRound,
-  code: IconCode,
-  frame: IconFrame,
-  'globe-simple': IconGlobeSimple,
-  home: IconHome,
-  'pen-tool': IconPenTool,
-  plus: IconPlus,
-  pointer: IconPointer,
-  'rulers-pointer': IconRulersPointer,
-  scribble: IconScribble,
-  square: IconSquare,
-  'text-title': IconTextTitle,
-  x: IconX,
+  'apps-plus': fy.IconAppsPlus,
+  'chat-round': fy.IconChatRound,
+  code: fy.IconCode,
+  frame: fy.IconFrame,
+  'globe-simple': fy.IconGlobeSimple,
+  home: fy.IconHome,
+  'pen-tool': fy.IconPenTool,
+  plus: fy.IconPlus,
+  pointer: fy.IconPointer,
+  'rulers-pointer': fy.IconRulersPointer,
+  scribble: fy.IconScribble,
+  square: fy.IconSquare,
+  'text-title': fy.IconTextTitle,
+  x: fy.IconX,
 });
 
 const tools = [

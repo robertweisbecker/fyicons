@@ -7,36 +7,22 @@ import { cn } from '@/lib/utils';
 import { Window } from '@/home/desktop/Window';
 import { MusicPlayer } from '@/home/desktop/MusicPlayer';
 import { AlbumArtwork, tracks, trackTime } from '@/home/desktop/music-data';
-import {
-  IconBlock,
-  IconCircleCheckFill,
-  IconCirclePlus,
-  IconClock,
-  IconEllipsis,
-  IconGhost,
-  IconLibraryLines,
-  IconListBullet,
-  IconPauseFill,
-  IconPlayFill,
-  IconPlus,
-  IconWaveform,
-  IconX,
-} from 'fyicons';
+import * as fy from 'fyicons';
 
 const Icon = createIconLookup({
-  block: IconBlock,
-  'circle-check-fill': IconCircleCheckFill,
-  'circle-plus': IconCirclePlus,
-  clock: IconClock,
-  ellipsis: IconEllipsis,
-  ghost: IconGhost,
-  'library-lines': IconLibraryLines,
-  'list-bullet': IconListBullet,
-  'pause-fill': IconPauseFill,
-  'play-fill': IconPlayFill,
-  plus: IconPlus,
-  waveform: IconWaveform,
-  x: IconX,
+  block: fy.IconBlock,
+  'circle-check-fill': fy.IconCircleCheckFill,
+  'circle-plus': fy.IconCirclePlus,
+  clock: fy.IconClock,
+  ellipsis: fy.IconEllipsis,
+  ghost: fy.IconGhost,
+  'library-lines': fy.IconLibraryLines,
+  'list-bullet': fy.IconListBullet,
+  'pause-fill': fy.IconPauseFill,
+  'play-fill': fy.IconPlayFill,
+  plus: fy.IconPlus,
+  waveform: fy.IconWaveform,
+  x: fy.IconX,
 });
 
 export function MusicApp() {

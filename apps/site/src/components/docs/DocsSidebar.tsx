@@ -12,14 +12,11 @@ export function DocsSidebar() {
     <SidebarSection key={title} title={title}>
       {items.map((item) => (
         <Fragment key={item.href}>
-          {'separatorBefore' in item && item.separatorBefore && (
-            <hr className="my-3 border-border" />
-          )}
+          {item.separatorBefore && <hr className="my-3 border-border" />}
           <SidebarItem
             href={item.href}
             icon={item.icon}
             active={isSameRoute(pathname, item.href)}
-            nested={'nested' in item && item.nested === true}
           >
             {item.title}
           </SidebarItem>

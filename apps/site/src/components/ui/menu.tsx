@@ -1,7 +1,7 @@
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
-import { IconCheck, IconDotFill } from 'fyicons';
+import { IconCheck } from 'fyicons';
 
 export function Menu<Payload = unknown>({
   modal = false,
@@ -89,35 +89,6 @@ export function MenuItem({ className, size, ...props }: MenuItemProps) {
       {...props}
       className={cn(menuItemVariants({ size }), className)}
     />
-  );
-}
-
-export function MenuLinkItem({
-  className,
-  size,
-  children,
-  ...props
-}: Omit<MenuPrimitive.LinkItem.Props, 'className'> &
-  VariantProps<typeof menuItemVariants> & { className?: string }) {
-  const current = props['aria-current'] && props['aria-current'] !== 'false';
-  return (
-    <MenuPrimitive.LinkItem
-      data-slot="menu-link-item"
-      {...props}
-      className={cn(
-        menuItemVariants({ size }),
-        'pr-8',
-        current && 'bg-ink/10',
-        className,
-      )}
-    >
-      {children}
-      {current && (
-        <span className="absolute right-2 flex size-4 items-center justify-center">
-          <IconDotFill />
-        </span>
-      )}
-    </MenuPrimitive.LinkItem>
   );
 }
 

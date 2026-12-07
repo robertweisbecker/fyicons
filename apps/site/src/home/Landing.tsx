@@ -22,30 +22,19 @@ import { DesktopShowcase } from '@/home/desktop/DesktopShowcase';
 import { IconExampleCard } from '@/home/IconExampleCard';
 import { IconSpecimen } from '@/home/IconSpecimen';
 import '@/home/Landing.css';
-import {
-  IconEyeClosed,
-  IconEyePupil,
-  IconPenToolAlt,
-  IconArrowRight,
-  IconAtomReact,
-  IconAsterisk,
-  IconVectorSvg,
-  IconShapes,
-  IconGridRuler,
-  IconBorderWidth,
-} from 'fyicons';
+import * as fy from 'fyicons';
 
 const Icon = createIconLookup({
-  'eye-closed': IconEyeClosed,
-  'eye-pupil': IconEyePupil,
-  'pen-tool-alt': IconPenToolAlt,
-  'arrow-right': IconArrowRight,
-  'atom-react': IconAtomReact,
-  asterisk: IconAsterisk,
-  'vector-svg': IconVectorSvg,
-  shapes: IconShapes,
-  'grid-ruler': IconGridRuler,
-  'border-width': IconBorderWidth,
+  'eye-closed': fy.IconEyeClosed,
+  'eye-pupil': fy.IconEyePupil,
+  'pen-tool-alt': fy.IconPenToolAlt,
+  'arrow-right': fy.IconArrowRight,
+  'atom-react': fy.IconAtomReact,
+  asterisk: fy.IconAsterisk,
+  'vector-svg': fy.IconVectorSvg,
+  shapes: fy.IconShapes,
+  'grid-ruler': fy.IconGridRuler,
+  'border-width': fy.IconBorderWidth,
 });
 
 const loadVariants = () =>

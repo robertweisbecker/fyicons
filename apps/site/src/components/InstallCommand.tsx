@@ -5,18 +5,13 @@ import { Button, type ButtonProps } from '@/components/ui/button';
 import { notify } from '@/components/ui/toast';
 import { copy } from '@/lib/clipboard';
 import { cn } from '@/lib/utils';
-import {
-  IconCopiedFill,
-  IconCopy,
-  IconTerminalBash,
-  IconTerminalSquare,
-} from 'fyicons';
+import * as fy from 'fyicons';
 
 const Icon = createIconLookup({
-  'copied-fill': IconCopiedFill,
-  copy: IconCopy,
-  'terminal-bash': IconTerminalBash,
-  'terminal-square': IconTerminalSquare,
+  'copied-fill': fy.IconCopiedFill,
+  copy: fy.IconCopy,
+  'terminal-bash': fy.IconTerminalBash,
+  'terminal-square': fy.IconTerminalSquare,
 });
 
 export function InstallCommand({
