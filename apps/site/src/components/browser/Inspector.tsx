@@ -38,7 +38,7 @@ import {
   type IconRecord,
 } from '@/lib/catalog';
 import { arrowKeyStep, hasModifier, isEditableTarget } from '@/lib/keyboard';
-import { useStoredValue } from '@/lib/preferences';
+import { inspectorWidthStore, useStoredValue } from '@/lib/preferences';
 import { useMobile, useReducedMotionPreference } from '@/lib/use-media-query';
 import { useDrawerPresentation } from '@/lib/use-drawer-presentation';
 import type { IconShareLink } from '@/lib/icon-inspection';
@@ -68,9 +68,6 @@ type Props = {
 const compactHeight = 112;
 const previewHeight = 356;
 const snapPoints = [compactHeight, previewHeight, 1];
-const inspectorWidthKey = 'fyicons-inspector-width-v2';
-const isInspectorWidth = (value: unknown): value is number =>
-  typeof value === 'number' && Number.isFinite(value);
 function IconPreview({ item, grid }: { item: IconRecord; grid: boolean }) {
   return (
     <span
@@ -542,11 +539,8 @@ function DesktopInspector({
   ...props
 }: LayoutProps) {
   const [viewportWidth, setViewportWidth] = useState(1440);
-  const [preferredWidth, setPreferredWidth] = useStoredValue<number | null>(
-    inspectorWidthKey,
-    null,
-    isInspectorWidth,
-  );
+  const [preferredWidth, setPreferredWidth] =
+    useStoredValue(inspectorWidthStore);
   // The width while the resize handle is held. The preference saves on release.
   const [draftWidth, setDraftWidth] = useState<number | null>(null);
   const resizing = draftWidth !== null;

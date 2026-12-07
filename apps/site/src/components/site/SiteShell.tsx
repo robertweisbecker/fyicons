@@ -20,6 +20,8 @@ import {
   useIconInspection,
 } from '@/lib/icon-inspection';
 
+const outsideWidgets = () => !isEditableTarget(document.activeElement);
+
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <IconInspectionProvider>
@@ -59,7 +61,6 @@ function SiteContent({ children }: { children: ReactNode }) {
     return themePreference.subscribe(apply);
   }, []);
 
-  const outsideWidgets = () => !isEditableTarget(document.activeElement);
   useShortcut(
     'mod+k',
     () => (searchOpen ? setSearchOpen(false) : openSearch()),

@@ -106,12 +106,12 @@ test('boolean preferences read values saved as JSON booleans', async (t) => {
 test('readers of one key stay in step, also with another tab', async (t) => {
   const fixture = createDomFixture(t, 'https://example.test/');
   localStorage.setItem(selectionKey, '["first"]');
-  const { useStoredValue, isStringArray, soundPreference } =
+  const { useStoredValue, selectedIdsStore, soundPreference } =
     await fixture.load('lib/preferences.ts');
   const { usePreference } = await import('@ui-sdk/react/preferences');
   const setters = [];
   function Reader({ name }) {
-    const [ids, setIds] = useStoredValue(selectionKey, [], isStringArray);
+    const [ids, setIds] = useStoredValue(selectedIdsStore);
     const { value: sound } = usePreference(soundPreference);
     setters.push(setIds);
     return createElement('output', {
@@ -173,7 +173,7 @@ test('hydration preserves saved preferences and applies browser media queries wi
     ...originalMatchMedia(query),
     matches: true,
   });
-  const { themePreference, useStoredValue, isStringArray } =
+  const { themePreference, useStoredValue, selectedIdsStore } =
     await fixture.load('lib/preferences.ts');
   const { usePreference } = await import('@ui-sdk/react/preferences');
   const { useMobile, useReducedMotionPreference } = await fixture.load(
@@ -181,7 +181,7 @@ test('hydration preserves saved preferences and applies browser media queries wi
   );
   function Preferences() {
     const { value: theme } = usePreference(themePreference);
-    const [ids] = useStoredValue(selectionKey, [], isStringArray);
+    const [ids] = useStoredValue(selectedIdsStore);
     return createElement('output', {
       'data-theme': theme,
       'data-ids': ids.join(','),

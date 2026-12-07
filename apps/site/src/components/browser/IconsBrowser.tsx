@@ -48,7 +48,7 @@ import { downloadSelected } from '@/lib/downloads';
 import { usePreference } from '@ui-sdk/react/preferences';
 import {
   inspectorDockedPreference,
-  isStringArray,
+  selectedIdsStore,
   useStoredValue,
 } from '@/lib/preferences';
 import { useMobile } from '@/lib/use-media-query';
@@ -103,13 +103,7 @@ export function IconsBrowser() {
   const inspectorDocked =
     usePreference(inspectorDockedPreference).value === 'true';
   const gridAnchor = useRef<{ element: HTMLElement; top: number } | null>(null);
-  // The saved selection. The key keeps its first name, "shortlist", so that
-  // selections saved before the rename stay selected.
-  const [selectedIds, setSelectedIds] = useStoredValue<string[]>(
-    'fyicons-shortlist-v1',
-    [],
-    isStringArray,
-  );
+  const [selectedIds, setSelectedIds] = useStoredValue(selectedIdsStore);
   const [packing, setPacking] = useState(false);
   const lastSelected = useRef<string | null>(null);
   const visible = useMemo(() => {
