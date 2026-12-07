@@ -19,7 +19,6 @@ import catalogSummary from '@/data/catalog-summary.json';
 import { assetPath } from '@/lib/navigation';
 import { useReducedMotionPreference } from '@/lib/use-media-query';
 import { DesktopShowcase } from '@/home/desktop/DesktopShowcase';
-import { IconExampleCard } from '@/home/IconExampleCard';
 import { IconSpecimen } from '@/home/IconSpecimen';
 import '@/home/Landing.css';
 import * as fy from 'fyicons';
@@ -36,6 +35,16 @@ const Icon = createIconLookup({
   'grid-ruler': fy.IconGridRuler,
   'border-width': fy.IconBorderWidth,
 });
+
+const features = [
+  {
+    icon: 'shapes',
+    label: `${catalogSummary.count.toLocaleString('en-US')} icons`,
+    className: 'text-lg tracking-tight',
+  },
+  { icon: 'grid-ruler', label: '16×16 grid', className: 'text-lg' },
+  { icon: 'border-width', label: '1px stroke', className: 'text-lg' },
+] as const;
 
 const loadVariants = () =>
   import('@/home/VariantExamples').then((module) => module.VariantExamples);
@@ -59,7 +68,7 @@ function BlinkingEyes() {
   const [closed, setClosed] = useState(false);
 
   useEffect(() => {
-    if (reducedMotion) return;
+    if (reducedMotion) return undefined;
 
     let timer: number;
     function scheduleBlink() {
@@ -116,6 +125,7 @@ export default function Landing() {
               </span>
               <span className="hero-headline-line">
                 now <span className="font-bold text-ink">for you.</span>
+                {/* oxlint-disable-next-line nextjs/no-img-element -- A 16px static SVG; next/image would serve it unoptimized, so it saves no bandwidth. */}
                 <img
                   src={assetPath('/favicon.svg')}
                   alt=""
@@ -246,21 +256,12 @@ export default function Landing() {
               Features
             </h2>
             <div className="grid grid-cols-3 border-y border-y-line py-10">
-              <div className="flex flex-col items-center gap-5">
-                <Icon name="shapes" className="size-8" />
-                <p className="text-lg tracking-tight">
-                  {catalogSummary.count.toLocaleString('en-US')} icons
-                </p>
-              </div>
-              <div className="flex flex-col items-center gap-5">
-                <Icon name="grid-ruler" className="size-8" />
-
-                <p className="text-lg">16×16 grid</p>
-              </div>
-              <div className="flex flex-col items-center gap-5">
-                <Icon name="border-width" className="size-8" />
-                <p className="text-lg">1px stroke</p>
-              </div>
+              {features.map(({ icon, label, className }) => (
+                <div key={icon} className="flex flex-col items-center gap-5">
+                  <Icon name={icon} className="size-8" />
+                  <p className={className}>{label}</p>
+                </div>
+              ))}
             </div>
           </div>
           <section

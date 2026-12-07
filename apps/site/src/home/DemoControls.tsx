@@ -16,6 +16,22 @@ import { copy } from '@/lib/clipboard';
 import { cn } from '@/lib/utils';
 
 export { DemoHint };
+
+const copyFeedback = {
+  idle: { StatusIcon: CopyGlyph, status: null, announcement: '' },
+  pending: { StatusIcon: CopyGlyph, status: null, announcement: '' },
+  copied: {
+    StatusIcon: CopiedGlyph,
+    status: 'Copied',
+    announcement: 'Copied to clipboard',
+  },
+  error: {
+    StatusIcon: AlertGlyph,
+    status: 'Clipboard unavailable',
+    announcement: 'Clipboard unavailable',
+  },
+} as const;
+
 export function CopyButton({
   getText,
   label = 'Copy',
@@ -37,18 +53,8 @@ export function CopyButton({
     setPending(false);
     markResult(success ? 'copied' : 'error');
   }
-  const StatusIcon =
-    state === 'copied'
-      ? CopiedGlyph
-      : state === 'error'
-        ? AlertGlyph
-        : CopyGlyph;
-  const status =
-    state === 'copied'
-      ? 'Copied'
-      : state === 'error'
-        ? 'Clipboard unavailable'
-        : label;
+  const { StatusIcon, announcement, ...feedback } = copyFeedback[state];
+  const status = feedback.status ?? label;
   return (
     <DemoHint label={status}>
       <Button
@@ -57,16 +63,12 @@ export function CopyButton({
         className={cn('touch-manipulation', showLabel && 'min-w-24', className)}
         disabled={state === 'pending'}
         aria-label={status}
-        onClick={handleCopy}
+        onClick={() => void handleCopy()}
       >
         <StatusIcon />
         {showLabel && (state === 'error' ? 'Try again' : status)}
         <span className="sr-only" role="status">
-          {state === 'copied'
-            ? 'Copied to clipboard'
-            : state === 'error'
-              ? 'Clipboard unavailable'
-              : ''}
+          {announcement}
         </span>
       </Button>
     </DemoHint>

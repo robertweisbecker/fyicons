@@ -126,7 +126,7 @@ export function DesignApp() {
                     key={icon}
                     value={icon}
                     icon={icon}
-                    label={`${label}`}
+                    label={label}
                     size="icon-sm"
                     className={cn(
                       'data-pressed:bg-control-accent data-pressed:text-white data-pressed:hover:bg-control-accent',
@@ -156,7 +156,7 @@ export function DesignApp() {
                     key={icon}
                     value={icon}
                     icon={icon}
-                    label={`${label}`}
+                    label={label}
                     variant="elevated"
                     size="icon-sm"
                   />

@@ -40,18 +40,15 @@ function ResponseActions() {
         <Glyph name="volume-high" className="size-8" />
       </span>
       <ToggleGroup aria-label="Rate response" className="gap-0">
-        <DemoToggle
-          value="up"
-          label="Good response"
-          icon="thumbs-up"
-          activeIcon="thumbs-up-fill"
-        />
-        <DemoToggle
-          value="down"
-          label="Bad response"
-          icon="thumbs-down"
-          activeIcon="thumbs-down-fill"
-        />
+        {(['up', 'down'] as const).map((value) => (
+          <DemoToggle
+            key={value}
+            value={value}
+            label={value === 'up' ? 'Good response' : 'Bad response'}
+            icon={`thumbs-${value}`}
+            activeIcon={`thumbs-${value}-fill`}
+          />
+        ))}
       </ToggleGroup>
       {(
         [

@@ -232,8 +232,8 @@ export function DrawingStage({
   const [width, setWidth] = useState(288);
 
   useLayoutEffect(() => {
-    if (!active) return;
-    const element = slot.current!;
+    const element = slot.current;
+    if (!active || !element) return undefined;
     const measure = () => setWidth(Math.max(1, element.clientWidth));
     const observer = new ResizeObserver(measure);
     measure();

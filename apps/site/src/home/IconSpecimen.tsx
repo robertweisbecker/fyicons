@@ -4,7 +4,6 @@ import {
   useRef,
   useState,
   type ComponentProps,
-  type CSSProperties,
   type FocusEvent,
   type PointerEvent,
 } from 'react';
@@ -14,6 +13,7 @@ import { createIconLookup } from '@/components/icon-lookup';
 import { Tooltip, TooltipGroup } from '@/components/ui/tooltip';
 import {
   guides,
+  guideShapes,
   guideStrokeWidth,
   GuideShape,
   PixelGrid,
@@ -42,10 +42,10 @@ const specimenTransition = {
   ease: [0.42, 0, 0.58, 1],
 } as const;
 // CSS artwork and Motion guides must arrive on the same curve and duration.
-const specimenMotionStyle = {
+const specimenMotionStyle: Record<`--${string}`, string> = {
   '--specimen-duration': `${specimenTransition.duration}s`,
   '--specimen-easing': `cubic-bezier(${specimenTransition.ease.join(',')})`,
-} as CSSProperties;
+};
 
 const samples: {
   name: ComponentProps<typeof Icon>['name'];
@@ -89,7 +89,7 @@ function useSpecimen() {
 
   useEffect(() => {
     const node = root.current;
-    if (!node) return;
+    if (!node) return undefined;
     const observer = new IntersectionObserver(
       ([entry]) => setVisible(entry.intersectionRatio >= 0.25),
       { threshold: 0.25 },
@@ -107,7 +107,7 @@ function useSpecimen() {
     if (timer.current.cycle !== cycle) {
       timer.current = { cycle, remaining: cycleDuration };
     }
-    if (!running) return;
+    if (!running) return undefined;
 
     const started = performance.now();
     const timeout = window.setTimeout(() => {
@@ -128,10 +128,12 @@ function useSpecimen() {
 
   return {
     index,
+    cycle,
     sample: samples[index],
     playing: playing && !reducedMotion,
     reducedMotion,
-    instant: instant || Boolean(reducedMotion),
+    instant: instant || reducedMotion,
+    running,
     inspectedGuide: hoveredGuide ?? focusedGuide ?? pinnedGuide,
     pinnedGuide,
     hoverGuide: (shape: Guide | null) => {
@@ -282,7 +284,7 @@ function PixelSpecimen({
           <Icon name={item.name} width={16} height={16} />
         </g>
       ))}
-      {(Object.keys(guides) as Guide[]).map((shape) => (
+      {guideShapes.map((shape) => (
         <g
           key={shape}
           className="specimen-guide pointer-events-none"
@@ -339,6 +341,7 @@ function PixelSpecimen({
 export function IconSpecimen() {
   const state = useSpecimen();
   const pointerLayoutId = useId();
+  const guide = guides[state.sample.guide];
   const playbackLabel = state.playing
     ? 'Pause automatic cycling'
     : 'Resume automatic cycling';
@@ -387,11 +390,8 @@ export function IconSpecimen() {
           <ul
             className="mt-auto flex w-full flex-col"
             aria-label="Construction guides"
-            onKeyDown={(event) => {
-              if (event.key === 'Escape') state.clearGuide();
-            }}
           >
-            {(Object.keys(guides) as Guide[]).map((shape) => {
+            {guideShapes.map((shape) => {
               const item = guides[shape];
               const active =
                 shape === (state.inspectedGuide ?? state.sample.guide);
@@ -414,6 +414,9 @@ export function IconSpecimen() {
                     }}
                     onBlur={() => state.focusGuide(null)}
                     onClick={() => state.pinGuide(shape)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Escape') state.clearGuide();
+                    }}
                   >
                     <svg
                       width="14"
@@ -468,6 +471,17 @@ export function IconSpecimen() {
             </Tooltip>
           ))}
         </TooltipGroup>
+      </div>
+      <div className="specimen-cycle-track mx-2 mt-2" aria-hidden="true">
+        <span
+          key={state.cycle}
+          className="specimen-cycle-progress"
+          data-running={state.running || undefined}
+          style={{
+            animationDuration: `${cycleDuration}ms`,
+            background: guide.color,
+          }}
+        />
       </div>
     </section>
   );

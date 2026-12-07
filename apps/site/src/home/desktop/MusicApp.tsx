@@ -6,7 +6,12 @@ import { createDemoControls } from '@/home/DemoControls';
 import { cn } from '@/lib/utils';
 import { Window } from '@/home/desktop/Window';
 import { MusicPlayer } from '@/home/desktop/MusicPlayer';
-import { AlbumArtwork, tracks, trackTime } from '@/home/desktop/music-data';
+import {
+  AlbumArtwork,
+  stepTrack,
+  tracks,
+  trackTime,
+} from '@/home/desktop/music-data';
 import * as fy from 'fyicons';
 
 const Icon = createIconLookup({
@@ -15,7 +20,6 @@ const Icon = createIconLookup({
   'circle-plus': fy.IconCirclePlus,
   clock: fy.IconClock,
   ellipsis: fy.IconEllipsis,
-  ghost: fy.IconGhost,
   'library-lines': fy.IconLibraryLines,
   'list-bullet': fy.IconListBullet,
   'pause-fill': fy.IconPauseFill,
@@ -44,7 +48,7 @@ export function MusicApp() {
   const track = tracks[index];
 
   useEffect(() => {
-    if (!active) return;
+    if (!active) return undefined;
     const observer = new ResizeObserver(([entry]) => {
       // Inactive app tabs are hidden; keep the last visible layout preference.
       if (entry.contentRect.width) setWide(entry.contentRect.width >= 768);
@@ -219,6 +223,7 @@ export function MusicApp() {
               </ol>
             </div>
           </section>
+          {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Escape bubbles here from the queue's buttons to close the panel. */}
           <aside
             ref={queuePanel}
             tabIndex={-1}
@@ -294,15 +299,7 @@ export function MusicApp() {
           position={position}
           onPositionChange={setPosition}
           onSkip={(step, shuffle) => {
-            setIndex(
-              (current) =>
-                (current +
-                  (shuffle
-                    ? 1 + Math.floor(Math.random() * (tracks.length - 1))
-                    : step) +
-                  tracks.length) %
-                tracks.length,
-            );
+            setIndex((current) => stepTrack(current, step, shuffle));
             setPosition(0);
           }}
           queueOpen={queueOpen}

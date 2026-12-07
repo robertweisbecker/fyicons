@@ -264,6 +264,20 @@ const Icon = createIconLookup({
   'zoom-out': fy.IconZoomOut,
 });
 
+type Direction = 'previous' | 'next' | 'first' | 'last';
+
+const keyDirections: Partial<Record<string, Direction>> = {
+  ArrowLeft: 'previous',
+  ArrowRight: 'next',
+  Home: 'first',
+  End: 'last',
+};
+
+const stepButtons = [
+  { direction: 'previous', icon: 'chevron-left', label: 'Previous icon group' },
+  { direction: 'next', icon: 'chevron-right', label: 'Next icon group' },
+] as const;
+
 export function IconGroupCarousel() {
   const active = useDemoActivity();
   const track = useRef<HTMLDivElement>(null);
@@ -271,8 +285,8 @@ export function IconGroupCarousel() {
   const [edges, setEdges] = useState({ start: true, end: false });
 
   useEffect(() => {
-    if (!active) return;
-    const element = track.current!;
+    const element = track.current;
+    if (!active || !element) return undefined;
     const update = () =>
       setEdges({
         start: element.scrollLeft <= 2,
@@ -290,19 +304,22 @@ export function IconGroupCarousel() {
   }, [active]);
 
   function scrollToGroup(
-    direction: 'previous' | 'next' | 'first' | 'last',
+    direction: Direction,
     behavior: ScrollBehavior = 'instant',
   ) {
-    const element = track.current!;
-    const cards = [...content.current!.children] as HTMLElement[];
+    const element = track.current;
+    if (!element || !content.current) return;
+    const cards = [...content.current.children].filter(
+      (card) => card instanceof HTMLElement,
+    );
     const step = cards[1].offsetLeft - cards[0].offsetLeft;
     const current = Math.round(element.scrollLeft / step);
-    const index =
-      direction === 'first'
-        ? 0
-        : direction === 'last'
-          ? cards.length - 1
-          : current + (direction === 'next' ? 1 : -1);
+    const index = {
+      first: 0,
+      last: cards.length - 1,
+      previous: current - 1,
+      next: current + 1,
+    }[direction];
     element.scrollTo({
       left: Math.max(0, Math.min(cards.length - 1, index)) * step,
       behavior: prefersReducedMotion() ? 'instant' : behavior,
@@ -311,12 +328,7 @@ export function IconGroupCarousel() {
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.target !== event.currentTarget) return;
-    const direction = {
-      ArrowLeft: 'previous',
-      ArrowRight: 'next',
-      Home: 'first',
-      End: 'last',
-    }[event.key] as Parameters<typeof scrollToGroup>[0] | undefined;
+    const direction = keyDirections[event.key];
     if (direction) {
       event.preventDefault();
       scrollToGroup(direction);
@@ -388,26 +400,19 @@ export function IconGroupCarousel() {
       </ScrollArea.Root>
       <div className="mt-4 flex justify-end gap-2">
         <TooltipGroup>
-          <IconButton
-            icon="chevron-left"
-            label="Previous icon group"
-            variant="neutral"
-            className="size-9 rounded-full pointer-coarse:size-11"
-            disabled={edges.start}
-            onClick={(event) =>
-              scrollToGroup('previous', event.detail ? 'smooth' : 'instant')
-            }
-          />
-          <IconButton
-            icon="chevron-right"
-            label="Next icon group"
-            variant="neutral"
-            className="size-9 rounded-full pointer-coarse:size-11"
-            disabled={edges.end}
-            onClick={(event) =>
-              scrollToGroup('next', event.detail ? 'smooth' : 'instant')
-            }
-          />
+          {stepButtons.map(({ direction, icon, label }) => (
+            <IconButton
+              key={direction}
+              icon={icon}
+              label={label}
+              variant="neutral"
+              className="size-9 rounded-full pointer-coarse:size-11"
+              disabled={direction === 'previous' ? edges.start : edges.end}
+              onClick={(event) =>
+                scrollToGroup(direction, event.detail ? 'smooth' : 'instant')
+              }
+            />
+          ))}
         </TooltipGroup>
       </div>
     </>

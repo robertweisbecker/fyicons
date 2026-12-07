@@ -6,7 +6,6 @@ import { ToggleGroup } from '@/components/ui/toggle-group';
 import { createDemoControls } from '@/home/DemoControls';
 import { cn } from '@/lib/utils';
 import { play } from '@/lib/sounds';
-import { statefulIconPairs } from '@/home/stateful-icon-pairs';
 import * as fy from 'fyicons';
 
 const Icon = createIconLookup({
@@ -54,6 +53,30 @@ const Icon = createIconLookup({
   'switch-off': fy.IconSwitchOff,
   'switch-on': fy.IconSwitchOn,
 });
+
+const statefulIconPairs = [
+  ['chevrons-expand', 'chevrons-collapse'],
+  ['arrows-expand', 'arrows-collapse'],
+  ['arrows-maximize', 'arrows-minimize'],
+  ['list-expand', 'list-collapse'],
+  ['row-expand', 'row-collapse'],
+  ['book-open', 'book-reading'],
+  ['door', 'door-open'],
+  ['notebook', 'notebook-open'],
+  ['envelope-simple', 'envelope-simple-open'],
+  ['eye-closed', 'eye'],
+  ['folder', 'folder-open'],
+  ['archive', 'archive-open'],
+  ['panel-left-closed', 'panel-left'],
+  ['panel-right-closed', 'panel-right'],
+  ['header-collapsed', 'header-expanded'],
+  ['footer-collapsed', 'footer-expanded'],
+  ['lightbulb-simple', 'lightbulb-simple-on'],
+  ['brightness-low', 'brightness-high'],
+  ['flashlight-sm', 'flashlight-on-sm'],
+  ['lock-open', 'lock-fill'],
+  ['switch-off', 'switch-on'],
+] as const;
 
 const pairs = statefulIconPairs.map(([icon, activeIcon]) => ({
   id: `${icon}/${activeIcon}`,

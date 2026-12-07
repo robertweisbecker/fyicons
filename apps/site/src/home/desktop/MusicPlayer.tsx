@@ -27,7 +27,6 @@ const Icon = createIconLookup({
   'circle-check-fill': fy.IconCircleCheckFill,
   'circle-plus': fy.IconCirclePlus,
   laptop: fy.IconLaptop,
-  ghost: fy.IconGhost,
   headphones: fy.IconHeadphones,
   'microphone-music': fy.IconMicrophoneMusic,
   'pause-fill': fy.IconPauseFill,
@@ -53,6 +52,12 @@ const playbackDevices = [
   { value: 'speakers', label: 'Speaker group', icon: 'speakers' },
   { value: 'computer', label: 'MacBob Air', icon: 'laptop' },
 ] as const;
+
+function volumeIcon(volume: number) {
+  if (!volume) return 'volume-slash';
+  if (volume < 34) return 'volume-none';
+  return volume < 67 ? 'volume-low' : 'volume-high';
+}
 
 function PlayerSlider({
   label,
@@ -318,15 +323,7 @@ export function MusicPlayer({
         </Menu>
         <DemoIconButton
           label={volume ? 'Mute' : 'Unmute'}
-          icon={
-            !volume
-              ? 'volume-slash'
-              : volume < 34
-                ? 'volume-none'
-                : volume < 67
-                  ? 'volume-low'
-                  : 'volume-high'
-          }
+          icon={volumeIcon(volume)}
           size="icon-xs"
           onClick={() => {
             if (volume) {

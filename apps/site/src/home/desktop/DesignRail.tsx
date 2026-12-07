@@ -1,5 +1,6 @@
 import { createIconLookup } from '@/components/icon-lookup';
 import { createGlyph } from '@/home/DemoControls';
+import { cn } from '@/lib/utils';
 import * as fy from 'fyicons';
 
 /** The compact rail moved from the standalone Examples study. */
@@ -29,13 +30,11 @@ export function DesignRail() {
         >
           <Glyph
             name={icon}
-            className={
-              label === 'File'
-                ? 'size-6 rounded-md bg-selection text-control-accent @3xl/window:size-7'
-                : !label
-                  ? 'text-border'
-                  : ''
-            }
+            className={cn(
+              label === 'File' &&
+                'size-6 rounded-md bg-selection text-control-accent @3xl/window:size-7',
+              !label && 'text-border',
+            )}
           />
           {label && (
             <span

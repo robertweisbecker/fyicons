@@ -5,7 +5,7 @@ import {
   DeferredModule,
   useNearViewport,
 } from '@/components/DeferredContent';
-import type { ComponentType, CSSProperties } from 'react';
+import type { ComponentType } from 'react';
 import { useId, useRef, useState } from 'react';
 import { Tabs } from '@base-ui/react/tabs';
 import {
@@ -23,7 +23,6 @@ const Icon = createIconLookup({
   'carets-maximize': fy.IconCaretsMaximize,
   minus: fy.IconMinus,
   x: fy.IconX,
-  files: fy.IconFiles,
   'files-tilt': fy.IconFilesTilt,
   code: fy.IconCode,
   'chat-sparkles': fy.IconChatSparkles,
@@ -37,7 +36,6 @@ const Icon = createIconLookup({
   'wifi-fill': fy.IconWifiFill,
   'intelligence-cupertino': fy.IconIntelligenceCupertino,
   'switches-cupertino': fy.IconSwitchesCupertino,
-  user: fy.IconUser,
 });
 
 const apps = [
@@ -48,8 +46,9 @@ const apps = [
   { id: 'social', name: 'Social', icon: 'thumbs-up' },
   { id: 'music', name: 'Media', icon: 'headphones' },
 ] as const;
+type AppId = (typeof apps)[number]['id'];
 
-const appLoaders: Record<string, () => Promise<ComponentType>> = {
+const appLoaders: Record<AppId, () => Promise<ComponentType>> = {
   design: () =>
     import('@/home/desktop/DesignApp').then((module) => module.DesignApp),
   files: () =>
@@ -125,7 +124,7 @@ function DesktopStatusBar() {
 }
 
 export function DesktopShowcase() {
-  const [activeApp, setActiveApp] = useState<string>('design');
+  const [activeApp, setActiveApp] = useState<AppId>('design');
   const [visitedApps, setVisitedApps] = useState(() => new Set(['design']));
   const activeIndex = apps.findIndex((app) => app.id === activeApp);
   const [keyboardSwitch, setKeyboardSwitch] = useState(false);
@@ -148,6 +147,8 @@ export function DesktopShowcase() {
           <Tabs.Root
             value={activeApp}
             onValueChange={(value, { event }) => {
+              const app = apps.find(({ id }) => id === value);
+              if (!app) return;
               const target = event.target;
               setKeyboardSwitch(
                 event instanceof KeyboardEvent ||
@@ -155,9 +156,9 @@ export function DesktopShowcase() {
                     target.matches(':focus-visible')),
               );
               setRequested(true);
-              setActiveApp(value);
+              setActiveApp(app.id);
               setVisitedApps((previous) =>
-                previous.has(value) ? previous : new Set(previous).add(value),
+                previous.has(app.id) ? previous : new Set(previous).add(app.id),
               );
             }}
             data-instant={keyboardSwitch || undefined}
@@ -241,17 +242,13 @@ export function DesktopShowcase() {
                   animate={{ x: `${(-75 * activeIndex) / (apps.length - 1)}%` }}
                   transition={dockTransition}
                 >
-                  {apps.slice(1).map((app, index) => (
-                    <span
-                      key={app.id}
-                      style={
-                        {
-                          '--from': `var(--${apps[index].id})`,
-                          '--to': `var(--${app.id})`,
-                        } as CSSProperties
-                      }
-                    />
-                  ))}
+                  {apps.slice(1).map((app, index) => {
+                    const gradient: Record<`--${string}`, string> = {
+                      '--from': `var(--${apps[index].id})`,
+                      '--to': `var(--${app.id})`,
+                    };
+                    return <span key={app.id} style={gradient} />;
+                  })}
                 </motion.div>
                 <DesktopStatusBar />
                 <div className="grid h-152 p-3 pb-10 sm:h-144 sm:p-6 sm:pb-10 lg:p-8 lg:pb-10">

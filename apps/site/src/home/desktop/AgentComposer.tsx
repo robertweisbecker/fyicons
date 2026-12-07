@@ -25,7 +25,6 @@ const Icon = createIconLookup({
   'file-skill': fy.IconFileSkill,
   'gauge-high': fy.IconGaugeHigh,
   'gauge-low': fy.IconGaugeLow,
-  ghost: fy.IconGhost,
   lightbulb: fy.IconLightbulb,
   'lightbulb-on': fy.IconLightbulbOn,
   'line-vertical': fy.IconLineVertical,
@@ -38,7 +37,6 @@ const Icon = createIconLookup({
   'shield-code': fy.IconShieldCode,
   target: fy.IconTarget,
   'target-bullseye': fy.IconTargetBullseye,
-  text: fy.IconTextTitle,
   'thought-bubble': fy.IconThoughtBubble,
   timer: fy.IconTimer,
   trash: fy.IconTrash,
@@ -51,6 +49,22 @@ const agentModes = {
   Goal: { icon: 'target', activeIcon: 'target-bullseye' },
   Orchestrate: { icon: 'pointers', activeIcon: 'pointers' },
 } as const;
+
+const composerToggles = [
+  {
+    label: 'Effort',
+    icon: 'gauge-low',
+    activeIcon: 'gauge-high',
+    className: 'data-pressed:text-focus',
+  },
+  { label: 'Speed', icon: 'bolt', activeIcon: 'bolt-fill', variant: 'text' },
+  {
+    label: 'Dictate',
+    icon: 'microphone',
+    activeIcon: 'waveform',
+    variant: 'text',
+  },
+] as const;
 
 export function AgentActivity({
   open,
@@ -134,7 +148,6 @@ export function AgentComposer() {
             icon="circle-pause"
             activeIcon="circle-play"
             size="icon-xs"
-            // variant="ghost"
             className="data-pressed:bg-transparent"
           />
           <DemoIconButton
@@ -197,27 +210,9 @@ export function AgentComposer() {
             </Menu>
           </div>
           <div className="flex items-center gap-1">
-            <DemoToggle
-              label="Effort"
-              icon="gauge-low"
-              activeIcon="gauge-high"
-              size="icon-xs"
-              className="data-pressed:text-focus"
-            />
-            <DemoToggle
-              label="Speed"
-              icon="bolt"
-              activeIcon="bolt-fill"
-              size="icon-xs"
-              variant="text"
-            />
-            <DemoToggle
-              label="Dictate"
-              icon="microphone"
-              activeIcon="waveform"
-              size="icon-xs"
-              variant="text"
-            />
+            {composerToggles.map((toggle) => (
+              <DemoToggle key={toggle.icon} {...toggle} size="icon-xs" />
+            ))}
             <DemoIconButton
               label="Send"
               icon="arrow-up"

@@ -91,18 +91,13 @@ export function DesignInspector({
       <div className="flex h-9 shrink-0 items-center gap-2 border-b border-line px-2 @min-[13rem]/inspector:px-3">
         <Icon name="frame" />
         <span className="flex-1 font-medium">Button</span>
-        <Glyph
-          name="eye"
-          className="hidden @min-[11rem]/inspector:inline-flex"
-        />
-        <Glyph
-          name="lock-open"
-          className="hidden @min-[11rem]/inspector:inline-flex"
-        />
-        <Glyph
-          name="component"
-          className="hidden @min-[11rem]/inspector:inline-flex"
-        />
+        {(['eye', 'lock-open', 'component'] as const).map((name) => (
+          <Glyph
+            key={name}
+            name={name}
+            className="hidden @min-[11rem]/inspector:inline-flex"
+          />
+        ))}
       </div>
       <div className="space-y-2 border-b border-line p-2 @min-[13rem]/inspector:p-3">
         <h3 className="sr-only font-medium">Layout</h3>
@@ -150,14 +145,13 @@ export function DesignInspector({
       <div className="space-y-2 border-b border-line p-2 @min-[13rem]/inspector:p-3">
         <div className="flex items-center justify-end gap-0.5">
           <h3 className="sr-only flex items-center gap-2 font-medium">Fill</h3>
-          <Glyph
-            name="swatches"
-            className="w-4 text-muted @min-[11rem]/inspector:w-6"
-          />
-          <Glyph
-            name="apps"
-            className="w-4 text-muted @min-[11rem]/inspector:w-6"
-          />
+          {(['swatches', 'apps'] as const).map((name) => (
+            <Glyph
+              key={name}
+              name={name}
+              className="w-4 text-muted @min-[11rem]/inspector:w-6"
+            />
+          ))}
         </div>
         <div className="grid grid-cols-[1rem_minmax(0,1fr)_1rem_1rem] items-center gap-0.5 @min-[11rem]/inspector:grid-cols-[1.5rem_minmax(0,1fr)_1.5rem_1.5rem]">
           <Glyph name="bucket" className="w-full text-muted" />

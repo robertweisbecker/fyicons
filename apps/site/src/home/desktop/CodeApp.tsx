@@ -32,6 +32,12 @@ const Icon = createIconLookup({
   slash: fy.IconSlash,
 });
 
+const headerActions = [
+  ['More diff actions', 'ellipsis'],
+  ['Search changes', 'file-search'],
+  ['Refresh changes', 'arrows-rotate'],
+] as const;
+
 export function CodeApp() {
   const [selected, setSelected] = useState(reviewFiles[0].path);
   const [openFiles, setOpenFiles] = useState([reviewFiles[0].path]);
@@ -46,7 +52,7 @@ export function CodeApp() {
   const sidebarToggle = useRef<HTMLButtonElement>(null);
   const allOpen = openFolders.length > 0;
   const visibleFiles = reviewFiles.filter(
-    (file) => file.change || file.path === selected,
+    (file) => Boolean(file.change) || file.path === selected,
   );
   const allDiffsOpen = visibleFiles.every((file) =>
     openFiles.includes(file.path),
@@ -82,21 +88,14 @@ export function CodeApp() {
           <Icon name="chevron-down-sm" />
         </span>
         <div className="ml-auto flex items-center gap-1 text-muted">
-          <DemoIconButton
-            label="More diff actions"
-            icon="ellipsis"
-            size="icon-sm"
-          />
-          <DemoIconButton
-            label="Search changes"
-            icon="file-search"
-            size="icon-sm"
-          />
-          <DemoIconButton
-            label="Refresh changes"
-            icon="arrows-rotate"
-            size="icon-sm"
-          />
+          {headerActions.map(([label, icon]) => (
+            <DemoIconButton
+              key={icon}
+              label={label}
+              icon={icon}
+              size="icon-sm"
+            />
+          ))}
           <DemoToggle
             label="Wrap lines"
             icon="line-wrap"
@@ -134,6 +133,7 @@ export function CodeApp() {
         </div>
       </div>
       <div className="flex min-h-0 flex-1">
+        {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Escape bubbles here from the sidebar's buttons and file tree to close the mobile panel. */}
         <aside
           id={sidebarId}
           aria-label="Source files"

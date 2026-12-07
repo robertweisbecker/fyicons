@@ -57,14 +57,14 @@ export function CodeChanges({
         aria-label="Changed files"
       >
         {files.map((file) => {
-          const name = file.path.split('/').at(-1)!;
+          const name = file.path.slice(file.path.lastIndexOf('/') + 1);
           const change = reviewChanges.find((item) => item.path === file.path);
           const open = openFiles.includes(file.path);
           return (
             <Collapsible.Root
               key={file.path}
               open={open}
-              onOpenChange={(open) => onOpenChange(file.path, open)}
+              onOpenChange={(next) => onOpenChange(file.path, next)}
               className="border-b border-line"
             >
               <div

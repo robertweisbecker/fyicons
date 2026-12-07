@@ -180,6 +180,7 @@ export function VariantIconGrid({
   return (
     <ul
       aria-label={`${variant} icons`}
+      // oxlint-disable-next-line jsx-a11y/no-redundant-roles -- Safari drops list semantics from lists styled with list-style: none.
       role="list"
       className="grid aspect-square min-h-26 w-full flex-1 auto-rows-fr grid-cols-5 place-items-center rounded-xl bg-surface p-1 sm:rounded-2xl sm:p-3"
     >
