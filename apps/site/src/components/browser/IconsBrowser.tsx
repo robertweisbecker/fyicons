@@ -46,7 +46,7 @@ import { getCategoryOptions } from '@/lib/category-options';
 import { downloadIcons } from '@/lib/downloads';
 import { isBoolean, isStringArray, usePreference } from '@/lib/preferences';
 import { useMobile } from '@/lib/use-media-query';
-import { arrowKeyStep, isEditableTarget } from '@/lib/keyboard';
+import { navigationArrowStep } from '@/lib/keyboard';
 import { getIconReleaseOrder } from '@/lib/icon-releases';
 
 const sortOptions = {
@@ -231,15 +231,7 @@ export function IconsBrowser() {
   const selectedIdSet = useMemo(() => new Set(selectedIds), [selectedIds]);
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
-      if (
-        event.defaultPrevented ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.altKey ||
-        isEditableTarget(event.target)
-      )
-        return;
-      const step = arrowKeyStep(event.key);
+      const step = navigationArrowStep(event);
       if (inspectedId && step) {
         event.preventDefault();
         navigate(step);

@@ -1,5 +1,4 @@
 import { useRef, type PointerEvent } from 'react';
-import { cn } from '@/lib/utils';
 import { IconGripV } from 'fyicons';
 
 type Props = {
@@ -12,7 +11,6 @@ type Props = {
   onValueChange: (value: number) => void;
   onResizingChange: (resizing: boolean) => void;
   resizing: boolean;
-  className?: string;
 };
 
 /** A vertical separator that resizes the pane on its right. */
@@ -26,7 +24,6 @@ export function InspectorResizeHandle({
   onValueChange,
   onResizingChange,
   resizing,
-  className,
 }: Props) {
   const drag = useRef<{ pointerId: number; x: number; width: number } | null>(
     null,
@@ -53,10 +50,7 @@ export function InspectorResizeHandle({
       aria-valuenow={Math.round(value)}
       aria-valuetext={`${Math.round(value)} pixels`}
       title={`${label}. Drag or use arrow keys. Double-click to reset.`}
-      className={cn(
-        'absolute inset-y-0 left-0 z-10 flex w-3 -translate-x-1/2 cursor-ew-resize touch-none items-center justify-center before:absolute before:inset-y-4 before:w-px before:bg-control-accent before:opacity-0 before:transition-opacity before:duration-150 before:ease-out hover:before:opacity-100 focus-visible:outline-focus focus-visible:before:opacity-100 data-resizing:before:opacity-100 motion-reduce:before:transition-none pointer-coarse:w-11',
-        className,
-      )}
+      className="absolute inset-y-0 left-0 z-10 flex w-3 -translate-x-1/2 cursor-ew-resize touch-none items-center justify-center before:absolute before:inset-y-4 before:w-px before:bg-control-accent before:opacity-0 before:transition-opacity before:duration-150 before:ease-out hover:before:opacity-100 focus-visible:outline-focus focus-visible:before:opacity-100 data-resizing:before:opacity-100 motion-reduce:before:transition-none pointer-coarse:w-11"
       onPointerDown={(event) => {
         if (event.button !== 0) return;
         event.preventDefault();

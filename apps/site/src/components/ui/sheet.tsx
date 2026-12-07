@@ -9,7 +9,7 @@ export const SheetTitle = Drawer.Title;
 export const SheetDescription = Drawer.Description;
 
 const sheetVariants = cva(
-  'flex max-w-full flex-col bg-dialog text-ink translate-x-[var(--drawer-swipe-movement-x,0px)] transition-[translate,opacity] duration-[calc(240ms*var(--drawer-swipe-strength,1))] ease-out data-swiping:transition-none data-swiping:select-none data-ending-style:translate-x-[calc(100%+2rem)]',
+  'flex w-80 max-w-full flex-col bg-dialog text-ink translate-x-[var(--drawer-swipe-movement-x,0px)] transition-[translate,opacity] duration-[calc(240ms*var(--drawer-swipe-strength,1))] ease-out data-swiping:transition-none data-swiping:select-none data-ending-style:translate-x-[calc(100%+2rem)]',
   {
     variants: {
       side: { left: 'left-0', right: 'right-0' },
@@ -19,23 +19,13 @@ const sheetVariants = cva(
         docked:
           'relative z-20 h-[calc(100dvh-var(--site-header-height))] border-s-line outline-none',
       },
-      variant: {
-        default: 'w-80',
-        inspector: 'w-full md:w-(--inspector-width)',
-      },
     },
     compoundVariants: [
-      {
-        variant: 'inspector',
-        presentation: 'overlay',
-        className: 'md:top-(--site-header-height)',
-      },
       { side: 'left', presentation: 'docked', className: 'border-r' },
       { side: 'right', presentation: 'docked', className: 'border-l' },
     ],
     defaultVariants: {
       side: 'right',
-      variant: 'default',
       presentation: 'overlay',
     },
   },
@@ -44,7 +34,6 @@ const sheetVariants = cva(
 export function SheetContent({
   className,
   side,
-  variant,
   presentation,
   container,
   backdrop = true,
@@ -64,10 +53,7 @@ export function SheetContent({
         <Drawer.Popup
           data-slot="sheet-content"
           {...props}
-          className={cn(
-            sheetVariants({ side, variant, presentation }),
-            className,
-          )}
+          className={cn(sheetVariants({ side, presentation }), className)}
         />
       </Drawer.Viewport>
     </Drawer.Portal>

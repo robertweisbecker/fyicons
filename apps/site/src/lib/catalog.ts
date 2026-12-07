@@ -19,10 +19,10 @@ const categorized = categorizeIcons(
 export type IconRecord = (typeof categorized.icons)[number];
 export const icons: IconRecord[] = categorized.icons;
 export const categories: IconCategory[] = categorized.categories;
+export const getCategoryName = (id: string) =>
+  categories.find((category) => category.id === id)?.name ?? id;
 export function getIconCategoryLabel(icon: IconRecord) {
-  return icon.categories
-    .map((id) => categories.find((category) => category.id === id)?.name ?? id)
-    .join(' · ');
+  return icon.categories.map(getCategoryName).join(' · ');
 }
 export const byId = new Map(icons.map((icon) => [icon.id, icon]));
 export const byName = new Map<string, IconRecord>();

@@ -1,11 +1,11 @@
 import { motion } from 'motion/react';
 import {
-  useCallback,
   useEffect,
   useId,
   useRef,
   useState,
   type CSSProperties,
+  type KeyboardEvent,
   type ReactNode,
 } from 'react';
 import { cn } from '@/lib/utils';
@@ -34,12 +34,12 @@ import { IconUsage } from '@/components/browser/IconUsage';
 import { IconReleaseInfo } from '@/components/browser/IconReleaseInfo';
 import { InspectorResizeHandle } from '@/components/browser/InspectorResizeHandle';
 import {
+  getCategoryName,
   getIconDisplayName,
-  categories,
   icons,
   type IconRecord,
 } from '@/lib/catalog';
-import { arrowKeyStep, isEditableTarget } from '@/lib/keyboard';
+import { navigationArrowStep } from '@/lib/keyboard';
 import { usePreference } from '@/lib/preferences';
 import { useMobile, useReducedMotionPreference } from '@/lib/use-media-query';
 import { useDrawerPresentation } from '@/lib/use-drawer-presentation';
@@ -50,7 +50,7 @@ import {
   InspectorActions,
 } from '@/components/browser/InspectorActions';
 import { InspectorLink } from '@/components/browser/InspectorLink';
-import { inspectorGapClassName } from '@/components/browser/browser-layout';
+import { InspectorGap } from '@/components/browser/InspectorGap';
 import '@/components/browser/MobileInspector.css';
 
 type Props = {
@@ -67,12 +67,40 @@ type Props = {
   onDockedChange: (docked: boolean) => void;
   onCategoryChange: (category: string) => void;
 };
+type PaginationProps = Pick<Props, 'navigate'> & {
+  /** The icon's position in the filtered icons, or -1 when filtered out. */
+  index: number;
+  count: number;
+};
+type ViewProps = Omit<Props, 'visible'> &
+  PaginationProps & {
+    open: boolean;
+    onCloseComplete: () => void;
+    grid: boolean;
+    setGrid: (grid: boolean) => void;
+  };
 const compactHeight = 112;
 const previewHeight = 356;
 const snapPoints = [compactHeight, previewHeight, 1];
 const inspectorWidthKey = 'fyicons-inspector-width-v2';
 const isInspectorWidth = (value: unknown): value is number =>
   typeof value === 'number' && Number.isFinite(value);
+// Balance the shared 16rem sidebar column plus its 1.5rem gap on desktop.
+const defaultInspectorWidth = 280;
+const minInspectorWidth = 176;
+const maxInspectorWidth = 640;
+// The viewport width that a resized inspector leaves to the icons.
+const minBrowserWidth = 320;
+// Base UI's popup stops arrow keys, so the icon browser's document listener
+// does not receive them from inside the inspector.
+const arrowNavigation =
+  (navigate: Props['navigate']) => (event: KeyboardEvent) => {
+    const step = navigationArrowStep(event);
+    if (step) {
+      event.preventDefault();
+      navigate(step);
+    }
+  };
 function IconPreview({ item, grid }: { item: IconRecord; grid: boolean }) {
   return (
     <span
@@ -175,75 +203,63 @@ function Details({
     ? icons.filter((icon) => icon.baseName === item.baseName)
     : [];
   return (
-    <>
-      <div className="flex flex-col gap-4 px-4 py-3">
-        <div className="flex flex-col gap-5">
-          {actions}
-          <IconUsage item={item} />
-          <section
-            aria-labelledby={categoriesHeadingId}
-            className="flex min-w-0 flex-col gap-2"
-          >
-            <h3 id={categoriesHeadingId} className="text-xs font-medium">
-              Categories
-            </h3>
-            <div className="flex flex-wrap gap-1.5">
-              {item.categories.map((id) => {
-                const name =
-                  categories.find((category) => category.id === id)?.name ?? id;
-                return (
-                  <Badge
-                    key={id}
-                    render={<Button variant="unstyled" size="unstyled" />}
-                    className="max-w-full hover:bg-current/10 active:bg-current/15"
-                    aria-label={`View ${name} category`}
-                    onClick={() => onCategoryChange(id)}
-                  >
-                    {name}
-                  </Badge>
-                );
-              })}
-            </div>
-          </section>
-          {variants.length > 1 && (
-            <section>
-              <h3 className="mb-2 text-xs font-medium">Variants</h3>
-              <ToggleGroup
-                aria-label="Icon variants"
-                className="flex-wrap"
-                value={[item.id]}
-                onValueChange={(values) => {
-                  const variant = variants.find(
-                    (icon) => icon.id === values[0],
-                  );
-                  if (variant) select(variant);
-                }}
+    <div className="flex flex-col gap-5 px-4 py-3">
+      {actions}
+      <IconUsage item={item} />
+      <section
+        aria-labelledby={categoriesHeadingId}
+        className="flex min-w-0 flex-col gap-2"
+      >
+        <h3 id={categoriesHeadingId} className="text-xs font-medium">
+          Categories
+        </h3>
+        <div className="flex flex-wrap gap-1.5">
+          {item.categories.map((id) => {
+            const name = getCategoryName(id);
+            return (
+              <Badge
+                key={id}
+                render={<Button variant="unstyled" size="unstyled" />}
+                className="max-w-full hover:bg-current/10 active:bg-current/15"
+                aria-label={`View ${name} category`}
+                onClick={() => onCategoryChange(id)}
               >
-                {variants.map((icon, index) => (
-                  <Toggle
-                    key={icon.id}
-                    value={icon.id}
-                    variant="outline"
-                    aria-label={'Compare variant ' + icon.id}
-                  >
-                    <CatalogIcon name={icon.id} />
-                    {index + 1}
-                  </Toggle>
-                ))}
-              </ToggleGroup>
-            </section>
-          )}
+                {name}
+              </Badge>
+            );
+          })}
         </div>
-      </div>
-    </>
+      </section>
+      {variants.length > 1 && (
+        <section>
+          <h3 className="mb-2 text-xs font-medium">Variants</h3>
+          <ToggleGroup
+            aria-label="Icon variants"
+            className="flex-wrap"
+            value={[item.id]}
+            onValueChange={(values) => {
+              const variant = variants.find((icon) => icon.id === values[0]);
+              if (variant) select(variant);
+            }}
+          >
+            {variants.map((icon, index) => (
+              <Toggle
+                key={icon.id}
+                value={icon.id}
+                variant="outline"
+                aria-label={'Compare variant ' + icon.id}
+              >
+                <CatalogIcon name={icon.id} />
+                {index + 1}
+              </Toggle>
+            ))}
+          </ToggleGroup>
+        </section>
+      )}
+    </div>
   );
 }
-function PaginationButtons({
-  item,
-  visible,
-  navigate,
-}: Pick<Props, 'item' | 'visible' | 'navigate'>) {
-  const index = visible.findIndex((icon) => icon.id === item?.id);
+function PaginationButtons({ index, count, navigate }: PaginationProps) {
   return (
     <div
       role="group"
@@ -260,305 +276,281 @@ function PaginationButtons({
       <IconButton
         icon="chevron-right"
         label="Next icon"
-        disabled={index < 0 || index >= visible.length - 1}
+        disabled={index < 0 || index >= count - 1}
         onClick={() => navigate(1)}
       />
     </div>
   );
 }
-function Pagination(props: Pick<Props, 'item' | 'visible' | 'navigate'>) {
-  const index = props.visible.findIndex((icon) => icon.id === props.item?.id);
+function Pagination(props: PaginationProps) {
   return (
     <footer className="flex shrink-0 items-center justify-between gap-3 py-2 ps-2 pe-5">
       <PaginationButtons {...props} />
       <span aria-live="polite" className="text-xs text-muted tabular-nums">
-        {index < 0
+        {props.index < 0
           ? 'Outside current filters'
-          : `${index + 1} of ${props.visible.length}`}
+          : `${props.index + 1} of ${props.count}`}
       </span>
     </footer>
   );
 }
-export function Inspector(props: Props) {
+export function Inspector({ visible, ...props }: Props) {
   // Selection can clear immediately; keep the visible icon until exit ends.
-  const [presentation, setPresentation] = useState({
-    selectedItem: props.item,
-    renderedItem: props.item,
-  });
-  if (props.item !== presentation.selectedItem) {
-    setPresentation({
-      selectedItem: props.item,
-      renderedItem: props.item ?? presentation.renderedItem,
-    });
-  }
+  const [retained, setRetained] = useState(props.item);
+  if (props.item && props.item !== retained) setRetained(props.item);
+  const item = props.item ?? retained;
+  const mobile = useMobile();
+  // The grid choice stays when the viewport changes the presentation.
+  const [grid, setGrid] = useState(true);
+  const View = mobile ? MobileInspector : DesktopInspector;
   return (
-    <InspectorView
+    <View
       {...props}
-      item={presentation.renderedItem}
+      item={item}
       open={!!props.item}
-      onCloseComplete={() => {
-        setPresentation((current) =>
-          current.selectedItem ? current : { ...current, renderedItem: null },
-        );
-      }}
+      onCloseComplete={() => setRetained(null)}
+      grid={grid}
+      setGrid={setGrid}
+      index={visible.findIndex((icon) => icon.id === item?.id)}
+      count={visible.length}
     />
   );
 }
 
-function InspectorView(
-  props: Props & { open: boolean; onCloseComplete: () => void },
-) {
-  const {
-    item,
-    docked,
-    onDockedChange,
-    close,
-    finalFocus,
-    selectedIds,
-    toggleSelection,
-    navigate,
-  } = props;
-  const mobile = useMobile();
-  const [viewportWidth, setViewportWidth] = useState(1440);
-  // Balance the shared 16rem sidebar column plus its 1.5rem gap on desktop.
-  const defaultWidth = 280;
+function MobileInspector({
+  item,
+  open,
+  close,
+  finalFocus,
+  navigate,
+  share,
+  select,
+  onCategoryChange,
+  onCloseComplete,
+  grid,
+  setGrid,
+  index,
+  count,
+}: ViewProps) {
+  const [popup, setPopup] = useState<HTMLDivElement | null>(null);
+  const [snapPoint, setSnapPoint] = useState<string | number | null>(
+    snapPoints[0],
+  );
+  const expanded = snapPoint !== null && snapPoint !== snapPoints[0];
+  useDrawerPresentation(popup, open, expanded, compactHeight, previewHeight);
+  const name = item && getIconDisplayName(item);
+  return (
+    <Drawer
+      open={open}
+      modal={expanded}
+      disablePointerDismissal
+      snapPoints={snapPoints}
+      snapPoint={snapPoint}
+      snapToSequentialPoints
+      onSnapPointChange={setSnapPoint}
+      onOpenChange={(open) => {
+        if (!open) {
+          close();
+        }
+      }}
+      onOpenChangeComplete={(open) => {
+        if (!open) {
+          setSnapPoint(snapPoints[0]);
+          onCloseComplete();
+        }
+      }}
+    >
+      <DrawerContent
+        id="inspector"
+        ref={setPopup}
+        expanded={expanded}
+        style={
+          {
+            '--inspector-compact-height': `${compactHeight}px`,
+          } as CSSProperties
+        }
+        initialFocus={false}
+        finalFocus={finalFocus}
+        onKeyDown={arrowNavigation(navigate)}
+      >
+        {item && name && (
+          <div className="mobile-inspector-frame pointer-events-auto flex flex-col overflow-hidden rounded-2xl bg-dialog shadow-[0_-8px_32px_-16px_rgb(0_0_0/0.12)] outline-1 outline-offset-(--surface-outline-offset) outline-ink/10">
+            <div className="relative z-10 h-9 shrink-0">
+              <div
+                aria-hidden="true"
+                className="flex h-full touch-none items-center justify-center"
+              >
+                <span className="h-1 w-14 rounded-full bg-border" />
+              </div>
+              <DrawerClose
+                render={
+                  <IconButton
+                    icon="x"
+                    label="Close icon details"
+                    className="absolute top-1 left-2"
+                    data-base-ui-swipe-ignore
+                  />
+                }
+              />
+              <div className="absolute top-1 right-2">
+                <PaginationButtons
+                  index={index}
+                  count={count}
+                  navigate={navigate}
+                />
+              </div>
+            </div>
+            <header className="mobile-inspector-heading relative z-10 shrink-0 bg-dialog">
+              <div className="mobile-inspector-metadata flex min-w-0 flex-col items-start justify-center gap-1">
+                <DrawerTitle
+                  className="w-full text-sm font-semibold"
+                  aria-label={name}
+                  title={name}
+                >
+                  <InspectorLink
+                    key={item.id}
+                    name={name}
+                    share={() => share(item.id)}
+                  />
+                </DrawerTitle>
+                <div className="mobile-inspector-releases" inert={!expanded}>
+                  <IconReleaseInfo id={item.id} />
+                </div>
+              </div>
+            </header>
+            <DrawerScroll
+              className={cn(
+                'inspector-scroll min-h-0 flex-1',
+                expanded ? 'overflow-y-auto' : 'overflow-clip',
+              )}
+            >
+              <div className="mobile-inspector-hero">
+                <Preview
+                  item={item}
+                  grid={grid}
+                  setGrid={setGrid}
+                  className="mobile-inspector-preview bg-transparent"
+                  controlsHidden={!expanded}
+                >
+                  <div className="mobile-inspector-art rounded-xl bg-canvas outline outline-line">
+                    <Button
+                      variant="unstyled"
+                      size="unstyled"
+                      aria-label={
+                        expanded ? 'Collapse preview' : 'Expand preview'
+                      }
+                      aria-expanded={expanded}
+                      onClick={() =>
+                        setSnapPoint(expanded ? snapPoints[0] : previewHeight)
+                      }
+                      className="size-full overflow-hidden rounded-[inherit]"
+                    >
+                      <IconPreview item={item} grid={grid} />
+                    </Button>
+                  </div>
+                </Preview>
+                <div
+                  className="mobile-inspector-actions pointer-events-none relative flex items-center justify-end"
+                  data-base-ui-swipe-ignore
+                >
+                  <IconCopyButton
+                    key={item.id}
+                    item={item}
+                    size="lg"
+                    showLabel
+                    className="mobile-inspector-copy @container/action pointer-events-auto px-0"
+                  >
+                    <span className="hidden whitespace-nowrap @min-[4rem]/action:inline">
+                      SVG
+                    </span>
+                  </IconCopyButton>
+                  <div
+                    className="mobile-inspector-download pointer-events-auto"
+                    inert={!expanded}
+                  >
+                    <IconDownloadButton
+                      item={item}
+                      className="mobile-inspector-download-button w-full overflow-hidden"
+                    >
+                      <span className="mobile-inspector-download-label whitespace-nowrap">
+                        Download
+                      </span>
+                    </IconDownloadButton>
+                  </div>
+                </div>
+              </div>
+              <div inert={!expanded}>
+                <Details
+                  item={item}
+                  select={select}
+                  onCategoryChange={(category) => {
+                    onCategoryChange(category);
+                    close();
+                  }}
+                />
+              </div>
+            </DrawerScroll>
+          </div>
+        )}
+      </DrawerContent>
+    </Drawer>
+  );
+}
+
+function DesktopInspector({
+  item,
+  open,
+  docked,
+  onDockedChange,
+  close,
+  finalFocus,
+  selectedIds,
+  toggleSelection,
+  navigate,
+  share,
+  select,
+  onCategoryChange,
+  onCloseComplete,
+  grid,
+  setGrid,
+  index,
+  count,
+}: ViewProps) {
   const [preferredWidth, setPreferredWidth] = usePreference<number | null>(
     inspectorWidthKey,
     null,
     isInspectorWidth,
   );
-  const [resizing, setResizing] = useState(false);
-  const minWidth = 176;
-  const maxWidth = Math.max(minWidth, Math.min(640, viewportWidth - 320));
-  const width = Math.min(
-    maxWidth,
-    Math.max(minWidth, preferredWidth ?? defaultWidth),
-  );
+  // Keep the limit, not the viewport width: most viewport changes leave the
+  // limit as it is, and then nothing renders.
+  const [maxWidth, setMaxWidth] = useState(maxInspectorWidth);
   useEffect(() => {
-    const update = () => setViewportWidth(window.innerWidth);
+    const update = () =>
+      setMaxWidth(
+        Math.max(
+          minInspectorWidth,
+          Math.min(maxInspectorWidth, window.innerWidth - minBrowserWidth),
+        ),
+      );
     update();
     window.addEventListener('resize', update);
     return () => window.removeEventListener('resize', update);
   }, []);
+  const width = Math.min(
+    maxWidth,
+    Math.max(minInspectorWidth, preferredWidth ?? defaultInspectorWidth),
+  );
+  const [resizing, setResizing] = useState(false);
   const popup = useRef<HTMLDivElement>(null);
   const portalContainer = useRef<HTMLDivElement>(null);
-  const [mobilePopup, setMobilePopup] = useState<HTMLDivElement | null>(null);
-  const mobilePopupRef = useCallback((element: HTMLDivElement | null) => {
-    popup.current = element;
-    setMobilePopup(element);
-  }, []);
-  const [grid, setGrid] = useState(true);
-  const [snapPoint, setSnapPoint] = useState<string | number | null>(
-    snapPoints[0],
-  );
   const reducedMotion = useReducedMotionPreference();
-  const inLayout = docked && !mobile && !!item;
-  const expanded = snapPoint !== null && snapPoint !== snapPoints[0];
-  useDrawerPresentation(
-    mobilePopup,
-    mobile && props.open,
-    expanded,
-    compactHeight,
-    previewHeight,
-  );
-  function completeOpenChange(open: boolean) {
-    if (!open) {
-      setSnapPoint(snapPoints[0]);
-      props.onCloseComplete();
-    }
-  }
-  const details = item && (
-    <Details
-      item={item}
-      actions={
-        !mobile && (
-          <InspectorActions
-            item={item}
-            selected={selectedIds.includes(item.id)}
-            toggleSelection={() => toggleSelection(item.id)}
-          />
-        )
-      }
-      select={props.select}
-      onCategoryChange={(category) => {
-        props.onCategoryChange(category);
-        if (mobile) {
-          close();
-        }
-      }}
-    />
-  );
-  function keyboard(event: React.KeyboardEvent) {
-    if (
-      event.defaultPrevented ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.altKey ||
-      isEditableTarget(event.target)
-    )
-      return;
-    const step = arrowKeyStep(event.key);
-    if (step) {
-      event.preventDefault();
-      navigate(step);
-    }
-  }
-  if (mobile)
-    return (
-      <Drawer
-        open={props.open}
-        modal={expanded}
-        disablePointerDismissal
-        snapPoints={snapPoints}
-        snapPoint={snapPoint}
-        snapToSequentialPoints
-        onSnapPointChange={setSnapPoint}
-        onOpenChange={(open) => {
-          if (!open) {
-            close();
-          }
-        }}
-        onOpenChangeComplete={completeOpenChange}
-      >
-        <DrawerContent
-          id="inspector"
-          ref={mobilePopupRef}
-          expanded={expanded}
-          style={
-            {
-              '--inspector-compact-height': `${compactHeight}px`,
-            } as CSSProperties
-          }
-          initialFocus={false}
-          finalFocus={finalFocus}
-          onKeyDown={keyboard}
-        >
-          {item && (
-            <div className="mobile-inspector-frame pointer-events-auto flex flex-col overflow-hidden rounded-2xl bg-dialog shadow-[0_-8px_32px_-16px_rgb(0_0_0/0.12)] outline-1 outline-offset-(--surface-outline-offset) outline-ink/10">
-              <div className="relative z-10 h-9 shrink-0">
-                <div
-                  aria-hidden="true"
-                  className="flex h-full touch-none items-center justify-center"
-                >
-                  <span className="h-1 w-14 rounded-full bg-border" />
-                </div>
-                <DrawerClose
-                  render={
-                    <IconButton
-                      icon="x"
-                      label="Close icon details"
-                      className="absolute top-1 left-2"
-                      data-base-ui-swipe-ignore
-                    />
-                  }
-                />
-                <div className="absolute top-1 right-2">
-                  <PaginationButtons {...props} />
-                </div>
-              </div>
-              <header className="mobile-inspector-heading relative z-10 shrink-0 bg-dialog">
-                <div className="mobile-inspector-metadata flex min-w-0 flex-col items-start justify-center gap-1">
-                  <DrawerTitle
-                    className="w-full text-sm font-semibold"
-                    aria-label={getIconDisplayName(item)}
-                    title={getIconDisplayName(item)}
-                  >
-                    <InspectorLink
-                      key={item.id}
-                      name={getIconDisplayName(item)}
-                      share={() => props.share(item.id)}
-                    />
-                  </DrawerTitle>
-                  <div className="mobile-inspector-releases" inert={!expanded}>
-                    <IconReleaseInfo id={item.id} />
-                  </div>
-                </div>
-              </header>
-              <DrawerScroll
-                className={cn(
-                  'inspector-scroll min-h-0 flex-1',
-                  expanded ? 'overflow-y-auto' : 'overflow-clip',
-                )}
-              >
-                <div className="mobile-inspector-hero">
-                  <Preview
-                    item={item}
-                    grid={grid}
-                    setGrid={setGrid}
-                    className="mobile-inspector-preview bg-transparent"
-                    controlsHidden={!expanded}
-                  >
-                    <div className="mobile-inspector-art rounded-xl bg-canvas outline outline-line">
-                      <Button
-                        variant="unstyled"
-                        size="unstyled"
-                        aria-label={
-                          expanded ? 'Collapse preview' : 'Expand preview'
-                        }
-                        aria-expanded={expanded}
-                        onClick={() =>
-                          setSnapPoint(expanded ? snapPoints[0] : previewHeight)
-                        }
-                        className="size-full overflow-hidden rounded-[inherit]"
-                      >
-                        <IconPreview item={item} grid={grid} />
-                      </Button>
-                    </div>
-                  </Preview>
-                  <div
-                    className="mobile-inspector-actions pointer-events-none relative flex items-center justify-end"
-                    data-base-ui-swipe-ignore
-                  >
-                    <IconCopyButton
-                      key={item.id}
-                      item={item}
-                      size="lg"
-                      showLabel
-                      className="mobile-inspector-copy @container/action pointer-events-auto px-0"
-                    >
-                      <span className="hidden whitespace-nowrap @min-[4rem]/action:inline">
-                        SVG
-                      </span>
-                    </IconCopyButton>
-                    <div
-                      className="mobile-inspector-download pointer-events-auto"
-                      inert={!expanded}
-                    >
-                      <IconDownloadButton
-                        item={item}
-                        className="mobile-inspector-download-button w-full overflow-hidden"
-                      >
-                        <span className="mobile-inspector-download-label whitespace-nowrap">
-                          Download
-                        </span>
-                      </IconDownloadButton>
-                    </div>
-                  </div>
-                </div>
-                <div inert={!expanded}>{details}</div>
-              </DrawerScroll>
-            </div>
-          )}
-        </DrawerContent>
-      </Drawer>
-    );
+  // The gap closes with the selection. The panel stays in the layout until
+  // its exit ends.
+  const inLayout = docked && !!item;
+  const name = item && getIconDisplayName(item);
   return (
     <>
-      {/* Balance the category rail; only a wider docked panel needs extra space. */}
-      <div
-        aria-hidden
-        data-slot="inspector-gap"
-        className={inspectorGapClassName}
-        style={
-          {
-            '--inspector-width': `${width}px`,
-            width:
-              docked && props.open
-                ? 'max(var(--inspector-resting-gap), calc(var(--inspector-width) - max(0px, (100vw - var(--icon-browser-max-width)) / 2)))'
-                : 'var(--inspector-resting-gap)',
-          } as CSSProperties
-        }
-      />
+      <InspectorGap dockedWidth={docked && open ? width : undefined} />
       <div
         ref={portalContainer}
         style={
@@ -569,12 +561,14 @@ function InspectorView(
         className="fixed top-(--site-header-height) right-0 z-30 w-(--inspector-width)"
       />
       <Sheet
-        open={props.open}
+        open={open}
         swipeDirection="right"
         onOpenChange={(open) => {
           if (!open) close();
         }}
-        onOpenChangeComplete={completeOpenChange}
+        onOpenChangeComplete={(open) => {
+          if (!open) onCloseComplete();
+        }}
         modal={false}
         disablePointerDismissal
       >
@@ -583,11 +577,14 @@ function InspectorView(
           ref={popup}
           initialFocus={popup}
           finalFocus={finalFocus}
-          variant="inspector"
           presentation={inLayout ? 'docked' : 'overlay'}
+          className={cn(
+            'w-full md:w-(--inspector-width)',
+            !inLayout && 'md:top-(--site-header-height)',
+          )}
           container={portalContainer}
           backdrop={false}
-          onKeyDown={keyboard}
+          onKeyDown={arrowNavigation(navigate)}
           render={
             <motion.div
               layout={!resizing}
@@ -602,13 +599,13 @@ function InspectorView(
             />
           }
         >
-          {item && (
+          {item && name && (
             <>
               <InspectorResizeHandle
                 value={width}
-                min={minWidth}
+                min={minInspectorWidth}
                 max={maxWidth}
-                defaultValue={defaultWidth}
+                defaultValue={defaultInspectorWidth}
                 controls="inspector"
                 label="Resize inspector"
                 onValueChange={setPreferredWidth}
@@ -616,19 +613,17 @@ function InspectorView(
                 resizing={resizing}
               />
               <header className="grid shrink-0 cursor-grab grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1 border-b border-line p-2 active:cursor-grabbing">
-                <div className="min-w-0">
-                  <SheetTitle
-                    className="truncate text-base font-semibold"
-                    aria-label={getIconDisplayName(item)}
-                    title={getIconDisplayName(item)}
-                  >
-                    <InspectorLink
-                      key={item.id}
-                      name={getIconDisplayName(item)}
-                      share={() => props.share(item.id)}
-                    />
-                  </SheetTitle>
-                </div>
+                <SheetTitle
+                  className="truncate text-base font-semibold"
+                  aria-label={name}
+                  title={name}
+                >
+                  <InspectorLink
+                    key={item.id}
+                    name={name}
+                    share={() => share(item.id)}
+                  />
+                </SheetTitle>
                 <div className="flex shrink-0 gap-0.5">
                   <Tooltip
                     label={docked ? 'Undock inspector' : 'Dock inspector'}
@@ -669,9 +664,20 @@ function InspectorView(
                     <IconPreview item={item} grid={grid} />
                   </div>
                 </Preview>
-                {details}
+                <Details
+                  item={item}
+                  actions={
+                    <InspectorActions
+                      item={item}
+                      selected={selectedIds.includes(item.id)}
+                      toggleSelection={() => toggleSelection(item.id)}
+                    />
+                  }
+                  select={select}
+                  onCategoryChange={onCategoryChange}
+                />
               </DrawerScroll>
-              <Pagination {...props} />
+              <Pagination index={index} count={count} navigate={navigate} />
             </>
           )}
         </SheetContent>
