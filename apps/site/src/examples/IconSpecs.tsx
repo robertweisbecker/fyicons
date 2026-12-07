@@ -32,7 +32,7 @@ function measureIcons(content: HTMLElement, layer: HTMLElement) {
       !rect.height ||
       rect.top < viewportBounds.top ||
       rect.bottom > viewportBounds.bottom ||
-      (svg.checkVisibility &&
+      ('checkVisibility' in svg &&
         !svg.checkVisibility({
           opacityProperty: true,
           visibilityProperty: true,
@@ -61,6 +61,55 @@ function measureIcons(content: HTMLElement, layer: HTMLElement) {
   return icons;
 }
 
+function SpecLabel({
+  icon: { name, x, y, w, h },
+  color,
+  layerWidth,
+}: {
+  icon: MeasuredIcon;
+  color: string;
+  layerWidth: number;
+}) {
+  // Keep the label inside its tile, including the first and last icons in a row.
+  const labelWidth = Math.ceil(name.length * 6.7) + 54;
+  const left = Math.max(
+    4,
+    Math.min(x + w / 2 - labelWidth / 2, layerWidth - labelWidth - 4),
+  );
+  const above = y >= 34;
+  const edge = above ? y : y + h;
+  const labelTop = above ? edge - 32 : edge + 10;
+  return (
+    <>
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 size-full"
+      >
+        <line
+          x1={x + w / 2}
+          y1={edge}
+          x2={x + w / 2}
+          y2={above ? labelTop + 22 : labelTop}
+          stroke={color}
+        />
+      </svg>
+      <code
+        aria-hidden="true"
+        className="pointer-events-none absolute flex h-[22px] items-center justify-center gap-2 rounded px-1.5 font-mono text-[11px] whitespace-nowrap text-white shadow-sm"
+        style={{
+          left,
+          top: labelTop,
+          width: labelWidth,
+          backgroundColor: color,
+        }}
+      >
+        {name}
+        <span className="opacity-80">{Math.round(w)}px</span>
+      </code>
+    </>
+  );
+}
+
 export default function IconSpecs({
   content,
   active,
@@ -73,10 +122,11 @@ export default function IconSpecs({
   const layer = useRef<HTMLDivElement>(null);
   const mask = useId();
   const [icons, setIcons] = useState<MeasuredIcon[]>([]);
+  const [layerWidth, setLayerWidth] = useState(0);
   useLayoutEffect(() => {
     const subject = content.current;
     const overlay = layer.current;
-    if (!subject || !overlay) return;
+    if (!subject || !overlay) return undefined;
     let frame = 0;
     const assignedIds = new Map<SVGSVGElement, string>();
     const measure = () => {
@@ -90,6 +140,7 @@ export default function IconSpecs({
         }
       }
       setIcons(measured);
+      setLayerWidth(overlay.clientWidth);
     };
     function schedule() {
       if (!frame) frame = requestAnimationFrame(measure);
@@ -116,22 +167,6 @@ export default function IconSpecs({
     };
   }, [content, mask]);
   const selected = icons.find((icon) => icon.node === active);
-  const index = selected ? icons.indexOf(selected) : -1;
-  const color = colors[index % colors.length];
-  // Keep the label inside its tile, including the first and last icons in a row.
-  const labelWidth = selected ? Math.ceil(selected.name.length * 6.7) + 54 : 0;
-  const left = selected
-    ? Math.max(
-        4,
-        Math.min(
-          selected.x + selected.w / 2 - labelWidth / 2,
-          (layer.current?.clientWidth ?? 0) - labelWidth - 4,
-        ),
-      )
-    : 0;
-  const above = !!selected && selected.y >= 34;
-  const edge = selected ? (above ? selected.y : selected.y + selected.h) : 0;
-  const labelTop = above ? edge - 32 : edge + 10;
   return (
     <div
       ref={layer}
@@ -142,9 +177,6 @@ export default function IconSpecs({
       }}
       onPointerLeave={(e) => {
         if (e.pointerType === 'mouse') onInspect(null);
-      }}
-      onKeyDown={(e) => {
-        if (e.key === 'Escape') onInspect(null);
       }}
     >
       <svg
@@ -200,6 +232,9 @@ export default function IconSpecs({
           onFocus={() => onInspect(node)}
           onBlur={() => onInspect(null)}
           onClick={() => onInspect(node)}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') onInspect(null);
+          }}
           className="absolute cursor-crosshair rounded-[2px] border border-dashed outline-offset-2 focus-visible:outline-2"
           style={{
             left: x - 1,
@@ -216,33 +251,11 @@ export default function IconSpecs({
         />
       ))}
       {selected && (
-        <>
-          <svg
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 size-full"
-          >
-            <line
-              x1={selected.x + selected.w / 2}
-              y1={edge}
-              x2={selected.x + selected.w / 2}
-              y2={above ? labelTop + 22 : labelTop}
-              stroke={color}
-            />
-          </svg>
-          <code
-            aria-hidden="true"
-            className="pointer-events-none absolute flex h-[22px] items-center justify-center gap-2 rounded px-1.5 font-mono text-[11px] whitespace-nowrap text-white shadow-sm"
-            style={{
-              left,
-              top: labelTop,
-              width: labelWidth,
-              backgroundColor: color,
-            }}
-          >
-            {selected.name}
-            <span className="opacity-80">{Math.round(selected.w)}px</span>
-          </code>
-        </>
+        <SpecLabel
+          icon={selected}
+          color={colors[icons.indexOf(selected) % colors.length]}
+          layerWidth={layerWidth}
+        />
       )}
     </div>
   );
