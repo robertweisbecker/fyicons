@@ -37,7 +37,7 @@ import {
   icons,
   type IconRecord,
 } from '@/lib/catalog';
-import { arrowKeyStep, hasModifier, isEditableTarget } from '@/lib/keyboard';
+import { navigationArrowStep } from '@/lib/keyboard';
 import { inspectorWidthStore, useStoredValue } from '@/lib/preferences';
 import { useMobile, useReducedMotionPreference } from '@/lib/use-media-query';
 import { useDrawerPresentation } from '@/lib/use-drawer-presentation';
@@ -280,14 +280,10 @@ function InspectorTitle({
     </SheetTitle>
   );
 }
+// Base UI's popup stops arrow keys, so the icon browser's document listener
+// does not receive them from inside the inspector.
 function navigateWithArrows(event: KeyboardEvent, navigate: Props['navigate']) {
-  if (
-    event.defaultPrevented ||
-    hasModifier(event) ||
-    isEditableTarget(event.target)
-  )
-    return;
-  const step = arrowKeyStep(event.key);
+  const step = navigationArrowStep(event);
   if (step) {
     event.preventDefault();
     navigate(step);
@@ -526,8 +522,11 @@ function MobileInspector({
 }
 
 // Balance the shared 16rem sidebar column plus its 1.5rem gap on desktop.
-const defaultWidth = 280;
-const minWidth = 176;
+const defaultInspectorWidth = 280;
+const minInspectorWidth = 176;
+const maxInspectorWidth = 640;
+// The viewport width that a resized inspector leaves to the icons.
+const minBrowserWidth = 320;
 
 function DesktopInspector({
   item,
@@ -538,23 +537,33 @@ function DesktopInspector({
   docked,
   ...props
 }: LayoutProps) {
-  const [viewportWidth, setViewportWidth] = useState(1440);
   const [preferredWidth, setPreferredWidth] =
     useStoredValue(inspectorWidthStore);
   // The width while the resize handle is held. The preference saves on release.
   const [draftWidth, setDraftWidth] = useState<number | null>(null);
   const resizing = draftWidth !== null;
-  const maxWidth = Math.max(minWidth, Math.min(640, viewportWidth - 320));
-  const width = Math.min(
-    maxWidth,
-    Math.max(minWidth, draftWidth ?? preferredWidth ?? defaultWidth),
-  );
+  // Keep the limit, not the viewport width: most viewport changes leave the
+  // limit as it is, and then nothing renders.
+  const [maxWidth, setMaxWidth] = useState(maxInspectorWidth);
   useEffect(() => {
-    const update = () => setViewportWidth(window.innerWidth);
+    const update = () =>
+      setMaxWidth(
+        Math.max(
+          minInspectorWidth,
+          Math.min(maxInspectorWidth, window.innerWidth - minBrowserWidth),
+        ),
+      );
     update();
     window.addEventListener('resize', update);
     return () => window.removeEventListener('resize', update);
   }, []);
+  const width = Math.min(
+    maxWidth,
+    Math.max(
+      minInspectorWidth,
+      draftWidth ?? preferredWidth ?? defaultInspectorWidth,
+    ),
+  );
   const popup = useRef<HTMLDivElement>(null);
   const portalContainer = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotionPreference();
@@ -562,16 +571,7 @@ function DesktopInspector({
   const widthStyle: CSSVariables = { '--inspector-width': `${width}px` };
   return (
     <>
-      {/* Balance the category rail; only a wider docked panel needs extra space. */}
-      <InspectorGap
-        style={{
-          ...widthStyle,
-          width:
-            docked && props.open
-              ? 'max(var(--inspector-resting-gap), calc(var(--inspector-width) - max(0px, (100vw - var(--icon-browser-max-width)) / 2)))'
-              : 'var(--inspector-resting-gap)',
-        }}
-      />
+      <InspectorGap dockedWidth={docked && props.open ? width : undefined} />
       <div
         ref={portalContainer}
         style={widthStyle}
@@ -592,8 +592,11 @@ function DesktopInspector({
           ref={popup}
           initialFocus={popup}
           finalFocus={props.finalFocus}
-          variant="inspector"
           presentation={inLayout ? 'docked' : 'overlay'}
+          className={cn(
+            'w-full md:w-(--inspector-width)',
+            !inLayout && 'md:top-(--site-header-height)',
+          )}
           container={portalContainer}
           backdrop={false}
           onKeyDown={(event) => navigateWithArrows(event, props.navigate)}
@@ -615,9 +618,9 @@ function DesktopInspector({
             <>
               <InspectorResizeHandle
                 value={width}
-                min={minWidth}
+                min={minInspectorWidth}
                 max={maxWidth}
-                defaultValue={defaultWidth}
+                defaultValue={defaultInspectorWidth}
                 controls="inspector"
                 label="Resize inspector"
                 onValueChange={setPreferredWidth}
@@ -625,13 +628,11 @@ function DesktopInspector({
                 resizing={resizing}
               />
               <header className="grid shrink-0 cursor-grab grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1 border-b border-line p-2 active:cursor-grabbing">
-                <div className="min-w-0">
-                  <InspectorTitle
-                    item={item}
-                    share={props.share}
-                    className="truncate text-base font-semibold"
-                  />
-                </div>
+                <InspectorTitle
+                  item={item}
+                  share={props.share}
+                  className="truncate text-base font-semibold"
+                />
                 <div className="flex shrink-0 gap-0.5">
                   <Tooltip
                     label={docked ? 'Undock inspector' : 'Dock inspector'}

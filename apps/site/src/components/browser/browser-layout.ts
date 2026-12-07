@@ -23,8 +23,3 @@ export const defaultPreviewSize = 32;
 export const previewSizeStyle = (size: number): CSSVariables => ({
   '--preview-size': `${size}px`,
 });
-
-// Balances the category rail. The inspector renders it, and so does the
-// placeholder that shows while the inspector loads.
-export const inspectorGapClassName =
-  'hidden [--inspector-resting-gap:0px] md:block lg:[--inspector-resting-gap:calc(var(--sidebar-width)+1.5rem)]';

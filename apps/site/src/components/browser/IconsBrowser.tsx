@@ -52,7 +52,7 @@ import {
   useStoredValue,
 } from '@/lib/preferences';
 import { useMobile } from '@/lib/use-media-query';
-import { arrowKeyStep, hasModifier, isEditableTarget } from '@/lib/keyboard';
+import { navigationArrowStep } from '@/lib/keyboard';
 import { getIconReleaseOrder } from '@/lib/icon-releases';
 
 const sortOptions = {
@@ -242,13 +242,7 @@ export function IconsBrowser() {
   const selectedIdSet = useMemo(() => new Set(selectedIds), [selectedIds]);
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
-      if (
-        event.defaultPrevented ||
-        hasModifier(event) ||
-        isEditableTarget(event.target)
-      )
-        return;
-      const step = arrowKeyStep(event.key);
+      const step = navigationArrowStep(event);
       if (inspectedId && step) {
         event.preventDefault();
         navigate(step);
