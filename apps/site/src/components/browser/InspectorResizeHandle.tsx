@@ -1,4 +1,5 @@
-import { useRef, type PointerEvent } from 'react';
+import { bindDrag, dragThreshold } from '@ui-sdk/core';
+import { useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 import { IconGripV } from 'fyicons';
 
@@ -9,8 +10,10 @@ type Props = {
   defaultValue: number;
   controls: string;
   label: string;
+  /** A finished change: a key, a double-click, or the end of a drag. */
   onValueChange: (value: number) => void;
-  onResizingChange: (resizing: boolean) => void;
+  /** The width while the handle is held, and null when it is let go. */
+  onDraftChange: (value: number | null) => void;
   resizing: boolean;
   className?: string;
 };
@@ -24,20 +27,14 @@ export function InspectorResizeHandle({
   controls,
   label,
   onValueChange,
-  onResizingChange,
+  onDraftChange,
   resizing,
   className,
 }: Props) {
-  const drag = useRef<{ pointerId: number; x: number; width: number } | null>(
-    null,
-  );
-  const change = (next: number) =>
-    onValueChange(Math.min(max, Math.max(min, next)));
-  function finish(event: PointerEvent<HTMLDivElement>) {
-    if (drag.current?.pointerId !== event.pointerId) return;
-    drag.current = null;
-    onResizingChange(false);
-  }
+  const stopDrag = useRef<(() => void) | null>(null);
+  useEffect(() => () => stopDrag.current?.(), []);
+  const clamp = (next: number) => Math.min(max, Math.max(min, next));
+  const change = (next: number) => onValueChange(clamp(next));
   return (
     <div
       data-slot="inspector-resize-handle"
@@ -61,22 +58,31 @@ export function InspectorResizeHandle({
         if (event.button !== 0) return;
         event.preventDefault();
         event.currentTarget.focus({ preventScroll: true });
-        event.currentTarget.setPointerCapture(event.pointerId);
-        drag.current = {
-          pointerId: event.pointerId,
-          x: event.clientX,
-          width: value,
+        stopDrag.current?.();
+        const start = { x: event.clientX, width: value };
+        let draft: number | null = null;
+        const release = () => {
+          stopDrag.current = null;
+          onDraftChange(null);
         };
-        onResizingChange(true);
+        const stop = bindDrag(event.currentTarget, event.nativeEvent, {
+          threshold: dragThreshold,
+          cancelOnEscape: true,
+          onMove: ({ x }) => {
+            draft = clamp(start.width + start.x - x);
+            onDraftChange(draft);
+          },
+          onEnd: (_event, canceled) => {
+            release();
+            if (!canceled && draft !== null) onValueChange(draft);
+          },
+        });
+        stopDrag.current = () => {
+          stop();
+          release();
+        };
+        onDraftChange(value);
       }}
-      onPointerMove={(event) => {
-        const start = drag.current;
-        if (start?.pointerId === event.pointerId)
-          change(start.width + start.x - event.clientX);
-      }}
-      onPointerUp={finish}
-      onPointerCancel={finish}
-      onLostPointerCapture={finish}
       onDoubleClick={() => change(defaultValue)}
       onKeyDown={(event) => {
         if (event.metaKey || event.ctrlKey || event.altKey) return;
