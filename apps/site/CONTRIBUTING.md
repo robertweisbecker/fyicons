@@ -56,6 +56,8 @@ Use the shared controls in `apps/site/src/components/ui/`. Keep Tailwind utiliti
 
 Use the shared Badge as a button or link for interactive category badges. Keep accessible names and keyboard behavior when changing controls.
 
+A visible control does not need to be 44 × 44 px. WCAG defines a target as the area that accepts pointer input, and that area can include padding or invisible space around the visible element. On touch screens, make sure each control has enough tappable area and spacing from its neighbors. Do not enlarge a control's visible box only to reach 44 px, and do not report a smaller visible button as an accessibility failure.
+
 Routes live in `apps/site/src/app/`. The public pages are `/`, `/icons/`, `/examples/`, and `/docs/`. Add a docs page as `apps/site/src/app/docs/topic/page.mdx`; nesting another folder creates a subpage. Set its exported `metadata` title and description, then add its link to `apps/site/src/lib/docs-navigation.ts`. The shared docs layout keeps the sidebar mounted between pages. The Sidebar components also render the icon category filters.
 
 Use the Prototypes link in the local development header, or open `/prototypes/` directly, to review internal studies. The link and `page.dev.tsx` routes are included only in development.
