@@ -44,7 +44,12 @@ import { notify } from '@/components/ui/toast';
 import { byId, categories, icons, type IconRecord } from '@/lib/catalog';
 import { getCategoryOptions } from '@/lib/category-options';
 import { downloadIcons } from '@/lib/downloads';
-import { isBoolean, isStringArray, usePreference } from '@/lib/preferences';
+import { usePreference } from '@ui-sdk/react/preferences';
+import {
+  inspectorDockedPreference,
+  isStringArray,
+  useStoredValue,
+} from '@/lib/preferences';
 import { useMobile } from '@/lib/use-media-query';
 import { arrowKeyStep, isEditableTarget } from '@/lib/keyboard';
 import { getIconReleaseOrder } from '@/lib/icon-releases';
@@ -78,15 +83,12 @@ export function IconsBrowser() {
   const [showFilled, setShowFilled] = useState(true);
   const [previewSize, setPreviewSize] = useState(defaultPreviewSize);
   const [sort, setSort] = useState<IconSort>('alphabetical');
-  const [inspectorDocked, setInspectorDocked] = usePreference<boolean>(
-    'fyicons-inspector-docked-v1',
-    false,
-    isBoolean,
-  );
+  const inspectorDocked =
+    usePreference(inspectorDockedPreference).value === 'true';
   const gridAnchor = useRef<{ element: HTMLElement; top: number } | null>(null);
   // The saved selection. The key keeps its first name, "shortlist", so that
   // selections saved before the rename stay selected.
-  const [selectedIds, setSelectedIds] = usePreference<string[]>(
+  const [selectedIds, setSelectedIds] = useStoredValue<string[]>(
     'fyicons-shortlist-v1',
     [],
     isStringArray,
@@ -161,7 +163,7 @@ export function IconsBrowser() {
   }
   function changeInspectorDocked(docked: boolean) {
     preserveGridPosition();
-    setInspectorDocked(docked);
+    inspectorDockedPreference.set(docked ? 'true' : 'false');
   }
   function select(icon: IconRecord) {
     if (!current && inspectorDocked) preserveGridPosition(icon.id);

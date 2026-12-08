@@ -40,7 +40,7 @@ import {
   type IconRecord,
 } from '@/lib/catalog';
 import { arrowKeyStep, isEditableTarget } from '@/lib/keyboard';
-import { usePreference } from '@/lib/preferences';
+import { useStoredValue } from '@/lib/preferences';
 import { useMobile, useReducedMotionPreference } from '@/lib/use-media-query';
 import { useDrawerPresentation } from '@/lib/use-drawer-presentation';
 import type { IconShareLink } from '@/lib/icon-inspection';
@@ -322,17 +322,19 @@ function InspectorView(
   const [viewportWidth, setViewportWidth] = useState(1440);
   // Balance the shared 16rem sidebar column plus its 1.5rem gap on desktop.
   const defaultWidth = 280;
-  const [preferredWidth, setPreferredWidth] = usePreference<number | null>(
+  const [preferredWidth, setPreferredWidth] = useStoredValue<number | null>(
     inspectorWidthKey,
     null,
     isInspectorWidth,
   );
-  const [resizing, setResizing] = useState(false);
+  // The width while the resize handle is held. The preference saves on release.
+  const [draftWidth, setDraftWidth] = useState<number | null>(null);
+  const resizing = draftWidth !== null;
   const minWidth = 176;
   const maxWidth = Math.max(minWidth, Math.min(640, viewportWidth - 320));
   const width = Math.min(
     maxWidth,
-    Math.max(minWidth, preferredWidth ?? defaultWidth),
+    Math.max(minWidth, draftWidth ?? preferredWidth ?? defaultWidth),
   );
   useEffect(() => {
     const update = () => setViewportWidth(window.innerWidth);
@@ -612,7 +614,7 @@ function InspectorView(
                 controls="inspector"
                 label="Resize inspector"
                 onValueChange={setPreferredWidth}
-                onResizingChange={setResizing}
+                onDraftChange={setDraftWidth}
                 resizing={resizing}
               />
               <header className="grid shrink-0 cursor-grab grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1 border-b border-line p-2 active:cursor-grabbing">
