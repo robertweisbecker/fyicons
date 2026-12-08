@@ -3,22 +3,15 @@ import { useEffect, useState } from 'react';
 import { createIconLookup } from '@/components/icon-lookup';
 import { cn } from '@/lib/utils';
 import { useMinuteClock } from '@/lib/use-minute-clock';
-import {
-  IconBattery,
-  IconBatteryCharging,
-  IconBatteryEmpty,
-  IconBatteryFullCharging,
-  IconBatteryLow,
-  IconBatteryMedium,
-} from 'fyicons';
+import * as fy from 'fyicons';
 
 const Icon = createIconLookup({
-  battery: IconBattery,
-  'battery-charging': IconBatteryCharging,
-  'battery-empty': IconBatteryEmpty,
-  'battery-full-charging': IconBatteryFullCharging,
-  'battery-low': IconBatteryLow,
-  'battery-medium': IconBatteryMedium,
+  battery: fy.IconBattery,
+  'battery-charging': fy.IconBatteryCharging,
+  'battery-empty': fy.IconBatteryEmpty,
+  'battery-full-charging': fy.IconBatteryFullCharging,
+  'battery-low': fy.IconBatteryLow,
+  'battery-medium': fy.IconBatteryMedium,
 });
 
 const dateTimeFormat = new Intl.DateTimeFormat(undefined, {
@@ -48,6 +41,21 @@ interface DeviceBatteryManager extends EventTarget {
   readonly charging: boolean;
 }
 
+function hasBatteryApi(
+  value: Navigator,
+): value is Navigator & { getBattery: () => Promise<DeviceBatteryManager> } {
+  return 'getBattery' in value && typeof value.getBattery === 'function';
+}
+
+function batteryIcon(level: number, charging: boolean) {
+  if (charging) {
+    return level === 100 ? 'battery-full-charging' : 'battery-charging';
+  }
+  if (level === 0) return 'battery-empty';
+  if (level <= 20) return 'battery-low';
+  return level <= 70 ? 'battery-medium' : 'battery';
+}
+
 export function DeviceBattery({
   percentageClassName,
 }: {
@@ -60,17 +68,14 @@ export function DeviceBattery({
   } | null>(null);
 
   useEffect(() => {
-    if (!active) return;
-    const batteryNavigator = navigator as Navigator & {
-      getBattery?: () => Promise<DeviceBatteryManager>;
-    };
-    if (!batteryNavigator.getBattery) return;
+    const batteryNavigator = navigator;
+    if (!active || !hasBatteryApi(batteryNavigator)) return undefined;
 
     let disposed = false;
     let unsubscribe = () => {};
-    async function connect() {
+    const connect = async () => {
       try {
-        const manager = await batteryNavigator.getBattery!();
+        const manager = await batteryNavigator.getBattery();
         if (disposed) return;
         const update = () =>
           setBattery({
@@ -87,7 +92,7 @@ export function DeviceBattery({
       } catch {
         // Battery access may be unavailable or blocked by the browser.
       }
-    }
+    };
     void connect();
     return () => {
       disposed = true;
@@ -96,17 +101,7 @@ export function DeviceBattery({
   }, [active]);
 
   const { level, charging } = battery ?? { level: 1000, charging: false };
-  const icon = charging
-    ? level === 100
-      ? 'battery-full-charging'
-      : 'battery-charging'
-    : level === 0
-      ? 'battery-empty'
-      : level <= 20
-        ? 'battery-low'
-        : level <= 70
-          ? 'battery-medium'
-          : 'battery';
+  const icon = batteryIcon(level, charging);
   const percentage = `${level.toLocaleString()}%`;
   const label = `Battery: ${percentage}${charging ? ', charging' : ''}${battery ? '' : ' (demo)'}`;
 

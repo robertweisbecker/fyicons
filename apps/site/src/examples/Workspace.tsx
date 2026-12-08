@@ -41,8 +41,6 @@ import {
   IconStarFill,
   IconSettings,
   IconSettingsFill,
-  IconSidebarLeft,
-  IconSidebarLeftFill,
   IconUndo,
   IconRedo,
   IconBold,
@@ -231,7 +229,7 @@ export function Editor() {
             <MenuRadioGroup
               value={Block}
               onValueChange={(value) => {
-                if (value !== Block)
+                if (typeof value === 'string' && value !== Block)
                   record([...marks.filter((mark) => mark !== Block), value]);
               }}
             >
@@ -266,22 +264,22 @@ export function Editor() {
           className="ml-auto flex items-center gap-0.5"
         >
           <Toolbar.Separator className="mx-1 h-4 w-px bg-line" />
-          <Toolbar.Button
-            render={<Button variant="ghost" size="icon-sm" />}
-            aria-label="Undo"
-            disabled={!at}
-            onClick={() => setAt(at - 1)}
-          >
-            <IconUndo />
-          </Toolbar.Button>
-          <Toolbar.Button
-            render={<Button variant="ghost" size="icon-sm" />}
-            aria-label="Redo"
-            disabled={at === history.length - 1}
-            onClick={() => setAt(at + 1)}
-          >
-            <IconRedo />
-          </Toolbar.Button>
+          {(
+            [
+              ['Undo', IconUndo, at - 1, !at],
+              ['Redo', IconRedo, at + 1, at === history.length - 1],
+            ] as const
+          ).map(([label, Glyph, target, disabled]) => (
+            <Toolbar.Button
+              key={label}
+              render={<Button variant="ghost" size="icon-sm" />}
+              aria-label={label}
+              disabled={disabled}
+              onClick={() => setAt(target)}
+            >
+              <Glyph />
+            </Toolbar.Button>
+          ))}
         </Toolbar.Group>
       </Toolbar.Root>
       <div className="min-h-24">
@@ -306,11 +304,8 @@ export function Editor() {
               .join(' '),
           }}
         >
-          {marks.includes('Bullets')
-            ? '• '
-            : marks.includes('Numbering')
-              ? '1. '
-              : ''}
+          {marks.includes('Bullets') && '• '}
+          {marks.includes('Numbering') && '1. '}
           Nice little icons for your nice little apps.{' '}
           {marks.includes('Mention') && (
             <span className="rounded bg-violet-100 px-1 text-violet-900">
@@ -373,7 +368,9 @@ const owners = {
   Jo: [IconUserFill, 'bg-rose-200 text-rose-900'],
 } as const;
 type Status = keyof typeof states;
-const statusOrder = Object.keys(states) as Status[];
+const statusOrder = Object.keys(states).filter(
+  (key): key is Status => key in states,
+);
 const billTags = {
   Hosting: [IconCloud, 'text-blue-700 dark:text-blue-300'],
   'Car payment': [IconCar, 'text-violet-700 dark:text-violet-300'],
@@ -381,49 +378,25 @@ const billTags = {
   Rent: [IconOffice, 'text-teal-700 dark:text-teal-300'],
   Recurring: [IconRepeat, 'text-zinc-700 dark:text-zinc-300'],
 } as const;
-type Bill = {
-  vendor: string;
-  status: Status;
-  owner: keyof typeof owners;
-  tags: (keyof typeof billTags)[];
-  amount: number;
-  lastMonth: number;
-};
-const bills: Bill[] = [
-  {
-    vendor: 'Aster Cloud',
-    status: 'In review',
-    owner: 'Ada',
-    tags: ['Hosting', 'Recurring'],
-    amount: 560,
-    lastMonth: 500,
-  },
-  {
-    vendor: 'Birch Auto',
-    status: 'Approved',
-    owner: 'Bob',
-    tags: ['Car payment'],
-    amount: 384,
-    lastMonth: 480,
-  },
-  {
-    vendor: 'Northline Rail',
-    status: 'Draft',
-    owner: 'Unknown',
-    tags: ['Travel'],
-    amount: 216,
-    lastMonth: 200,
-  },
-  {
-    vendor: 'Studio Row',
-    status: 'Paid',
-    owner: 'Jo',
-    tags: ['Rent', 'Recurring'],
-    amount: 2400,
-    lastMonth: 2400,
-  },
+const bills: [
+  vendor: string,
+  status: Status,
+  owner: keyof typeof owners,
+  tags: (keyof typeof billTags)[],
+  amount: number,
+  lastMonth: number,
+][] = [
+  ['Aster Cloud', 'In review', 'Ada', ['Hosting', 'Recurring'], 560, 500],
+  ['Birch Auto', 'Approved', 'Bob', ['Car payment'], 384, 480],
+  ['Northline Rail', 'Draft', 'Unknown', ['Travel'], 216, 200],
+  ['Studio Row', 'Paid', 'Jo', ['Rent', 'Recurring'], 2400, 2400],
 ];
-const totalBilled = bills.reduce((total, bill) => total + bill.amount, 0);
+const trends: Record<number, readonly [Glyph, string]> = {
+  1: [IconArrowUpRight, 'text-amber-700 dark:text-amber-400'],
+  0: [IconArrowRight, 'text-muted'],
+  [-1]: [IconArrowDownRight, 'text-emerald-700 dark:text-emerald-400'],
+};
+const totalBilled = bills.reduce((total, bill) => total + bill[4], 0);
 const currency = new Intl.NumberFormat('en-US', {
   style: 'currency',
   currency: 'USD',
@@ -515,20 +488,9 @@ export function Table() {
               </thead>
               <tbody>
                 {bills.map(
-                  ({ vendor, status, owner, tags, amount, lastMonth }) => {
+                  ([vendor, status, owner, tags, amount, lastMonth]) => {
                     const change = (amount - lastMonth) / lastMonth;
-                    const Trend =
-                      change > 0
-                        ? IconArrowUpRight
-                        : change < 0
-                          ? IconArrowDownRight
-                          : IconArrowRight;
-                    const trendColor =
-                      change > 0
-                        ? 'text-amber-700 dark:text-amber-400'
-                        : change < 0
-                          ? 'text-emerald-700 dark:text-emerald-400'
-                          : 'text-muted';
+                    const [Trend, trendColor] = trends[Math.sign(change)];
                     const [UserGlyph, avatarColor] = owners[owner];
                     return (
                       <tr

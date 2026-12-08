@@ -28,6 +28,7 @@
     "verify:release": "node scripts/verify-release.mjs",
     "changeset:icons": "node scripts/changeset-icons.mjs",
     "typecheck": "npm run build:package && npm run typecheck --workspace=@fyicons/site",
+    "lint": "oxlint --type-aware apps/site/src",
     "pretest": "npm run build:package",
     "verify:site": "node scripts/verify-site.mjs",
     "verify:site-release": "node scripts/generate-icon-releases.mjs --include-current --check && node scripts/verify-site-release.mjs"
@@ -44,6 +45,8 @@
     "@types/react-dom": "19.3.0",
     "fflate": "0.8.3",
     "jsdom": "27.0.1",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
     "paper": "0.16.0",
     "pngjs": "7.0.0",
     "prettier": "3.9.9",

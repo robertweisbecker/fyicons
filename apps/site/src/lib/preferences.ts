@@ -35,6 +35,9 @@ type StoredValue<T> = {
   subscribe: (listener: () => void) => () => void;
 };
 
+const isUpdater = <T>(next: SetStateAction<T>): next is (previous: T) => T =>
+  typeof next === 'function';
+
 export function createStoredValue<T>(
   key: string,
   fallback: T,
@@ -65,10 +68,7 @@ export function createStoredValue<T>(
     },
     set(next) {
       const current = store.get();
-      const updated =
-        typeof next === 'function'
-          ? (next as (previous: T) => T)(current)
-          : next;
+      const updated = isUpdater(next) ? next(current) : next;
       if (Object.is(updated, current)) return;
       value = updated;
       saved = JSON.stringify(updated);
@@ -83,19 +83,23 @@ export function createStoredValue<T>(
   return store;
 }
 
-const storedValues = new Map<string, StoredValue<unknown>>();
+// The saved selection. The key keeps its first name, "shortlist", so that
+// selections saved before the rename stay selected.
+export const selectedIdsStore = createStoredValue<string[]>(
+  'fyicons-shortlist-v1',
+  [],
+  isStringArray,
+);
 
-// One value per key, shared by every reader. The first reader's fallback and validator apply.
-export function useStoredValue<T>(
-  key: string,
-  fallback: T,
-  validate: (value: unknown) => value is T,
-) {
-  let store = storedValues.get(key) as StoredValue<T> | undefined;
-  if (!store) {
-    store = createStoredValue(key, fallback, validate);
-    storedValues.set(key, store as StoredValue<unknown>);
-  }
+export const inspectorWidthStore = createStoredValue<number | null>(
+  'fyicons-inspector-width-v2',
+  null,
+  (value): value is number | null =>
+    typeof value === 'number' && Number.isFinite(value),
+);
+
+/** Reads a stored value. Every reader of one store has the same value. */
+export function useStoredValue<T>(store: StoredValue<T>) {
   const value = useSyncExternalStore(
     store.subscribe,
     store.get,

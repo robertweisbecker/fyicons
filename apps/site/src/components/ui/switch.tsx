@@ -38,7 +38,7 @@ export function Switch({ className, size = 'default', ...props }: SwitchProps) {
     >
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
-        className={cn(thumbVariants({ size }))}
+        className={thumbVariants({ size })}
       />
     </SwitchPrimitive.Root>
   );

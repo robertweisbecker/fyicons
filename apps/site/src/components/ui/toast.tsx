@@ -19,6 +19,9 @@ export function notify(
   });
 }
 
+// Alternate the repeat animation so that each update restarts it.
+const updateParity = ['even', 'odd'];
+
 function ToastViewport() {
   const { toasts } = Toast.useToastManager<ToastData>();
   return (
@@ -43,11 +46,7 @@ function ToastViewport() {
               'data-[updated=even]:animate-[toast-repeat-even_0.28s_ease] data-[updated=odd]:animate-[toast-repeat-odd_0.28s_ease]',
             )}
             data-updated={
-              toast.updateKey
-                ? toast.updateKey % 2
-                  ? 'odd'
-                  : 'even'
-                : undefined
+              toast.updateKey ? updateParity[toast.updateKey % 2] : undefined
             }
           >
             <Toast.Content

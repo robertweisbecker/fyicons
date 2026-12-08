@@ -6,26 +6,17 @@ import { IconDownloadSquare } from 'fyicons';
 import { Button, type ButtonProps } from '@/components/ui/button';
 import { notify } from '@/components/ui/toast';
 
-const buttonSize = {
-  sm: 'sm',
-  md: 'default',
-  lg: 'lg',
-} as const satisfies Record<string, NonNullable<ButtonProps['size']>>;
-
 export function DownloadIconsButton({
   className,
-  size = 'md',
-}: {
-  className?: string;
-  size?: keyof typeof buttonSize;
-}) {
+  size,
+}: Pick<ButtonProps, 'className' | 'size'>) {
   const [packing, setPacking] = useState(false);
 
   async function download() {
     setPacking(true);
     try {
-      const { downloadIcons } = await import('@/lib/downloads');
-      await downloadIcons();
+      const { downloadAll } = await import('@/lib/downloads');
+      downloadAll();
     } catch {
       notify('Download failed. Please try again.');
     } finally {
@@ -37,22 +28,14 @@ export function DownloadIconsButton({
     <Button
       data-download-icons="all"
       disabled={packing}
-      onClick={download}
+      onClick={() => void download()}
       aria-busy={packing}
       className={className}
-      size={buttonSize[size]}
+      size={size}
       focusableWhenDisabled
     >
-      {packing ? (
-        <>
-          <IconDownloadSquare data-icon="inline-start" /> Preparing…
-        </>
-      ) : (
-        <>
-          <IconDownloadSquare data-icon="inline-start" />
-          Download all
-        </>
-      )}
+      <IconDownloadSquare data-icon="inline-start" />
+      {packing ? 'Preparing…' : 'Download all'}
     </Button>
   );
 }

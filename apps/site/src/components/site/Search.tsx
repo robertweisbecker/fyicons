@@ -2,6 +2,7 @@ import { Autocomplete } from '@base-ui/react/autocomplete';
 import { Dialog } from '@base-ui/react/dialog';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { useRetryable } from '@/lib/use-retryable';
 import { UIIcon } from '@/components/UIIcon';
 import { IconButton } from '@/components/IconButton';
 import { Button } from '@/components/ui/button';
@@ -75,24 +76,8 @@ function Search({
   select: (icon: IconRecord) => void;
   inputRef: RefObject<HTMLInputElement | null>;
 }) {
-  const [catalog, setCatalog] = useState<SearchCatalog>();
-  const [error, setError] = useState(false);
-  const [attempt, setAttempt] = useState(0);
-  useEffect(() => {
-    let active = true;
-    setError(false);
-    requestCatalog().then(
-      (value) => {
-        if (active) setCatalog(value);
-      },
-      () => {
-        if (active) setError(true);
-      },
-    );
-    return () => {
-      active = false;
-    };
-  }, [attempt]);
+  const request = useRetryable(requestCatalog, 'catalog');
+  const catalog = request.status === 'ready' ? request.value : undefined;
   const [limit, setLimit] = useState(searchPageSize);
   const [highlightedIcon, setHighlightedIcon] = useState<IconRecord>();
   const matches = useMemo(
@@ -153,7 +138,7 @@ function Search({
             <h3 className="text-lg font-medium">
               Boo! <span className="opacity-50">No matches.</span>
             </h3>
-            <p className="">
+            <p>
               Try another search, or{' '}
               <IconsLink className="text-ink underline decoration-1 underline-offset-4 hover:text-focus">
                 view all icons
@@ -165,13 +150,13 @@ function Search({
       )}
       {!catalog && (
         <div role="status" className="p-6 text-sm text-muted">
-          {error ? (
+          {request.status === 'error' ? (
             <>
               <p>Search could not be loaded.</p>
               <Button
                 variant="outline"
                 onClick={() => {
-                  setAttempt((value) => value + 1);
+                  request.retry();
                   inputRef.current?.focus({ preventScroll: true });
                 }}
               >
@@ -274,7 +259,7 @@ export function GlobalSearch({
 
   useEffect(() => {
     const viewport = window.visualViewport;
-    if (!open || !viewport) return;
+    if (!open || !viewport) return undefined;
     // The software keyboard resizes the visual viewport, not Safari's dvh.
     const update = () => {
       popup.current?.style.setProperty(
@@ -312,11 +297,7 @@ export function GlobalSearch({
           }
           className="fixed inset-x-3 top-[calc(var(--search-viewport-top,0px)+var(--search-top-space))] z-70 flex max-h-[min(40rem,calc(var(--search-viewport-height,100dvh)-var(--search-top-space)-1rem))] flex-col overflow-hidden rounded-3xl bg-dialog text-ink shadow-xl outline-1 outline-offset-(--surface-outline-offset) outline-ink/10 transition-[opacity,transform] duration-200 ease-out [--search-top-space:max(1rem,env(safe-area-inset-top))] data-ending-style:translate-y-2 data-ending-style:opacity-0 data-starting-style:translate-y-2 data-starting-style:opacity-0 sm:inset-x-auto sm:left-1/2 sm:w-[calc(100%-3rem)] sm:max-w-4xl sm:-translate-x-1/2 sm:[--search-top-space:calc(var(--search-viewport-height,100dvh)*0.12)]"
         >
-          <div className="flex shrink-0 items-center justify-between">
-            <Dialog.Title className="sr-only text-sm font-medium">
-              Search icons
-            </Dialog.Title>
-          </div>
+          <Dialog.Title className="sr-only">Search icons</Dialog.Title>
           <Search
             value={value}
             onValueChange={setValue}

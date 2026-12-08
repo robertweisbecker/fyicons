@@ -27,11 +27,10 @@ for (const release of history.releases) {
   }
 }
 
+const newestMinors = [...minorVersions.values()];
+newestMinors.sort((a, b) => b.major - a.major || b.minor - a.minor);
 const recentMinorVersions = new Set(
-  [...minorVersions.values()]
-    .sort((a, b) => b.major - a.major || b.minor - a.minor)
-    .slice(0, 2)
-    .map(({ major, minor }) => `${major}.${minor}`),
+  newestMinors.slice(0, 2).map(({ major, minor }) => `${major}.${minor}`),
 );
 
 export function getIconReleases(id: string) {

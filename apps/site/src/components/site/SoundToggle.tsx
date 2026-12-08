@@ -50,7 +50,7 @@ export function SoundToggle() {
         variant="ghost"
         size="icon"
         className="max-sm:size-9"
-        onClick={toggleSound}
+        onClick={() => void toggleSound()}
       >
         {enabled ? <IconVolumeHighFill /> : <IconVolumeNone />}
       </Button>

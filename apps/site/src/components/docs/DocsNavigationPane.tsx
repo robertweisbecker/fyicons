@@ -3,6 +3,7 @@ import { NavigationMenu } from '@base-ui/react/navigation-menu';
 import type { ReactNode } from 'react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import type { DocSection } from '@/lib/docs-navigation';
+import { isPlainClick } from '@/lib/keyboard';
 export const docLinkClass =
   'flex min-h-8 items-center gap-2 rounded-md px-2 py-1.5 text-[13px] leading-snug hover:bg-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus aria-[current]:bg-ink/8 aria-[current]:font-medium';
 
@@ -49,14 +50,7 @@ export function DocSectionLinks({
           closeOnClick
           className={docLinkClass}
           onClick={(event) => {
-            if (
-              event.button !== 0 ||
-              event.metaKey ||
-              event.ctrlKey ||
-              event.shiftKey ||
-              event.altKey
-            )
-              return;
+            if (!isPlainClick(event)) return;
             event.preventDefault();
             onHeadingSelect(id);
           }}

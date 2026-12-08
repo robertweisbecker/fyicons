@@ -39,7 +39,7 @@ export function loadIconSvg(icon: SourceIcon): Promise<string> {
 export async function resolveIconSources<T extends SourceIcon>(
   selection: readonly T[],
 ) {
-  const result: (T & { svg: string })[] = new Array(selection.length);
+  const result: (T & { svg: string })[] = [];
   let cursor = 0;
   await Promise.all(
     Array.from({ length: Math.min(6, selection.length) }, async () => {

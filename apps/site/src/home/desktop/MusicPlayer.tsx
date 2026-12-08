@@ -19,58 +19,32 @@ import {
 import { Slider } from '@/components/ui/slider';
 import { createDemoControls, DemoHint } from '@/home/DemoControls';
 import { AlbumArtwork, tracks, trackTime } from '@/home/desktop/music-data';
-import {
-  IconArrowsCollapse,
-  IconArrowsExpand,
-  IconCircleCheckFill,
-  IconCirclePlus,
-  IconGhost,
-  IconHeadphones,
-  IconMicrophoneMusic,
-  IconLaptop,
-  IconPauseFill,
-  IconPictureInPicture,
-  IconPictureInPictureExit,
-  IconPlayFill,
-  IconQueue,
-  IconRepeat,
-  IconRepeatOne,
-  IconShuffle,
-  IconSkipBackwardFill,
-  IconSkipForwardFill,
-  IconSpeakers,
-  IconVideo,
-  IconVolumeHigh,
-  IconVolumeLow,
-  IconVolumeNone,
-  IconVolumeSlash,
-} from 'fyicons';
+import * as fy from 'fyicons';
 
 const Icon = createIconLookup({
-  'arrows-collapse': IconArrowsCollapse,
-  'arrows-expand': IconArrowsExpand,
-  'circle-check-fill': IconCircleCheckFill,
-  'circle-plus': IconCirclePlus,
-  laptop: IconLaptop,
-  ghost: IconGhost,
-  headphones: IconHeadphones,
-  'microphone-music': IconMicrophoneMusic,
-  'pause-fill': IconPauseFill,
-  'picture-in-picture': IconPictureInPicture,
-  'picture-in-picture-exit': IconPictureInPictureExit,
-  'play-fill': IconPlayFill,
-  queue: IconQueue,
-  repeat: IconRepeat,
-  'repeat-one': IconRepeatOne,
-  shuffle: IconShuffle,
-  'skip-backward-fill': IconSkipBackwardFill,
-  'skip-forward-fill': IconSkipForwardFill,
-  speakers: IconSpeakers,
-  video: IconVideo,
-  'volume-high': IconVolumeHigh,
-  'volume-low': IconVolumeLow,
-  'volume-none': IconVolumeNone,
-  'volume-slash': IconVolumeSlash,
+  'arrows-collapse': fy.IconArrowsCollapse,
+  'arrows-expand': fy.IconArrowsExpand,
+  'circle-check-fill': fy.IconCircleCheckFill,
+  'circle-plus': fy.IconCirclePlus,
+  laptop: fy.IconLaptop,
+  headphones: fy.IconHeadphones,
+  'microphone-music': fy.IconMicrophoneMusic,
+  'pause-fill': fy.IconPauseFill,
+  'picture-in-picture': fy.IconPictureInPicture,
+  'picture-in-picture-exit': fy.IconPictureInPictureExit,
+  'play-fill': fy.IconPlayFill,
+  queue: fy.IconQueue,
+  repeat: fy.IconRepeat,
+  'repeat-one': fy.IconRepeatOne,
+  shuffle: fy.IconShuffle,
+  'skip-backward-fill': fy.IconSkipBackwardFill,
+  'skip-forward-fill': fy.IconSkipForwardFill,
+  speakers: fy.IconSpeakers,
+  video: fy.IconVideo,
+  'volume-high': fy.IconVolumeHigh,
+  'volume-low': fy.IconVolumeLow,
+  'volume-none': fy.IconVolumeNone,
+  'volume-slash': fy.IconVolumeSlash,
 });
 
 const playbackDevices = [
@@ -78,6 +52,12 @@ const playbackDevices = [
   { value: 'speakers', label: 'Speaker group', icon: 'speakers' },
   { value: 'computer', label: 'MacBob Air', icon: 'laptop' },
 ] as const;
+
+function volumeIcon(volume: number) {
+  if (!volume) return 'volume-slash';
+  if (volume < 34) return 'volume-none';
+  return volume < 67 ? 'volume-low' : 'volume-high';
+}
 
 function PlayerSlider({
   label,
@@ -343,15 +323,7 @@ export function MusicPlayer({
         </Menu>
         <DemoIconButton
           label={volume ? 'Mute' : 'Unmute'}
-          icon={
-            !volume
-              ? 'volume-slash'
-              : volume < 34
-                ? 'volume-none'
-                : volume < 67
-                  ? 'volume-low'
-                  : 'volume-high'
-          }
+          icon={volumeIcon(volume)}
           size="icon-xs"
           onClick={() => {
             if (volume) {

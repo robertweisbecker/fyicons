@@ -3,39 +3,24 @@ import type { ComponentProps } from 'react';
 import { createIconLookup } from '@/components/icon-lookup';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import {
-  IconAtomReact,
-  IconChevronDownSm,
-  IconChevronRightSm,
-  IconFolder,
-  IconFolderOpen,
-  IconGhost,
-  IconSquareLetterM,
-  IconMarkdownFill,
-  IconPage,
-  IconSquareDot,
-  IconFileText,
-  IconFileAudio,
-  IconFileImage,
-  IconFileVideo,
-} from 'fyicons';
+import * as fy from 'fyicons';
 
 /** Icons for project files and folders, shared with the code review demo. */
 export const FileIcon = createIconLookup({
-  'atom-react': IconAtomReact,
-  'chevron-down-sm': IconChevronDownSm,
-  'chevron-right-sm': IconChevronRightSm,
-  folder: IconFolder,
-  'folder-open': IconFolderOpen,
-  ghost: IconGhost,
-  'letter-m': IconSquareLetterM,
-  'markdown-fill': IconMarkdownFill,
-  page: IconPage,
-  'square-dot': IconSquareDot,
-  'file-text': IconFileText,
-  'file-image': IconFileImage,
-  'file-video': IconFileVideo,
-  'file-audio': IconFileAudio,
+  'atom-react': fy.IconAtomReact,
+  'chevron-down-sm': fy.IconChevronDownSm,
+  'chevron-right-sm': fy.IconChevronRightSm,
+  folder: fy.IconFolder,
+  'folder-open': fy.IconFolderOpen,
+  ghost: fy.IconGhost,
+  'letter-m': fy.IconSquareLetterM,
+  'markdown-fill': fy.IconMarkdownFill,
+  page: fy.IconPage,
+  'square-dot': fy.IconSquareDot,
+  'file-text': fy.IconFileText,
+  'file-image': fy.IconFileImage,
+  'file-video': fy.IconFileVideo,
+  'file-audio': fy.IconFileAudio,
 });
 
 export type ProjectFile = {

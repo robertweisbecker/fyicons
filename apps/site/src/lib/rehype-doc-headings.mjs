@@ -20,15 +20,14 @@ function id(node) {
 }
 
 function slug(title) {
-  return (
-    title
-      .normalize('NFKD')
-      .replace(/\p{M}/gu, '')
-      .toLowerCase()
-      .replace(/[^\p{L}\p{N}\s_-]/gu, '')
-      .trim()
-      .replace(/[\s_-]+/g, '-') || 'section'
-  );
+  const value = title
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s_-]/gu, '')
+    .trim()
+    .replace(/[\s_-]+/g, '-');
+  return value === '' ? 'section' : value;
 }
 
 function element(tagName, properties, children = []) {

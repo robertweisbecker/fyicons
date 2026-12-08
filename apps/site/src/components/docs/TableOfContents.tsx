@@ -11,7 +11,8 @@ import {
 import '@/components/docs/docs-navigation.css';
 import { usePathname } from 'next/navigation';
 import { DocsMobileNavigation } from '@/components/docs/DocsMobileNavigation';
-import { isEditableTarget } from '@/lib/keyboard';
+import { isEditableTarget, isPlainClick } from '@/lib/keyboard';
+import { decodeHash } from '@/lib/navigation';
 
 export type DocHeading = { id: string; title: string; level: number };
 
@@ -80,15 +81,15 @@ export function TableOfContents({ headings }: { headings: DocHeading[] }) {
           previous.current.active !== active,
       );
     previous.current = { active, pathname };
-  }, [active, pathname, headings]);
+  }, [active, pathname]);
 
   useLayoutEffect(() => {
     const element = list.current;
-    if (!element) return;
+    if (!element) return undefined;
     const observer = new ResizeObserver(() => positionIndicator(element));
     observer.observe(element);
     return () => observer.disconnect();
-  }, [headings]);
+  }, []);
 
   useEffect(() => {
     selection.current = undefined;
@@ -132,12 +133,8 @@ export function TableOfContents({ headings }: { headings: DocHeading[] }) {
       schedule();
     };
     const selectHash = () => {
-      let id = window.location.hash.slice(1);
-      try {
-        id = decodeURIComponent(id);
-      } catch {
-        // Keep literal percent signs in existing heading fragments usable.
-      }
+      // An invalid escape stays literal, so existing fragments keep working.
+      const id = decodeHash();
       if (!sections.some((section) => section.id === id)) return false;
       // A click's matching hash event can arrive after scrolling has settled.
       if (selection.current?.id !== id) selectSection(id);
@@ -179,29 +176,20 @@ export function TableOfContents({ headings }: { headings: DocHeading[] }) {
       window.removeEventListener('touchmove', finishSelection);
       window.removeEventListener('keydown', keyDown);
     };
-  }, [headings, pathname, finishSelection, selectSection, waitForQuiet]);
+  }, [headings, finishSelection, selectSection, waitForQuiet]);
 
   function selectHeading(id: string, event: MouseEvent<HTMLAnchorElement>) {
-    if (
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey
-    )
-      return;
-    selectSection(id);
+    if (!event.defaultPrevented && isPlainClick(event)) selectSection(id);
   }
 
   const links = (
-    <ul ref={list} className="docs-toc-list border-s-2 border-border">
+    <ul ref={list} className="docs-toc-list relative border-s-2 border-border">
       {headings.map(({ id, title, level }) => (
         <li key={id}>
           <a
             href={`#${id}`}
             aria-current={active === id ? 'location' : undefined}
-            className="docs-toc-link"
+            className="relative block py-1 ps-3 pe-0 text-[13px] leading-normal text-muted no-underline focus-visible:rounded-[2px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus aria-[current=location]:text-ink data-[level=3]:ps-6 data-[level=4]:ps-9 [&:hover]:text-ink"
             data-level={level}
             onClick={(event) => selectHeading(id, event)}
           >
@@ -212,7 +200,7 @@ export function TableOfContents({ headings }: { headings: DocHeading[] }) {
     </ul>
   );
   return (
-    <aside className="docs-toc">
+    <aside className="sticky top-(--site-header-height) z-20 -mx-4 self-start bg-canvas px-4 lg:top-[calc(var(--site-header-height)+2rem)] lg:col-start-2 lg:row-start-1 lg:mx-0 lg:mt-7 lg:max-h-[calc(100dvh-var(--site-header-height)-4rem)] lg:bg-transparent lg:px-0 lg:pt-0">
       <DocsMobileNavigation
         headings={headings}
         active={active}

@@ -6,7 +6,9 @@ import { createIconRenderer } from '@/components/icon-lookup';
 export const CatalogIcon = createIconRenderer((name) => {
   const item = byId.get(name) ?? byName.get(name);
   if (!item) throw new Error('Unknown FYIcon: ' + name);
-  const Component = iconBySourceId[item.id];
+  const Component = Object.hasOwn(iconBySourceId, item.id)
+    ? iconBySourceId[item.id]
+    : undefined;
   if (!Component) throw new Error('Missing generated FYIcon: ' + item.id);
   return { Component, sourceId: item.id };
 });

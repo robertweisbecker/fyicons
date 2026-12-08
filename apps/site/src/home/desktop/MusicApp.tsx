@@ -6,37 +6,27 @@ import { createDemoControls } from '@/home/DemoControls';
 import { cn } from '@/lib/utils';
 import { Window } from '@/home/desktop/Window';
 import { MusicPlayer } from '@/home/desktop/MusicPlayer';
-import { AlbumArtwork, tracks, trackTime } from '@/home/desktop/music-data';
 import {
-  IconBlock,
-  IconCircleCheckFill,
-  IconCirclePlus,
-  IconClock,
-  IconEllipsis,
-  IconGhost,
-  IconLibraryLines,
-  IconListBullet,
-  IconPauseFill,
-  IconPlayFill,
-  IconPlus,
-  IconWaveform,
-  IconX,
-} from 'fyicons';
+  AlbumArtwork,
+  stepTrack,
+  tracks,
+  trackTime,
+} from '@/home/desktop/music-data';
+import * as fy from 'fyicons';
 
 const Icon = createIconLookup({
-  block: IconBlock,
-  'circle-check-fill': IconCircleCheckFill,
-  'circle-plus': IconCirclePlus,
-  clock: IconClock,
-  ellipsis: IconEllipsis,
-  ghost: IconGhost,
-  'library-lines': IconLibraryLines,
-  'list-bullet': IconListBullet,
-  'pause-fill': IconPauseFill,
-  'play-fill': IconPlayFill,
-  plus: IconPlus,
-  waveform: IconWaveform,
-  x: IconX,
+  block: fy.IconBlock,
+  'circle-check-fill': fy.IconCircleCheckFill,
+  'circle-plus': fy.IconCirclePlus,
+  clock: fy.IconClock,
+  ellipsis: fy.IconEllipsis,
+  'library-lines': fy.IconLibraryLines,
+  'list-bullet': fy.IconListBullet,
+  'pause-fill': fy.IconPauseFill,
+  'play-fill': fy.IconPlayFill,
+  plus: fy.IconPlus,
+  waveform: fy.IconWaveform,
+  x: fy.IconX,
 });
 
 export function MusicApp() {
@@ -58,7 +48,7 @@ export function MusicApp() {
   const track = tracks[index];
 
   useEffect(() => {
-    if (!active) return;
+    if (!active) return undefined;
     const observer = new ResizeObserver(([entry]) => {
       // Inactive app tabs are hidden; keep the last visible layout preference.
       if (entry.contentRect.width) setWide(entry.contentRect.width >= 768);
@@ -233,6 +223,7 @@ export function MusicApp() {
               </ol>
             </div>
           </section>
+          {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Escape bubbles here from the queue's buttons to close the panel. */}
           <aside
             ref={queuePanel}
             tabIndex={-1}
@@ -308,15 +299,7 @@ export function MusicApp() {
           position={position}
           onPositionChange={setPosition}
           onSkip={(step, shuffle) => {
-            setIndex(
-              (current) =>
-                (current +
-                  (shuffle
-                    ? 1 + Math.floor(Math.random() * (tracks.length - 1))
-                    : step) +
-                  tracks.length) %
-                tracks.length,
-            );
+            setIndex((current) => stepTrack(current, step, shuffle));
             setPosition(0);
           }}
           queueOpen={queueOpen}

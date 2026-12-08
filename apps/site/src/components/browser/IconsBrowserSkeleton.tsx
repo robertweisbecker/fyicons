@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react';
 import {
   searchFieldClassName,
   sidebarClassName,
@@ -12,6 +11,7 @@ import {
   browserRootClassName,
   defaultPreviewSize,
   iconGridClassName,
+  previewSizeStyle,
 } from '@/components/browser/browser-layout';
 
 // Enough placeholders to fill a large screen. The loaded page has more.
@@ -39,9 +39,7 @@ export function IconsBrowserSkeleton() {
             <div className="mb-4 h-10" />
             <div
               className={iconGridClassName}
-              style={
-                { '--preview-size': `${defaultPreviewSize}px` } as CSSProperties
-              }
+              style={previewSizeStyle(defaultPreviewSize)}
             >
               <TilePlaceholders count={skeletonTileCount} />
             </div>

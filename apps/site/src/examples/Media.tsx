@@ -55,6 +55,10 @@ const coverColors: Record<string, string> = {
   'After Hours': 'bg-amber-200 text-orange-900',
 };
 
+function step(shuffle: boolean) {
+  return shuffle ? 1 + Math.floor(Math.random() * (tracks.length - 1)) : 1;
+}
+
 export function Player() {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -64,36 +68,22 @@ export function Player() {
   const [repeat, setRepeat] = useState(false);
   const [muted, setMuted] = useState(false);
   const track = tracks[index];
+  const isLiked = liked.includes(index);
   function select(next: number) {
     setIndex((next + tracks.length) % tracks.length);
     setPosition(0);
   }
   useEffect(() => {
-    if (!playing) return;
-    const timer = setInterval(
-      () => setPosition((value) => Math.min(value + 1, track.length)),
-      1000,
-    );
-    return () => clearInterval(timer);
-  }, [playing, track]);
-  function nextTrack() {
-    return (
-      index +
-      (shuffle ? 1 + Math.floor(Math.random() * (tracks.length - 1)) : 1)
-    );
-  }
-  useEffect(() => {
-    if (!playing || position !== track.length) return;
-    setIndex((i) =>
-      repeat
-        ? i
-        : (i +
-            (shuffle
-              ? 1 + Math.floor(Math.random() * (tracks.length - 1))
-              : 1)) %
-          tracks.length,
-    );
-    setPosition(0);
+    if (!playing) return undefined;
+    const timer = setTimeout(() => {
+      if (position + 1 < track.length) {
+        setPosition(position + 1);
+        return;
+      }
+      setIndex((i) => (repeat ? i : (i + step(shuffle)) % tracks.length));
+      setPosition(0);
+    }, 1000);
+    return () => clearTimeout(timer);
   }, [playing, position, track, repeat, shuffle]);
   return (
     <div className="grid min-w-0 gap-2">
@@ -112,19 +102,17 @@ export function Player() {
         </div>
         <IconButton
           icon={
-            liked.includes(index) ? (
+            isLiked ? (
               <IconHeartFill className="text-pink-300" />
             ) : (
               <IconHeart />
             )
           }
           label="Like track"
-          aria-pressed={liked.includes(index)}
+          aria-pressed={isLiked}
           onClick={() =>
             setLiked(
-              liked.includes(index)
-                ? liked.filter((i) => i !== index)
-                : [...liked, index],
+              isLiked ? liked.filter((i) => i !== index) : [...liked, index],
             )
           }
         />
@@ -169,7 +157,7 @@ export function Player() {
         <IconButton
           label="Next track"
           icon={<IconSkipForwardFill size={23} />}
-          onClick={() => select(nextTrack())}
+          onClick={() => select(index + step(shuffle))}
         />
         <IconButton
           label="Repeat track"

@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Toggle } from '@/components/ui/toggle';
 import {
@@ -21,40 +21,29 @@ const commands = [
   ['Duplicate', IconDuplicate],
   ['Rename', IconPencil],
 ] as const;
+const tiles =
+  '#ffbd88 #afcdc9 #d5c7e4 #dccb91 #b9d1dc #e7aeaa #c7d1a8 #ecb797 #c9c0d7 #c3ced2 #e4bfaf #c1d5b5'.split(
+    ' ',
+  );
 
 export function AssetMenu() {
   const [favorite, setFavorite] = useState(false);
   const [open, setOpen] = useState(true);
   const actions = useId();
   const trigger = useRef<HTMLButtonElement>(null);
+  function closeOnEscape(event: KeyboardEvent) {
+    if (open && event.key === 'Escape') {
+      setOpen(false);
+      trigger.current?.focus();
+    }
+  }
   return (
-    <div
-      className="relative isolate grid justify-items-end px-4 pt-5 pb-7"
-      onKeyDown={(event) => {
-        if (open && event.key === 'Escape') {
-          setOpen(false);
-          trigger.current?.focus();
-        }
-      }}
-    >
+    <div className="relative isolate grid justify-items-end px-4 pt-5 pb-7">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-1 grid auto-rows-fr grid-cols-3 gap-2 overflow-hidden [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_78%)]"
       >
-        {[
-          '#ffbd88',
-          '#afcdc9',
-          '#d5c7e4',
-          '#dccb91',
-          '#b9d1dc',
-          '#e7aeaa',
-          '#c7d1a8',
-          '#ecb797',
-          '#c9c0d7',
-          '#c3ced2',
-          '#e4bfaf',
-          '#c1d5b5',
-        ].map((color, i) => (
+        {tiles.map((color, i) => (
           <span
             key={color}
             style={{ backgroundColor: color }}
@@ -88,6 +77,7 @@ export function AssetMenu() {
           aria-controls={actions}
           className="bg-hover"
           onClick={() => setOpen(!open)}
+          onKeyDown={closeOnEscape}
         >
           <IconEllipsis />
         </Button>
@@ -107,6 +97,7 @@ export function AssetMenu() {
             variant="ghost"
             size="sm"
             className="justify-start font-normal"
+            onKeyDown={closeOnEscape}
           >
             <Glyph />
             {name}
@@ -115,6 +106,7 @@ export function AssetMenu() {
         <Toggle
           pressed={favorite}
           onPressedChange={setFavorite}
+          onKeyDown={closeOnEscape}
           size="sm"
           className="justify-start font-normal"
         >
@@ -128,6 +120,7 @@ export function AssetMenu() {
           variant="ghost"
           size="sm"
           className="justify-start font-normal text-red-700 dark:text-red-400"
+          onKeyDown={closeOnEscape}
         >
           <IconTrash />
           Move to trash

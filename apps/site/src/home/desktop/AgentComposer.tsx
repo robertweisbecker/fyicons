@@ -10,72 +10,38 @@ import {
   MenuRadioItem,
 } from '@/components/ui/menu';
 import { createDemoControls } from '@/home/DemoControls';
-import {
-  IconAgent,
-  IconArrowUp,
-  IconBolt,
-  IconBoltFill,
-  IconBookReading,
-  IconChevronRightSm,
-  IconChevronsExpand,
-  IconCirclePause,
-  IconCirclePlay,
-  IconFileSkill,
-  IconGaugeHigh,
-  IconGaugeLow,
-  IconGhost,
-  IconLightbulb,
-  IconLightbulbOn,
-  IconLineVertical,
-  IconMicrophone,
-  IconNotepad,
-  IconPencil,
-  IconPlug,
-  IconPlusSm,
-  IconPointers,
-  IconShieldCode,
-  IconTarget,
-  IconTargetBullseye,
-  IconTextTitle,
-  IconThoughtBubble,
-  IconTimer,
-  IconTrash,
-  IconWaveform,
-  IconWrenchTilt,
-} from 'fyicons';
+import * as fy from 'fyicons';
 
 const Icon = createIconLookup({
-  agent: IconAgent,
-  'arrow-up': IconArrowUp,
-  bolt: IconBolt,
-  'bolt-fill': IconBoltFill,
-  'book-reading': IconBookReading,
-  'chevron-right-sm': IconChevronRightSm,
-  'chevrons-maximize': IconChevronsExpand,
-  'circle-pause': IconCirclePause,
-  'circle-play': IconCirclePlay,
-  'file-skill': IconFileSkill,
-  'gauge-high': IconGaugeHigh,
-  'gauge-low': IconGaugeLow,
-  ghost: IconGhost,
-  lightbulb: IconLightbulb,
-  'lightbulb-on': IconLightbulbOn,
-  'line-vertical': IconLineVertical,
-  microphone: IconMicrophone,
-  'notepad': IconNotepad,
-  pencil: IconPencil,
-  plug: IconPlug,
-  'plus-sm': IconPlusSm,
-  pointers: IconPointers,
-  'shield-code': IconShieldCode,
-  target: IconTarget,
-  'target-bullseye': IconTargetBullseye,
-  text: IconTextTitle,
-  'thought-bubble': IconThoughtBubble,
-  timer: IconTimer,
-  trash: IconTrash,
-  waveform: IconWaveform,
-  'wrench-tilt': IconWrenchTilt,
+  agent: fy.IconAgent,
+  'arrow-up': fy.IconArrowUp,
+  bolt: fy.IconBolt,
+  'bolt-fill': fy.IconBoltFill,
+  'book-reading': fy.IconBookReading,
+  'chevron-right-sm': fy.IconChevronRightSm,
+  'chevrons-maximize': fy.IconChevronsExpand,
+  'circle-pause': fy.IconCirclePause,
+  'circle-play': fy.IconCirclePlay,
+  'file-skill': fy.IconFileSkill,
+  'gauge-high': fy.IconGaugeHigh,
+  'gauge-low': fy.IconGaugeLow,
+  lightbulb: fy.IconLightbulb,
+  'lightbulb-on': fy.IconLightbulbOn,
+  'line-vertical': fy.IconLineVertical,
+  microphone: fy.IconMicrophone,
+  notepad: fy.IconNotepad,
+  pencil: fy.IconPencil,
+  plug: fy.IconPlug,
+  'plus-sm': fy.IconPlusSm,
+  pointers: fy.IconPointers,
+  'shield-code': fy.IconShieldCode,
+  target: fy.IconTarget,
+  'target-bullseye': fy.IconTargetBullseye,
+  'thought-bubble': fy.IconThoughtBubble,
+  timer: fy.IconTimer,
+  trash: fy.IconTrash,
+  waveform: fy.IconWaveform,
+  'wrench-tilt': fy.IconWrenchTilt,
 });
 
 const agentModes = {
@@ -83,6 +49,22 @@ const agentModes = {
   Goal: { icon: 'target', activeIcon: 'target-bullseye' },
   Orchestrate: { icon: 'pointers', activeIcon: 'pointers' },
 } as const;
+
+const composerToggles = [
+  {
+    label: 'Effort',
+    icon: 'gauge-low',
+    activeIcon: 'gauge-high',
+    className: 'data-pressed:text-focus',
+  },
+  { label: 'Speed', icon: 'bolt', activeIcon: 'bolt-fill', variant: 'text' },
+  {
+    label: 'Dictate',
+    icon: 'microphone',
+    activeIcon: 'waveform',
+    variant: 'text',
+  },
+] as const;
 
 export function AgentActivity({
   open,
@@ -166,7 +148,6 @@ export function AgentComposer() {
             icon="circle-pause"
             activeIcon="circle-play"
             size="icon-xs"
-            // variant="ghost"
             className="data-pressed:bg-transparent"
           />
           <DemoIconButton
@@ -229,27 +210,9 @@ export function AgentComposer() {
             </Menu>
           </div>
           <div className="flex items-center gap-1">
-            <DemoToggle
-              label="Effort"
-              icon="gauge-low"
-              activeIcon="gauge-high"
-              size="icon-xs"
-              className="data-pressed:text-focus"
-            />
-            <DemoToggle
-              label="Speed"
-              icon="bolt"
-              activeIcon="bolt-fill"
-              size="icon-xs"
-              variant="text"
-            />
-            <DemoToggle
-              label="Dictate"
-              icon="microphone"
-              activeIcon="waveform"
-              size="icon-xs"
-              variant="text"
-            />
+            {composerToggles.map((toggle) => (
+              <DemoToggle key={toggle.icon} {...toggle} size="icon-xs" />
+            ))}
             <DemoIconButton
               label="Send"
               icon="arrow-up"

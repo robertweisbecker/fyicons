@@ -16,6 +16,11 @@ import { cn } from '@/lib/utils';
 
 const linkClassName =
   'rounded-sm hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-muted';
+const siteLinks = [{ href: '/', label: 'Home' }, ...siteNavigation];
+const externalLinks = [
+  { href: githubHref, label: 'GitHub' },
+  { href: npmHref, label: 'NPM' },
+];
 
 export function SiteFooter() {
   const pathname = usePathname();
@@ -51,36 +56,28 @@ export function SiteFooter() {
         aria-label="Footer"
         className="grid w-full grid-cols-2 gap-x-5 gap-y-3 sm:flex sm:w-auto sm:flex-wrap sm:justify-end sm:gap-6"
       >
-        {[{ href: '/', label: 'Home' }, ...siteNavigation].map(
-          ({ href, label }) => (
-            <SiteLink
-              key={href}
-              href={href}
-              aria-current={isActiveRoute(pathname, href) ? 'page' : undefined}
-              className={linkClassName}
-            >
-              {label}
-            </SiteLink>
-          ),
-        )}
-        <a
-          href={githubHref}
-          target="_blank"
-          rel="noreferrer"
-          className={cn(linkClassName, 'inline-flex items-center gap-1')}
-        >
-          GitHub
-          <IconArrowUpRight size={14} />
-        </a>
-        <a
-          href={npmHref}
-          target="_blank"
-          rel="noreferrer"
-          className={cn(linkClassName, 'inline-flex items-center gap-1')}
-        >
-          NPM
-          <IconArrowUpRight size={14} />
-        </a>
+        {siteLinks.map(({ href, label }) => (
+          <SiteLink
+            key={href}
+            href={href}
+            aria-current={isActiveRoute(pathname, href) ? 'page' : undefined}
+            className={linkClassName}
+          >
+            {label}
+          </SiteLink>
+        ))}
+        {externalLinks.map(({ href, label }) => (
+          <a
+            key={href}
+            href={href}
+            target="_blank"
+            rel="noreferrer"
+            className={cn(linkClassName, 'inline-flex items-center gap-1')}
+          >
+            {label}
+            <IconArrowUpRight size={14} />
+          </a>
+        ))}
       </nav>
     </footer>
   );

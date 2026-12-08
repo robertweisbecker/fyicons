@@ -5,10 +5,13 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type ComponentType,
   type ReactNode,
   type RefObject,
 } from 'react';
+import { decodeHash } from '@/lib/navigation';
+import { useRetryable } from '@/lib/use-retryable';
 
 const DemoActivity = createContext(true);
 export function DemoActivityBoundary({
@@ -22,17 +25,20 @@ export function DemoActivityBoundary({
 }
 export const useDemoActivity = () => useContext(DemoActivity);
 
+const subscribeNever = () => () => {};
+
 export function useNearViewport(ref: RefObject<HTMLElement | null>) {
   const [near, setNear] = useState(false);
   const [visible, setVisible] = useState(false);
+  // Without observers, every demo counts as near and visible after hydration.
+  const unobservable = useSyncExternalStore(
+    subscribeNever,
+    () => !('IntersectionObserver' in window),
+    () => false,
+  );
   useEffect(() => {
     const node = ref.current;
-    if (!node) return;
-    if (!('IntersectionObserver' in window)) {
-      setNear(true);
-      setVisible(true);
-      return;
-    }
+    if (!node || unobservable) return undefined;
     const preload = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
@@ -51,36 +57,27 @@ export function useNearViewport(ref: RefObject<HTMLElement | null>) {
     document.addEventListener('visibilitychange', updateVisibility);
     preload.observe(node);
     visibility.observe(node);
-    const reveal = () => {
-      setNear(true);
-    };
+    const reveal = () => setNear(true);
     const anchor = () => {
-      if (location.hash) {
-        let id = location.hash.slice(1);
-        try {
-          id = decodeURIComponent(id);
-        } catch {}
-        const target = document.getElementById(id);
-        if (
-          target &&
-          (node.contains(target) || target.closest('section')?.contains(node))
-        )
-          reveal();
-      }
+      const target = location.hash && document.getElementById(decodeHash());
+      if (
+        target &&
+        (node.contains(target) || target.closest('section')?.contains(node))
+      )
+        reveal();
     };
-    const focus = () => reveal();
-    node.addEventListener('focusin', focus);
+    node.addEventListener('focusin', reveal);
     window.addEventListener('hashchange', anchor);
     anchor();
     return () => {
       preload.disconnect();
       visibility.disconnect();
       document.removeEventListener('visibilitychange', updateVisibility);
-      node.removeEventListener('focusin', focus);
+      node.removeEventListener('focusin', reveal);
       window.removeEventListener('hashchange', anchor);
     };
-  }, [ref]);
-  return { near, visible };
+  }, [ref, unobservable]);
+  return { near: near || unobservable, visible: visible || unobservable };
 }
 
 export function DeferredModule<P extends object>({
@@ -96,26 +93,11 @@ export function DeferredModule<P extends object>({
   componentProps: P;
   fallback?: ReactNode;
 }) {
-  const [Component, setComponent] = useState<ComponentType<P>>();
-  const [error, setError] = useState(false);
-  const [attempt, setAttempt] = useState(0);
-  useEffect(() => {
-    if (!enabled || Component) return;
-    let current = true;
-    setError(false);
-    loader().then(
-      (module) => {
-        if (current) setComponent(() => module);
-      },
-      () => {
-        if (current) setError(true);
-      },
-    );
-    return () => {
-      current = false;
-    };
-  }, [enabled, loader, Component, attempt]);
-  if (Component)
+  // The key stays the same: a loaded component stays when `loader` changes.
+  const loaded = useRetryable(loader, 'module', enabled);
+  const error = loaded.status === 'error';
+  if (loaded.status === 'ready') {
+    const Component = loaded.value;
     return (
       <DemoActivity value={active}>
         <div
@@ -130,6 +112,7 @@ export function DeferredModule<P extends object>({
         </div>
       </DemoActivity>
     );
+  }
   return (
     <div className="relative">
       <div aria-hidden={error || undefined} inert={error || undefined}>
@@ -149,7 +132,7 @@ export function DeferredModule<P extends object>({
           <button
             type="button"
             className="mt-2 underline"
-            onClick={() => setAttempt((value) => value + 1)}
+            onClick={loaded.retry}
           >
             Retry demo
           </button>

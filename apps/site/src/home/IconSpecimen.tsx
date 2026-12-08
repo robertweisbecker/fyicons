@@ -4,7 +4,6 @@ import {
   useRef,
   useState,
   type ComponentProps,
-  type CSSProperties,
   type FocusEvent,
   type PointerEvent,
 } from 'react';
@@ -14,42 +13,27 @@ import { createIconLookup } from '@/components/icon-lookup';
 import { Tooltip, TooltipGroup } from '@/components/ui/tooltip';
 import {
   guides,
+  guideShapes,
   guideStrokeWidth,
   GuideShape,
   PixelGrid,
   type Guide,
 } from '@/home/construction-guides';
 import '@/home/IconSpecimen.css';
-import {
-  IconBlocks,
-  IconChatRoundEdit,
-  IconCircle,
-  IconEnvelope,
-  IconFileZip,
-  IconPauseFill,
-  IconPlayFill,
-  IconPointDown,
-  IconScissors,
-  IconSkull,
-  IconSquare,
-  IconSquareAsterisk,
-  IconSwatches,
-} from 'fyicons';
+import * as fy from 'fyicons';
 
 const Icon = createIconLookup({
-  blocks: IconBlocks,
-  'chat-round-edit': IconChatRoundEdit,
-  circle: IconCircle,
-  envelope: IconEnvelope,
-  'file-zip': IconFileZip,
-  'pause-fill': IconPauseFill,
-  'play-fill': IconPlayFill,
-  'point-down': IconPointDown,
-  scissors: IconScissors,
-  skull: IconSkull,
-  square: IconSquare,
-  'square-asterisk': IconSquareAsterisk,
-  swatches: IconSwatches,
+  blocks: fy.IconBlocks,
+  'chat-round-edit': fy.IconChatRoundEdit,
+  envelope: fy.IconEnvelope,
+  'file-zip': fy.IconFileZip,
+  'pause-fill': fy.IconPauseFill,
+  'play-fill': fy.IconPlayFill,
+  'point-down': fy.IconPointDown,
+  scissors: fy.IconScissors,
+  skull: fy.IconSkull,
+  'square-asterisk': fy.IconSquareAsterisk,
+  swatches: fy.IconSwatches,
 });
 
 const specimenTransition = {
@@ -58,10 +42,10 @@ const specimenTransition = {
   ease: [0.42, 0, 0.58, 1],
 } as const;
 // CSS artwork and Motion guides must arrive on the same curve and duration.
-const specimenMotionStyle = {
+const specimenMotionStyle: Record<`--${string}`, string> = {
   '--specimen-duration': `${specimenTransition.duration}s`,
   '--specimen-easing': `cubic-bezier(${specimenTransition.ease.join(',')})`,
-} as CSSProperties;
+};
 
 const samples: {
   name: ComponentProps<typeof Icon>['name'];
@@ -82,7 +66,6 @@ const samples: {
   { name: 'blocks', label: 'Blocks', guide: 'vertical' },
 ];
 const cycleDuration = 8000; // 8 seconds
-const showProgress = false;
 // In grid units, wide enough to fit both digits of the left ruler.
 const rulerGutter = 0.75;
 
@@ -106,7 +89,7 @@ function useSpecimen() {
 
   useEffect(() => {
     const node = root.current;
-    if (!node) return;
+    if (!node) return undefined;
     const observer = new IntersectionObserver(
       ([entry]) => setVisible(entry.intersectionRatio >= 0.25),
       { threshold: 0.25 },
@@ -124,7 +107,7 @@ function useSpecimen() {
     if (timer.current.cycle !== cycle) {
       timer.current = { cycle, remaining: cycleDuration };
     }
-    if (!running) return;
+    if (!running) return undefined;
 
     const started = performance.now();
     const timeout = window.setTimeout(() => {
@@ -149,7 +132,7 @@ function useSpecimen() {
     sample: samples[index],
     playing: playing && !reducedMotion,
     reducedMotion,
-    instant: instant || Boolean(reducedMotion),
+    instant: instant || reducedMotion,
     running,
     inspectedGuide: hoveredGuide ?? focusedGuide ?? pinnedGuide,
     pinnedGuide,
@@ -285,7 +268,7 @@ function PixelSpecimen({
   const sample = samples[index];
   return (
     <svg
-      className="specimen-grid-preview"
+      className="block h-auto w-full overflow-visible"
       viewBox="0 0 16 16"
       role="img"
       aria-label={`${sample.label} on a 16 by 16 pixel grid; ${guides[inspectedGuide ?? sample.guide].label.toLowerCase()} guide ${inspectedGuide ? 'previewed' : 'highlighted'}`}
@@ -301,7 +284,7 @@ function PixelSpecimen({
           <Icon name={item.name} width={16} height={16} />
         </g>
       ))}
-      {(Object.keys(guides) as Guide[]).map((shape) => (
+      {guideShapes.map((shape) => (
         <g
           key={shape}
           className="specimen-guide pointer-events-none"
@@ -364,13 +347,13 @@ export function IconSpecimen() {
     : 'Resume automatic cycling';
   return (
     <section
-      className="icon-specimen group/specimen"
+      className="icon-specimen group/specimen mx-auto w-full max-w-[450px] min-w-0"
       aria-label="Icon spotlight"
       style={specimenMotionStyle}
       {...state.region}
     >
-      <div className="specimen-stage pt-7 pb-6 pl-8 md:py-10 md:pl-16">
-        <div className="specimen-visual relative" {...state.visual}>
+      <div className="grid grid-cols-[minmax(0,1fr)_64px] pt-7 pb-6 pl-8 md:py-10 md:pl-16">
+        <div className="relative min-w-0" {...state.visual}>
           <PixelSpecimen
             index={state.index}
             inspectedGuide={state.inspectedGuide}
@@ -403,15 +386,12 @@ export function IconSpecimen() {
             )}
           </div>
         </div>
-        <div className="specimen-notes">
+        <div className="relative flex flex-col items-start justify-between py-2 pl-2 before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-6 before:border-y before:border-y-line">
           <ul
             className="mt-auto flex w-full flex-col"
             aria-label="Construction guides"
-            onKeyDown={(event) => {
-              if (event.key === 'Escape') state.clearGuide();
-            }}
           >
-            {(Object.keys(guides) as Guide[]).map((shape) => {
+            {guideShapes.map((shape) => {
               const item = guides[shape];
               const active =
                 shape === (state.inspectedGuide ?? state.sample.guide);
@@ -434,6 +414,9 @@ export function IconSpecimen() {
                     }}
                     onBlur={() => state.focusGuide(null)}
                     onClick={() => state.pinGuide(shape)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Escape') state.clearGuide();
+                    }}
                   >
                     <svg
                       width="14"
@@ -454,7 +437,7 @@ export function IconSpecimen() {
         </div>
       </div>
       <div
-        className="specimen-choices"
+        className="flex flex-wrap justify-center gap-1 pt-3"
         role="group"
         aria-label="Preview an icon"
       >
@@ -489,19 +472,20 @@ export function IconSpecimen() {
           ))}
         </TooltipGroup>
       </div>
-      {showProgress && (
-        <div className="specimen-cycle-track mx-2 mt-2" aria-hidden="true">
-          <span
-            key={state.cycle}
-            className="specimen-cycle-progress"
-            data-running={state.running || undefined}
-            style={{
-              animationDuration: `${cycleDuration}ms`,
-              background: guide.color,
-            }}
-          />
-        </div>
-      )}
+      <div
+        className="mx-2 mt-2 h-1 flex-1 overflow-hidden rounded-[2px] bg-line motion-reduce:hidden"
+        aria-hidden="true"
+      >
+        <span
+          key={state.cycle}
+          className="specimen-cycle-progress"
+          data-running={state.running || undefined}
+          style={{
+            animationDuration: `${cycleDuration}ms`,
+            background: guide.color,
+          }}
+        />
+      </div>
     </section>
   );
 }

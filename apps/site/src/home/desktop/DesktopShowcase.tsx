@@ -5,7 +5,7 @@ import {
   DeferredModule,
   useNearViewport,
 } from '@/components/DeferredContent';
-import type { ComponentType, CSSProperties } from 'react';
+import type { ComponentType } from 'react';
 import { useId, useRef, useState } from 'react';
 import { Tabs } from '@base-ui/react/tabs';
 import {
@@ -16,48 +16,26 @@ import {
 } from 'motion/react';
 import { DeviceBattery, DeviceClock } from '@/home/DeviceStatus';
 import '@/home/desktop/DesktopShowcase.css';
-import {
-  IconPenTool,
-  IconCaretsMaximize,
-  IconMinus,
-  IconX,
-  IconFiles,
-  IconFilesTilt,
-  IconCode,
-  IconChatSparkles,
-  IconThumbsUp,
-  IconHeadphones,
-  IconCookieBiteFill,
-  IconStickyNoteAlt,
-  IconKeys,
-  IconKeyboard,
-  IconBluetooth,
-  IconWifiFill,
-  IconIntelligenceCupertino,
-  IconSwitchesCupertino,
-  IconUser,
-} from 'fyicons';
+import * as fy from 'fyicons';
 
 const Icon = createIconLookup({
-  'pen-tool': IconPenTool,
-  'carets-maximize': IconCaretsMaximize,
-  minus: IconMinus,
-  x: IconX,
-  files: IconFiles,
-  'files-tilt': IconFilesTilt,
-  code: IconCode,
-  'chat-sparkles': IconChatSparkles,
-  'thumbs-up': IconThumbsUp,
-  headphones: IconHeadphones,
-  'cookie-bite-fill': IconCookieBiteFill,
-  'sticky-note-alt': IconStickyNoteAlt,
-  keys: IconKeys,
-  keyboard: IconKeyboard,
-  bluetooth: IconBluetooth,
-  'wifi-fill': IconWifiFill,
-  'intelligence-cupertino': IconIntelligenceCupertino,
-  'switches-cupertino': IconSwitchesCupertino,
-  user: IconUser,
+  'pen-tool': fy.IconPenTool,
+  'carets-maximize': fy.IconCaretsMaximize,
+  minus: fy.IconMinus,
+  x: fy.IconX,
+  'files-tilt': fy.IconFilesTilt,
+  code: fy.IconCode,
+  'chat-sparkles': fy.IconChatSparkles,
+  'thumbs-up': fy.IconThumbsUp,
+  headphones: fy.IconHeadphones,
+  'cookie-bite-fill': fy.IconCookieBiteFill,
+  'sticky-note-alt': fy.IconStickyNoteAlt,
+  keys: fy.IconKeys,
+  keyboard: fy.IconKeyboard,
+  bluetooth: fy.IconBluetooth,
+  'wifi-fill': fy.IconWifiFill,
+  'intelligence-cupertino': fy.IconIntelligenceCupertino,
+  'switches-cupertino': fy.IconSwitchesCupertino,
 });
 
 const apps = [
@@ -68,8 +46,9 @@ const apps = [
   { id: 'social', name: 'Social', icon: 'thumbs-up' },
   { id: 'music', name: 'Media', icon: 'headphones' },
 ] as const;
+type AppId = (typeof apps)[number]['id'];
 
-const appLoaders: Record<string, () => Promise<ComponentType>> = {
+const appLoaders: Record<AppId, () => Promise<ComponentType>> = {
   design: () =>
     import('@/home/desktop/DesignApp').then((module) => module.DesignApp),
   files: () =>
@@ -145,7 +124,7 @@ function DesktopStatusBar() {
 }
 
 export function DesktopShowcase() {
-  const [activeApp, setActiveApp] = useState<string>('design');
+  const [activeApp, setActiveApp] = useState<AppId>('design');
   const [visitedApps, setVisitedApps] = useState(() => new Set(['design']));
   const activeIndex = apps.findIndex((app) => app.id === activeApp);
   const [keyboardSwitch, setKeyboardSwitch] = useState(false);
@@ -168,6 +147,8 @@ export function DesktopShowcase() {
           <Tabs.Root
             value={activeApp}
             onValueChange={(value, { event }) => {
+              const app = apps.find(({ id }) => id === value);
+              if (!app) return;
               const target = event.target;
               setKeyboardSwitch(
                 event instanceof KeyboardEvent ||
@@ -175,9 +156,9 @@ export function DesktopShowcase() {
                     target.matches(':focus-visible')),
               );
               setRequested(true);
-              setActiveApp(value);
+              setActiveApp(app.id);
               setVisitedApps((previous) =>
-                previous.has(value) ? previous : new Set(previous).add(value),
+                previous.has(app.id) ? previous : new Set(previous).add(app.id),
               );
             }}
             data-instant={keyboardSwitch || undefined}
@@ -261,17 +242,13 @@ export function DesktopShowcase() {
                   animate={{ x: `${(-75 * activeIndex) / (apps.length - 1)}%` }}
                   transition={dockTransition}
                 >
-                  {apps.slice(1).map((app, index) => (
-                    <span
-                      key={app.id}
-                      style={
-                        {
-                          '--from': `var(--${apps[index].id})`,
-                          '--to': `var(--${app.id})`,
-                        } as CSSProperties
-                      }
-                    />
-                  ))}
+                  {apps.slice(1).map((app, index) => {
+                    const gradient: Record<`--${string}`, string> = {
+                      '--from': `var(--${apps[index].id})`,
+                      '--to': `var(--${app.id})`,
+                    };
+                    return <span key={app.id} style={gradient} />;
+                  })}
                 </motion.div>
                 <DesktopStatusBar />
                 <div className="grid h-152 p-3 pb-10 sm:h-144 sm:p-6 sm:pb-10 lg:p-8 lg:pb-10">

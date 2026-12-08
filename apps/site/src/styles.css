@@ -92,7 +92,6 @@
   --control-accent: var(--color-blue-500);
   --focus: var(--color-blue-500);
   --track: var(--color-taupe-300);
-  --inspector-width: calc(var(--spacing) * 96);
   --site-header-height: calc(3.5rem + env(safe-area-inset-top));
   --sidebar-width: 16rem;
   --surface-outline-offset: 0px;
@@ -119,11 +118,6 @@
   --surface-outline-offset: -1px;
   --track: --alpha(var(--text) / 10%);
   color-scheme: dark;
-}
-@media (theme(--breakpoint-md) <= width < theme(--breakpoint-lg)) {
-  :root {
-    --inspector-width: calc(var(--spacing) * 88);
-  }
 }
 @layer base {
   html {

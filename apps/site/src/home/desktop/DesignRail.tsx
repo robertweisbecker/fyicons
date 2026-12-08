@@ -1,14 +1,7 @@
 import { createIconLookup } from '@/components/icon-lookup';
-import { createGlyph } from '@/home/Study';
-import {
-  IconFile,
-  IconSparkle,
-  IconCirclePlus,
-  IconToolbox,
-  IconLineHorizontal,
-  IconToken,
-  IconBookOpen3,
-} from 'fyicons';
+import { createGlyph } from '@/home/DemoControls';
+import { cn } from '@/lib/utils';
+import * as fy from 'fyicons';
 
 /** The compact rail moved from the standalone Examples study. */
 export function DesignRail() {
@@ -37,13 +30,11 @@ export function DesignRail() {
         >
           <Glyph
             name={icon}
-            className={
-              label === 'File'
-                ? 'size-6 rounded-md bg-selection text-control-accent @3xl/window:size-7'
-                : !label
-                  ? 'text-border'
-                  : ''
-            }
+            className={cn(
+              label === 'File' &&
+                'size-6 rounded-md bg-selection text-control-accent @3xl/window:size-7',
+              !label && 'text-border',
+            )}
           />
           {label && (
             <span
@@ -59,13 +50,13 @@ export function DesignRail() {
 }
 
 const Icon = createIconLookup({
-  file: IconFile,
-  sparkle: IconSparkle,
-  'circle-plus': IconCirclePlus,
-  toolbox: IconToolbox,
-  'line-horizontal': IconLineHorizontal,
-  token: IconToken,
-  'book-open-3': IconBookOpen3,
+  file: fy.IconFile,
+  sparkle: fy.IconSparkle,
+  'circle-plus': fy.IconCirclePlus,
+  toolbox: fy.IconToolbox,
+  'line-horizontal': fy.IconLineHorizontal,
+  token: fy.IconToken,
+  'book-open-3': fy.IconBookOpen3,
 });
 
 const Glyph = createGlyph(Icon);

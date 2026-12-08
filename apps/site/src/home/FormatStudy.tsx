@@ -1,218 +1,139 @@
 import { useState } from 'react';
+import * as fy from 'fyicons';
 import { ToggleGroup } from '@/components/ui/toggle-group';
 import { createDemoControls } from '@/home/DemoControls';
-import { cn } from '@/lib/utils';
-import { createGlyph, panel } from '@/home/Study';
 import { createIconLookup } from '@/components/icon-lookup';
-import {
-  IconBold,
-  IconItalic,
-  IconTextUnderline,
-  IconTextStrikethrough,
-  IconMinus,
-  IconListOrdered,
-  IconListBullet,
-  IconChevronRightSm,
-  IconSlidersV,
-  IconTextAlignStart,
-  IconTextAlignCenter,
-  IconTextAlignEnd,
-  IconArrowToTop,
-  IconArrowsToMiddle,
-  IconArrowToBottom,
-} from 'fyicons';
+import { cn } from '@/lib/utils';
 
-export function FormatStudy() {
-  return (
-    <div className={cn(panel, 'w-full max-w-72 p-4')}>
-      <FormatControls />
-    </div>
-  );
-}
+const Icon = createIconLookup({
+  bold: fy.IconBold,
+  italic: fy.IconItalic,
+  'text-underline': fy.IconTextUnderline,
+  'text-strikethrough': fy.IconTextStrikethrough,
+  minus: fy.IconMinus,
+  'list-ordered': fy.IconListOrdered,
+  'list-bullet': fy.IconListBullet,
+  'text-align-start': fy.IconTextAlignStart,
+  'text-align-center': fy.IconTextAlignCenter,
+  'text-align-end': fy.IconTextAlignEnd,
+  'align-top': fy.IconArrowToTop,
+  'align-middle': fy.IconArrowsToMiddle,
+  'align-bottom': fy.IconArrowToBottom,
+});
+type IconName = Parameters<typeof Icon>[0]['name'];
 
-export function FormatControls({
-  compact = false,
+const { DemoToggle } = createDemoControls(Icon);
+
+/** A segmented single-choice group; an empty selection keeps the previous value. */
+function Choice({
+  label,
+  options,
+  initial,
   className,
 }: {
-  compact?: boolean;
+  label: string;
+  options: readonly (readonly [value: string, icon: IconName, label: string])[];
+  initial: string;
   className?: string;
 }) {
-  const [marks, setMarks] = useState(['bold']);
-  const [list, setList] = useState(['none']);
-  const size = compact ? 'icon-xs' : 'icon';
-
+  const [value, setValue] = useState([initial]);
   return (
-    <div
+    <ToggleGroup
+      value={value}
+      onValueChange={(next) => next.length && setValue(next)}
+      aria-label={label}
       className={cn(
-        'grid items-center',
-        compact
-          ? 'grid-cols-2 gap-x-1 text-xs'
-          : 'grid-cols-[1fr_auto] gap-x-2 gap-y-2 text-sm max-sm:grid-cols-1 max-sm:gap-y-3',
+        'grid min-w-0 grid-cols-3 gap-0 rounded-md bg-inset p-0',
         className,
       )}
     >
-      {!compact && <span>Format</span>}
+      {options.map(([option, icon, optionLabel]) => (
+        <DemoToggle
+          key={option}
+          value={option}
+          icon={icon}
+          label={optionLabel}
+          size="icon-xs"
+          variant="elevated"
+          className="w-full min-w-0"
+        />
+      ))}
+    </ToggleGroup>
+  );
+}
+
+const marks = [
+  ['bold', 'bold', 'Bold'],
+  ['italic', 'italic', 'Italic'],
+  ['underline', 'text-underline', 'Underline'],
+  ['strike', 'text-strikethrough', 'Strikethrough'],
+] as const;
+
+export function FormatControls({ className }: { className?: string }) {
+  const [selected, setSelected] = useState(['bold']);
+  return (
+    <div
+      className={cn('grid grid-cols-2 items-center gap-x-1 text-xs', className)}
+    >
       <ToggleGroup
         multiple
-        value={marks}
-        onValueChange={setMarks}
+        value={selected}
+        onValueChange={setSelected}
         aria-label="Text formatting"
-        className={compact ? 'grid min-w-0 grid-cols-4 gap-0' : 'gap-px'}
+        className="grid min-w-0 grid-cols-4 gap-0"
       >
-        {(
-          [
-            ['bold', 'bold', 'Bold'],
-            ['italic', 'italic', 'Italic'],
-            ['underline', 'text-underline', 'Underline'],
-            ['strike', 'text-strikethrough', 'Strikethrough'],
-          ] as const
-        ).map(([value, icon, label]) => (
+        {marks.map(([value, icon, label]) => (
           <DemoToggle
             key={value}
             value={value}
             icon={icon}
             label={label}
-            size={size}
-            className={compact ? 'w-full min-w-0' : undefined}
+            size="icon-xs"
+            className="w-full min-w-0"
           />
         ))}
       </ToggleGroup>
-      {!compact && <span>List style</span>}
       <div className="flex min-w-0 items-center">
-        <ToggleGroup
-          value={list}
-          onValueChange={(v) => v.length && setList(v)}
-          aria-label="List style"
-          className={cn(
-            'rounded-md bg-inset p-0',
-            compact ? 'grid min-w-0 flex-1 grid-cols-3 gap-0' : 'w-fit gap-px',
-          )}
-        >
-          <DemoToggle
-            value="none"
-            icon="minus"
-            label="None"
-            size={size}
-            variant="elevated"
-            className={compact ? 'w-full min-w-0' : 'flex-1'}
-          />
-          <DemoToggle
-            value="ordered"
-            icon="list-ordered"
-            label="Numbered list"
-            size={size}
-            variant="elevated"
-            className={compact ? 'w-full min-w-0' : 'flex-1'}
-          />
-          <DemoToggle
-            value="bullet"
-            icon="list-bullet"
-            label="Bullet list"
-            size={size}
-            variant="elevated"
-            className={compact ? 'w-full min-w-0' : 'flex-1'}
-          />
-        </ToggleGroup>
-        {!compact && <Glyph name="chevron-right-sm" className="size-8" />}
+        <Choice
+          label="List style"
+          initial="none"
+          className="flex-1"
+          options={[
+            ['none', 'minus', 'None'],
+            ['ordered', 'list-ordered', 'Numbered list'],
+            ['bullet', 'list-bullet', 'Bullet list'],
+          ]}
+        />
       </div>
-      {!compact && (
-        <>
-          <span className="self-start">Alignment</span>
-          <TextAlignment />
-        </>
-      )}
     </div>
   );
 }
 
-export function TextAlignment({
-  compact = false,
-  className,
-}: {
-  compact?: boolean;
-  className?: string;
-}) {
-  const [align, setAlign] = useState(['start']);
-  const [vertical, setVertical] = useState(['top']);
-  const size = compact ? 'icon-xs' : 'icon';
+export function TextAlignment({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        compact
-          ? 'grid w-full flex-1 grid-cols-2 items-center gap-x-1'
-          : 'space-y-2',
+        'grid w-full flex-1 grid-cols-2 items-center gap-x-1',
         className,
       )}
     >
-      <ToggleGroup
-        value={align}
-        onValueChange={(v) => v.length && setAlign(v)}
-        aria-label="Text alignment"
-        className={cn(
-          'rounded-md bg-inset p-0',
-          compact ? 'grid min-w-0 grid-cols-3 gap-0' : 'w-fit gap-px',
+      <Choice
+        label="Text alignment"
+        initial="start"
+        options={(['start', 'center', 'end'] as const).map(
+          (value) => [value, `text-align-${value}`, `Align ${value}`] as const,
         )}
-      >
-        {(['start', 'center', 'end'] as const).map((value) => (
-          <DemoToggle
-            key={value}
-            value={value}
-            icon={`text-align-${value}`}
-            label={'Align ' + value}
-            size={size}
-            variant="elevated"
-            className={compact ? 'w-full min-w-0' : 'flex-1'}
-          />
-        ))}
-      </ToggleGroup>
+      />
       <div className="flex min-w-0 items-center">
-        <ToggleGroup
-          value={vertical}
-          onValueChange={(v) => v.length && setVertical(v)}
-          aria-label="Vertical alignment"
-          className={cn(
-            'w-fit rounded-md bg-inset p-0',
-            compact ? 'grid min-w-0 flex-1 grid-cols-3 gap-0' : 'gap-px',
+        <Choice
+          label="Vertical alignment"
+          initial="top"
+          className="w-fit flex-1"
+          options={(['top', 'middle', 'bottom'] as const).map(
+            (value) => [value, `align-${value}`, `Align ${value}`] as const,
           )}
-        >
-          {(['top', 'middle', 'bottom'] as const).map((value) => (
-            <DemoToggle
-              key={value}
-              value={value}
-              icon={`align-${value}`}
-              label={'Align ' + value}
-              size={size}
-              variant="elevated"
-              className={compact ? 'w-full min-w-0' : 'flex-1'}
-            />
-          ))}
-        </ToggleGroup>
-        {!compact && (
-          <Glyph name="sliders-v" className="size-8 text-xs text-muted" />
-        )}
+        />
       </div>
     </div>
   );
 }
-
-const Icon = createIconLookup({
-  bold: IconBold,
-  italic: IconItalic,
-  'text-underline': IconTextUnderline,
-  'text-strikethrough': IconTextStrikethrough,
-  minus: IconMinus,
-  'list-ordered': IconListOrdered,
-  'list-bullet': IconListBullet,
-  'chevron-right-sm': IconChevronRightSm,
-  'sliders-v': IconSlidersV,
-  'text-align-start': IconTextAlignStart,
-  'text-align-center': IconTextAlignCenter,
-  'text-align-end': IconTextAlignEnd,
-  'align-top': IconArrowToTop,
-  'align-middle': IconArrowsToMiddle,
-  'align-bottom': IconArrowToBottom,
-});
-
-const Glyph = createGlyph(Icon);
-
-const { DemoToggle } = createDemoControls(Icon);
