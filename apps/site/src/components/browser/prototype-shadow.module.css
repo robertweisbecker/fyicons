@@ -1,0 +1,96 @@
+/* POC: ways to show the sheet shadow under the iOS Safari toolbar.
+
+   Safari 26 does not draw fixed or sticky boxes past the bottom of the layout
+   viewport. The toolbar floats over that strip, and only the scrolling page
+   shows through it. The fixed sheet floats 8px above that edge, so its 32px
+   shadow ends in a hard line. The page modes draw the shadow in the scrolling
+   page instead, where Safari does draw it. */
+
+/* The page modes keep the hairline on the sheet and move the soft shadow to
+   the page. The doubled class wins over the study's `.frame`. */
+.ring.ring {
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+/* The shadow stays inside the 8px gap, so nothing reaches the clipped edge. */
+.tucked.tucked {
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 -4px 24px -8px #15131c33;
+}
+
+/* A zero-size box at the top of the document. Its position on screen gives
+   the document origin. Ink overflow, such as a shadow, does not make the page
+   longer. */
+.anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 51;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  box-shadow: 0 5px 32px #15131c26;
+}
+
+/* The page scrolls under the sheet at the peek stop. A script moves the box
+   one frame after the scroll, so in this mode a scroll-driven animation does
+   the scroll part instead. Since Safari 26.4 it runs with the scroll, off the
+   main thread. Over a 100000px range the progress times the distance equals
+   the scroll offset, whatever the page length. The script sets only the
+   offset from the top of the viewport, in `translate`. */
+.shadow[data-follow='scroll'] {
+  animation: follow-root-scroll linear both;
+  animation-timeline: scroll(root block);
+  animation-range: 0px 100000px;
+}
+
+@keyframes follow-root-scroll {
+  from {
+    transform: translateY(0px);
+  }
+  to {
+    transform: translateY(100000px);
+  }
+}
+
+.switcher {
+  position: fixed;
+  top: calc(var(--site-header-height, 4rem) + 0.5rem);
+  left: 50%;
+  z-index: 54;
+  display: flex;
+  gap: 2px;
+  max-width: calc(100% - 1rem);
+  padding: 3px;
+  overflow-x: auto;
+  translate: -50% 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 82%, transparent);
+  color: var(--canvas);
+  font-size: 0.75rem;
+  line-height: 1;
+  white-space: nowrap;
+  scrollbar-width: none;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.switcher button {
+  flex: none;
+  padding: 0.5rem 0.625rem;
+  border-radius: 999px;
+}
+
+.switcher button[aria-pressed='true'] {
+  background: var(--canvas);
+  color: var(--text);
+  font-weight: 600;
+}

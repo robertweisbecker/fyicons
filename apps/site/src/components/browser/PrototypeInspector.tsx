@@ -26,6 +26,13 @@ import {
   type IconRecord,
 } from '@/lib/catalog';
 import { getIconReleases } from '@/lib/icon-releases';
+import {
+  frameShadowClass,
+  PageShadow,
+  readShadowMode,
+  ShadowSwitcher,
+  supportsScrollFollow,
+} from '@/components/browser/prototype-shadow';
 import { cn, type CSSVariables } from '@/lib/utils';
 import { bindInspectorWheel } from '@/prototypes/inspector/inspector-wheel';
 import styles from '@/prototypes/inspector/inspector.module.css';
@@ -104,11 +111,13 @@ function Sheet({
   frame,
   snapPoint,
   expanded,
+  className,
 }: {
   item: IconRecord;
   frame: RefObject<HTMLDivElement | null>;
   snapPoint: SnapPoint | null;
   expanded: boolean;
+  className?: string;
 }) {
   const scroll = useRef<HTMLDivElement>(null);
   const compact = snapPoint === peek;
@@ -121,7 +130,11 @@ function Sheet({
   }, [expanded]);
 
   return (
-    <div className={styles.frame} ref={frame} data-color={paperOf(item.id)}>
+    <div
+      className={cn(styles.frame, className)}
+      ref={frame}
+      data-color={paperOf(item.id)}
+    >
       <DrawerHandle
         className="relative z-2 mx-auto flex h-5 w-36 shrink-0 cursor-grab touch-none justify-center rounded-full pt-1.25 active:cursor-grabbing"
         aria-label="Resize inspector"
@@ -196,12 +209,17 @@ function Sheet({
 // Safari on iOS tints its bars from pinned boxes at the page edges, and stops
 // reading them while anything is in the top layer. There the drawer stays in
 // the page, and boxes at the edges give Safari the bar colors.
-function usePageLayer(open: boolean, frame: RefObject<HTMLElement | null>) {
+function usePageLayer(
+  open: boolean,
+  frame: RefObject<HTMLElement | null>,
+  allowed: boolean,
+) {
   // This inspector renders only in the browser, after the page hydrates.
   const [active] = useState(
     () =>
-      ('CSS' in globalThis && CSS.supports('-webkit-touch-callout', 'none')) ||
-      new URLSearchParams(location.search).has('page-layer'),
+      allowed &&
+      (('CSS' in globalThis && CSS.supports('-webkit-touch-callout', 'none')) ||
+        new URLSearchParams(location.search).has('page-layer')),
   );
   const tint = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -255,6 +273,19 @@ export function PrototypeInspector({
 }) {
   const [controller] = useState(() => createDrawerController());
   const frame = useRef<HTMLDivElement>(null);
+  // POC: the shadow study. The mode is read once per page load.
+  const [shadow] = useState(() => {
+    const mode = readShadowMode();
+    const follow: 'js' | 'scroll' = supportsScrollFollow() ? 'scroll' : 'js';
+    return {
+      mode,
+      follow,
+      fellBack: mode === 'page-scroll' && follow === 'js',
+    };
+  });
+  // The shadow follows the sheet until its exit animation ends.
+  const [settledClosed, setSettledClosed] = useState(!open);
+  const tracking = open || !settledClosed;
   useEffect(
     () =>
       open
@@ -262,7 +293,7 @@ export function PrototypeInspector({
         : undefined,
     [controller, open],
   );
-  const pageLayer = usePageLayer(open, frame);
+  const pageLayer = usePageLayer(open, frame, shadow.mode !== 'top-layer');
 
   return (
     <Drawer
@@ -274,7 +305,10 @@ export function PrototypeInspector({
       onOpenChange={(next) => {
         if (!next) close();
       }}
-      onOpenChangeComplete={onOpenChangeComplete}
+      onOpenChangeComplete={(next) => {
+        setSettledClosed(!next);
+        onOpenChangeComplete(next);
+      }}
     >
       <DrawerBackdrop className={cn(styles.backdrop, 'fixed inset-0')} />
       {open && pageLayer.active && (
@@ -282,6 +316,19 @@ export function PrototypeInspector({
           <div ref={pageLayer.tint} aria-hidden className={styles.tint} />
           <div aria-hidden className={styles.floor} />
         </>
+      )}
+      {(shadow.mode === 'page-js' || shadow.mode === 'page-scroll') && (
+        <PageShadow
+          frame={frame}
+          follow={shadow.mode === 'page-scroll' ? shadow.follow : 'js'}
+          tracking={tracking}
+        />
+      )}
+      {open && (
+        <ShadowSwitcher
+          mode={shadow.mode}
+          note={shadow.fellBack ? 'JS fallback' : undefined}
+        />
       )}
       <DrawerContent
         id="inspector"
@@ -308,6 +355,7 @@ export function PrototypeInspector({
               frame={frame}
               snapPoint={snapPoint}
               expanded={expanded}
+              className={frameShadowClass(shadow.mode)}
             />
           )
         }
