@@ -4,6 +4,7 @@ import { SiteAnalytics } from '@/components/site/SiteAnalytics';
 import { SiteShell } from '@/components/site/SiteShell';
 import { assetPath, siteUrl } from '@/lib/navigation';
 import { hasListFilters, iconsPendingKey } from '@/lib/icon-filters';
+import { drawerPropertiesScript } from '@/lib/drawer-properties';
 import { themeScript } from '@/lib/theme';
 import { allo, alloObliques, paperMono } from '@/app/fonts';
 import '@/site.css';
@@ -65,7 +66,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `${themeScript};${pendingScript}`,
+            __html: `${themeScript};${pendingScript};${drawerPropertiesScript}`,
           }}
         />
       </head>

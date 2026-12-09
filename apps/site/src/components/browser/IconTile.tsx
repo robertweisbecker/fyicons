@@ -1,12 +1,24 @@
 import { memo } from 'react';
-import { IconRaysCorner } from 'fyicons';
+import { IconBookmark, IconBookmarkFill, IconRaysCorner } from 'fyicons';
 
 import { CatalogIcon } from '@/components/CatalogIcon';
-import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
+import { GridFocusAction, GridFocusItem } from '@/components/GridFocus';
+import { buttonVariants } from '@/components/ui/button';
+import { toggleVariants } from '@/components/ui/toggle';
 import { cn } from '@/lib/utils';
 import { getIconDisplayName, type IconRecord } from '@/lib/catalog';
 import { getRecentIconAddition } from '@/lib/icon-releases';
+
+const tileButtonClassName = buttonVariants({
+  variant: 'unstyled',
+  size: 'unstyled',
+});
+
+// The look is the shared toggle. These classes only place it and show it.
+const selectToggleClassName = cn(
+  toggleVariants({ variant: 'text', size: 'icon-xs' }),
+  'absolute top-0 right-0 opacity-0 group-focus-within/tile:opacity-100 group-hover/tile:opacity-100 data-pressed:opacity-100 [@media(hover:none)]:opacity-100',
+);
 
 export const IconTile = memo(function IconTile({
   icon,
@@ -35,10 +47,11 @@ export const IconTile = memo(function IconTile({
         selected && 'bg-surface outline-line',
       )}
     >
-      <Button
-        variant="unstyled"
-        size="unstyled"
+      <GridFocusItem
+        value={icon.id}
+        type="button"
         className={cn(
+          tileButtonClassName,
           // --tile-height comes from the grid, which sizes the placeholders with it.
           'icon-tile flex h-(--tile-height) min-h-16 w-full min-w-0 flex-col items-center justify-center gap-2 rounded-lg p-2',
         )}
@@ -65,14 +78,21 @@ export const IconTile = memo(function IconTile({
         >
           {name}
         </span>
-      </Button>
+      </GridFocusItem>
       {toggleSelection && (
-        <Checkbox
-          checked={selected}
+        // No checkbox component: its fixed-position input in each tile made
+        // Chrome slow to paint after a tap.
+        <GridFocusAction
+          value={icon.id}
+          type="button"
           aria-label={'Select ' + name}
-          onCheckedChange={() => toggleSelection(icon.id)}
-          className="absolute top-0 right-0 opacity-0 group-focus-within/tile:opacity-100 group-hover/tile:opacity-100 data-checked:opacity-100 [@media(hover:none)]:opacity-100"
-        />
+          aria-pressed={selected}
+          data-pressed={selected ? '' : undefined}
+          onClick={() => toggleSelection(icon.id)}
+          className={selectToggleClassName}
+        >
+          {selected ? <IconBookmarkFill /> : <IconBookmark />}
+        </GridFocusAction>
       )}
     </div>
   );
