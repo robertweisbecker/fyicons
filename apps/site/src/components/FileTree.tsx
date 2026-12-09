@@ -1,7 +1,14 @@
-import { Collapsible } from '@base-ui/react/collapsible';
+import {
+  Tree,
+  TreeGroup,
+  TreeItem,
+  TreeItemIndicator,
+  TreeItemLabel,
+  treeFromPaths,
+  type TreeItemData,
+} from '@ui-sdk/react/tree';
 import type { ComponentProps } from 'react';
 import { createIconLookup } from '@/components/icon-lookup';
-import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import * as fy from 'fyicons';
 
@@ -36,13 +43,6 @@ export const fileIconColors: Record<string, string> = {
   'file-video': 'text-violet-500',
   'file-audio': 'text-emerald-500',
 };
-type Node = {
-  name: string;
-  path: string;
-  children: Node[];
-  file?: ProjectFile;
-};
-
 export function fileFolders(files: readonly ProjectFile[]) {
   return [
     ...new Set(
@@ -54,27 +54,58 @@ export function fileFolders(files: readonly ProjectFile[]) {
   ];
 }
 
-function fileNodes(files: readonly ProjectFile[]) {
-  const root: Node = { name: '', path: '', children: [] };
-  for (const file of files) {
-    let parent = root;
-    for (const name of file.path.split('/')) {
-      let node = parent.children.find((child) => child.name === name);
-      if (!node) {
-        node = {
-          name,
-          path: parent.path ? `${parent.path}/${name}` : name,
-          children: [],
-        };
-        parent.children.push(node);
-      }
-      parent = node;
-    }
-    parent.file = file;
-  }
-  return root.children;
+function FileRow({ file, label }: { file: ProjectFile; label: string }) {
+  return (
+    <>
+      <span className="size-4 shrink-0" />
+      <FileIcon name={file.icon} className={fileIconColors[file.icon]} />
+      <span className="min-w-0 flex-1 truncate">{label}</span>
+      {file.change === 'M' ? (
+        <FileIcon name="letter-m" className="text-muted" />
+      ) : (
+        file.change && (
+          <span aria-hidden className="text-xs text-muted">
+            {file.change}
+          </span>
+        )
+      )}
+    </>
+  );
 }
 
+function FolderRow({
+  label,
+  open,
+  changed,
+}: {
+  label: string;
+  open: boolean;
+  changed: boolean;
+}) {
+  return (
+    <>
+      <TreeItemIndicator className="text-muted">
+        <FileIcon name={open ? 'chevron-down-sm' : 'chevron-right-sm'} />
+      </TreeItemIndicator>
+      <FileIcon
+        name={open ? 'folder-open' : 'folder'}
+        className="text-blue-500"
+      />
+      <span className="min-w-0 flex-1 truncate">{label}</span>
+      {changed && <FileIcon name="square-dot" className="text-muted" />}
+    </>
+  );
+}
+
+function rowDescription(file: ProjectFile | undefined, changed: boolean) {
+  if (file) return file.change === 'M' ? 'Modified' : undefined;
+  return changed ? 'Contains changed files' : undefined;
+}
+
+/**
+ * A file explorer. Folders come before files at each level; otherwise the
+ * rows keep the order of `files`.
+ */
 export function FileTree({
   files,
   selected,
@@ -90,85 +121,73 @@ export function FileTree({
   onOpenFoldersChange: (folders: string[]) => void;
   compact?: boolean;
 }) {
+  const byPath = new Map(files.map((file) => [file.path, file]));
   const changedFolders = new Set(
     fileFolders(files.filter((file) => file.change)),
   );
-  const row = (file: ProjectFile) => (
-    <Button
-      key={file.path}
-      variant="ghost"
-      size={compact ? 'sm' : 'default'}
-      aria-label={file.path}
-      aria-description={file.change === 'M' ? 'Modified' : undefined}
-      aria-current={selected === file.path ? 'page' : undefined}
-      title={file.path}
-      onClick={() => onSelect(file.path)}
-      className={cn(
-        'w-full min-w-0 justify-start gap-2 px-2 font-normal',
-        selected === file.path && 'bg-current/10',
-      )}
-    >
-      <span className="size-4 shrink-0" aria-hidden />
-      <FileIcon name={file.icon} className={fileIconColors[file.icon]} />
-      <span className="min-w-0 flex-1 truncate text-left">
-        {file.path.split('/').at(-1)}
-      </span>
-      {file.change === 'M' ? (
-        <FileIcon name="letter-m" className="text-muted" />
-      ) : (
-        file.change && <span className="text-xs text-muted">{file.change}</span>
-      )}
-    </Button>
-  );
-  const render = (node: Node) => {
-    if (node.file) return row(node.file);
-    const open = openFolders.includes(node.path);
+  const items = treeFromPaths(files.map((file) => file.path));
+  const render = (item: TreeItemData) => {
+    const file = byPath.get(item.value);
+    const changed = changedFolders.has(item.value);
     return (
-      <Collapsible.Root
-        key={node.path}
-        open={open}
-        onOpenChange={(next) =>
-          onOpenFoldersChange(
-            next
-              ? [...openFolders, node.path]
-              : openFolders.filter((path) => path !== node.path),
-          )
-        }
+      <TreeItem
+        key={item.value}
+        value={item.value}
+        label={item.label}
+        title={file?.path}
+        aria-description={rowDescription(file, changed)}
+        className="outline-none"
       >
-        <Collapsible.Trigger
+        <TreeItemLabel
           className={cn(
-            'flex w-full min-w-0 items-center gap-2 px-2 text-left hover:bg-current/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-muted',
-            compact ? 'h-7 rounded-md text-xs' : 'min-h-9 rounded-lg text-sm',
+            'flex w-full min-w-0 cursor-default items-center gap-2 px-2 hover:bg-current/8 data-[selected]:bg-current/10 [:focus-visible>&]:outline-2 [:focus-visible>&]:-outline-offset-2 [:focus-visible>&]:outline-muted',
+            compact ? 'h-7 rounded-md text-xs' : 'h-9 rounded-lg text-sm',
           )}
-          aria-label={`${node.path} folder`}
-          aria-description={
-            changedFolders.has(node.path) ? 'Contains changed files' : undefined
-          }
         >
-          <FileIcon
-            name={open ? 'chevron-down-sm' : 'chevron-right-sm'}
-            className="text-muted"
-          />
-          <FileIcon
-            name={open ? 'folder-open' : 'folder'}
-            className="text-blue-500"
-          />
-          <span className="min-w-0 flex-1 truncate">{node.name}</span>
-          {changedFolders.has(node.path) && (
-            <FileIcon name="square-dot" className="text-muted" />
+          {file ? (
+            <FileRow file={file} label={item.label} />
+          ) : (
+            <FolderRow
+              label={item.label}
+              open={openFolders.includes(item.value)}
+              changed={changed}
+            />
           )}
-        </Collapsible.Trigger>
-        <Collapsible.Panel
-          className={
-            compact
-              ? 'ml-2 border-l border-line pl-2'
-              : 'ml-4 border-l border-line pl-2'
-          }
-        >
-          {node.children.map(render)}
-        </Collapsible.Panel>
-      </Collapsible.Root>
+        </TreeItemLabel>
+        {item.children && (
+          <TreeGroup
+            className={cn(
+              'border-l border-line pl-2',
+              compact ? 'ml-2' : 'ml-4',
+            )}
+          >
+            {item.children.map(render)}
+          </TreeGroup>
+        )}
+      </TreeItem>
     );
   };
-  return <div>{fileNodes(files).map(render)}</div>;
+  return (
+    <Tree
+      aria-label="Files"
+      items={items}
+      value={selected}
+      activation="manual"
+      // Only files can be selected. A folder press expands or collapses it.
+      // Space on the selected file asks to clear the value; the file stays
+      // selected and is reported again, as for Enter and a press.
+      onValueChange={(value) => {
+        if (value === null) onSelect(selected);
+        else if (byPath.has(value)) onSelect(value);
+      }}
+      // Enter or a press on the selected file changes no value, so it reports here.
+      onAction={(value) => {
+        if (value === selected) onSelect(value);
+      }}
+      expanded={openFolders}
+      onExpandedChange={onOpenFoldersChange}
+    >
+      {items.map(render)}
+    </Tree>
+  );
 }

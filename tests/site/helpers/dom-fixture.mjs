@@ -176,8 +176,10 @@ export function createDomFixture(t, url, { mobile = false } = {}) {
     },
   });
   let unmount = () => {};
-  t.after(() => {
-    unmount();
+  // An unmount can queue work, such as ui-sdk focus recovery, that still needs
+  // the DOM globals. Let it finish before they go.
+  t.after(async () => {
+    await unmount();
     hooks.deregister();
     dom.window.close();
     t.mock.timers.reset();
