@@ -86,9 +86,10 @@ export function CategorySidebar({
                     value={option.value}
                     label={option.label}
                     aria-label={option.label}
+                    // shadcn's data-selected variant matches "true"; ui-sdk sets the bare attribute.
                     className={cn(
                       sidebarItemClassName,
-                      'cursor-default hover:text-ink not-data-selected:hover:bg-hover data-highlighted:text-ink not-data-selected:data-highlighted:bg-hover data-selected:bg-active data-selected:text-ink',
+                      'cursor-default hover:text-ink not-data-[selected]:hover:bg-hover data-highlighted:text-ink not-data-[selected]:data-highlighted:bg-hover data-[selected]:bg-active data-[selected]:text-ink',
                     )}
                   >
                     <CategoryLabel option={option} />
