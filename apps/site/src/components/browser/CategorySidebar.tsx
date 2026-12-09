@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
+import { Listbox, ListboxItem } from '@ui-sdk/react/listbox';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import {
   Select,
@@ -10,7 +11,12 @@ import {
 } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { CatalogIcon } from '@/components/CatalogIcon';
-import { Sidebar, SidebarSection, SidebarItem } from '@/components/Sidebar';
+import {
+  Sidebar,
+  SidebarSection,
+  sidebarItemClassName,
+} from '@/components/Sidebar';
+import { cn } from '@/lib/utils';
 import type { CategoryOption } from '@/lib/category-options';
 
 type Props = {
@@ -35,6 +41,7 @@ export function CategorySidebar({
   onValueChange,
   displayControls,
 }: Props & { displayControls: ReactNode }) {
+  const list = useRef<HTMLDivElement>(null);
   return (
     <Sidebar
       aria-label="Icon filters"
@@ -51,26 +58,44 @@ export function CategorySidebar({
         <ScrollArea.Viewport
           role="region"
           aria-label="Categories"
+          // Base UI makes an overflowing viewport a tab stop; the list is the one tab stop.
+          tabIndex={-1}
           className="h-full scroll-py-1 pr-4 pl-1"
         >
           <ScrollArea.Content className="min-w-0!">
             <SidebarSection title="Categories">
-              <div
-                role="group"
+              <Listbox
+                ref={list}
                 aria-label="Icon categories"
+                activation="manual"
+                // keepInView scrolls only the list, not the ScrollArea viewport around it.
+                onHighlight={(_, { index }) =>
+                  list.current?.children
+                    .item(index)
+                    ?.scrollIntoView({ block: 'nearest' })
+                }
+                value={value}
+                onValueChange={(next) => {
+                  if (next !== null) onValueChange(next);
+                }}
                 className="flex flex-col gap-px"
               >
                 {options.map((option) => (
-                  <SidebarItem
+                  <ListboxItem
                     key={option.value}
-                    active={value === option.value}
-                    onClick={() => onValueChange(option.value)}
+                    value={option.value}
+                    label={option.label}
                     aria-label={option.label}
+                    // shadcn's data-selected variant matches "true"; ui-sdk sets the bare attribute.
+                    className={cn(
+                      sidebarItemClassName,
+                      'cursor-default hover:text-ink not-data-[selected]:hover:bg-hover data-highlighted:text-ink not-data-[selected]:data-highlighted:bg-hover data-[selected]:bg-active data-[selected]:text-ink',
+                    )}
                   >
                     <CategoryLabel option={option} />
-                  </SidebarItem>
+                  </ListboxItem>
                 ))}
-              </div>
+              </Listbox>
             </SidebarSection>
           </ScrollArea.Content>
         </ScrollArea.Viewport>
