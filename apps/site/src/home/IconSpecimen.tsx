@@ -68,6 +68,7 @@ const samples: {
 const cycleDuration = 8000; // 8 seconds
 // In grid units, wide enough to fit both digits of the left ruler.
 const rulerGutter = 0.75;
+const rulerCenter = -rulerGutter / 2;
 
 function useSpecimen() {
   const reducedMotion = useReducedMotionPreference();
@@ -308,27 +309,19 @@ function PixelSpecimen({
         className="pointer-events-none fill-ink/60"
         fontSize="0.45"
         fontFamily="ui-monospace, monospace"
-        dominantBaseline="central"
+        textAnchor="middle"
         aria-hidden="true"
       >
-        <text x={-rulerGutter / 2} y={-rulerGutter / 2} textAnchor="middle">
+        {/* Center digits on the ticks with an offset from the alphabetic baseline. */}
+        <text x={rulerCenter} y={rulerCenter} dy="0.35em">
           0
         </text>
         {[4, 8, 12, 16].map((value) => (
           <g key={value}>
-            <text
-              x={value}
-              y={-rulerGutter}
-              dominantBaseline="text-before-edge"
-              textAnchor={value === 16 ? 'end' : 'middle'}
-            >
+            <text x={value} y={rulerCenter} dy="0.35em">
               {value}
             </text>
-            <text
-              x={-rulerGutter}
-              y={value}
-              dominantBaseline={value === 16 ? 'text-after-edge' : 'central'}
-            >
+            <text x={rulerCenter} y={value} dy="0.35em">
               {value}
             </text>
           </g>
