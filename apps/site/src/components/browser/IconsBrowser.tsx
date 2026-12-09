@@ -226,6 +226,11 @@ export function IconsBrowser() {
     inspect: (icon: IconRecord) =>
       inspectedId === icon.id ? closeInspector() : select(icon),
     toggleSelection,
+    // While the inspector is open, it shows the tile that has focus.
+    followFocus: (id: string) => {
+      const icon = byId.get(id);
+      if (inspectedId && icon) select(icon);
+    },
   };
   const latestTileHandlers = useRef(tileHandlers);
   useLayoutEffect(() => {
@@ -237,6 +242,10 @@ export function IconsBrowser() {
   );
   const toggleTile = useCallback(
     (id: string) => latestTileHandlers.current.toggleSelection(id),
+    [],
+  );
+  const followTileFocus = useCallback(
+    (id: string) => latestTileHandlers.current.followFocus(id),
     [],
   );
   const selectedIdSet = useMemo(() => new Set(selectedIds), [selectedIds]);
@@ -395,6 +404,7 @@ export function IconsBrowser() {
                 selectedIds={selectedIdSet}
                 inspect={inspectTile}
                 toggleSelection={mobile ? undefined : toggleTile}
+                followFocus={followTileFocus}
               />
             </IconGrid>
             {!visible.length && (
