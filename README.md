@@ -159,7 +159,7 @@ Browse the [icon library](https://fyicons.com/icons/) to search by name or explo
 
 For quick actions, right-click an icon in the grid, or long-press it on mobile. The context menu shows the icon's name and offers **Copy name**, **Copy SVG**, and **Download**.
 
-Use **Download** in the homepage's **Quick start** section to get the complete collection as a ZIP. On a desktop screen, you can also select icon checkboxes, open **Saved**, and choose **Download all** to get a smaller collection. Each saved row also has an individual download button.
+Use **Download** in the homepage's **Quick start** section to get the complete collection as a ZIP. On a desktop screen, you can also save icons with the bookmark button on their tiles, open **Saved**, and choose **Download all** to get a smaller collection. Each saved row also has an individual download button.
 
 Each ZIP includes the SVG files, a README, the MIT license, and a `manifest.json` file with icon names, filenames, and SHA-256 checksums. It does not include React components. The site's size control changes the preview only; downloaded SVG files keep their original canvas. To group downloaded icons by category, match their names against the [category rules](apps/site/public/icon-categories.json).
 

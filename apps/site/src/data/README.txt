@@ -37,6 +37,6 @@ Select an icon, then use Copy SVG to copy its SVG code or Download to save its S
 Right-click an icon in the grid, or long-press it on mobile, to open its context menu.
 The menu shows the icon's name and offers Copy name, Copy SVG, and Download.
 Use Download in the homepage's Quick start section to download all icons.
-On a desktop screen, select icon checkboxes, open Saved, then select Download all.
+On a desktop screen, save icons with the bookmark button on their tiles, open Saved, then select Download all.
 Each saved row also has an individual download button.
 The preview size does not change the SVG files.

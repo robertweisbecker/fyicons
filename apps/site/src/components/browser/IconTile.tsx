@@ -1,10 +1,10 @@
 import { memo } from 'react';
-import { IconRaysCorner } from 'fyicons';
+import { IconBookmark, IconBookmarkFill, IconRaysCorner } from 'fyicons';
 
 import { CatalogIcon } from '@/components/CatalogIcon';
-import { GridFocusItem } from '@/components/GridFocus';
+import { GridFocusAction, GridFocusItem } from '@/components/GridFocus';
 import { buttonVariants } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
+import { toggleVariants } from '@/components/ui/toggle';
 import { cn } from '@/lib/utils';
 import { getIconDisplayName, type IconRecord } from '@/lib/catalog';
 import { getRecentIconAddition } from '@/lib/icon-releases';
@@ -13,6 +13,12 @@ const tileButtonClassName = buttonVariants({
   variant: 'unstyled',
   size: 'unstyled',
 });
+
+// The look is the shared toggle. These classes only place it and show it.
+const selectToggleClassName = cn(
+  toggleVariants({ variant: 'text', size: 'icon-xs' }),
+  'absolute top-0 right-0 opacity-0 group-focus-within/tile:opacity-100 group-hover/tile:opacity-100 data-pressed:opacity-100 [@media(hover:none)]:opacity-100',
+);
 
 export const IconTile = memo(function IconTile({
   icon,
@@ -74,14 +80,19 @@ export const IconTile = memo(function IconTile({
         </span>
       </GridFocusItem>
       {toggleSelection && (
-        <Checkbox
-          checked={selected}
-          // The grid is one tab stop. Space on a tile selects it.
-          tabIndex={-1}
+        // No checkbox component: its fixed-position input in each tile made
+        // Chrome slow to paint after a tap.
+        <GridFocusAction
+          value={icon.id}
+          type="button"
           aria-label={'Select ' + name}
-          onCheckedChange={() => toggleSelection(icon.id)}
-          className="absolute top-0 right-0 opacity-0 group-focus-within/tile:opacity-100 group-hover/tile:opacity-100 data-checked:opacity-100 [@media(hover:none)]:opacity-100"
-        />
+          aria-pressed={selected}
+          data-pressed={selected ? '' : undefined}
+          onClick={() => toggleSelection(icon.id)}
+          className={selectToggleClassName}
+        >
+          {selected ? <IconBookmarkFill /> : <IconBookmark />}
+        </GridFocusAction>
       )}
     </div>
   );

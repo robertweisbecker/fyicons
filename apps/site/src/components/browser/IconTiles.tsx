@@ -25,8 +25,8 @@ export function IconTiles({
   followFocus: (id: string) => void;
 }) {
   const [limit, setLimit] = useState(initialTileCount);
-  // The checkboxes are invisible until hover or focus, and they are the most
-  // expensive part of a tile. Leave them out of the HTML and the hydration.
+  // The select buttons are invisible until hover or focus, and they do nothing
+  // before hydration. Leave them out of the HTML and the hydration.
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => {
     startTransition(() => setHydrated(true));
@@ -37,10 +37,7 @@ export function IconTiles({
   }, [hydrated, limit, icons.length]);
 
   return (
-    <GridFocusRoot
-      onFocusMove={followFocus}
-      onToggle={hydrated ? toggleSelection : undefined}
-    >
+    <GridFocusRoot onFocusMove={followFocus}>
       {icons.slice(0, limit).map((icon) => (
         <IconTile
           key={icon.id}

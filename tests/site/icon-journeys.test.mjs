@@ -444,7 +444,12 @@ test('users can filter, save and remove icons, then export the selection or full
     .map((tile) => h.catalog.byId.get(tile.dataset.id));
   for (const icon of selected) {
     const tile = h.tiles.find((element) => element.dataset.id === icon.id);
-    await click(tile.parentElement.querySelector('[role="checkbox"]'));
+    const toggle = tile.parentElement.querySelector(
+      'button[aria-label^="Select "]',
+    );
+    await click(toggle);
+    assert.equal(toggle.getAttribute('aria-pressed'), 'true');
+    assert.equal(tile.getAttribute('aria-pressed'), 'false');
   }
   await click(h.document.querySelector('button[data-selection-trigger]'));
   const dialog = h.document.querySelector('[data-selection-dialog]');
@@ -528,19 +533,22 @@ test('users can filter, save and remove icons, then export the selection or full
   );
 });
 
-test('the icon grid is one tab stop: arrows follow the layout, Space selects, and the open inspector follows focus', async (t) => {
+test('the icon grid has two tab stops: arrows follow the layout, the active tile and its toggle take Tab, and the open inspector follows focus', async (t) => {
   const h = await mountApp(t, 'https://example.test/icons/');
   const tiles = h.tiles;
   assert.equal(tiles.length, h.catalog.icons.length);
-  assert.deepEqual(
-    tiles.filter((tile) => tile.tabIndex === 0),
-    [tiles[0]],
-  );
-  assert.ok(
-    [
-      ...h.document.querySelectorAll('[data-icon-tile] [role="checkbox"]'),
-    ].every((box) => box.tabIndex === -1),
-  );
+  const toggles = [
+    ...h.document.querySelectorAll(
+      '[data-icon-tile] button[aria-label^="Select "]',
+    ),
+  ];
+  assert.equal(toggles.length, tiles.length);
+  // The tile with the tab stop, and the toggle with the tab stop.
+  const stops = () =>
+    [tiles, toggles].map((list) =>
+      list.flatMap((element, index) => (element.tabIndex === 0 ? [index] : [])),
+    );
+  assert.deepEqual(stops(), [[0], [0]]);
   // jsdom has no layout. Place the tiles in rows of four, so that the last row
   // is short.
   const columns = 4;
@@ -596,21 +604,30 @@ test('the icon grid is one tab stop: arrows follow the layout, Space selects, an
   assert.equal(focused(), last, 'Down past a short last row goes to its end');
   await key('Home', { metaKey: true });
   assert.equal(focused(), 0);
-  assert.deepEqual(
-    tiles.filter((tile) => tile.tabIndex === 0),
-    [tiles[0]],
-  );
+  assert.deepEqual(stops(), [[0], [0]]);
 
-  await key(' ');
-  const box = tiles[0].parentElement.querySelector('[role="checkbox"]');
-  assert.equal(box.getAttribute('aria-checked'), 'true', 'Space selects');
-  assert.equal(tiles[0].getAttribute('aria-pressed'), 'false');
+  const space = await key(' ');
+  assert.ok(!space.defaultPrevented, 'Space on a tile is its native press');
+  assert.equal(toggles[0].getAttribute('aria-pressed'), 'false');
   await key('ArrowRight');
+  assert.deepEqual(stops(), [[1], [1]], 'the toggle stop moves with the tile');
+  await click(toggles[1]);
+  assert.equal(toggles[1].getAttribute('aria-pressed'), 'true');
   assert.equal(
     h.document.querySelectorAll('.icon-tile[aria-pressed="true"]').length,
     0,
-    'focus opens no inspector',
+    'neither focus nor a toggle opens the inspector',
   );
+  await act(async () => toggles[3].focus());
+  assert.deepEqual(stops(), [[3], [3]], 'a focused toggle takes the tab stop');
+  await act(async () => toggles[1].focus());
+  await key('ArrowDown');
+  assert.equal(
+    focused(),
+    1 + columns,
+    'an arrow on a toggle moves from its tile',
+  );
+  await key('ArrowUp');
 
   await click(tiles[1]);
   assert.equal(tiles[1].getAttribute('aria-pressed'), 'true');

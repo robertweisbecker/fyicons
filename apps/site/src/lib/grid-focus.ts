@@ -5,13 +5,10 @@ import {
   spatialMove,
   type RovingFocusMoveContext,
 } from '@ui-sdk/core';
-import { hasModifier } from '@/lib/keyboard';
 
 type GridFocusOptions = {
   /** Runs when a key moves focus to another item. */
   onFocusMove?: (value: string) => void;
-  /** Space calls it on the focused item. Without it, Space presses the item. */
-  onToggle?: (value: string) => void;
 };
 
 type GridFocusState = { focused: string | null };
@@ -56,16 +53,14 @@ function gridMove(event: KeyboardEvent, group: RovingFocusMoveContext) {
   return sideways(event.key, group);
 }
 
-const isToggleKey = (event: KeyboardEvent) =>
-  event.key === ' ' && !event.shiftKey && !hasModifier(event);
-
 /**
  * One tab stop for items that flow into rows, such as icon tiles or the keys
- * of an on-screen keyboard, with arrow keys between them.
+ * of an on-screen keyboard, with arrow keys between them. An item can have an
+ * action, such as a tile's save button, which is the next tab stop after it.
  */
 export const gridFocus = definePrimitive({
   name: 'grid-focus',
-  options: { onFocusMove: 'callback', onToggle: 'callback' },
+  options: { onFocusMove: 'callback' },
   state: (_options: GridFocusOptions): GridFocusState => ({ focused: null }),
   api: (context) => {
     const roving = createRovingFocus(context, {
@@ -73,23 +68,19 @@ export const gridFocus = definePrimitive({
       key: 'focused',
       move: gridMove,
     });
+    function keydown(event: KeyboardEvent, el: HTMLElement) {
+      if (event.defaultPrevented) return;
+      const moved = roving.keydown(event, el);
+      if (moved && moved.key !== moved.from)
+        context.options().onFocusMove?.(moved.key);
+    }
     return {
       roving,
-      keydown(event: KeyboardEvent, el: HTMLElement, key: string) {
-        if (event.defaultPrevented) return;
-        const { onFocusMove, onToggle } = context.options();
-        if (onToggle && isToggleKey(event)) {
-          event.preventDefault();
-          if (!event.repeat) onToggle(key);
-          return;
-        }
-        const moved = roving.keydown(event, el);
-        if (moved && moved.key !== moved.from) onFocusMove?.(moved.key);
-      },
-      // Firefox presses a button when Space comes up, whatever keydown did.
-      keyup(event: KeyboardEvent) {
-        if (context.options().onToggle && isToggleKey(event))
-          event.preventDefault();
+      keydown,
+      /** A key on an action moves focus as it does from the action's item. */
+      actionKeydown(event: KeyboardEvent, key: string) {
+        const item = roving.items().find((entry) => entry.key === key);
+        if (item) keydown(event, item.el);
       },
     };
   },
@@ -102,12 +93,24 @@ export const gridFocus = definePrimitive({
         tabindex: part.api.roving.tabIndex(state, part),
       }),
       on: {
-        keydown: (event, { el, key, api }) => {
-          if (el) api.keydown(event, el, key);
+        keydown: (event, { el, api }) => {
+          if (el) api.keydown(event, el);
         },
-        keyup: (event, { api }) => api.keyup(event),
       },
       bind: (el, part) => part.api.roving.bind(el, part),
+    }),
+    // Its `value` is the value of its item, and it has the tab stop with it.
+    action: slot<{ value: string }>({
+      props: { value: 'string' },
+      selects: selects({ focused: ({ key }) => [key, null] }),
+      attrs: (state, part) => ({
+        tabindex: part.api.roving.tabIndex(state, part),
+      }),
+      on: {
+        // A press can focus an action whose item does not have the tab stop.
+        focus: (_event, { key, api }) => api.roving.remember(key),
+        keydown: (event, { key, api }) => api.actionKeydown(event, key),
+      },
     }),
   }),
 });
