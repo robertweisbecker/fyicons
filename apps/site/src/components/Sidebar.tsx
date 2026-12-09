@@ -34,6 +34,10 @@ export function SidebarSection({
   );
 }
 
+/** The row that sidebar links, buttons, and options share. */
+export const sidebarItemClassName =
+  'flex min-h-8 w-full items-center gap-2 rounded-md px-2 py-1.5 text-start text-xs text-ink/72 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
+
 type ItemProps = {
   active?: boolean;
   icon?: IconSlot;
@@ -51,7 +55,7 @@ export function SidebarItem({
   ...props
 }: ItemProps) {
   const className = cn(
-    'flex min-h-8 w-full items-center gap-2 rounded-md px-2 py-1.5 text-start text-xs text-ink/72 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
+    sidebarItemClassName,
     active ? 'bg-active text-ink' : 'hover:bg-hover hover:text-ink',
   );
   const content = (

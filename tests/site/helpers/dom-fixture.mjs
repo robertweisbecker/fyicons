@@ -29,6 +29,7 @@ export function createDomFixture(t, url, { mobile = false } = {}) {
   dom.window.scrollTo = () => {};
   dom.window.scrollBy = () => {};
   dom.window.Element.prototype.getAnimations = () => [];
+  dom.window.Element.prototype.scrollIntoView = () => {};
   const ResizeObserver = class {
     observe() {}
     unobserve() {}
@@ -67,6 +68,7 @@ export function createDomFixture(t, url, { mobile = false } = {}) {
     'MouseEvent',
     'CustomEvent',
     'MutationObserver',
+    'HTMLFieldSetElement',
   ])
     globals[name] = dom.window[name];
   const requests = [];

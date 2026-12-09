@@ -387,9 +387,72 @@ test('a category link shows its icons without a request', async (t) => {
   assert.deepEqual(tileIds(h), category.icons.map(({ id }) => id).sort());
   assert.equal(
     h.document.querySelector(
-      `[aria-label="Icon categories"] button[aria-label="${category.name}"]`,
+      `[role="listbox"][aria-label="Icon categories"] [role="option"][aria-label="${category.name}"]`,
     ).textContent,
     `${category.name}${category.icons.length}`,
+  );
+});
+
+test('the category list is one tab stop that browses with keys and selects on Enter', async (t) => {
+  const h = await mountApp(t, 'https://example.test/icons/');
+  const { KeyboardEvent } = h.window;
+  const list = h.document.querySelector(
+    '[role="listbox"][aria-label="Icon categories"]',
+  );
+  const options = [...list.querySelectorAll('[role="option"]')];
+  const names = options.map((option) => option.getAttribute('aria-label'));
+  assert.equal(names[0], 'All');
+  assert.ok(names.every((name) => !/\d/.test(name)));
+  assert.deepEqual(
+    options.map((option) => option.tabIndex),
+    options.map((_, index) => (index === 0 ? 0 : -1)),
+  );
+  assert.equal(options[0].getAttribute('aria-selected'), 'true');
+
+  const press = (key) =>
+    act(async () =>
+      h.document.activeElement.dispatchEvent(
+        new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }),
+      ),
+    );
+  await act(async () => options[0].focus());
+  await press('ArrowDown');
+  assert.equal(h.document.activeElement, options[1]);
+  const revealed = [];
+  t.mock.method(h.window.Element.prototype, 'scrollIntoView', function () {
+    revealed.push(this);
+  });
+  await press('End');
+  assert.equal(h.document.activeElement, options.at(-1));
+  assert.equal(revealed.at(-1), options.at(-1));
+  await press('Home');
+  assert.equal(h.document.activeElement, options[0]);
+  const letter = names.at(-1)[0].toLowerCase();
+  await press(letter);
+  assert.equal(
+    h.document.activeElement,
+    options.find(
+      (option, index) =>
+        index > 0 && names[index].toLowerCase().startsWith(letter),
+    ),
+  );
+  assert.equal(
+    new URLSearchParams(h.window.location.search).get('category'),
+    null,
+  );
+  assert.equal(h.tiles.length, h.catalog.icons.length);
+
+  const chosen = h.document.activeElement.getAttribute('aria-label');
+  await press('Enter');
+  const category = h.catalog.categories.find(({ name }) => name === chosen);
+  assert.equal(
+    new URLSearchParams(h.window.location.search).get('category'),
+    category.id,
+  );
+  assert.equal(h.document.activeElement.getAttribute('aria-selected'), 'true');
+  assert.equal(
+    list.querySelectorAll('[role="option"][aria-selected="true"]').length,
+    1,
   );
 });
 
@@ -431,7 +494,7 @@ test('users can filter, save and remove icons, then export the selection or full
   });
   await click(
     h.document.querySelector(
-      `[aria-label="Icon categories"] button[aria-label="${category.name}"]`,
+      `[role="listbox"][aria-label="Icon categories"] [role="option"][aria-label="${category.name}"]`,
     ),
   );
   assert.equal(
