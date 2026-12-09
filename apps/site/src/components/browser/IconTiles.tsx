@@ -1,6 +1,7 @@
 import { startTransition, useEffect, useState } from 'react';
 import { IconTile } from '@/components/browser/IconTile';
 import { TilePlaceholders } from '@/components/browser/TilePlaceholders';
+import { GridFocusRoot } from '@/components/GridFocus';
 import type { IconRecord } from '@/lib/catalog';
 
 // The prerendered HTML holds about one large screen of tiles. The others mount
@@ -14,12 +15,14 @@ export function IconTiles({
   selectedIds,
   inspect,
   toggleSelection,
+  followFocus,
 }: {
   icons: IconRecord[];
   inspectedId: string | null;
   selectedIds: ReadonlySet<string>;
   inspect: (icon: IconRecord) => void;
   toggleSelection?: (id: string) => void;
+  followFocus: (id: string) => void;
 }) {
   const [limit, setLimit] = useState(initialTileCount);
   // The checkboxes are invisible until hover or focus, and they are the most
@@ -34,7 +37,10 @@ export function IconTiles({
   }, [hydrated, limit, icons.length]);
 
   return (
-    <>
+    <GridFocusRoot
+      onFocusMove={followFocus}
+      onToggle={hydrated ? toggleSelection : undefined}
+    >
       {icons.slice(0, limit).map((icon) => (
         <IconTile
           key={icon.id}
@@ -46,6 +52,6 @@ export function IconTiles({
         />
       ))}
       <TilePlaceholders start={limit} count={icons.length - limit} />
-    </>
+    </GridFocusRoot>
   );
 }

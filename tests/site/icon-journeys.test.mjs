@@ -527,3 +527,100 @@ test('users can filter, save and remove icons, then export the selection or full
     'only the remaining icon is restored from storage',
   );
 });
+
+test('the icon grid is one tab stop: arrows follow the layout, Space selects, and the open inspector follows focus', async (t) => {
+  const h = await mountApp(t, 'https://example.test/icons/');
+  const tiles = h.tiles;
+  assert.equal(tiles.length, h.catalog.icons.length);
+  assert.deepEqual(
+    tiles.filter((tile) => tile.tabIndex === 0),
+    [tiles[0]],
+  );
+  assert.ok(
+    [
+      ...h.document.querySelectorAll('[data-icon-tile] [role="checkbox"]'),
+    ].every((box) => box.tabIndex === -1),
+  );
+  // jsdom has no layout. Place the tiles in rows of four, so that the last row
+  // is short.
+  const columns = 4;
+  const last = tiles.length - 1;
+  assert.notEqual(tiles.length % columns, 0);
+  const measure = h.window.Element.prototype.getBoundingClientRect;
+  t.mock.method(
+    h.window.Element.prototype,
+    'getBoundingClientRect',
+    function () {
+      const index = tiles.indexOf(this);
+      if (index < 0) return measure.call(this);
+      const left = (index % columns) * 100;
+      const top = Math.floor(index / columns) * 100;
+      return { left, top, right: left + 80, bottom: top + 80 };
+    },
+  );
+  const key = async (name, init = {}) => {
+    const event = new h.window.KeyboardEvent('keydown', {
+      key: name,
+      bubbles: true,
+      cancelable: true,
+      ...init,
+    });
+    await act(async () => h.document.activeElement.dispatchEvent(event));
+    return event;
+  };
+  const focused = () => tiles.indexOf(h.document.activeElement);
+
+  await act(async () => tiles[0].focus());
+  const edge = await key('ArrowUp');
+  assert.equal(focused(), 0, 'Up on the first row stays');
+  assert.ok(edge.defaultPrevented, 'and does not scroll the page');
+  await key('ArrowLeft');
+  assert.equal(focused(), 0, 'Left on the first tile stays');
+  await key('ArrowRight');
+  assert.equal(focused(), 1);
+  await key('ArrowDown');
+  assert.equal(focused(), 1 + columns, 'Down moves one row');
+  await key('Home');
+  assert.equal(focused(), columns, 'Home goes to the start of the row');
+  await key('End');
+  assert.equal(focused(), 2 * columns - 1, 'End goes to the end of the row');
+  await key('ArrowRight');
+  assert.equal(focused(), 2 * columns, 'Right continues on the next row');
+  await key('End', { ctrlKey: true });
+  assert.equal(focused(), last);
+  await key('ArrowDown');
+  assert.equal(focused(), last, 'Down on the last row stays');
+  await key('ArrowUp');
+  await key('End');
+  await key('ArrowDown');
+  assert.equal(focused(), last, 'Down past a short last row goes to its end');
+  await key('Home', { metaKey: true });
+  assert.equal(focused(), 0);
+  assert.deepEqual(
+    tiles.filter((tile) => tile.tabIndex === 0),
+    [tiles[0]],
+  );
+
+  await key(' ');
+  const box = tiles[0].parentElement.querySelector('[role="checkbox"]');
+  assert.equal(box.getAttribute('aria-checked'), 'true', 'Space selects');
+  assert.equal(tiles[0].getAttribute('aria-pressed'), 'false');
+  await key('ArrowRight');
+  assert.equal(
+    h.document.querySelectorAll('.icon-tile[aria-pressed="true"]').length,
+    0,
+    'focus opens no inspector',
+  );
+
+  await click(tiles[1]);
+  assert.equal(tiles[1].getAttribute('aria-pressed'), 'true');
+  // The inspector takes focus when it opens.
+  await act(async () => tiles[1].focus());
+  await key('ArrowRight');
+  assert.equal(focused(), 2);
+  assert.deepEqual(
+    tiles.filter((tile) => tile.getAttribute('aria-pressed') === 'true'),
+    [tiles[2]],
+    'the open inspector follows focus by one tile',
+  );
+});
