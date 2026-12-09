@@ -174,10 +174,13 @@ export function FileTree({
       value={selected}
       activation="manual"
       // Only files can be selected. A folder press expands or collapses it.
+      // Space on the selected file asks to clear the value; the file stays
+      // selected and is reported again, as for Enter and a press.
       onValueChange={(value) => {
-        if (value !== null && byPath.has(value)) onSelect(value);
+        if (value === null) onSelect(selected);
+        else if (byPath.has(value)) onSelect(value);
       }}
-      // A press on the selected file changes no value, so it reports here.
+      // Enter or a press on the selected file changes no value, so it reports here.
       onAction={(value) => {
         if (value === selected) onSelect(value);
       }}

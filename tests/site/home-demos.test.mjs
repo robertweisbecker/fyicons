@@ -103,6 +103,13 @@ test('the file tree is one tab stop, and only its files can be selected', async 
     ['src/lib/a.ts', 'README.md', 'README.md'],
     'a press on the selected file reports it again',
   );
+  await press(' ');
+  await press('Enter');
+  assert.deepEqual(
+    selections.slice(3),
+    ['README.md', 'README.md'],
+    'Space and Enter on the selected file report it again',
+  );
   await press('Home');
   await press('ArrowLeft');
   assert.equal(row('src').getAttribute('aria-expanded'), 'false');
