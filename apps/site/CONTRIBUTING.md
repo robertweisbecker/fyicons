@@ -78,6 +78,26 @@ Development startup and production builds generate `public/downloads/fyicons.zip
 
 Follow [Icon sources](../../docs/icon-sources.md#category-rules) for rule syntax and generation. The site applies the category rules when it builds; the browser does not request them. A running dev server shows saved rules without a restart. Build again to use updated rules in the production preview. The public rules file is also available at its original URL.
 
+## Search synonyms and similar shapes
+
+`npm run generate:search` writes two files in `apps/site/src/data/`. Development startup and the build run it after `generate:icons`. Commit the changed files. `npm run check:search` checks that they are current without writing files.
+
+- `search-synonyms.json` maps a query word to words from FYIcons names. With it, a search for `email` finds the `envelope` icons. The pinned `gpu-icons-search` model proposes the words when the script runs. The script keeps only words that are in icon names, and drops words that are in more than 24 icons.
+- `similar-icons.json` lists, for each icon, the icons with the closest outline. The inspector shows them as Similar shapes. The pinned `sketch-svg-match` package compares the SVGs in `icons/`. The comparison uses shape only, so some results have a different meaning.
+
+Both packages are development dependencies. The website bundle contains only the two JSON files.
+
+To correct the synonyms, edit [`apps/site/search-synonyms.json`](search-synonyms.json), then run `npm run generate:search`. `add` puts words first for a query, and `remove` deletes generated words:
+
+```json
+{
+  "add": { "gear": ["cog", "settings"] },
+  "remove": { "share": ["keyboard"] }
+}
+```
+
+Each word in `add` must be a complete word of an icon name. A text match always ranks before a synonym match. The model's training data contains names and search terms of other icon sets, but no artwork.
+
 ## Icon release history
 
 `npm run version:packages` updates the inspector's Added and Updated versions when it prepares a release. It compares canonical artwork and names by collection and component ID across the `fyicons@*` tags. For the version being prepared, it uses the current icon inventory until its tag exists. Fetch the release tags before running the version command locally.

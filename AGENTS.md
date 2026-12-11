@@ -5,7 +5,7 @@ FYIcons is an MIT-licensed 16 × 16 SVG icon library: the npm package `packages/
 ## Sources and generated files
 
 - Edit artwork in `icons/*.svg`, icon metadata in `icons/manifest.json`, and category rules in `apps/site/public/icon-categories.json`.
-- Regenerate these files instead of editing them: `packages/fyicons/src/`, `registry.json`, `apps/site/src/icons/registry.ts`, `apps/site/src/data/{catalog-runtime,catalog-summary,icon-releases}.json`, and `apps/site/public/icon-categories.schema.json`. The pre-edit hook names the command that rebuilds each one. Builds also rewrite them, so inspect the diff after a build.
+- Regenerate these files instead of editing them: `packages/fyicons/src/`, `registry.json`, `apps/site/src/icons/registry.ts`, `apps/site/src/data/{catalog-runtime,catalog-summary,icon-releases,search-synonyms,similar-icons}.json`, and `apps/site/public/icon-categories.schema.json`. The pre-edit hook names the command that rebuilds each one. Builds also rewrite them, so inspect the diff after a build.
 
 Read [Icon sources](docs/icon-sources.md) before you change icons, imports, or generation scripts. It holds the rules that protect the published output. In short: keep SVG bytes, geometry, the viewBox, and instance-safe ID references unless the task changes artwork; import only through the shared normalizer, never with per-icon settings; turn visible foreground paint into `currentColor` but keep mask and clip paint; and leave every file unchanged when an import rejects its input.
 
