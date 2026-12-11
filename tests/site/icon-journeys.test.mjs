@@ -480,19 +480,56 @@ test('a search for a category name finds the icons of that category', async (t) 
   );
 });
 
-test('a search for a synonym finds icons that do not contain the query', async (t) => {
+test('a search finds synonym matches and lists them after the text matches in every sort', async (t) => {
   const h = await mountApp(t, 'https://example.test/icons/');
-  // A query that no icon name contains, so every result is a synonym match.
-  const [query, words] = Object.entries(searchSynonyms.synonyms).find(
-    ([query]) => h.catalog.icons.every(({ name }) => !name.includes(query)),
+  const viaSynonym = (words) =>
+    h.catalog.icons.filter(({ name }) =>
+      name.split('-').some((word) => words.includes(word)),
+    );
+  // A query that is in some icon names and has synonyms in other names.
+  const entry = Object.entries(searchSynonyms.synonyms).find(
+    ([query, words]) =>
+      h.catalog.icons.some(({ name }) => name.split('-').includes(query)) &&
+      viaSynonym(words).some(({ name }) => !name.includes(query)) &&
+      // A category name that contains the query would match every icon in it.
+      h.catalog.categories.every(
+        ({ name }) => !name.toLowerCase().includes(query),
+      ),
   );
+  assert.ok(entry, 'a synonym with text matches and synonym matches exists');
+  const [query, words] = entry;
+  // Icons that only a synonym finds: no text of theirs contains the query.
+  const categoryNames = new Map(
+    h.catalog.categories.map(({ id, name }) => [id, name]),
+  );
+  const synonymOnly = new Set(
+    viaSynonym(words)
+      .filter(
+        (icon) =>
+          ![
+            icon.name,
+            icon.originalName,
+            icon.componentName,
+            icon.id,
+            ...icon.categories.map((id) => categoryNames.get(id)),
+          ].some((text) => text.toLowerCase().includes(query)),
+      )
+      .map(({ id }) => id),
+  );
+  assert.ok(synonymOnly.size > 0);
   await search(t, h, query);
-  const shown = new Set(tileIds(h));
-  const expected = h.catalog.icons.filter(({ name }) =>
-    name.split('-').some((word) => words.includes(word)),
-  );
-  assert.ok(expected.length > 0);
-  assert.ok(expected.every(({ id }) => shown.has(id)));
+  for (const sort of ['alphabetical', 'addedAt']) {
+    await click(h.document.querySelector('[data-icon-sort]'));
+    await click(h.document.querySelector(`[data-sort-value="${sort}"]`));
+    const shown = h.tiles.map((tile) => tile.dataset.id);
+    assert.ok([...synonymOnly].every((id) => shown.includes(id)));
+    // The category label can also match, so compare by name only.
+    const firstSynonym = shown.findIndex((id) => synonymOnly.has(id));
+    const lastByName = shown.findLastIndex((id) =>
+      h.catalog.byId.get(id).name.includes(query),
+    );
+    assert.ok(lastByName < firstSynonym, `${sort}: text matches come first`);
+  }
 });
 
 test('users can filter, save and remove icons, then export the selection or full library', async (t) => {

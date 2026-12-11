@@ -63,11 +63,11 @@ git ls-files -z | xargs -0 node scripts/agent-hooks/check-private-content.mjs
 
 ## Choose checks for the change
 
-| Change                               | Checks                                                                                                              |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| Documentation                        | Check formatting, relative links, examples, and statements against the source. No build or full test run is needed. |
-| Icon sources, generation, or imports | Run `npm test`, `npm run check:icons`, and `npm run build`. These changes also affect generated website data.       |
-| Package or registry                  | Use the [release checks](docs/releases.md#release-checks).                                                          |
+| Change                               | Checks                                                                                                                                                           |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Documentation                        | Check formatting, relative links, examples, and statements against the source. No build or full test run is needed.                                              |
+| Icon sources, generation, or imports | Run `npm test`, `npm run check:icons`, and `npm run build`. These changes also affect generated website data. Commit the search data that the build regenerates. |
+| Package or registry                  | Use the [release checks](docs/releases.md#release-checks).                                                                                                       |
 
 Run `npm run test:package` for React icons, SVG sources, import safety, generation, icon comparisons, and release notes. These tests are in `tests/package/`. Pipeline tests also check the generated catalog and preserved category rules.
 

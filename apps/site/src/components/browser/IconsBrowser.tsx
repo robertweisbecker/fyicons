@@ -107,7 +107,8 @@ export function IconsBrowser() {
   const [packing, setPacking] = useState(false);
   const lastSelected = useRef<string | null>(null);
   const visible = useMemo(() => {
-    const results = searchIcons(
+    const field = sort === 'addedAt' ? 'added' : 'updated';
+    return searchIcons(
       icons.filter(
         (icon) =>
           (activeCategory === 'all' ||
@@ -116,14 +117,11 @@ export function IconsBrowser() {
       ),
       query,
       'alphabetical',
+      sort === 'alphabetical'
+        ? undefined
+        : (a, b) =>
+            getIconReleaseOrder(b.id, field) - getIconReleaseOrder(a.id, field),
     );
-    if (sort === 'alphabetical') return results;
-    const field = sort === 'addedAt' ? 'added' : 'updated';
-    results.sort(
-      (a, b) =>
-        getIconReleaseOrder(b.id, field) - getIconReleaseOrder(a.id, field),
-    );
-    return results;
   }, [query, activeCategory, showFilled, sort]);
   const selectedIcons = useMemo(
     () =>

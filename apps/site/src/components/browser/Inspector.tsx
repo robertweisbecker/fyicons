@@ -234,7 +234,14 @@ function Details({
                 key={icon.id}
                 icon={<CatalogIcon name={icon.id} />}
                 label={getIconDisplayName(icon)}
-                onClick={() => select(icon)}
+                onClick={(event) => {
+                  // The next icon has a different list, so this button goes
+                  // away. Keep keyboard focus in the inspector.
+                  event.currentTarget
+                    .closest<HTMLElement>('#inspector')
+                    ?.focus({ preventScroll: true });
+                  select(icon);
+                }}
               />
             ))}
           </div>

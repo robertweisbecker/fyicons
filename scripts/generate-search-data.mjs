@@ -1,6 +1,6 @@
 // Writes the website's search synonyms and similar-icon lists.
-// Both files depend only on icons/manifest.json, icons/*.svg, and
-// apps/site/search-synonyms.json, so the output is the same on every machine.
+// Both files depend only on icons/manifest.json, icons/*.svg,
+// apps/site/search-synonyms.json, and the two pinned packages.
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -30,7 +30,19 @@ const readJson = async (file) =>
   JSON.parse(await readFile(path.join(root, file), 'utf8'));
 
 const manifest = await readJson('icons/manifest.json');
-const overrides = await readJson('apps/site/search-synonyms.json');
+const overridesFile = 'apps/site/search-synonyms.json';
+const overrides = await readJson(overridesFile);
+for (const list of ['add', 'remove']) {
+  const entries = Object.entries(overrides[list] ?? {});
+  // Search splits a query at spaces and compares in lowercase.
+  const invalid = entries.filter(
+    ([query, words]) => !/^[a-z0-9-]+$/.test(query) || !Array.isArray(words),
+  );
+  if (invalid.length)
+    throw new Error(
+      `${overridesFile}: each "${list}" entry needs a lowercase query word without spaces and a list of words: ${invalid.map(([query]) => query).join(', ')}`,
+    );
+}
 const icons = manifest.icons;
 
 /** Words of an icon name. Numbers are not words: `bell-2` is a `bell`. */
@@ -58,7 +70,7 @@ async function buildSynonyms() {
   // names related words, and only words from FYIcons names are kept.
   const queries = Object.keys(
     JSON.parse(await readFile(path.join(dist, 'aliases.json'), 'utf8')),
-  ).filter((word) => /^[a-z]{3,}$/.test(word));
+  ).filter((word) => /^[a-z]{2,}$/.test(word));
   const table = {};
   for (const query of queries.sort()) {
     const predictions = await predictor.predict(query, { limit: 12 });
@@ -77,16 +89,22 @@ async function buildSynonyms() {
     if (words.length) table[query] = words;
   }
   predictor.dispose();
-  for (const [query, words] of Object.entries(overrides.remove)) {
-    const kept = (table[query] ?? []).filter((word) => !words.includes(word));
+  for (const [query, words] of Object.entries(overrides.remove ?? {})) {
+    const generated = table[query] ?? [];
+    const unused = words.filter((word) => !generated.includes(word));
+    if (unused.length)
+      console.warn(
+        `Warning: ${overridesFile} removes words that are not generated for "${query}": ${unused.join(', ')}`,
+      );
+    const kept = generated.filter((word) => !words.includes(word));
     if (kept.length) table[query] = kept;
     else delete table[query];
   }
-  for (const [query, words] of Object.entries(overrides.add)) {
+  for (const [query, words] of Object.entries(overrides.add ?? {})) {
     const unknown = words.filter((word) => !iconCounts.has(word));
     if (unknown.length)
       throw new Error(
-        `apps/site/search-synonyms.json: "${query}" names words that no icon name contains: ${unknown.join(', ')}`,
+        `${overridesFile}: "${query}" names words that no icon name contains: ${unknown.join(', ')}`,
       );
     table[query] = [...new Set([...words, ...(table[query] ?? [])])];
   }
@@ -103,7 +121,7 @@ async function buildSimilar() {
   const baseNames = new Map(icons.map((icon) => [icon.name, icon.baseName]));
   const similar = {};
   for (const { name, baseName } of icons) {
-    const names = matchById(index, name, { limit: maxSimilar + 8 })
+    const names = matchById(index, name, { limit: maxSimilar + 16 })
       .filter(
         ({ id, score }) =>
           // The inspector lists variants of the same icon separately.
