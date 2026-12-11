@@ -13,6 +13,8 @@ export function searchIcons(
   items: IconRecord[],
   query: string,
   sort: 'alphabetical' | 'relevance' = 'relevance',
+  /** Replaces the order by name. Synonym matches still follow text matches. */
+  compare?: (a: IconRecord, b: IconRecord) => number,
 ) {
   const term = query.toLowerCase().trim();
   const words = term.split(/\s+/);
@@ -56,6 +58,8 @@ export function searchIcons(
     // Icons that match only through a synonym always follow the text matches.
     const synonymOnly = Number(a.rank === 3) - Number(b.rank === 3);
     if (synonymOnly) return synonymOnly;
+    const order = compare?.(a.icon, b.icon);
+    if (order) return order;
     return byName.compare(a.sortName, b.sortName);
   });
   return ranked.map(({ icon }) => icon);

@@ -80,9 +80,9 @@ Follow [Icon sources](../../docs/icon-sources.md#category-rules) for rule syntax
 
 ## Search synonyms and similar shapes
 
-`npm run generate:search` writes two files in `apps/site/src/data/`. Development startup and the build run it after `generate:icons`. Commit the changed files. `npm run check:search` checks that they are current without writing files.
+`npm run generate:search` writes two files in `apps/site/src/data/`. Development startup and the build run it after `generate:icons`. Commit the changed files, also after an icon is added, renamed, or redrawn. `npm run check:search` checks that they are current without writing files, and CI runs it before the build.
 
-- `search-synonyms.json` maps a query word to words from FYIcons names. With it, a search for `email` finds the `envelope` icons. The pinned `gpu-icons-search` model proposes the words when the script runs. The script keeps only words that are in icon names, and drops words that are in more than 24 icons.
+- `search-synonyms.json` maps a query word to words from FYIcons names. With it, a search for `email` finds the `envelope` icons. The pinned `gpu-icons-search` model proposes the words when the script runs. The script keeps at most five words for a query. Each one is a word of an icon name. It drops words that are in more than 24 icons, and direction and size words such as `left` and `sm`.
 - `similar-icons.json` lists, for each icon, the icons with the closest outline. The inspector shows them as Similar shapes. The pinned `sketch-svg-match` package compares the SVGs in `icons/`. The comparison uses shape only, so some results have a different meaning.
 
 Both packages are development dependencies. The website bundle contains only the two JSON files.
@@ -96,7 +96,7 @@ To correct the synonyms, edit [`apps/site/search-synonyms.json`](search-synonyms
 }
 ```
 
-Each word in `add` must be a complete word of an icon name. A text match always ranks before a synonym match. The model's training data contains names and search terms of other icon sets, but no artwork.
+A query is one lowercase word. Each word in `add` must be a complete word of an icon name. In every sort order, the icons that match the text come before the icons that only a synonym finds. The model's [training data](https://github.com/antfu/gpu-icons-search/blob/main/THIRD_PARTY_NOTICES.md) contains names and search terms of other icon sets, but no artwork.
 
 ## Icon release history
 
