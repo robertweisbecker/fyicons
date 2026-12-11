@@ -5,6 +5,7 @@ import { act } from 'react';
 import { unzipSync, strFromU8 } from 'fflate';
 import releaseHistory from '../../apps/site/src/data/icon-releases.json' with { type: 'json' };
 import categoryRules from '../../apps/site/public/icon-categories.json' with { type: 'json' };
+import searchSynonyms from '../../apps/site/src/data/search-synonyms.json' with { type: 'json' };
 import { mountApp } from './helpers/app-harness.mjs';
 
 // A category of the current rules that has some of the icons, not all of them.
@@ -477,6 +478,21 @@ test('a search for a category name finds the icons of that category', async (t) 
     h.document.querySelector('input[aria-label="Search icons"]').value,
     query,
   );
+});
+
+test('a search for a synonym finds icons that do not contain the query', async (t) => {
+  const h = await mountApp(t, 'https://example.test/icons/');
+  // A query that no icon name contains, so every result is a synonym match.
+  const [query, words] = Object.entries(searchSynonyms.synonyms).find(
+    ([query]) => h.catalog.icons.every(({ name }) => !name.includes(query)),
+  );
+  await search(t, h, query);
+  const shown = new Set(tileIds(h));
+  const expected = h.catalog.icons.filter(({ name }) =>
+    name.split('-').some((word) => words.includes(word)),
+  );
+  assert.ok(expected.length > 0);
+  assert.ok(expected.every(({ id }) => shown.has(id)));
 });
 
 test('users can filter, save and remove icons, then export the selection or full library', async (t) => {

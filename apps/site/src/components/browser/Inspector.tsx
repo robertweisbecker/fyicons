@@ -37,6 +37,7 @@ import {
   icons,
   type IconRecord,
 } from '@/lib/catalog';
+import { getSimilarIcons } from '@/lib/similar-icons';
 import { navigationArrowStep } from '@/lib/keyboard';
 import { inspectorWidthStore, useStoredValue } from '@/lib/preferences';
 import { useMobile, useReducedMotionPreference } from '@/lib/use-media-query';
@@ -166,9 +167,11 @@ function Details({
   onCategoryChange: Props['onCategoryChange'];
 }) {
   const categoriesHeadingId = useId();
+  const similarHeadingId = useId();
   const variants = item.duplicate
     ? icons.filter((icon) => icon.baseName === item.baseName)
     : [];
+  const similar = getSimilarIcons(item);
   return (
     <div className="flex flex-col gap-5 px-4 py-3">
       {actions}
@@ -218,6 +221,23 @@ function Details({
               </Toggle>
             ))}
           </ToggleGroup>
+        </section>
+      )}
+      {similar.length > 0 && (
+        <section aria-labelledby={similarHeadingId}>
+          <h3 id={similarHeadingId} className="mb-2 text-xs font-medium">
+            Similar shapes
+          </h3>
+          <div className="-mx-1.5 flex flex-wrap gap-0.5">
+            {similar.map((icon) => (
+              <IconButton
+                key={icon.id}
+                icon={<CatalogIcon name={icon.id} />}
+                label={getIconDisplayName(icon)}
+                onClick={() => select(icon)}
+              />
+            ))}
+          </div>
         </section>
       )}
     </div>

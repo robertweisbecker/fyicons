@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "predev": "npm --prefix ../.. run generate:icons && npm --prefix ../.. run build:package && node ../../scripts/build-site-archive.mjs",
+    "predev": "npm --prefix ../.. run generate:icons && npm --prefix ../.. run generate:search && npm --prefix ../.. run build:package && node ../../scripts/build-site-archive.mjs",
     "dev": "node ../../scripts/dev-site.mjs",
-    "prebuild": "npm --prefix ../.. run generate:icons && npm --prefix ../.. run build:package && node ../../scripts/build-site-archive.mjs",
+    "prebuild": "npm --prefix ../.. run generate:icons && npm --prefix ../.. run generate:search && npm --prefix ../.. run build:package && node ../../scripts/build-site-archive.mjs",
     "build": "next build && node ../../scripts/measure-build.mjs",
     "preview": "next start --hostname 127.0.0.1 --port 4173",
     "typecheck": "next typegen && tsc --noEmit --incremental false"

@@ -1,4 +1,6 @@
 apps/site/src/data/catalog-runtime.json
+apps/site/src/data/search-synonyms.json
+apps/site/src/data/similar-icons.json
 apps/site/src/data/README.txt
 node_modules
 dist
