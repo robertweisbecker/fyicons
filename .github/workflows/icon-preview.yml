@@ -3,6 +3,27 @@ name: Icon preview images
 on:
   pull_request:
     types: [opened, synchronize, reopened]
+    # Run only when the PR can change the icon report or the published
+    # package. Website-only PRs skip this workflow and its comment publisher.
+    # Keep this list in step with the files that readSnapshot() in
+    # scripts/lib/icon-diff.mjs reads and the scripts that build the package.
+    paths:
+      - icons/**
+      - apps/site/public/icon-categories.json
+      - packages/fyicons/**
+      - registry.json
+      - scripts/diff-icons.mjs
+      - scripts/publish-icon-preview.mjs
+      - scripts/sync-icons.mjs
+      - scripts/generate-icons.mjs
+      - scripts/build-package.mjs
+      - scripts/build-registry.mjs
+      - scripts/lib/icon-*.mjs
+      - scripts/lib/react-*.mjs
+      - scripts/lib/prepare-icons.mjs
+      - scripts/lib/svg-*.mjs
+      - .github/workflows/icon-preview.yml
+      - .github/workflows/icon-preview-comment.yml
 
 permissions:
   contents: read
