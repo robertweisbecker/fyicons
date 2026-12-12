@@ -481,7 +481,7 @@ test('a search for a category name finds the icons of that category', async (t) 
   );
 });
 
-test('a search finds synonym matches and lists them after the text matches in every sort', async (t) => {
+test('a search finds synonym matches and lists them after the strong matches in every sort', async (t) => {
   const h = await mountApp(t, 'https://example.test/icons/');
   const viaSynonym = (words) =>
     h.catalog.icons.filter(({ name }) =>
@@ -524,12 +524,15 @@ test('a search finds synonym matches and lists them after the text matches in ev
     await click(h.document.querySelector(`[data-sort-value="${sort}"]`));
     const shown = h.tiles.map((tile) => tile.dataset.id);
     assert.ok([...synonymOnly].every((id) => shown.includes(id)));
-    // The category label can also match, so compare by name only.
+    // Names with a word that starts with the query are strong matches.
     const firstSynonym = shown.findIndex((id) => synonymOnly.has(id));
     const lastByName = shown.findLastIndex((id) =>
-      h.catalog.byId.get(id).name.includes(query),
+      h.catalog.byId
+        .get(id)
+        .name.split('-')
+        .some((word) => word.startsWith(query)),
     );
-    assert.ok(lastByName < firstSynonym, `${sort}: text matches come first`);
+    assert.ok(lastByName < firstSynonym, `${sort}: strong matches come first`);
   }
 });
 
@@ -556,6 +559,31 @@ test('a hand-added synonym ranks before partial text matches in the search dialo
       !wordsOf(icon).some((word) => words.includes(word)),
   );
   assert.ok(lastAdded >= 0 && lastAdded < firstPartial);
+});
+
+test('a search lists names that start a word with the query before names that contain it', async (t) => {
+  const fixture = createDomFixture(t, 'https://example.test/');
+  const { icons } = await fixture.load('lib/catalog.ts');
+  const { searchIcons } = await fixture.load('lib/icon-search.ts');
+  const starts = (icon, query) =>
+    icon.name.split('-').some((word) => word.startsWith(query));
+  // The first three letters of a name that are also inside other words.
+  const query = icons
+    .map(({ name }) => name.slice(0, 3))
+    .find(
+      (start) =>
+        /^[a-z]{3}$/.test(start) &&
+        icons.some((icon) => icon.name.includes(start) && !starts(icon, start)),
+    );
+  assert.ok(query, 'a word start that is also inside other words exists');
+  for (const sort of ['relevance', 'alphabetical']) {
+    const results = searchIcons(icons, query, sort);
+    const lastStart = results.findLastIndex((icon) => starts(icon, query));
+    const firstInside = results.findIndex(
+      (icon) => icon.name.includes(query) && !starts(icon, query),
+    );
+    assert.ok(firstInside > lastStart, `${sort}: word starts come first`);
+  }
 });
 
 test('users can filter, save and remove icons, then export the selection or full library', async (t) => {

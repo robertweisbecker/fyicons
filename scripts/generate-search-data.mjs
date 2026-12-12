@@ -42,14 +42,19 @@ const similarity = {
   },
   /** Outline scores below this are noise and count as 0. */
   shapeFloor: 0.8,
-  /** Word relation when a name word lists the other as its synonym. */
+  /** Word relation when a name word lists the other as a hand-added synonym. */
   direct: 1,
+  /** The same for a generated synonym. That table is noisy. */
+  generated: 0.8,
   /** Word relation for each query that lists both words. One is weak proof. */
   shared: 0.34,
   /** The share of a word's weight that a direction or size word keeps. */
   modifierWeight: 0.3,
-  /** The lowest total score that is shown. */
-  minScore: 0.25,
+  /**
+   * The lowest total score that is shown. One hand-added synonym alone
+   * reaches it. One generated synonym alone (0.24) does not.
+   */
+  minScore: 0.3,
   max: 6,
   /** The most results that repeat a word of the inspected icon's name. */
   maxSameFamily: 3,
@@ -133,7 +138,14 @@ async function buildSynonyms() {
   // higher.
   const added = {};
   for (const [query, words] of Object.entries(overrides.add ?? {})) {
-    const unknown = words.filter((word) => !iconCounts.has(word));
+    // A word with a hyphen is the start of icon names, such as `sign-in`.
+    const unknown = words.filter((word) =>
+      word.includes('-')
+        ? !icons.some(
+            ({ name }) => name === word || name.startsWith(`${word}-`),
+          )
+        : !iconCounts.has(word),
+    );
     if (unknown.length)
       throw new Error(
         `${overridesFile}: "${query}" names words that no icon name contains: ${unknown.join(', ')}`,
@@ -179,10 +191,18 @@ function relateWords({ added, synonyms }) {
   for (const query of queries) {
     const words = [
       ...new Set([...(added[query] ?? []), ...(synonyms[query] ?? [])]),
-    ];
-    // A query that is a name word names its synonyms directly.
+    ].filter((word) => iconCounts.has(word));
+    // A query that is a name word names its synonyms directly. A generated
+    // word counts for less than a hand-added one.
     if (iconCounts.has(query))
-      for (const word of words) add(query, word, similarity.direct);
+      for (const word of words)
+        add(
+          query,
+          word,
+          (added[query] ?? []).includes(word)
+            ? similarity.direct
+            : similarity.generated,
+        );
     for (const [index, a] of words.entries())
       for (const b of words.slice(index + 1)) add(a, b, similarity.shared);
   }
@@ -226,8 +246,10 @@ async function buildSimilar(tables) {
     icons.map(({ name }) => [name, new Set(nameWords(name))]),
   );
   /** The name without `fill`: an icon and its filled twin are one result. */
+  const isFilled = (name) => name.split('-').includes('fill');
   const twinKey = (name) =>
-    nameWords(name)
+    name
+      .split('-')
       .filter((word) => word !== 'fill')
       .join('-');
   /** The share of the words of `a` that have a related word in `b`. */
@@ -290,6 +312,13 @@ async function buildSimilar(tables) {
     // Show `heart-alt` but not also `heart-alt-fill`, and limit the icons
     // that repeat a word of this icon. The remaining places go to related
     // icons with other names.
+    // Of an outline icon and its filled twin, prefer the one in the style of
+    // the inspected icon.
+    const sameStyle = new Set(
+      scored
+        .filter(({ name }) => isFilled(name) === isFilled(icon.name))
+        .map(({ name }) => twinKey(name)),
+    );
     const chosen = [];
     const seen = new Set([twinKey(icon.name)]);
     let sameFamily = 0;
@@ -297,6 +326,11 @@ async function buildSimilar(tables) {
       if (chosen.length === similarity.max) break;
       const key = twinKey(candidate.name);
       if (seen.has(key)) continue;
+      if (
+        isFilled(candidate.name) !== isFilled(icon.name) &&
+        sameStyle.has(key)
+      )
+        continue;
       const family = [...candidate.words].some((word) => words.has(word));
       if (family && sameFamily === similarity.maxSameFamily) continue;
       if (family) sameFamily += 1;
