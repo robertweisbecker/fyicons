@@ -18,6 +18,7 @@ import { Feedback, Uploads, Notifications, Tasks } from '@/examples/Activity';
 import { OrderTracking } from '@/examples/OrderTracking';
 import { Weather } from '@/examples/Weather';
 import { Keypad } from '@/examples/keycaps/Keypad';
+import '@/examples/icon-specs.css';
 
 const IconSpecs = lazy(() => import('@/examples/IconSpecs'));
 
@@ -118,21 +119,9 @@ const examples: Example[] = [
   },
 ];
 
-function ExampleTile({
-  title,
-  Content,
-  span,
-  field,
-  dot,
-  surface,
-  showSpecs,
-  active,
-  onInspect,
-}: Example & {
-  showSpecs: boolean;
-  active: SVGSVGElement | null;
-  onInspect: (icon: SVGSVGElement | null) => void;
-}) {
+function ExampleTile({ title, Content, span, field, dot, surface }: Example) {
+  const [showSpecs, setShowSpecs] = useState(false);
+  const inspectId = useId();
   const content = useRef<HTMLDivElement>(null);
   const fullBleed = surface === 'fullBleed';
   const heading = (
@@ -151,6 +140,24 @@ function ExampleTile({
         span === 'tall' && 'row-span-3',
       )}
     >
+      <label
+        htmlFor={inspectId}
+        className={cn(
+          'absolute top-3 right-4 z-20 flex h-7 items-center gap-1.5 rounded-full px-2 text-xs font-medium sm:top-4 sm:right-5',
+          !fullBleed && '-mr-2',
+          (fullBleed || showSpecs) && 'bg-surface text-ink shadow-xs',
+        )}
+      >
+        Inspect
+        <Switch
+          id={inspectId}
+          size="sm"
+          checked={showSpecs}
+          aria-label={`Inspect ${title} icons`}
+          className="bg-current/25 focus-visible:outline-current"
+          onCheckedChange={setShowSpecs}
+        />
+      </label>
       <div
         ref={content}
         inert={showSpecs}
@@ -176,7 +183,7 @@ function ExampleTile({
       </div>
       {showSpecs && (
         <Suspense fallback={null}>
-          <IconSpecs content={content} active={active} onInspect={onInspect} />
+          <IconSpecs content={content} />
         </Suspense>
       )}
     </article>
@@ -184,42 +191,14 @@ function ExampleTile({
 }
 
 export default function FyiconsBento() {
-  const [showSpecs, setShowSpecs] = useState(false);
-  const [active, setActive] = useState<SVGSVGElement | null>(null);
-  const inspectId = useId();
   return (
     <section
       aria-label="Examples"
-      className="mx-auto max-w-320 px-4 py-5 sm:px-6 sm:py-8 lg:px-8"
+      className="mx-auto grid max-w-320 grid-flow-row-dense auto-rows-44 items-stretch gap-3 px-4 py-5 sm:grid-cols-2 sm:px-6 sm:py-8 lg:px-8 xl:grid-cols-4"
     >
-      <header className="mb-3 flex justify-end">
-        <label
-          htmlFor={inspectId}
-          className="inline-flex items-center gap-2 text-sm font-medium"
-        >
-          <Switch
-            id={inspectId}
-            checked={showSpecs}
-            aria-label="Inspect"
-            onCheckedChange={(checked) => {
-              setActive(null);
-              setShowSpecs(checked);
-            }}
-          />
-          Inspect
-        </label>
-      </header>
-      <div className="grid grid-flow-row-dense auto-rows-44 items-stretch gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {examples.map((example) => (
-          <ExampleTile
-            key={example.title}
-            {...example}
-            showSpecs={showSpecs}
-            active={active}
-            onInspect={setActive}
-          />
-        ))}
-      </div>
+      {examples.map((example) => (
+        <ExampleTile key={example.title} {...example} />
+      ))}
     </section>
   );
 }

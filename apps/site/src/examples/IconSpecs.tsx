@@ -60,68 +60,15 @@ function measureIcons(content: HTMLElement, layer: HTMLElement) {
   return icons;
 }
 
-function SpecLabel({
-  icon: { name, x, y, w, h },
-  color,
-  layerWidth,
-}: {
-  icon: MeasuredIcon;
-  color: string;
-  layerWidth: number;
-}) {
-  // Keep the label inside its tile, including the first and last icons in a row.
-  const labelWidth = Math.ceil(name.length * 6.7) + 54;
-  const left = Math.max(
-    4,
-    Math.min(x + w / 2 - labelWidth / 2, layerWidth - labelWidth - 4),
-  );
-  const above = y >= 34;
-  const edge = above ? y : y + h;
-  const labelTop = above ? edge - 32 : edge + 10;
-  return (
-    <>
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 size-full"
-      >
-        <line
-          x1={x + w / 2}
-          y1={edge}
-          x2={x + w / 2}
-          y2={above ? labelTop + 22 : labelTop}
-          stroke={color}
-        />
-      </svg>
-      <code
-        aria-hidden="true"
-        className="pointer-events-none absolute flex h-[22px] items-center justify-center gap-2 rounded px-1.5 font-mono text-[11px] whitespace-nowrap text-white shadow-sm"
-        style={{
-          left,
-          top: labelTop,
-          width: labelWidth,
-          backgroundColor: color,
-        }}
-      >
-        {name}
-        <span className="opacity-80">{Math.round(w)}px</span>
-      </code>
-    </>
-  );
-}
-
 export default function IconSpecs({
   content,
-  active,
-  onInspect,
 }: {
   content: RefObject<HTMLElement | null>;
-  active: SVGSVGElement | null;
-  onInspect: (icon: SVGSVGElement | null) => void;
 }) {
+  const [active, setActive] = useState<SVGSVGElement | null>(null);
   const layer = useRef<HTMLDivElement>(null);
   const mask = useId();
   const [icons, setIcons] = useState<MeasuredIcon[]>([]);
-  const [layerWidth, setLayerWidth] = useState(0);
   useLayoutEffect(() => {
     const subject = content.current;
     const overlay = layer.current;
@@ -139,7 +86,6 @@ export default function IconSpecs({
         }
       }
       setIcons(measured);
-      setLayerWidth(overlay.clientWidth);
     };
     function schedule() {
       if (!frame) frame = requestAnimationFrame(measure);
@@ -172,10 +118,10 @@ export default function IconSpecs({
       className="absolute inset-0 z-10 overflow-hidden rounded-[inherit]"
       data-spec-overlay=""
       onPointerDown={(e) => {
-        if (e.target === e.currentTarget) onInspect(null);
+        if (e.target === e.currentTarget) setActive(null);
       }}
       onPointerLeave={(e) => {
-        if (e.pointerType === 'mouse') onInspect(null);
+        if (e.pointerType === 'mouse') setActive(null);
       }}
     >
       <svg
@@ -220,19 +166,20 @@ export default function IconSpecs({
           size="unstyled"
           key={i}
           type="button"
-          aria-label={name + ', ' + Math.round(w) + ' pixels'}
+          aria-label={name}
           aria-pressed={node === active}
+          data-below={y < 80 || undefined}
           onPointerEnter={(e) => {
-            if (e.pointerType !== 'touch') onInspect(node);
+            if (e.pointerType !== 'touch') setActive(node);
           }}
           onPointerLeave={(e) => {
-            if (e.pointerType !== 'touch') onInspect(null);
+            if (e.pointerType !== 'touch') setActive(null);
           }}
-          onFocus={() => onInspect(node)}
-          onBlur={() => onInspect(null)}
-          onClick={() => onInspect(node)}
+          onFocus={() => setActive(node)}
+          onBlur={() => setActive(null)}
+          onClick={() => setActive(node)}
           onKeyDown={(e) => {
-            if (e.key === 'Escape') onInspect(null);
+            if (e.key === 'Escape') setActive(null);
           }}
           className="absolute cursor-crosshair rounded-[2px] border border-dashed outline-offset-2 focus-visible:outline-2"
           style={{
@@ -241,20 +188,19 @@ export default function IconSpecs({
             width: w + 2,
             height: h + 2,
             color: colors[i % colors.length],
-            borderColor: node === active ? 'currentColor' : 'transparent',
-            backgroundColor:
-              node === active
-                ? 'color-mix(in srgb,currentColor 16%,transparent)'
-                : 'transparent',
           }}
         />
       ))}
       {selected && (
-        <SpecLabel
-          icon={selected}
-          color={colors[icons.indexOf(selected) % colors.length]}
-          layerWidth={layerWidth}
-        />
+        <code
+          aria-hidden="true"
+          className="pointer-events-none absolute flex h-[22px] items-center rounded px-1.5 font-mono text-[11px] whitespace-nowrap text-white shadow-sm"
+          style={{
+            backgroundColor: colors[icons.indexOf(selected) % colors.length],
+          }}
+        >
+          {selected.name}
+        </code>
       )}
     </div>
   );
