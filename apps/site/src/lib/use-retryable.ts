@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useEffectEvent, useState } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
 
 type Result<T> =
   { status: 'ready'; value: T } | { status: 'error'; error: unknown };
@@ -39,6 +39,8 @@ export function useRetryable<T>(
       active = false;
     };
   }, [enabled, ready, request]);
-  const retry = useCallback(() => setAttempt((value) => value + 1), []);
+  function retry() {
+    setAttempt((value) => value + 1);
+  }
   return { ...(result ?? { status: 'loading' }), retry };
 }

@@ -354,10 +354,6 @@ function InspectorView(
   );
 }
 
-const compactHeightStyle: CSSVariables = {
-  '--inspector-compact-height': `${compactHeight}px`,
-};
-
 function MobileInspector({
   item,
   index,
@@ -398,7 +394,6 @@ function MobileInspector({
         id="inspector"
         ref={setPopup}
         expanded={expanded}
-        style={compactHeightStyle}
         initialFocus={false}
         finalFocus={props.finalFocus}
         onKeyDown={(event) => navigateWithArrows(event, props.navigate)}
@@ -598,7 +593,6 @@ function DesktopInspector({
             !inLayout && 'md:top-(--site-header-height)',
           )}
           container={portalContainer}
-          backdrop={false}
           onKeyDown={(event) => navigateWithArrows(event, props.navigate)}
           render={
             <motion.div
