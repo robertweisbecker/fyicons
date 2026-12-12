@@ -1,6 +1,13 @@
 import type { ComponentType } from 'react';
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { Tabs } from '@base-ui/react/tabs';
+import {
+  AnimatePresence,
+  LayoutGroup,
+  motion,
+  MotionConfig,
+} from 'motion/react';
+import { useReducedMotionPreference } from '@/lib/use-media-query';
 import {
   DemoActivityBoundary,
   DeferredModule,
@@ -25,6 +32,83 @@ const appLoaders: Record<AppId, () => Promise<ComponentType>> = {
   agents: () =>
     import('@/home/desktop/AgentsApp').then((module) => module.AgentsApp),
 };
+
+const dockSpring = { type: 'spring', duration: 0.28, bounce: 0 } as const;
+
+function AppDock({
+  activeApp,
+  keyboardSwitch,
+}: {
+  activeApp: AppId;
+  keyboardSwitch: boolean;
+}) {
+  const dockId = useId();
+  const reducedMotion = useReducedMotionPreference();
+  const dockTransition =
+    keyboardSwitch || reducedMotion ? { duration: 0 } : dockSpring;
+  return (
+    <div className="absolute bottom-2 left-1/2 z-20 w-max max-w-full -translate-x-1/2 translate-y-1/2">
+      <MotionConfig reducedMotion="user" transition={dockTransition}>
+        <LayoutGroup id={dockId}>
+          <Tabs.List
+            aria-label="Demo apps"
+            render={<motion.div layout style={{ borderRadius: 999 }} />}
+            className="relative isolate flex gap-0.5 bg-neutral-700 p-1.5 shadow-lg ring-1 ring-white/10 md:gap-1 dark:bg-dialog"
+          >
+            {apps.map(({ id, name, Icon }) => (
+              <Tabs.Tab
+                key={id}
+                value={id}
+                aria-label={name}
+                render={<motion.button layout style={{ borderRadius: 999 }} />}
+                className="relative z-1 flex h-8 shrink-0 cursor-pointer items-center justify-center px-2 py-2 text-sm whitespace-nowrap text-white/72 outline-offset-2 transition-colors duration-150 ease-out hover:text-white not-data-active:hover:bg-current/5 focus-visible:outline-2 motion-reduce:transition-none sm:h-9 md:px-3 data-active:px-3 data-active:text-white data-active:outline-focus"
+              >
+                {activeApp === id && (
+                  <motion.span
+                    layoutId="active-app"
+                    aria-hidden="true"
+                    style={{ borderRadius: 999 }}
+                    className="pointer-events-none absolute inset-0 -z-10 bg-white/10 text-white shadow-[inset_0_2px_1px_-1px_--alpha(currentColor/10%),var(--shadow-md)] ring-1 ring-black/20"
+                  />
+                )}
+                <motion.span
+                  layout
+                  className="relative flex min-w-0 items-center overflow-hidden"
+                >
+                  <motion.span layout="position" className="flex shrink-0">
+                    <Icon className="size-4 sm:size-5" />
+                  </motion.span>
+                  <motion.span
+                    layout="position"
+                    aria-hidden="true"
+                    className="ml-1.5 hidden md:block"
+                  >
+                    {name}
+                  </motion.span>
+                  <AnimatePresence initial={false} mode="popLayout">
+                    {activeApp === id && (
+                      <motion.span
+                        key="label"
+                        layout="position"
+                        aria-hidden="true"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="ml-1.5 md:hidden"
+                      >
+                        {name}
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </motion.span>
+              </Tabs.Tab>
+            ))}
+          </Tabs.List>
+        </LayoutGroup>
+      </MotionConfig>
+    </div>
+  );
+}
 
 export function DesktopShowcase() {
   const [activeApp, setActiveApp] = useState<AppId>('design');
@@ -61,27 +145,7 @@ export function DesktopShowcase() {
           data-instant={keyboardSwitch || undefined}
           className="desktop-showcase relative"
         >
-          <div className="absolute bottom-2 left-1/2 z-20 w-max max-w-full -translate-x-1/2 translate-y-1/2">
-            <Tabs.List
-              aria-label="Demo apps"
-              className="group/dock relative isolate flex items-center gap-0.5 rounded-full bg-neutral-700 p-1.5 text-white shadow-lg ring-1 ring-white/10 dark:bg-dialog"
-            >
-              {apps.map(({ id, name, Icon }) => (
-                <Tabs.Tab
-                  key={id}
-                  value={id}
-                  aria-label={name}
-                  className="group relative flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-2 text-sm text-white/75 hover:text-white sm:h-9 md:px-3 data-active:text-white"
-                >
-                  <Icon className="size-4 sm:size-5" />
-                  <span className="hidden group-data-active:inline md:inline">
-                    {name}
-                  </span>
-                </Tabs.Tab>
-              ))}
-              <Tabs.Indicator className="showcase-indicator pointer-events-none absolute top-1.5 left-0 -z-10 h-8 w-(--active-tab-width) translate-x-(--active-tab-left) rounded-full bg-white/10 shadow-sm ring-1 ring-black/15 transition-[translate,width] duration-200 ease-out group-has-focus-visible/dock:transition-none motion-reduce:transition-none sm:h-9" />
-            </Tabs.List>
-          </div>
+          <AppDock activeApp={activeApp} keyboardSwitch={keyboardSwitch} />
           <div className="showcase-screen relative isolate overflow-hidden rounded-2xl border border-border">
             <div
               aria-hidden="true"

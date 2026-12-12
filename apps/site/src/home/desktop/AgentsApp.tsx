@@ -1,5 +1,5 @@
 import { Collapsible } from '@base-ui/react/collapsible';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   IconAgent,
   IconThoughtBubble,
@@ -43,6 +43,8 @@ import { ToggleGroup } from '@/components/ui/toggle-group';
 import { createIconLookup } from '@/components/icon-lookup';
 import { CopyButton, createDemoControls } from '@/home/DemoControls';
 import { Window } from '@/home/desktop/Window';
+import { useCompactWindow } from '@/home/desktop/use-compact-window';
+import { cn } from '@/lib/utils';
 import { Menu, MenuTrigger, MenuContent, MenuItem } from '@/components/ui/menu';
 
 const { DemoToggle } = createDemoControls(
@@ -135,7 +137,7 @@ function ComposerTools() {
           <IconX size={12} />
         </Button>
       ) : (
-        <span className="mr-auto text-muted">Ask anything</span>
+        <span className="mr-auto truncate text-muted">Ask anything</span>
       )}
     </>
   );
@@ -184,8 +186,8 @@ function GoalBar({ goal }: { goal: string }) {
     <div className="mb-1.5 flex h-9 shrink-0 items-center gap-2 rounded-xl border border-line bg-surface pr-1 pl-3 shadow-xs">
       <IconTargetBullseye />
       <span className="mr-auto truncate">
-        Pursuing <s className="hidden text-muted @md/window:inline">goal</s>{' '}
-        {goal}
+        <span className="sr-only @min-[16rem]/chat:not-sr-only">Pursuing </span>
+        <s className="hidden text-muted @md/window:inline">goal</s> {goal}
       </span>
       <span className="flex items-center gap-1 text-muted">
         <IconAgent />2
@@ -205,8 +207,155 @@ function GoalBar({ goal }: { goal: string }) {
   );
 }
 
+function ChatSidebar({
+  compact,
+  index,
+  onSelect,
+}: {
+  compact: boolean;
+  index: number;
+  onSelect: (index: number) => void;
+}) {
+  const [collapsed, setCollapsed] = useState(false);
+  const [drawer, setDrawer] = useState(false);
+  const sidebarToggle = useRef<HTMLButtonElement>(null);
+  const open = compact ? drawer : !collapsed;
+  const toggleLabel = open ? 'Close chat sidebar' : 'Open chat sidebar';
+
+  function closeDrawer() {
+    setDrawer(false);
+    sidebarToggle.current?.focus({ preventScroll: true });
+  }
+
+  return (
+    <>
+      {compact && drawer && (
+        <button
+          type="button"
+          tabIndex={-1}
+          className="absolute inset-0 z-10 bg-black/15"
+          aria-label="Dismiss chat history"
+          onClick={closeDrawer}
+        />
+      )}
+      <div className={cn('shrink-0', compact && 'w-10')}>
+        {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Escape bubbles from the drawer's controls to restore focus to the toggle. */}
+        <aside
+          aria-label="Chat history"
+          onKeyDown={(event) => {
+            if (compact && drawer && event.key === 'Escape') {
+              event.preventDefault();
+              closeDrawer();
+            }
+          }}
+          onBlur={(event) => {
+            if (
+              compact &&
+              event.relatedTarget &&
+              !event.currentTarget.contains(event.relatedTarget)
+            )
+              setDrawer(false);
+          }}
+          className={cn(
+            'flex h-full flex-col gap-1 border-r border-line bg-bg pb-1',
+            open ? 'w-42 px-2 @3xl/window:w-48' : 'w-10',
+            compact && drawer && 'absolute inset-y-0 left-0 z-20 shadow-lg',
+          )}
+        >
+          <div
+            className={cn(
+              'flex h-10 shrink-0 items-center',
+              open ? 'justify-between pl-2' : 'justify-center',
+            )}
+          >
+            {open && <IconGas size={18} />}
+            <Button
+              ref={sidebarToggle}
+              variant="ghost"
+              size="icon-sm"
+              title={toggleLabel}
+              aria-label={toggleLabel}
+              aria-expanded={open}
+              onClick={() => {
+                if (compact) setDrawer(!drawer);
+                else setCollapsed(!collapsed);
+              }}
+            >
+              {open ? <IconPanelLeftClosed /> : <IconPanelLeft />}
+            </Button>
+          </div>
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            {(
+              [
+                [IconChatRoundPlus, 'New chat'],
+                [IconSearchSimple, 'Search chats'],
+                [IconImages, 'Images'],
+                [IconApps, 'Apps'],
+                [IconCode, 'Codex'],
+                [IconFolderPlus, 'Projects'],
+              ] as const
+            ).map(([Icon, label]) => (
+              <span
+                key={label}
+                title={label}
+                className={cn(
+                  'flex h-7 items-center gap-2.5',
+                  open ? 'px-2' : 'justify-center',
+                )}
+              >
+                <Icon />
+                <span className={open ? undefined : 'sr-only'}>{label}</span>
+              </span>
+            ))}
+            {open && (
+              <>
+                <h3 className="mt-3 mb-1 px-2 text-[11px] font-medium text-muted">
+                  Recents
+                </h3>
+                {chats.map(({ title }, i) => (
+                  <Button
+                    key={title}
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => {
+                      onSelect(i);
+                      if (compact) closeDrawer();
+                    }}
+                    aria-pressed={index === i}
+                    className="w-full justify-start rounded-lg font-normal"
+                  >
+                    <span className="truncate">{title}</span>
+                  </Button>
+                ))}
+              </>
+            )}
+          </div>
+          <div
+            className={cn(
+              'flex items-center gap-2 border-t border-line px-1 py-1.5',
+              !open && 'justify-center',
+            )}
+          >
+            <span
+              title="Max"
+              className="grid size-6 place-items-center rounded-full bg-orange-200 font-medium text-orange-950"
+            >
+              M
+            </span>
+            {open && (
+              <>
+                Max <IconEllipsis className="ml-auto text-muted" />
+              </>
+            )}
+          </div>
+        </aside>
+      </div>
+    </>
+  );
+}
+
 export function AgentsApp() {
-  const [sidebar, setSidebar] = useState(true);
+  const { windowRef, compact } = useCompactWindow();
   const [index, setIndex] = useState(0);
   const [version, setVersion] = useState(0);
   const { prompt, answers, goal } = chats[index];
@@ -219,83 +368,17 @@ export function AgentsApp() {
   );
   return (
     <Window title="MaxGPT">
-      <div className="flex min-h-0 flex-1 text-xs">
-        {sidebar && (
-          <aside
-            aria-label="Chat history"
-            className="hidden w-42 shrink-0 flex-col gap-1 border-r border-line bg-bg px-2 pb-1 @lg/window:flex @3xl/window:w-48"
-          >
-            <div className="flex h-10 shrink-0 items-center justify-between pl-2">
-              <IconGas size={18} />
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                aria-label="Close chat sidebar"
-                onClick={() => setSidebar(false)}
-              >
-                <IconPanelLeftClosed />
-              </Button>
-            </div>
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-              {(
-                [
-                  [IconChatRoundPlus, 'New chat'],
-                  [IconSearchSimple, 'Search chats'],
-                  [IconImages, 'Images'],
-                  [IconApps, 'Apps'],
-                  [IconCode, 'Codex'],
-                  [IconFolderPlus, 'Projects'],
-                ] as const
-              ).map(([Icon, label]) => (
-                <span
-                  key={label}
-                  className="flex h-7 items-center gap-2.5 px-2"
-                >
-                  <Icon />
-                  {label}
-                </span>
-              ))}
-              <h3 className="mt-3 mb-1 px-2 text-[11px] font-medium text-muted">
-                Recents
-              </h3>
-              {chats.map(({ title }, i) => (
-                <Button
-                  key={title}
-                  size="sm"
-                  variant="ghost"
-                  onClick={() => {
-                    setIndex(i);
-                    setVersion(0);
-                  }}
-                  aria-pressed={index === i}
-                  className="w-full justify-start rounded-lg font-normal"
-                >
-                  <span className="truncate">{title}</span>
-                </Button>
-              ))}
-            </div>
-            <div className="flex items-center gap-2 border-t border-line px-1 py-1.5">
-              <span className="grid size-6 place-items-center rounded-full bg-orange-200 font-medium text-orange-950">
-                M
-              </span>
-              Max <IconEllipsis className="ml-auto text-muted" />
-            </div>
-          </aside>
-        )}
-        <div className="flex min-w-0 flex-1 flex-col">
+      <div ref={windowRef} className="relative flex min-h-0 flex-1 text-xs">
+        <ChatSidebar
+          compact={compact}
+          index={index}
+          onSelect={(next) => {
+            setIndex(next);
+            setVersion(0);
+          }}
+        />
+        <div className="@container/chat flex min-w-0 flex-1 flex-col">
           <div className="flex h-10 shrink-0 items-center gap-1 px-3">
-            {!sidebar && (
-              <Button
-                size="icon-sm"
-                variant="ghost"
-                className="hidden @lg/window:flex"
-                aria-label="Open chat sidebar"
-                onClick={() => setSidebar(true)}
-              >
-                <IconPanelLeft />
-              </Button>
-            )}
-            <IconChatRoundPlus className="mr-1 @lg/window:hidden" />
             <strong className="text-sm font-medium">MaxGPT</strong>
             <IconChevronDownSm className="text-muted" />
             <span className="ml-auto flex items-center gap-1.5 font-medium">
@@ -360,7 +443,7 @@ export function AgentsApp() {
           </section>
           <div className="mx-auto w-full max-w-lg shrink-0 px-3 pt-1 pb-3 @md/window:px-5">
             {goal && <GoalBar goal={goal} />}
-            <div className="flex h-11 items-center gap-3 rounded-full border border-border bg-surface pr-1.5 pl-3 shadow-sm">
+            <div className="flex h-11 items-center gap-1.5 rounded-full border border-border bg-surface pr-1.5 pl-3 shadow-sm @min-[16rem]/chat:gap-3">
               <ComposerTools />
               <IconMicrophone />
               <span className="grid size-8 place-items-center rounded-full bg-ink text-surface">

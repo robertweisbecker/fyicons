@@ -230,7 +230,7 @@
     .showcase-panel,
     .showcase-window-frame,
     .showcase-window-controls,
-    .showcase-indicator,
+    [role='tab'],
     .showcase-mesh,
     .showcase-mesh span
   ),

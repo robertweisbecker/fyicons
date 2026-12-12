@@ -14,6 +14,7 @@ import {
   IconFileSvg,
   IconFileTable,
   IconFileZip,
+  IconFilter,
   IconGrid,
   IconHardDrive,
   IconHomeSimple,
@@ -86,7 +87,7 @@ export function FilesApp() {
     <Window title="Drive">
       <div className="flex min-h-0 flex-1 flex-col gap-2 bg-[#f5f8fd] p-2 text-xs dark:bg-[#121417]">
         <div className="flex shrink-0 items-center gap-3">
-          <div className="flex items-center gap-2 pl-2 text-base @sm/window:w-10 @2xl/window:w-38">
+          <div className="flex w-8 shrink-0 items-center gap-2 pl-2 text-base @sm/window:w-10 @sm/window:pl-3 @2xl/window:w-38 @2xl/window:pl-2">
             <IconCarFront size={20} />
             <span className="hidden @2xl/window:inline">Drive</span>
           </div>
@@ -110,11 +111,14 @@ export function FilesApp() {
         <div className="flex min-h-0 flex-1 gap-2">
           <aside
             aria-label="Drive locations"
-            className="hidden w-11 shrink-0 flex-col gap-0.5 overflow-y-auto overscroll-contain @sm/window:flex @2xl/window:w-39"
+            className="flex w-9 shrink-0 flex-col gap-0.5 overflow-y-auto overscroll-contain @sm/window:w-11 @2xl/window:w-39"
           >
-            <span className="m-1 mb-2 flex min-h-9 w-fit items-center gap-2 rounded-xl bg-surface px-2 font-medium shadow-sm @2xl/window:px-3">
+            <span
+              title="New"
+              className="mt-1 mb-2 flex size-9 shrink-0 items-center justify-center gap-2 self-center rounded-xl bg-surface font-medium shadow-sm @2xl/window:ml-1 @2xl/window:w-fit @2xl/window:self-start @2xl/window:px-3"
+            >
               <IconPlus />
-              <span className="hidden @2xl/window:inline">New</span>
+              <span className="sr-only @2xl/window:not-sr-only">New</span>
             </span>
             {locations.map(([label, Icon]) => (
               <span
@@ -130,9 +134,12 @@ export function FilesApp() {
                 <span className="sr-only @2xl/window:not-sr-only">{label}</span>
               </span>
             ))}
-            <div className="mt-2 hidden items-center gap-2 px-3 text-muted @2xl/window:flex">
+            <div
+              title="Storage"
+              className="mt-2 flex shrink-0 items-center justify-center gap-2 text-muted @2xl/window:justify-start @2xl/window:px-3"
+            >
               <IconCloud />
-              Storage
+              <span className="sr-only @2xl/window:not-sr-only">Storage</span>
             </div>
             <div className="mx-3 mt-1 hidden h-1 shrink-0 rounded-full bg-inset @2xl/window:block">
               <div className="h-full w-2/5 rounded-full bg-blue-500" />
@@ -148,9 +155,12 @@ export function FilesApp() {
               </h3>
               <span
                 aria-hidden="true"
-                className="flex h-7 items-center gap-1 rounded-md border border-line px-2"
+                title="Filter by type"
+                className="flex h-7 shrink-0 items-center gap-1 rounded-md border border-line px-1.5 @xs/window:px-2"
               >
-                Type <IconChevronDownSm />
+                <IconFilter className="@xs/window:hidden" />
+                <span className="hidden @xs/window:inline">Type</span>
+                <IconChevronDownSm className="hidden @xs/window:block" />
               </span>
               <ToggleGroup
                 aria-label="Drive view"
@@ -220,11 +230,21 @@ export function FilesApp() {
                         grid ? 'max-w-full px-1' : 'flex-1 pr-1',
                       )}
                     >
-                      <span className="truncate">{name}</span>
+                      <span
+                        title={name}
+                        className={
+                          grid ? 'line-clamp-2 text-center' : 'truncate'
+                        }
+                      >
+                        {name}
+                      </span>
                       {saved && (
                         <IconStarFill
                           size={12}
-                          className="shrink-0 text-muted"
+                          className={cn(
+                            'shrink-0 text-muted',
+                            grid && 'absolute top-3 left-2',
+                          )}
                         />
                       )}
                     </div>
