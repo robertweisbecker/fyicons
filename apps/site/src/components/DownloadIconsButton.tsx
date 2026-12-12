@@ -9,6 +9,7 @@ export function DownloadIconsButton({
 }: Pick<ButtonProps, 'className' | 'size'>) {
   return (
     <a
+      data-slot="button"
       data-download-icons="all"
       className={cn(buttonVariants({ size }), className)}
       href={assetPath('/downloads/fyicons.zip')}
