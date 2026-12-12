@@ -7,6 +7,7 @@ import releaseHistory from '../../apps/site/src/data/icon-releases.json' with { 
 import categoryRules from '../../apps/site/public/icon-categories.json' with { type: 'json' };
 import searchSynonyms from '../../apps/site/src/data/search-synonyms.json' with { type: 'json' };
 import { mountApp } from './helpers/app-harness.mjs';
+import { createDomFixture } from './helpers/dom-fixture.mjs';
 
 // A category of the current rules that has some of the icons, not all of them.
 function pickCategory(catalog, id) {
@@ -530,6 +531,31 @@ test('a search finds synonym matches and lists them after the text matches in ev
     );
     assert.ok(lastByName < firstSynonym, `${sort}: text matches come first`);
   }
+});
+
+test('a hand-added synonym ranks before partial text matches in the search dialog', async (t) => {
+  const fixture = createDomFixture(t, 'https://example.test/');
+  const { icons } = await fixture.load('lib/catalog.ts');
+  const { searchIcons } = await fixture.load('lib/icon-search.ts');
+  const wordsOf = ({ name }) => name.split('-');
+  // A hand-added query that is also a part of longer words in other names.
+  const entry = Object.entries(searchSynonyms.added).find(([query]) =>
+    icons.some(
+      (icon) => icon.name.includes(query) && !wordsOf(icon).includes(query),
+    ),
+  );
+  assert.ok(entry, 'a hand-added query with partial text matches exists');
+  const [query, words] = entry;
+  const results = searchIcons(icons, query);
+  const lastAdded = results.findLastIndex((icon) =>
+    wordsOf(icon).some((word) => words.includes(word)),
+  );
+  const firstPartial = results.findIndex(
+    (icon) =>
+      !wordsOf(icon).includes(query) &&
+      !wordsOf(icon).some((word) => words.includes(word)),
+  );
+  assert.ok(lastAdded >= 0 && lastAdded < firstPartial);
 });
 
 test('users can filter, save and remove icons, then export the selection or full library', async (t) => {

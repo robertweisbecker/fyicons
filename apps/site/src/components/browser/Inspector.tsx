@@ -226,7 +226,7 @@ function Details({
       {similar.length > 0 && (
         <section aria-labelledby={similarHeadingId}>
           <h3 id={similarHeadingId} className="mb-2 text-xs font-medium">
-            Similar shapes
+            Similar icons
           </h3>
           <div className="-mx-1.5 flex flex-wrap gap-0.5">
             {similar.map((icon) => (

@@ -7,6 +7,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createPredictor } from 'gpu-icons-search';
 import { createIndex, matchById } from 'sketch-svg-match';
+import {
+  categorizeIcons,
+  parseIconCategories,
+} from '../apps/site/src/lib/icon-categories.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const comment =
@@ -23,8 +27,33 @@ const modifiers = new Set(
     ' ',
   ),
 );
-const maxSimilar = 6;
-const minSimilarScore = 0.93;
+// How the inspector's Similar icons are chosen. Each part of the score is
+// from 0 to 1, and the weights add up to 1. Tune the list here.
+const similarity = {
+  weights: {
+    /** Shared words of the names: `envelope` and `envelope-open`. */
+    name: 0.3,
+    /** Words that the synonym tables relate: `envelope` and `inbox`. */
+    synonyms: 0.3,
+    /** Shared categories. A small category counts for more. */
+    category: 0.2,
+    /** Outline similarity from sketch-svg-match. */
+    shape: 0.2,
+  },
+  /** Outline scores below this are noise and count as 0. */
+  shapeFloor: 0.8,
+  /** Word relation when a name word lists the other as its synonym. */
+  direct: 1,
+  /** Word relation for each query that lists both words. One is weak proof. */
+  shared: 0.34,
+  /** The share of a word's weight that a direction or size word keeps. */
+  modifierWeight: 0.3,
+  /** The lowest total score that is shown. */
+  minScore: 0.25,
+  max: 6,
+  /** The most results that repeat a word of the inspected icon's name. */
+  maxSameFamily: 3,
+};
 
 const readJson = async (file) =>
   JSON.parse(await readFile(path.join(root, file), 'utf8'));
@@ -100,36 +129,181 @@ async function buildSynonyms() {
     if (kept.length) table[query] = kept;
     else delete table[query];
   }
+  // Hand-added words stay apart from the generated words: search ranks them
+  // higher.
+  const added = {};
   for (const [query, words] of Object.entries(overrides.add ?? {})) {
     const unknown = words.filter((word) => !iconCounts.has(word));
     if (unknown.length)
       throw new Error(
         `${overridesFile}: "${query}" names words that no icon name contains: ${unknown.join(', ')}`,
       );
-    table[query] = [...new Set([...words, ...(table[query] ?? [])])];
+    added[query] = [...new Set(words)];
+    const kept = (table[query] ?? []).filter((word) => !words.includes(word));
+    if (kept.length) table[query] = kept;
+    else delete table[query];
   }
-  return Object.fromEntries(
-    Object.entries(table).sort(([a], [b]) => (a < b ? -1 : 1)),
-  );
+  const sorted = (value) =>
+    Object.fromEntries(
+      Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1)),
+    );
+  return { added: sorted(added), synonyms: sorted(table) };
 }
 
-async function buildSimilar() {
+/** Rare words and categories say more than common ones. */
+const rarity = (count) => Math.log(icons.length / count);
+
+/** Weighted overlap of two sets, from 0 (nothing shared) to 1 (equal). */
+function overlap(a, b, weight) {
+  let shared = 0;
+  let total = 0;
+  for (const item of new Set([...a, ...b])) {
+    total += weight(item);
+    if (a.has(item) && b.has(item)) shared += weight(item);
+  }
+  return total ? shared / total : 0;
+}
+
+/**
+ * How strongly two name words belong together, from the synonym tables.
+ * `envelope` and `inbox` are related because `email` and `mail` list both.
+ */
+function relateWords({ added, synonyms }) {
+  const counts = new Map();
+  const add = (a, b, amount) => {
+    if (a === b) return;
+    const key = a < b ? `${a} ${b}` : `${b} ${a}`;
+    counts.set(key, (counts.get(key) ?? 0) + amount);
+  };
+  const queries = new Set([...Object.keys(added), ...Object.keys(synonyms)]);
+  for (const query of queries) {
+    const words = [
+      ...new Set([...(added[query] ?? []), ...(synonyms[query] ?? [])]),
+    ];
+    // A query that is a name word names its synonyms directly.
+    if (iconCounts.has(query))
+      for (const word of words) add(query, word, similarity.direct);
+    for (const [index, a] of words.entries())
+      for (const b of words.slice(index + 1)) add(a, b, similarity.shared);
+  }
+  return (a, b) =>
+    Math.min(1, counts.get(a < b ? `${a} ${b}` : `${b} ${a}`) ?? 0);
+}
+
+async function buildSimilar(tables) {
+  const categoryRules = parseIconCategories(
+    await readJson('apps/site/public/icon-categories.json'),
+  );
+  const categories = new Map(
+    categorizeIcons(icons, categoryRules).icons.map((icon) => [
+      icon.name,
+      new Set(icon.categories),
+    ]),
+  );
+  const categoryCounts = new Map();
+  for (const ids of categories.values())
+    for (const id of ids)
+      categoryCounts.set(id, (categoryCounts.get(id) ?? 0) + 1);
+
   const sources = {};
   for (const { name, filename } of icons)
     sources[name] = await readFile(path.join(root, 'icons', filename), 'utf8');
   const index = createIndex(sources);
-  const baseNames = new Map(icons.map((icon) => [icon.name, icon.baseName]));
+  const related = relateWords(tables);
+  // The words that say what an icon shows: `bell` for `bell-fill`.
+  const subjects = new Map(
+    icons.map(({ name }) => {
+      const words = nameWords(name).filter((word) => !modifiers.has(word));
+      return [name, new Set(words.length ? words : nameWords(name))];
+    }),
+  );
+  // A modifier counts for less: `arrow-up` is closer to `arrow-up-right` than
+  // to `arrow-down`, but both are arrows first.
+  const wordRarity = (word) =>
+    rarity(iconCounts.get(word) ?? 1) *
+    (modifiers.has(word) ? similarity.modifierWeight : 1);
+  const allWords = new Map(
+    icons.map(({ name }) => [name, new Set(nameWords(name))]),
+  );
+  /** The name without `fill`: an icon and its filled twin are one result. */
+  const twinKey = (name) =>
+    nameWords(name)
+      .filter((word) => word !== 'fill')
+      .join('-');
+  /** The share of the words of `a` that have a related word in `b`. */
+  function relatedShare(a, b) {
+    let found = 0;
+    let total = 0;
+    for (const word of a) {
+      total += wordRarity(word);
+      found +=
+        wordRarity(word) *
+        // The same word is the strongest relation.
+        (b.has(word)
+          ? 1
+          : Math.max(0, ...[...b].map((other) => related(word, other))));
+    }
+    return total ? found / total : 0;
+  }
+
+  const { weights } = similarity;
   const similar = {};
-  for (const { name, baseName } of icons) {
-    const names = matchById(index, name, { limit: maxSimilar + 16 })
-      .filter(
-        ({ id, score }) =>
-          // The inspector lists variants of the same icon separately.
-          score >= minSimilarScore && baseNames.get(id) !== baseName,
-      )
-      .map(({ id }) => id)
-      .slice(0, maxSimilar);
-    if (names.length) similar[name] = names;
+  for (const icon of icons) {
+    const words = subjects.get(icon.name);
+    const shapes = new Map(
+      matchById(index, icon.name, { limit: icons.length }).map(
+        ({ id, score }) => [id, score],
+      ),
+    );
+    const scored = [];
+    for (const other of icons) {
+      // The inspector lists variants of the same icon separately.
+      if (other.baseName === icon.baseName) continue;
+      const otherWords = subjects.get(other.name);
+      const shape = Math.max(
+        0,
+        ((shapes.get(other.name) ?? 0) - similarity.shapeFloor) /
+          (1 - similarity.shapeFloor),
+      );
+      const score =
+        weights.name *
+          overlap(
+            allWords.get(icon.name),
+            allWords.get(other.name),
+            wordRarity,
+          ) +
+        weights.synonyms *
+          ((relatedShare(words, otherWords) + relatedShare(otherWords, words)) /
+            2) +
+        weights.category *
+          overlap(categories.get(icon.name), categories.get(other.name), (id) =>
+            rarity(categoryCounts.get(id)),
+          ) +
+        weights.shape * shape;
+      if (score >= similarity.minScore)
+        scored.push({ name: other.name, words: otherWords, score });
+      // For tuning: DEBUG_SIMILAR=envelope npm run check:search
+      if (process.env.DEBUG_SIMILAR === icon.name && score >= 0.2)
+        console.log(other.name, score.toFixed(2));
+    }
+    scored.sort((a, b) => b.score - a.score || (a.name < b.name ? -1 : 1));
+    // Show `heart-alt` but not also `heart-alt-fill`, and limit the icons
+    // that repeat a word of this icon. The remaining places go to related
+    // icons with other names.
+    const chosen = [];
+    const seen = new Set([twinKey(icon.name)]);
+    let sameFamily = 0;
+    for (const candidate of scored) {
+      if (chosen.length === similarity.max) break;
+      const key = twinKey(candidate.name);
+      if (seen.has(key)) continue;
+      const family = [...candidate.words].some((word) => words.has(word));
+      if (family && sameFamily === similarity.maxSameFamily) continue;
+      if (family) sameFamily += 1;
+      seen.add(key);
+      chosen.push(candidate.name);
+    }
+    if (chosen.length) similar[icon.name] = chosen;
   }
   return similar;
 }
@@ -139,14 +313,16 @@ const rows = (value) =>
   Object.entries(value)
     .map(([key, list]) => `    ${JSON.stringify(key)}: ${JSON.stringify(list)}`)
     .join(',\n');
+const tables = await buildSynonyms();
+const { added, synonyms } = tables;
 const expected = new Map([
   [
     'apps/site/src/data/search-synonyms.json',
-    `{\n  "$comment": ${JSON.stringify(comment)},\n  "synonyms": {\n${rows(await buildSynonyms())}\n  }\n}\n`,
+    `{\n  "$comment": ${JSON.stringify(comment)},\n  "added": {\n${rows(added)}\n  },\n  "synonyms": {\n${rows(synonyms)}\n  }\n}\n`,
   ],
   [
     'apps/site/src/data/similar-icons.json',
-    `{\n  "$comment": ${JSON.stringify(comment)},\n  "similar": {\n${rows(await buildSimilar())}\n  }\n}\n`,
+    `{\n  "$comment": ${JSON.stringify(comment)},\n  "similar": {\n${rows(await buildSimilar(tables))}\n  }\n}\n`,
   ],
 ]);
 

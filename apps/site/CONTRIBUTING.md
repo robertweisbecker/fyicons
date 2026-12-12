@@ -78,25 +78,36 @@ Development startup and production builds generate `public/downloads/fyicons.zip
 
 Follow [Icon sources](../../docs/icon-sources.md#category-rules) for rule syntax and generation. The site applies the category rules when it builds; the browser does not request them. A running dev server shows saved rules without a restart. Build again to use updated rules in the production preview. The public rules file is also available at its original URL.
 
-## Search synonyms and similar shapes
+## Search synonyms and similar icons
 
 `npm run generate:search` writes two files in `apps/site/src/data/`. Development startup and the build run it after `generate:icons`. Commit the changed files, also after an icon is added, renamed, or redrawn. `npm run check:search` checks that they are current without writing files, and CI runs it before the build.
 
 - `search-synonyms.json` maps a query word to words from FYIcons names. With it, a search for `email` finds the `envelope` icons. The pinned `gpu-icons-search` model proposes the words when the script runs. The script keeps at most five words for a query. Each one is a word of an icon name. It drops words that are in more than 24 icons, and direction and size words such as `left` and `sm`.
-- `similar-icons.json` lists, for each icon, the icons with the closest outline. The inspector shows them as Similar shapes. The pinned `sketch-svg-match` package compares the SVGs in `icons/`. The comparison uses shape only, so some results have a different meaning.
+- `similar-icons.json` lists up to six related icons for each icon. The inspector shows them as Similar icons. The score of two icons is a weighted sum of four parts: shared name words (0.3), words that the synonym tables relate (0.3), shared categories (0.2), and outline similarity from the pinned `sketch-svg-match` package (0.2). At most three results repeat a word of the inspected icon's name, so the other places go to related icons with other names. A filled twin of a result is not listed. The weights and limits are in the `similarity` object at the top of `scripts/generate-search-data.mjs`. To see the scores for one icon, run `DEBUG_SIMILAR=envelope npm run check:search`.
 
 Both packages are development dependencies. The website bundle contains only the two JSON files.
 
-To correct the synonyms, edit [`apps/site/search-synonyms.json`](search-synonyms.json), then run `npm run generate:search`. `add` puts words first for a query, and `remove` deletes generated words:
+To correct the synonyms, edit [`apps/site/search-synonyms.json`](search-synonyms.json), then run `npm run generate:search`. `add` gives a query your own words, and `remove` deletes generated words:
 
 ```json
 {
-  "add": { "gear": ["cog", "settings"] },
+  "add": { "robot": ["agent", "bot"] },
   "remove": { "share": ["keyboard"] }
 }
 ```
 
-A query is one lowercase word. Each word in `add` must be a complete word of an icon name. In every sort order, the icons that match the text come before the icons that only a synonym finds. The model's [training data](https://github.com/antfu/gpu-icons-search/blob/main/THIRD_PARTY_NOTICES.md) contains names and search terms of other icon sets, but no artwork.
+A query is one lowercase word. Each word in `add` must be a complete word of an icon name: `agent` finds `agent`, `agent-sub`, and the other names with that word. You can add words for any query, also one that the model does not know.
+
+Search ranks the icons for each query in this order:
+
+1. The query is a complete word of the name.
+2. A word from `add` is in the name.
+3. The query is part of a name, then part of the category or ID.
+4. A generated synonym is in the name.
+
+Thus `bot` lists `user-bot`, then the agent icons, then the `bottom` icons. The synonym tables also relate icons for Similar icons, so an edit here can change those lists. The search dialog uses this order. The icon browser sorts groups 1 to 3 together by name or release, and always puts group 4 last.
+
+The model's [training data](https://github.com/antfu/gpu-icons-search/blob/main/THIRD_PARTY_NOTICES.md) contains names and search terms of other icon sets, but no artwork.
 
 ## Icon release history
 

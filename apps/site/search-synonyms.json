@@ -1,4 +1,20 @@
 {
-  "add": {},
-  "remove": {}
+  "add": {
+    "ai": ["agent", "bot"],
+    "assistant": ["agent", "bot"],
+    "bot": ["agent"],
+    "bots": ["agent", "bot"],
+    "chatbot": ["agent", "bot"],
+    "keyboard": ["kbd"],
+    "robot": ["agent", "bot"],
+    "robots": ["agent", "bot"]
+  },
+  "remove": {
+    "ai": ["smart"],
+    "automation": ["smart"],
+    "get": ["trash"],
+    "intelligence": ["smart"],
+    "keyboard": ["chevron"],
+    "share": ["keyboard"]
+  }
 }
