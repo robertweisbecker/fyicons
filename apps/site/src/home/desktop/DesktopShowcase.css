@@ -1,65 +1,152 @@
-@reference '../../styles.css';
+.showcase-workspace {
+  --screen-height: clamp(28rem, 87svh - 8.25rem, 40.375rem);
+  height: calc(var(--screen-height) - 2.375rem);
+  padding: clamp(1.5rem, min(5cqw, 12svh - 3.5rem), 3.25rem)
+    clamp(0.75rem, 6cqw - 0.5rem, 4rem)
+    clamp(2.75rem, min(6cqw, 12svh - 2.5rem), 4rem);
+}
 
-.showcase-wallpaper {
-  --design: light-dark(
-    --theme(--color-violet-200 inline),
-    --theme(--color-violet-900 inline)
-  );
-  --files: light-dark(
-    --theme(--color-amber-200 inline),
-    --theme(--color-amber-900 inline)
-  );
-  --code: light-dark(
-    --theme(--color-emerald-200 inline),
-    --theme(--color-emerald-900 inline)
-  );
-  --agents: light-dark(
-    --theme(--color-indigo-200 inline),
-    --theme(--color-indigo-900 inline)
-  );
-  --social: light-dark(
-    --theme(--color-rose-200 inline),
-    --theme(--color-rose-900 inline)
-  );
-  --music: light-dark(
-    --theme(--color-green-200 inline),
-    --theme(--color-green-900 inline)
-  );
+@media (width >= 40rem) {
+  .showcase-workspace {
+    --screen-height: clamp(28rem, 87svh - 8.25rem, 38.375rem);
+  }
+}
 
-  /* The end caps center the first and last apps. Each intervening cell
-     connects a pair of app centers with one opaque radial gradient. */
-  display: flex;
-  width: 400%;
-  /* Match the colors underneath fractional-pixel joins as the strip moves. */
-  background: linear-gradient(
-    to right in oklch,
-    var(--design) 12.5%,
-    var(--files),
-    var(--code),
-    var(--agents),
-    var(--social),
-    var(--music) 87.5%
+/* The six overlapping fields move independently. Interpolating both their
+   positions and their colors keeps even a mid-transition tab change smooth.
+   Translations are relative to the center of the desktop. */
+.showcase-mesh {
+  background-color: var(--wash);
+  transition: background-color 480ms ease-out;
+}
+.showcase-mesh span {
+  position: absolute;
+  inset: 0;
+  /* Finish each fade inside the layer so the moving edges stay invisible. */
+  background: radial-gradient(
+    ellipse 55% 56%,
+    currentColor 4%,
+    color-mix(in srgb, currentColor 72%, transparent) 35%,
+    transparent 88%
+  );
+  transition:
+    color 460ms ease-out,
+    transform 680ms cubic-bezier(0.22, 0.75, 0.18, 1);
+}
+.showcase-mesh span:nth-child(even) {
+  background: radial-gradient(
+    ellipse 42% 56%,
+    currentColor 2%,
+    transparent 88%
   );
 }
-.showcase-wallpaper::before,
-.showcase-wallpaper::after {
+.showcase-mesh::after {
   content: '';
-  flex: 0 0 12.5%;
+  position: absolute;
+  inset: 0;
+  background: light-dark(transparent, rgb(14 12 32 / 0.46));
 }
-.showcase-wallpaper > span {
-  flex: 1;
-  background: radial-gradient(
-    ellipse 85% 135% at 0% 32% in oklch,
-    var(--from) 51%,
-    var(--to) 94%
-  );
+
+/* Design — Lavender, Blue, Peach and Mint in the Fill inspector. */
+.showcase-mesh[data-app='design'] {
+  --wash: #beabff;
+  --a: #8362ed;
+  --b: #ffb197;
+  --c: #71c4ff;
+  --d: #a8f6df;
+  --e: #efa5f6;
+  --f: #ffe0bb;
+  --a-position: translate(-38%, -34%);
+  --b-position: translate(37%, -32%);
+  --c-position: translate(-18%, 44%);
+  --d-position: translate(-50%, 23%);
+  --e-position: translate(44%, 34%);
+  --f-position: translate(8%, -50%);
 }
-.showcase-wallpaper > span:nth-child(even) {
-  background: radial-gradient(
-    ellipse 85% 135% at 100% 68% in oklch,
-    var(--to) 51%,
-    var(--from) 94%
-  );
+
+/* Files — the file grid's amber, pink and blue glyphs. */
+.showcase-mesh[data-app='files'] {
+  --wash: #ffd29e;
+  --a: #ffac36;
+  --b: #fb7881;
+  --c: #ffed87;
+  --d: #84ceff;
+  --e: #ff9861;
+  --f: #c0a2ff;
+  --a-position: translate(25%, -44%);
+  --b-position: translate(-39%, -34%);
+  --c-position: translate(-34%, 42%);
+  --d-position: translate(46%, 31%);
+  --e-position: translate(9%, 45%);
+  --f-position: translate(-5%, -52%);
+}
+
+/* Code — additions and deletions in the diff. */
+.showcase-mesh[data-app='code'] {
+  --wash: #aae9cc;
+  --a: #1bb494;
+  --b: #ff9a92;
+  --c: #5bddbc;
+  --d: #baffcc;
+  --e: #4f98af;
+  --f: #ffe4be;
+  --a-position: translate(-25%, 42%);
+  --b-position: translate(50%, 36%);
+  --c-position: translate(43%, -32%);
+  --d-position: translate(-42%, -31%);
+  --e-position: translate(6%, -46%);
+  --f-position: translate(-48%, 6%);
+}
+
+/* Chat — the blue Send control and the browser profile. */
+.showcase-mesh[data-app='agents'] {
+  --wash: #8dbbff;
+  --a: #447bf5;
+  --b: #c7ebff;
+  --c: #ad94fd;
+  --d: #6183f9;
+  --e: #70dcff;
+  --f: #e2ceff;
+  --a-position: translate(37%, 33%);
+  --b-position: translate(-24%, 36%);
+  --c-position: translate(-41%, -32%);
+  --d-position: translate(-12%, -52%);
+  --e-position: translate(45%, -35%);
+  --f-position: translate(2%, 47%);
+}
+
+/* Social — blue avatar and verification mark, rose heart. */
+.showcase-mesh[data-app='social'] {
+  --wash: #ffc9d5;
+  --a: #f77198;
+  --b: #ffba9d;
+  --c: #7ad9ff;
+  --d: #a28dfd;
+  --e: #ffbed5;
+  --f: #ffebc6;
+  --a-position: translate(-32%, 34%);
+  --b-position: translate(34%, 43%);
+  --c-position: translate(39%, -29%);
+  --d-position: translate(4%, 52%);
+  --e-position: translate(-32%, -33%);
+  --f-position: translate(-49%, -11%);
+}
+
+/* Media — green playback controls and the Soft Signal sleeve. */
+.showcase-mesh[data-app='music'] {
+  --wash: #238d87;
+  --a: #134e56;
+  --b: #92dbff;
+  --c: #52e293;
+  --d: #186080;
+  --e: #72bce1;
+  --f: #afffbf;
+  --a-position: translate(26%, 39%);
+  --b-position: translate(-39%, 22%);
+  --c-position: translate(29%, -38%);
+  --d-position: translate(-34%, -44%);
+  --e-position: translate(-11%, -46%);
+  --f-position: translate(50%, 4%);
 }
 
 .showcase-screen::after {
@@ -139,7 +226,14 @@
 }
 
 .desktop-showcase[data-instant]
-  :is(.showcase-panel, .showcase-window-frame, .showcase-window-controls),
+  :is(
+    .showcase-panel,
+    .showcase-window-frame,
+    .showcase-window-controls,
+    .showcase-indicator,
+    .showcase-mesh,
+    .showcase-mesh span
+  ),
 .desktop-showcase[data-instant] .showcase-window-shadow::before {
   transition: none;
 }
@@ -150,6 +244,14 @@
   opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
+  .showcase-mesh,
+  .showcase-mesh span,
+  .showcase-panel,
+  .showcase-window-frame,
+  .showcase-window-shadow::before,
+  .showcase-window-controls {
+    transition: none;
+  }
   .showcase-panel {
     transform: none !important;
   }

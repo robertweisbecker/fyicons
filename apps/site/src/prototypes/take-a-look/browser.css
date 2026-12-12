@@ -1,0 +1,121 @@
+.look-browser {
+  background:
+    radial-gradient(
+      ellipse 90% 125% at 0 0,
+      light-dark(#d3eaff, #263e65),
+      transparent 84%
+    ),
+    radial-gradient(
+      ellipse 85% 115% at 100% 110%,
+      light-dark(#8ba8ea, #373760),
+      transparent 85%
+    ),
+    light-dark(#ced1fa, #16273b);
+}
+.look-tab:not([data-active]):not(:has(+ [data-active])):not(
+    :last-child
+  )::after {
+  content: '';
+  position: absolute;
+  inset: 8px 0 8px auto;
+  width: 1px;
+  background: var(--border);
+}
+.look-tab[data-active]::before,
+.look-tab[data-active]::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 7px;
+  height: 7px;
+  background: radial-gradient(
+    circle at 0 0,
+    transparent 6.5px,
+    var(--surface) 7px
+  );
+  pointer-events: none;
+}
+.look-tab[data-active]::before {
+  right: 100%;
+}
+.look-tab[data-active]::after {
+  left: 100%;
+  scale: -1 1;
+}
+
+/* The desktop demos already supply a Window. Keep its container queries
+   but let the shared browser own the title bar, address and clipping. */
+.look-page [class~='@container/window'] {
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+}
+.look-page [class~='@container/window'] > :first-child {
+  display: none;
+}
+
+.look-edge {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  user-select: none;
+  color: light-dark(#43516399, #dadfffaa);
+}
+.look-edge:hover,
+.look-edge:focus-visible,
+.look-edge:active {
+  color: var(--text);
+  outline: none;
+}
+.look-edge::after {
+  content: '';
+  border-radius: 999px;
+  background: currentColor;
+}
+.look-edge:is([data-edge='left'], [data-edge='right']) {
+  inset-block: 12px;
+  width: 16px;
+  cursor: ew-resize;
+}
+.look-edge[data-edge='left'] {
+  right: calc(100% - 2px);
+}
+.look-edge[data-edge='right'] {
+  left: calc(100% - 2px);
+}
+.look-edge:is([data-edge='left'], [data-edge='right'])::after {
+  width: 4px;
+  height: 36px;
+}
+.look-edge:is([data-edge='top'], [data-edge='bottom']) {
+  inset-inline: 12px;
+  height: 16px;
+  cursor: ns-resize;
+}
+.look-edge[data-edge='top'] {
+  bottom: calc(100% - 2px);
+}
+.look-edge[data-edge='bottom'] {
+  top: calc(100% - 2px);
+}
+.look-edge[data-edge='bottom']::after {
+  height: 4px;
+  width: 36px;
+}
+.look-edge[data-edge='corner'] {
+  right: -16px;
+  bottom: -16px;
+  width: 30px;
+  height: 30px;
+  cursor: nwse-resize;
+}
+.look-edge[data-edge='corner']::after {
+  width: 18px;
+  height: 18px;
+  border-right: 4px solid;
+  border-bottom: 4px solid;
+  border-radius: 0 0 18px;
+  background: none;
+}

@@ -1,0 +1,38 @@
+/* Fit the tracks above the player when the window is short. */
+@container player (height < 25rem) {
+  .music-cover {
+    padding-block: 0.625rem;
+  }
+  .music-sleeve {
+    width: 4rem;
+    height: 4rem;
+  }
+  .music-title {
+    font-size: 1.5rem;
+  }
+  .music-label {
+    display: none;
+  }
+  .music-actions {
+    padding-block: 0.375rem;
+  }
+  .music-track {
+    height: 1.875rem;
+  }
+  .music-queue-title {
+    margin-bottom: 0.5rem;
+  }
+}
+
+@container player (width < 25rem) and (height < 22rem) {
+  .music-sleeve {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .music-title {
+    font-size: 1.125rem;
+  }
+  .music-duration {
+    display: none;
+  }
+}

@@ -7,7 +7,7 @@ import * as fy from 'fyicons';
 export function DesignRail() {
   return (
     <div
-      className="flex w-10 shrink-0 flex-col items-center gap-3 border-r border-line bg-surface px-1 py-2 text-[10px] text-muted @3xl/window:w-15 @3xl/window:px-2"
+      className="flex w-10 shrink-0 flex-col items-center gap-3 overflow-y-auto overscroll-contain border-r border-line bg-surface px-1 py-2 text-[10px] text-muted @3xl/window:w-15 @3xl/window:px-2"
       aria-label="Design navigation"
       data-figma-id="732:5383"
     >

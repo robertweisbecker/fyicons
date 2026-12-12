@@ -1,223 +1,245 @@
-import { useId, useRef, useState } from 'react';
-import { createIconLookup } from '@/components/icon-lookup';
+import { useRef, useState } from 'react';
+import {
+  IconAtomReact,
+  IconCheck,
+  IconChevronDownSm,
+  IconFileDiff,
+  IconFolderTree,
+  IconGitBranch,
+  IconLineWrap,
+  IconListCollapse,
+  IconListExpand,
+  IconPlus,
+  IconSidebarLeft,
+} from 'fyicons';
 import { FileTree, fileFolders } from '@/components/FileTree';
 import { Button } from '@/components/ui/button';
-import { createDemoControls } from '@/home/DemoControls';
-import { cn } from '@/lib/utils';
+import { Toggle } from '@/components/ui/toggle';
+import { Tooltip } from '@/components/ui/tooltip';
 import { Window } from '@/home/desktop/Window';
-import { CodeChanges } from '@/home/desktop/CodeChanges';
-import { reviewFiles } from '@/home/desktop/code-review-data';
-import * as fy from 'fyicons';
+import { reviewChanges, reviewFiles } from '@/home/desktop/code-review-data';
+import { cn } from '@/lib/utils';
 
-const Icon = createIconLookup({
-  agent: fy.IconAgent,
-  'arrows-rotate': fy.IconArrowsRotate,
-  'book-bookmark': fy.IconBookBookmark,
-  bug: fy.IconBug,
-  'chevron-down-sm': fy.IconChevronDownSm,
-  ellipsis: fy.IconEllipsis,
-  'file-search': fy.IconFileSearch,
-  'folder-tree': fy.IconFolderTree,
-  'folder-tree-fill': fy.IconFolderTreeFill,
-  folders: fy.IconFolders,
-  'folders-fill': fy.IconFoldersFill,
-  'git-branch': fy.IconGitBranch,
-  'git-pull-request': fy.IconGitPullRequest,
-  'layout-rows': fy.IconLayoutRows,
-  'line-overflow': fy.IconLineOverflow,
-  'line-wrap': fy.IconLineWrap,
-  'list-collapse': fy.IconListCollapse,
-  'list-expand': fy.IconListExpand,
-  'search-simple': fy.IconSearchSimple,
-  slash: fy.IconSlash,
-});
-
-const headerActions = [
-  ['More diff actions', 'ellipsis'],
-  ['Search changes', 'file-search'],
-  ['Refresh changes', 'arrows-rotate'],
-] as const;
+const paths = reviewFiles.map((file) => file.path);
+const folders = fileFolders(reviewFiles);
 
 export function CodeApp() {
-  const [selected, setSelected] = useState(reviewFiles[0].path);
-  const [openFiles, setOpenFiles] = useState([reviewFiles[0].path]);
-  const [openFolders, setOpenFolders] = useState([
-    'src',
-    'src/components',
-    'src/components/ui',
-  ]);
-  const [mobileFilesOpen, setMobileFilesOpen] = useState(false);
-  const [desktopFilesOpen, setDesktopFilesOpen] = useState(true);
-  const sidebarId = useId();
-  const sidebarToggle = useRef<HTMLButtonElement>(null);
-  const allOpen = openFolders.length > 0;
-  const visibleFiles = reviewFiles.filter(
-    (file) => Boolean(file.change) || file.path === selected,
-  );
-  const allDiffsOpen = visibleFiles.every((file) =>
-    openFiles.includes(file.path),
-  );
+  const [selected, select] = useState(paths[0]);
+  const [expanded, expand] = useState([paths[0]]);
+  const [tree, setTree] = useState(folders);
+  const [sidebar, setSidebar] = useState(true);
+  const [staged, stage] = useState<string[]>([]);
+  const [wrap, setWrap] = useState(true);
+  const cards = useRef(new Map<string, HTMLElement>());
+  const allStaged = staged.length === paths.length;
+  const allOpen = expanded.length === paths.length;
 
-  function selectFile(path: string) {
-    setSelected(path);
-    setOpenFiles((current) =>
+  function showFile(path: string) {
+    select(path);
+    expand((current) =>
       current.includes(path) ? current : [...current, path],
     );
-    setOpenFolders((current) => [
-      ...new Set([
-        ...current,
-        ...fileFolders(reviewFiles.filter((file) => file.path === path)),
-      ]),
-    ]);
-    if (mobileFilesOpen) sidebarToggle.current?.focus();
-    setMobileFilesOpen(false);
+    requestAnimationFrame(() =>
+      cards.current.get(path)?.scrollIntoView({ block: 'nearest' }),
+    );
   }
 
   return (
     <Window title="fyicons">
-      <div className="flex min-h-10 shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-line px-3 py-1 text-xs">
-        <Icon name="book-bookmark" />
-        <span className="hidden @sm/window:inline">fyicons</span>
-        <Icon
-          name="slash"
-          className="mx-1 hidden text-border @sm/window:block"
-        />
-        <span className="flex items-center gap-1 rounded-md bg-inset px-2 py-1">
-          <Icon name="git-branch" />
+      <div className="flex h-10 shrink-0 items-center gap-1 border-b border-line px-2 text-xs">
+        <Toggle
+          size="icon-sm"
+          aria-label="Show file tree"
+          pressed={sidebar}
+          onPressedChange={setSidebar}
+          className="mr-1 hidden @lg/window:inline-flex"
+        >
+          <IconSidebarLeft />
+        </Toggle>
+        <strong className="font-medium">Review</strong>
+        <span className="ml-2 hidden items-center gap-1 rounded-md bg-inset px-2 py-1 text-muted @md/window:flex">
+          <IconGitBranch />
           main
-          <Icon name="chevron-down-sm" />
         </span>
-        <div className="ml-auto flex items-center gap-1 text-muted">
-          {headerActions.map(([label, icon]) => (
-            <DemoIconButton
-              key={icon}
-              label={label}
-              icon={icon}
-              size="icon-sm"
-            />
-          ))}
-          <DemoToggle
-            label="Wrap lines"
-            icon="line-wrap"
-            activeIcon="line-overflow"
+        <span
+          className="ml-auto hidden text-muted @sm/window:block"
+          aria-live="polite"
+        >
+          {staged.length} of {paths.length} staged
+        </span>
+        <Tooltip label="Wrap lines">
+          <Toggle
             size="icon-sm"
-          />
-          <DemoIconButton
-            label={allDiffsOpen ? 'Collapse all diffs' : 'Expand all diffs'}
-            icon={allDiffsOpen ? 'list-collapse' : 'list-expand'}
+            aria-label="Wrap lines"
+            pressed={wrap}
+            onPressedChange={setWrap}
+            className="ml-auto @sm/window:ml-1"
+          >
+            <IconLineWrap />
+          </Toggle>
+        </Tooltip>
+        <Tooltip label={allOpen ? 'Collapse all' : 'Expand all'}>
+          <Button
+            variant="ghost"
             size="icon-sm"
-            onClick={() =>
-              setOpenFiles(
-                allDiffsOpen ? [] : visibleFiles.map((file) => file.path),
-              )
-            }
-          />
-          <DemoIconButton icon="layout-rows" label="Diff view" size="icon-sm" />
-          {[false, true].map((wide) => (
-            <DemoToggle
-              key={String(wide)}
-              ref={wide ? undefined : sidebarToggle}
-              icon="folders"
-              activeIcon="folders-fill"
-              label="Folder view"
-              size="icon-sm"
-              pressed={wide ? desktopFilesOpen : mobileFilesOpen}
-              onPressedChange={wide ? setDesktopFilesOpen : setMobileFilesOpen}
-              aria-controls={sidebarId}
-              className={cn(
-                'data-pressed:text-control-accent',
-                wide ? 'hidden @lg/window:inline-flex' : '@lg/window:hidden',
-              )}
-            />
-          ))}
-        </div>
+            aria-label={allOpen ? 'Collapse all diffs' : 'Expand all diffs'}
+            onClick={() => expand(allOpen ? [] : paths)}
+          >
+            {allOpen ? <IconListCollapse /> : <IconListExpand />}
+          </Button>
+        </Tooltip>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => stage(allStaged ? [] : paths)}
+          className="ml-1"
+        >
+          {allStaged ? <IconCheck /> : <IconPlus />}
+          {allStaged ? 'Unstage all' : 'Stage all'}
+        </Button>
       </div>
       <div className="flex min-h-0 flex-1">
-        {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Escape bubbles here from the sidebar's buttons and file tree to close the mobile panel. */}
-        <aside
-          id={sidebarId}
-          aria-label="Source files"
-          onKeyDown={(event) => {
-            if (event.key === 'Escape' && mobileFilesOpen) {
-              setMobileFilesOpen(false);
-              sidebarToggle.current?.focus();
-            }
-          }}
-          className={cn(
-            'min-h-0 min-w-0 flex-col border-r border-line bg-bg @lg/window:w-60 @lg/window:flex-none',
-            mobileFilesOpen ? 'flex flex-1' : 'hidden',
-            desktopFilesOpen ? '@lg/window:flex' : '@lg/window:hidden',
-          )}
-        >
-          <div className="flex h-11 shrink-0 items-center gap-1 border-b border-line px-2">
-            <div className="flex h-7 min-w-0 flex-1 items-center gap-2 rounded-md border border-line bg-surface px-2 text-xs text-muted">
-              <Icon name="search-simple" />
-              <span className="truncate">Filter files...</span>
-            </div>
-            <Button
-              variant="ghost"
-              size="icon-xs"
-              aria-label={allOpen ? 'Collapse folders' : 'Expand folders'}
-              onClick={() =>
-                setOpenFolders(allOpen ? [] : fileFolders(reviewFiles))
-              }
-            >
-              <Icon name={allOpen ? 'folder-tree-fill' : 'folder-tree'} />
-            </Button>
-          </div>
-          <nav
-            aria-label="Review files"
-            className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain p-2"
+        {sidebar && (
+          <aside
+            aria-label="Source files"
+            className="hidden w-54 shrink-0 overflow-auto overscroll-contain border-r border-line bg-bg p-2 @lg/window:block @2xl/window:w-66"
           >
+            <div className="mb-1 flex items-center gap-1.5 px-1 text-xs font-medium">
+              <IconFileDiff />
+              Changed files <span className="text-muted">{paths.length}</span>
+              <Button
+                className="ml-auto"
+                variant="ghost"
+                size="icon-xs"
+                aria-label={tree.length ? 'Collapse folders' : 'Expand folders'}
+                onClick={() => setTree(tree.length ? [] : folders)}
+              >
+                <IconFolderTree />
+              </Button>
+            </div>
             <FileTree
               files={reviewFiles}
               selected={selected}
-              onSelect={selectFile}
-              openFolders={openFolders}
-              onOpenFoldersChange={setOpenFolders}
+              onSelect={showFile}
+              openFolders={tree}
+              onOpenFoldersChange={setTree}
               compact
             />
-          </nav>
-          <div className="flex shrink-0 flex-wrap gap-1 border-t border-line p-2 text-xs">
-            {(
-              [
-                ['agent', 'Ask'],
-                ['bug', 'Review'],
-                ['git-pull-request', 'Create PR'],
-              ] as const
-            ).map(([icon, label]) => (
-              <span
-                key={label}
-                className="inline-flex h-7 items-center gap-1 rounded-md bg-inset px-1.5"
-              >
-                <Icon name={icon} />
-                {label}
-              </span>
-            ))}
-          </div>
-        </aside>
+          </aside>
+        )}
         <section
           aria-label="Code review"
-          className={cn(
-            'min-h-0 min-w-0 flex-1 flex-col @lg/window:flex',
-            mobileFilesOpen ? 'hidden' : 'flex',
-          )}
+          className="min-w-0 flex-1 space-y-2 overflow-y-auto overscroll-contain p-2 text-xs @xl/window:p-3"
         >
-          <CodeChanges
-            files={visibleFiles}
-            openFiles={openFiles}
-            onOpenChange={(path, open) => {
-              if (open) selectFile(path);
-              else
-                setOpenFiles((current) =>
-                  current.filter((file) => file !== path),
-                );
-            }}
-          />
+          {reviewChanges.map(({ path, before, after }) => {
+            const open = expanded.includes(path);
+            const saved = staged.includes(path);
+            const label = saved ? 'Unstage' : 'Stage';
+            const name = path.slice(path.lastIndexOf('/') + 1);
+            return (
+              <article
+                key={path}
+                ref={(node) => {
+                  if (node) cards.current.set(path, node);
+                  else cards.current.delete(path);
+                }}
+                className="overflow-hidden rounded-xl border border-line"
+              >
+                <div className="flex items-center gap-2 bg-bg pr-1.5">
+                  <Button
+                    variant="unstyled"
+                    size="unstyled"
+                    className="h-9 min-w-0 flex-1 justify-start gap-1.5 pl-2 text-left hover:bg-hover focus-visible:-outline-offset-2"
+                    aria-label={'Review ' + path}
+                    aria-expanded={open}
+                    onClick={() => {
+                      if (open)
+                        expand(expanded.filter((file) => file !== path));
+                      else showFile(path);
+                    }}
+                  >
+                    <IconChevronDownSm
+                      className={cn(
+                        'shrink-0 text-muted',
+                        !open && '-rotate-90',
+                      )}
+                    />
+                    <IconAtomReact className="shrink-0 text-sky-500" />
+                    <span className="truncate">
+                      <span className="hidden text-muted @3xl/window:inline">
+                        {path.slice(0, -name.length)}
+                      </span>
+                      {name}
+                    </span>
+                  </Button>
+                  <span className="text-emerald-700 tabular-nums dark:text-emerald-400">
+                    +{after.length}
+                  </span>
+                  <span className="text-red-500 tabular-nums">
+                    −{before.length}
+                  </span>
+                  <Tooltip label={label + ' file'}>
+                    <Button
+                      variant="ghost"
+                      size="icon-xs"
+                      aria-label={label + ' ' + name}
+                      className={
+                        saved ? 'text-emerald-600 dark:text-emerald-400' : ''
+                      }
+                      onClick={() =>
+                        stage(
+                          saved
+                            ? staged.filter((file) => file !== path)
+                            : [...staged, path],
+                        )
+                      }
+                    >
+                      {saved ? <IconCheck /> : <IconPlus />}
+                    </Button>
+                  </Tooltip>
+                </div>
+                {open && (
+                  <pre
+                    className="overflow-x-auto text-[11px] leading-5 @md/window:text-xs @md/window:leading-5"
+                    aria-label={'Changes in ' + path}
+                  >
+                    <code>
+                      {[before, after].map((lines, added) => (
+                        <span
+                          key={added}
+                          className={cn(
+                            'block',
+                            !wrap && 'min-w-max',
+                            added
+                              ? 'bg-emerald-500/10 text-emerald-800 dark:text-emerald-300'
+                              : 'bg-red-500/10 text-red-800 dark:text-red-300',
+                          )}
+                        >
+                          {lines.map((line, i) => (
+                            <span key={i} className="flex gap-2 px-2">
+                              <span className="w-4 shrink-0 text-right opacity-50">
+                                {i + 1}
+                              </span>
+                              <span>{added ? '+' : '−'}</span>
+                              <span
+                                className={cn(
+                                  wrap && 'wrap-anywhere whitespace-pre-wrap',
+                                )}
+                              >
+                                {line}
+                              </span>
+                            </span>
+                          ))}
+                        </span>
+                      ))}
+                    </code>
+                  </pre>
+                )}
+              </article>
+            );
+          })}
         </section>
       </div>
     </Window>
   );
 }
-
-const { DemoIconButton, DemoToggle } = createDemoControls(Icon);

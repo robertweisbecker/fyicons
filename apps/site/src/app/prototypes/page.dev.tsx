@@ -3,6 +3,7 @@ import Link from 'next/link';
 export const metadata = { title: 'Prototypes' };
 
 const prototypes = [
+  { href: '/prototypes/take-a-look/', name: 'Take a look' },
   { href: '/prototypes/design-guidelines/', name: 'Design guidelines' },
   { href: '/prototypes/docs-navigation/', name: 'Combined docs navigation' },
   { href: '/prototypes/progress-icons/', name: 'Progress icons' },

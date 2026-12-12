@@ -1,132 +1,375 @@
-import { useEffect, useRef, useState } from 'react';
-import { createIconLookup } from '@/components/icon-lookup';
+import { Collapsible } from '@base-ui/react/collapsible';
+import { useState } from 'react';
+import {
+  IconAgent,
+  IconThoughtBubble,
+  IconChevronRightSm,
+  IconPlug,
+  IconFileSkill,
+  IconNotepad,
+  IconWrenchTilt,
+  IconApps,
+  IconCirclePause,
+  IconCirclePlay,
+  IconTargetBullseye,
+  IconTimer,
+  IconArrowsRotate,
+  IconBookReading,
+  IconGlobeSimple,
+  IconImageBadgePlus,
+  IconTelescope,
+  IconThumbsDown,
+  IconThumbsDownFill,
+  IconThumbsUp,
+  IconThumbsUpFill,
+  IconX,
+  IconChatRoundPlus,
+  IconChevronDownSm,
+  IconCode,
+  IconEllipsis,
+  IconFolderPlus,
+  IconGas,
+  IconImages,
+  IconMicrophone,
+  IconPanelLeft,
+  IconPanelLeftClosed,
+  IconPlus,
+  IconSearchSimple,
+  IconShare,
+  IconWaveform,
+} from 'fyicons';
+import { Button } from '@/components/ui/button';
 import { ToggleGroup } from '@/components/ui/toggle-group';
-import { Bubble, BubbleContent } from '@/components/ui/bubble';
-import {
-  Message,
-  MessageContent,
-  MessageFooter,
-} from '@/components/ui/message';
-import {
-  createDemoControls,
-  CopyButton,
-  createGlyph,
-} from '@/home/DemoControls';
-import { AgentActivity, AgentComposer } from '@/home/desktop/AgentComposer';
-import { BrowserWindow } from '@/home/desktop/Window';
-import * as fy from 'fyicons';
+import { createIconLookup } from '@/components/icon-lookup';
+import { CopyButton, createDemoControls } from '@/home/DemoControls';
+import { Window } from '@/home/desktop/Window';
+import { Menu, MenuTrigger, MenuContent, MenuItem } from '@/components/ui/menu';
 
-const Icon = createIconLookup({
-  'chat-round-plus': fy.IconChatRoundPlus,
-  ellipsis: fy.IconEllipsis,
-  'fork-horizontal': fy.IconForkHorizontal,
-  notebook: fy.IconNotebook,
-  'panel-left-closed': fy.IconPanelLeftClosed,
-  share: fy.IconShare,
-  'thumbs-down': fy.IconThumbsDown,
-  'thumbs-down-fill': fy.IconThumbsDownFill,
-  'thumbs-up': fy.IconThumbsUp,
-  'thumbs-up-fill': fy.IconThumbsUpFill,
-  'volume-high': fy.IconVolumeHigh,
-});
+const { DemoToggle } = createDemoControls(
+  createIconLookup({
+    up: IconThumbsUp,
+    down: IconThumbsDown,
+    upFill: IconThumbsUpFill,
+    downFill: IconThumbsDownFill,
+    pause: IconCirclePause,
+    play: IconCirclePlay,
+  }),
+);
 
-const response = "It'll take two weeks to skirt the wall of mountains.";
+const chats = [
+  {
+    title: 'The road to Gas Town',
+    goal: 'Immortan Joe',
+    prompt:
+      'So we take the War Rig and charge it right through the middle of them. We can decouple the tanker at the pass, shut it off behind us.',
+    answers: [
+      'It’ll take two weeks to skirt the wall of mountains.',
+      'About two weeks around the range. The pass would cut the trip short.',
+    ],
+  },
+  {
+    title: 'War Rig checklist',
+    prompt: 'What should we pack for the War Rig?',
+    answers: [
+      'Take water, fuel, and two spare tires. Keep a toolkit and a paper map within reach.',
+      'Pack the essentials first. Water and fuel go in the tanker, tools and maps in the cab.',
+    ],
+  },
+  {
+    title: 'Designing a map',
+    prompt: 'Which icons should mark a stop on the map?',
+    answers: [
+      'Use a fuel pump for Gas Town, a droplet for water, and a wrench for repairs.',
+      'Try a small pin at each stop. Add a fuel pump or a wrench where it helps explain the stop.',
+    ],
+  },
+];
 
-function ResponseActions() {
+const tools = [
+  ['Create image', IconImageBadgePlus],
+  ['Deep research', IconTelescope],
+  ['Study and learn', IconBookReading],
+  ['Web search', IconGlobeSimple],
+] as const;
+
+function ComposerTools() {
+  const [tool, setTool] = useState<(typeof tools)[number]>();
+  const ToolIcon = tool?.[1];
   return (
-    <MessageFooter aria-label="Response actions">
-      <CopyButton label="Copy response" getText={() => response} />
-      <span role="img" aria-label="Read aloud" title="Read aloud">
-        <Glyph name="volume-high" className="size-8" />
-      </span>
-      <ToggleGroup aria-label="Rate response" className="gap-0">
-        {(['up', 'down'] as const).map((value) => (
-          <DemoToggle
-            key={value}
-            value={value}
-            label={value === 'up' ? 'Good response' : 'Bad response'}
-            icon={`thumbs-${value}`}
-            activeIcon={`thumbs-${value}-fill`}
+    <>
+      <Menu>
+        <MenuTrigger
+          aria-label="Chat tools"
+          render={
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              className="-ml-1.5 rounded-full"
+            />
+          }
+        >
+          <IconPlus />
+        </MenuTrigger>
+        <MenuContent side="top">
+          {tools.map((item) => {
+            const [name, Icon] = item;
+            return (
+              <MenuItem key={name} size="sm" onClick={() => setTool(item)}>
+                <Icon />
+                {name}
+              </MenuItem>
+            );
+          })}
+        </MenuContent>
+      </Menu>
+      {tool && ToolIcon ? (
+        <Button
+          size="sm"
+          variant="neutral"
+          className="mr-auto min-w-0 shrink rounded-full text-control-accent"
+          aria-label={'Remove ' + tool[0]}
+          onClick={() => setTool(undefined)}
+        >
+          <ToolIcon />
+          <span className="truncate">{tool[0]}</span>
+          <IconX size={12} />
+        </Button>
+      ) : (
+        <span className="mr-auto text-muted">Ask anything</span>
+      )}
+    </>
+  );
+}
+
+function GoalActivity() {
+  return (
+    <Collapsible.Root className="shrink-0 text-xs leading-4 text-muted">
+      <Collapsible.Trigger
+        render={
+          <Button
+            variant="ghost"
+            size="unstyled"
+            className="group hover:bg-unset active:scale-initial w-fit justify-start gap-1 rounded-sm text-xs leading-4 font-normal hover:text-ink"
           />
-        ))}
-      </ToggleGroup>
-      {(
-        [
-          ['fork-horizontal', 'Fork in new chat'],
-          ['notebook', 'Referenced memory'],
-        ] as const
-      ).map(([icon, label]) => (
-        <span key={icon} role="img" aria-label={label} title={label}>
-          <Glyph name={icon} className="size-8" />
+        }
+      >
+        <IconThoughtBubble />
+        <span className="shimmer shimmer-duration-1200 shimmer-spread-6">
+          Thinking…
         </span>
-      ))}
-      <time className="ml-2 whitespace-nowrap" dateTime="16:22">
-        4:22 PM
-      </time>
-    </MessageFooter>
+        <IconChevronRightSm className="ml-auto transition-transform duration-150 ease-out group-focus-visible:transition-none group-data-panel-open:rotate-90 motion-reduce:transition-none" />
+      </Collapsible.Trigger>
+      <Collapsible.Panel className="flex flex-col gap-2 pt-2">
+        {(
+          [
+            [IconBookReading, 'Read 4 files'],
+            [IconPlug, 'Used a plugin'],
+            [IconFileSkill, 'Read a skill'],
+            [IconNotepad, 'Referenced memory'],
+            [IconWrenchTilt, 'Used tool'],
+          ] as const
+        ).map(([Icon, label]) => (
+          <p key={label} className="flex items-center gap-1">
+            <Icon />
+            {label}
+          </p>
+        ))}
+      </Collapsible.Panel>
+    </Collapsible.Root>
+  );
+}
+
+function GoalBar({ goal }: { goal: string }) {
+  return (
+    <div className="mb-1.5 flex h-9 shrink-0 items-center gap-2 rounded-xl border border-line bg-surface pr-1 pl-3 shadow-xs">
+      <IconTargetBullseye />
+      <span className="mr-auto truncate">
+        Pursuing <s className="hidden text-muted @md/window:inline">goal</s>{' '}
+        {goal}
+      </span>
+      <span className="flex items-center gap-1 text-muted">
+        <IconAgent />2
+      </span>
+      <span className="hidden items-center gap-1 text-muted tabular-nums @md/window:flex">
+        <IconTimer />
+        1:47:02
+      </span>
+      <DemoToggle
+        label="Pause goal"
+        icon="pause"
+        activeIcon="play"
+        size="icon-sm"
+        className="data-pressed:bg-transparent"
+      />
+    </div>
   );
 }
 
 export function AgentsApp() {
-  const [thinkingOpen, setThinkingOpen] = useState(false);
-  const conversation = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    if (thinkingOpen) {
-      const element = conversation.current;
-      element?.scrollTo({ top: element.scrollHeight });
-    }
-  }, [thinkingOpen]);
-
+  const [sidebar, setSidebar] = useState(true);
+  const [index, setIndex] = useState(0);
+  const [version, setVersion] = useState(0);
+  const { prompt, answers, goal } = chats[index];
+  const answer = answers[version];
+  const message = (
+    <p className="ml-auto w-fit max-w-[90%] rounded-2xl bg-inset px-3.5 py-2 leading-relaxed">
+      {goal && <span className="text-focus">/goal </span>}
+      {prompt}
+    </p>
+  );
   return (
-    <BrowserWindow title="MaxGPT" address="gas.town">
-      <div className="flex h-full min-h-0 flex-col">
-        <div className="flex h-11 shrink-0 items-center gap-2 px-3">
-          <Glyph name="panel-left-closed" />
-          <Glyph name="chat-round-plus" />
-          <span className="ml-auto flex items-center gap-2 text-muted">
-            <Glyph name="share" />
-            <Glyph name="ellipsis" />
-          </span>
-        </div>
-        <div className="mx-auto flex min-h-0 w-full max-w-xl flex-1 flex-col">
-          <section
-            ref={conversation}
-            aria-label="Conversation"
-            className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-y-contain scroll-smooth px-2 pt-2 pb-4 motion-reduce:scroll-auto @lg/window:px-4"
+    <Window title="MaxGPT">
+      <div className="flex min-h-0 flex-1 text-xs">
+        {sidebar && (
+          <aside
+            aria-label="Chat history"
+            className="hidden w-42 shrink-0 flex-col gap-1 border-r border-line bg-bg px-2 pb-1 @lg/window:flex @3xl/window:w-48"
           >
-            <Message aria-label="Assistant response">
-              <MessageContent>
-                <Bubble variant="ghost">
-                  <BubbleContent className="text-xs leading-relaxed">
-                    {response}
-                  </BubbleContent>
-                </Bubble>
-                <ResponseActions />
-              </MessageContent>
-            </Message>
-            <Message align="end" aria-label="Your message">
-              <MessageContent>
-                <Bubble>
-                  <BubbleContent className="text-xs leading-relaxed">
-                    <span className="text-focus">/goal</span> So we take the War
-                    Rig and charge it right through the middle of them. We can
-                    decouple the tanker at the pass, shut it off behind us.
-                  </BubbleContent>
-                </Bubble>
-              </MessageContent>
-            </Message>
-            <AgentActivity open={thinkingOpen} onOpenChange={setThinkingOpen} />
+            <div className="flex h-10 shrink-0 items-center justify-between pl-2">
+              <IconGas size={18} />
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Close chat sidebar"
+                onClick={() => setSidebar(false)}
+              >
+                <IconPanelLeftClosed />
+              </Button>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+              {(
+                [
+                  [IconChatRoundPlus, 'New chat'],
+                  [IconSearchSimple, 'Search chats'],
+                  [IconImages, 'Images'],
+                  [IconApps, 'Apps'],
+                  [IconCode, 'Codex'],
+                  [IconFolderPlus, 'Projects'],
+                ] as const
+              ).map(([Icon, label]) => (
+                <span
+                  key={label}
+                  className="flex h-7 items-center gap-2.5 px-2"
+                >
+                  <Icon />
+                  {label}
+                </span>
+              ))}
+              <h3 className="mt-3 mb-1 px-2 text-[11px] font-medium text-muted">
+                Recents
+              </h3>
+              {chats.map(({ title }, i) => (
+                <Button
+                  key={title}
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => {
+                    setIndex(i);
+                    setVersion(0);
+                  }}
+                  aria-pressed={index === i}
+                  className="w-full justify-start rounded-lg font-normal"
+                >
+                  <span className="truncate">{title}</span>
+                </Button>
+              ))}
+            </div>
+            <div className="flex items-center gap-2 border-t border-line px-1 py-1.5">
+              <span className="grid size-6 place-items-center rounded-full bg-orange-200 font-medium text-orange-950">
+                M
+              </span>
+              Max <IconEllipsis className="ml-auto text-muted" />
+            </div>
+          </aside>
+        )}
+        <div className="flex min-w-0 flex-1 flex-col">
+          <div className="flex h-10 shrink-0 items-center gap-1 px-3">
+            {!sidebar && (
+              <Button
+                size="icon-sm"
+                variant="ghost"
+                className="hidden @lg/window:flex"
+                aria-label="Open chat sidebar"
+                onClick={() => setSidebar(true)}
+              >
+                <IconPanelLeft />
+              </Button>
+            )}
+            <IconChatRoundPlus className="mr-1 @lg/window:hidden" />
+            <strong className="text-sm font-medium">MaxGPT</strong>
+            <IconChevronDownSm className="text-muted" />
+            <span className="ml-auto flex items-center gap-1.5 font-medium">
+              <IconShare />
+              <span className="hidden @sm/window:inline">Share</span>
+              <IconEllipsis className="ml-2" />
+            </span>
+          </div>
+          <section
+            key={index}
+            aria-label="Conversation"
+            className="mx-auto flex min-h-0 w-full max-w-lg flex-1 flex-col-reverse overflow-y-auto overscroll-contain px-4 py-2 @md/window:px-6"
+          >
+            {/* Anchor the transcript at the bottom as the activity expands. */}
+            <div className="my-auto flex shrink-0 flex-col gap-2">
+              {!goal && message}
+              <div>
+                <p aria-live="polite" className="text-[13px] leading-relaxed">
+                  {answer}
+                </p>
+                <div
+                  key={answer}
+                  className="mt-1 -ml-2 flex items-center text-muted"
+                  aria-label="Response actions"
+                >
+                  <CopyButton label="Copy response" getText={() => answer} />
+                  <ToggleGroup aria-label="Rate response" className="gap-0">
+                    <DemoToggle
+                      value="up"
+                      label="Good response"
+                      icon="up"
+                      activeIcon="upFill"
+                      size="icon-sm"
+                    />
+                    <DemoToggle
+                      value="down"
+                      label="Bad response"
+                      icon="down"
+                      activeIcon="downFill"
+                      size="icon-sm"
+                    />
+                  </ToggleGroup>
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    title="Try again"
+                    aria-label="Try again"
+                    onClick={() => setVersion(1 - version)}
+                  >
+                    <IconArrowsRotate />
+                  </Button>
+                  <IconEllipsis className="ml-1.5" />
+                </div>
+              </div>
+              {goal && (
+                <>
+                  {message}
+                  <GoalActivity />
+                </>
+              )}
+            </div>
           </section>
-          <div className="relative z-1 shrink-0 bg-surface px-2 pt-0 pb-4 @lg/window:px-4">
-            <AgentComposer />
+          <div className="mx-auto w-full max-w-lg shrink-0 px-3 pt-1 pb-3 @md/window:px-5">
+            {goal && <GoalBar goal={goal} />}
+            <div className="flex h-11 items-center gap-3 rounded-full border border-border bg-surface pr-1.5 pl-3 shadow-sm">
+              <ComposerTools />
+              <IconMicrophone />
+              <span className="grid size-8 place-items-center rounded-full bg-ink text-surface">
+                <IconWaveform />
+              </span>
+            </div>
           </div>
         </div>
       </div>
-    </BrowserWindow>
+    </Window>
   );
 }
-
-const Glyph = createGlyph(Icon);
-
-const { DemoToggle } = createDemoControls(Icon);

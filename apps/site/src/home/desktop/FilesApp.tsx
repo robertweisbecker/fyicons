@@ -1,259 +1,264 @@
 import { useState } from 'react';
-import { createIconLookup } from '@/components/icon-lookup';
+import {
+  IconApps,
+  IconArrowUp,
+  IconCarFront,
+  IconChevronDownSm,
+  IconCircleQuestion,
+  IconClock,
+  IconCloud,
+  IconEllipsisV,
+  IconFileAudio,
+  IconFileImage,
+  IconFilePdf,
+  IconFileSvg,
+  IconFileTable,
+  IconFileZip,
+  IconGrid,
+  IconHardDrive,
+  IconHomeSimple,
+  IconListThumbnails,
+  IconPlus,
+  IconSearchSimple,
+  IconSettings,
+  IconSliders,
+  IconStar,
+  IconStarFill,
+  IconTrash,
+  IconUsersTwo,
+} from 'fyicons';
 import { ToggleGroup } from '@/components/ui/toggle-group';
-import { createDemoControls } from '@/home/DemoControls';
-import { cn } from '@/lib/utils';
+import { Toggle } from '@/components/ui/toggle';
 import { Window } from '@/home/desktop/Window';
-import { Badge } from '@/components/ui/badge';
-import * as fy from 'fyicons';
-
-const Icon = createIconLookup({
-  alert: fy.IconAlert,
-  apps: fy.IconApps,
-  'calendar-solid': fy.IconCalendarSolid,
-  'car-front': fy.IconCarFront,
-  'caret-down': fy.IconCaretDown,
-  'chevron-right-sm': fy.IconChevronRightSm,
-  'circle-check-fill': fy.IconCircleCheckFill,
-  'circle-question': fy.IconCircleQuestion,
-  'circle-user-fill': fy.IconCircleUserFill,
-  clock: fy.IconClock,
-  cloud: fy.IconCloud,
-  collection: fy.IconCollection,
-  devices: fy.IconDevices,
-  ellipsis: fy.IconEllipsis,
-  'ellipsis-v-sm': fy.IconEllipsisVSm,
-  'file-code': fy.IconFileCode,
-  'file-svg': fy.IconFileSvg,
-  'file-text': fy.IconFileText,
-  'file-zip': fy.IconFileZip,
-  'filter-lines': fy.IconFilterLines,
-  'folder-open': fy.IconFolderOpen,
-  gauge: fy.IconGauge,
-  grid: fy.IconGrid,
-  'hard-drive': fy.IconHardDrive,
-  'home-simple': fy.IconHomeSimple,
-  image: fy.IconImage,
-  'lightbulb-simple-fill': fy.IconLightbulbSimpleFill,
-  'list-thumbnails': fy.IconListThumbnails,
-  plus: fy.IconPlus,
-  'search-simple': fy.IconSearchSimple,
-  settings: fy.IconSettings,
-  sliders: fy.IconSliders,
-  'sparkle-fill': fy.IconSparkleFill,
-  sparkles: fy.IconSparkles,
-  star: fy.IconStar,
-  trash: fy.IconTrash,
-  'user-fill': fy.IconUserFill,
-  'users-three-fill': fy.IconUsersThreeFill,
-  'users-two': fy.IconUsersTwo,
-  video: fy.IconVideo,
-});
-
-const locations = [
-  ['home-simple', 'Home'],
-  ['collection', 'Projects'],
-  ['hard-drive', 'My Drive'],
-  ['devices', 'Computers'],
-  ['users-two', 'Shared with me'],
-  ['clock', 'Recent'],
-  ['star', 'Starred'],
-  ['alert', 'Spam'],
-  ['trash', 'Trash'],
-] as const;
+import { cn } from '@/lib/utils';
 
 const files = [
-  ['file.png', 'image', 'text-rose-500'],
-  ['file.mp4', 'video', 'text-violet-500'],
-  ['file.svg', 'file-svg', 'text-amber-500'],
-  ['file.txt', 'file-text', 'text-sky-600'],
-  ['file.js', 'file-code', 'text-blue-500'],
-  ['file.zip', 'file-zip', 'text-emerald-600'],
+  [
+    'Album artwork.svg',
+    IconFileSvg,
+    'text-violet-500',
+    'me',
+    'Oct 11',
+    '18 KB',
+  ],
+  [
+    'Cover photo.jpg',
+    IconFileImage,
+    'text-rose-500',
+    'Sam',
+    'Oct 10',
+    '2.1 MB',
+  ],
+  ['Credits.pdf', IconFilePdf, 'text-red-500', 'me', 'Oct 9', '95 KB'],
+  ['Press kit.zip', IconFileZip, 'text-amber-600', 'Ana', 'Oct 8', '6.4 MB'],
+  [
+    'Soft Signal.wav',
+    IconFileAudio,
+    'text-blue-500',
+    'Sam',
+    'Oct 7',
+    '38 MB',
+    true,
+  ],
+  ['Track list.csv', IconFileTable, 'text-emerald-600', 'me', 'Oct 6', '7 KB'],
 ] as const;
 
-function DriveLocations() {
-  return (
-    <div className="flex min-h-full flex-col gap-1 text-xs @2xl/window:ps-2">
-      <div className="px-1 pt-px">
-        <div
-          title="New"
-          className="flex min-h-8 w-fit items-center gap-2 rounded-lg bg-surface px-2 text-xs font-medium shadow-xs ring ring-border"
-        >
-          <Icon name="plus" />
-          <span className="sr-only flex px-2 @2xl/window:not-sr-only">New</span>
-        </div>
-      </div>
-      <ul className="space-y-px">
-        {locations.map(([icon, label]) => (
-          <li
-            key={label}
-            className="flex min-h-7 items-center justify-center gap-2 rounded-full px-3 text-muted hover:bg-hover hover:text-ink @2xl/window:justify-start"
-          >
-            <Icon name={icon} />
-            <span className="sr-only @2xl/window:not-sr-only">{label}</span>
-          </li>
-        ))}
-      </ul>
-      <div className="h-px bg-line" />
-      <span className="flex min-h-7 items-center justify-center gap-2 rounded-full px-3 text-muted hover:bg-hover hover:text-ink @2xl/window:justify-start">
-        <Icon name="cloud" />
-        <span className="sr-only @2xl/window:not-sr-only">Storage</span>
-        <Badge
-          variant="elevated"
-          size="sm"
-          icon={<Icon name="gauge" className="-my-1 size-3" />}
-          className="ms-auto -me-2 @max-2xl:hidden"
-        >
-          50%
-        </Badge>
-      </span>
-    </div>
-  );
-}
+const ownerColors = {
+  me: 'bg-teal-700',
+  Ana: 'bg-rose-600',
+  Sam: 'bg-indigo-500',
+};
+
+const locations = [
+  ['Home', IconHomeSimple],
+  ['My Drive', IconHardDrive],
+  ['Shared with me', IconUsersTwo],
+  ['Recent', IconClock],
+  ['Starred', IconStar],
+  ['Trash', IconTrash],
+] as const;
 
 export function FilesApp() {
-  const [view, setView] = useState(['grid']);
-  const list = view[0] === 'list';
+  const [layout, setLayout] = useState(['list']);
+  const grid = layout[0] === 'grid';
+
   return (
-    <Window title="Files" className="bg-canvas">
-      <div className="flex min-w-0 shrink-0 items-center gap-2 p-3">
-        <div className="flex shrink-0 items-center gap-2 @2xl/window:w-40">
-          <Icon name="car-front" />
-          <span className="hidden @sm/window:inline">Drive</span>
-        </div>
-        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-hover px-3 py-2 text-xs text-muted">
-          <Icon name="search-simple" />
-          <span>Search</span>
-          <Icon name="filter-lines" className="ml-auto" />
-          <Icon name="sliders" />
-        </div>
-        <div className="flex shrink-0 items-center gap-2">
-          {(
-            [
-              'circle-question',
-              'settings',
-              'sparkles',
-              'apps',
-              'circle-user-fill',
-            ] as const
-          ).map((icon) => (
-            <Icon key={icon} name={icon} />
-          ))}
-        </div>
-      </div>
-      <div className="flex min-h-0 flex-1 gap-2 pb-3">
-        <aside
-          className="w-12 shrink-0 overflow-y-auto overscroll-y-contain @2xl/window:w-44"
-          aria-label="Drive locations"
-        >
-          <DriveLocations />
-        </aside>
-        <div className="min-w-0 flex-1 overflow-y-auto overscroll-y-contain rounded-xl bg-surface p-3">
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="flex items-center gap-2">
-              <Icon name="clock" />
-              Recent
-            </span>
-            <Icon name="chevron-right-sm" className="text-muted" />
-            <span className="hidden items-center gap-2 @3xl/window:flex">
-              <Icon name="ellipsis" />
-              <Icon name="chevron-right-sm" />
-            </span>
-            <span className="flex items-center gap-1">
-              <Icon name="folder-open" />
-              Album
-              <Icon name="caret-down" />
-            </span>
-            <Icon
-              name="users-three-fill"
-              className="hidden text-muted @3xl/window:block"
-            />
-            <ToggleGroup
-              value={view}
-              onValueChange={(v) => v.length && setView(v)}
-              aria-label="File view"
-              className="ml-auto gap-0 rounded-lg bg-canvas p-px"
-            >
-              <DemoToggle
-                value="list"
-                icon="list-thumbnails"
-                label="List view"
-                size="icon-sm"
-                variant="elevated"
-              />
-              <DemoToggle
-                value="grid"
-                icon="grid"
-                label="Grid view"
-                size="icon-sm"
-                variant="elevated"
-              />
-            </ToggleGroup>
-          </div>
-          <div className="my-3 flex flex-wrap items-center gap-2 text-xs">
-            <span className="flex min-h-7 items-center gap-1 rounded-full bg-selection px-2 text-control-accent">
-              <Icon name="sparkle-fill" />
-              Ask
-            </span>
-            <span className="h-4 w-px bg-line" />
-            {['Type', 'People', 'Modified'].map((label) => (
-              <span
-                key={label}
-                className="inline-flex min-h-7 items-center gap-1 rounded-lg border border-border px-2"
-              >
-                {label}
-                <Icon name="caret-down" />
-              </span>
-            ))}
+    <Window title="Drive">
+      <div className="flex min-h-0 flex-1 flex-col gap-2 bg-[#f5f8fd] p-2 text-xs dark:bg-[#121417]">
+        <div className="flex shrink-0 items-center gap-3">
+          <div className="flex items-center gap-2 pl-2 text-base @sm/window:w-10 @2xl/window:w-38">
+            <IconCarFront size={20} />
+            <span className="hidden @2xl/window:inline">Drive</span>
           </div>
           <div
-            className={cn(
-              'grid gap-2',
-              !list && '@sm/window:grid-cols-2 @2xl/window:grid-cols-3',
-            )}
-            data-view={view[0]}
-            aria-label="Album files"
+            aria-hidden="true"
+            className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-full bg-[#e7eef8] px-3 dark:bg-white/10"
           >
-            {files.map(([name, icon, color]) => (
-              <div
-                key={name}
+            <IconSearchSimple />
+            <span className="flex-1 truncate text-muted">Search in Drive</span>
+            <IconSliders />
+          </div>
+          <div className="hidden gap-3 px-1 @md/window:flex">
+            <IconCircleQuestion />
+            <IconSettings />
+            <IconApps />
+          </div>
+          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-teal-700 font-medium text-white">
+            R
+          </span>
+        </div>
+        <div className="flex min-h-0 flex-1 gap-2">
+          <aside
+            aria-label="Drive locations"
+            className="hidden w-11 shrink-0 flex-col gap-0.5 overflow-y-auto overscroll-contain @sm/window:flex @2xl/window:w-39"
+          >
+            <span className="m-1 mb-2 flex min-h-9 w-fit items-center gap-2 rounded-xl bg-surface px-2 font-medium shadow-sm @2xl/window:px-3">
+              <IconPlus />
+              <span className="hidden @2xl/window:inline">New</span>
+            </span>
+            {locations.map(([label, Icon]) => (
+              <span
+                key={label}
+                title={label}
                 className={cn(
-                  'min-w-0 rounded-lg bg-canvas p-1',
-                  list && 'flex items-center gap-2',
+                  'flex h-7 shrink-0 items-center justify-center gap-2 rounded-full @2xl/window:justify-start @2xl/window:px-3',
+                  label === 'My Drive' &&
+                    'bg-[#c3e1ff] font-medium dark:bg-sky-900',
                 )}
               >
-                <div className="flex min-w-0 flex-1 items-center gap-1 p-1 text-xs">
-                  {!list && <Icon name={icon} className={color} />}
-                  <span className="truncate">{name}</span>
-                  <Icon name="ellipsis-v-sm" className="ml-auto" />
-                </div>
-                <div
-                  className={cn(
-                    'flex items-center justify-center rounded-md bg-current/10',
-                    color,
-                    list ? 'order-first size-10 shrink-0' : 'h-24',
-                  )}
-                >
-                  <Icon name={icon} size={list ? 20 : 32} />
-                </div>
-              </div>
+                <Icon />
+                <span className="sr-only @2xl/window:not-sr-only">{label}</span>
+              </span>
             ))}
-          </div>
-        </div>
-        <div
-          className="flex w-8 shrink-0 flex-col items-center gap-5 pt-3"
-          aria-hidden
-        >
-          <Icon name="calendar-solid" className="text-blue-500" />
-          <Icon name="lightbulb-simple-fill" className="text-amber-500" />
-          <Icon name="circle-check-fill" className="text-sky-600" />
-          <Icon name="user-fill" className="text-violet-500" />
-          <span className="h-px w-4 bg-line" />
-          <Icon name="plus" />
+            <div className="mt-2 hidden items-center gap-2 px-3 text-muted @2xl/window:flex">
+              <IconCloud />
+              Storage
+            </div>
+            <div className="mx-3 mt-1 hidden h-1 shrink-0 rounded-full bg-inset @2xl/window:block">
+              <div className="h-full w-2/5 rounded-full bg-blue-500" />
+            </div>
+          </aside>
+          <section
+            aria-label="Drive files"
+            className="flex min-w-0 flex-1 flex-col rounded-2xl bg-surface px-2 pt-2 @md/window:px-4"
+          >
+            <div className="mb-1.5 flex shrink-0 items-center gap-2">
+              <h3 className="mr-auto truncate text-sm font-medium @md/window:text-base">
+                My Drive
+              </h3>
+              <span
+                aria-hidden="true"
+                className="flex h-7 items-center gap-1 rounded-md border border-line px-2"
+              >
+                Type <IconChevronDownSm />
+              </span>
+              <ToggleGroup
+                aria-label="Drive view"
+                value={layout}
+                onValueChange={(value) => {
+                  if (value.length) setLayout(value);
+                }}
+                className="gap-0 overflow-hidden rounded-full border border-border"
+              >
+                {(
+                  [
+                    ['list', IconListThumbnails],
+                    ['grid', IconGrid],
+                  ] as const
+                ).map(([name, Icon]) => (
+                  <Toggle
+                    key={name}
+                    value={name}
+                    aria-label={name === 'list' ? 'List view' : 'Grid view'}
+                    size="sm"
+                    className="rounded-none px-2.5 focus-visible:-outline-offset-2 data-pressed:bg-[#c3e1ff] dark:data-pressed:bg-sky-900"
+                  >
+                    <Icon />
+                  </Toggle>
+                ))}
+              </ToggleGroup>
+            </div>
+            <div className="flex h-7 shrink-0 items-center border-b border-line px-1 text-[11px] font-medium text-muted">
+              <span className="mr-auto flex items-center gap-1 px-1.5">
+                Name <IconArrowUp />
+              </span>
+              {!grid && (
+                <>
+                  <span className="hidden w-24 @lg/window:block">Owner</span>
+                  <span className="hidden w-24 @xl/window:block">
+                    Date modified
+                  </span>
+                  <span className="mr-7 hidden w-16 @md/window:block">
+                    File size
+                  </span>
+                </>
+              )}
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+              <ul
+                className={cn(
+                  grid && 'grid grid-cols-2 gap-2 py-2 @xl/window:grid-cols-3',
+                )}
+              >
+                {files.map(([name, Icon, color, owner, date, size, saved]) => (
+                  <li
+                    key={name}
+                    className={cn(
+                      'flex items-center px-1',
+                      grid
+                        ? 'relative flex-col rounded-xl bg-inset py-3'
+                        : 'h-8.5 border-b border-line last:border-transparent',
+                    )}
+                  >
+                    <Icon
+                      size={grid ? 32 : 16}
+                      className={cn(color, grid ? 'my-2' : 'mx-1.5')}
+                    />
+                    <div
+                      className={cn(
+                        'flex min-w-0 items-center gap-1.5',
+                        grid ? 'max-w-full px-1' : 'flex-1 pr-1',
+                      )}
+                    >
+                      <span className="truncate">{name}</span>
+                      {saved && (
+                        <IconStarFill
+                          size={12}
+                          className="shrink-0 text-muted"
+                        />
+                      )}
+                    </div>
+                    {!grid && (
+                      <>
+                        <span className="hidden w-24 items-center gap-1.5 text-muted @lg/window:flex">
+                          <span
+                            className={cn(
+                              'grid size-5 place-items-center rounded-full text-[10px] text-white',
+                              ownerColors[owner],
+                            )}
+                          >
+                            {owner === 'me' ? 'R' : owner[0]}
+                          </span>
+                          {owner}
+                        </span>
+                        <span className="hidden w-24 text-muted @xl/window:block">
+                          {date}
+                        </span>
+                        <span className="hidden w-16 text-muted @md/window:block">
+                          {size}
+                        </span>
+                      </>
+                    )}
+                    <IconEllipsisV
+                      className={grid ? 'absolute top-2.5 right-2.5' : 'mx-1.5'}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
         </div>
       </div>
     </Window>
   );
 }
-
-const { DemoToggle } = createDemoControls(Icon);

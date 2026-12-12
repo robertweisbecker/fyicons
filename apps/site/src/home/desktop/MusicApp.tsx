@@ -13,6 +13,7 @@ import {
   trackTime,
 } from '@/home/desktop/music-data';
 import * as fy from 'fyicons';
+import '@/home/desktop/MusicApp.css';
 
 const Icon = createIconLookup({
   block: fy.IconBlock,
@@ -78,7 +79,7 @@ export function MusicApp() {
   return (
     <div
       ref={player}
-      className="dark flex h-full max-h-full min-h-0 w-full min-w-0 font-system"
+      className="dark flex h-full max-h-full min-h-0 w-full min-w-0 font-system [container:player/size]"
       data-theme="dark"
     >
       <Window title="Music">
@@ -86,7 +87,7 @@ export function MusicApp() {
           <aside
             aria-label="Music library"
             className={cn(
-              'hidden shrink-0 flex-col gap-2 rounded-lg bg-surface p-2 @md/window:flex',
+              'hidden shrink-0 flex-col gap-2 rounded-lg bg-[#121212] p-2 @md/window:flex',
               libraryOpen ? 'w-40' : 'w-12',
             )}
           >
@@ -133,19 +134,19 @@ export function MusicApp() {
           <section
             aria-label="Album"
             className={cn(
-              'min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-y-contain rounded-lg bg-surface',
+              'min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-y-contain rounded-lg bg-[#121212]',
               queueOpen ? 'hidden @2xl/window:block' : 'block',
             )}
           >
-            <div className="flex items-end gap-4 bg-linear-to-b from-sky-900/50 to-sky-900/10 p-4 pb-4">
-              <AlbumArtwork className="size-20 @lg/window:size-28" />
+            <div className="music-cover flex items-end gap-4 bg-linear-to-b from-[#275064] to-[#1a303d] p-3.5">
+              <AlbumArtwork className="music-sleeve size-21" />
               <div className="min-w-0">
-                <p className="text-xs text-muted">Album</p>
-                <h2 className="mt-1 text-2xl font-semibold tracking-tight @3xl/window:text-4xl">
+                <p className="music-label text-xs text-muted">Album</p>
+                <h2 className="music-title text-[clamp(1.25rem,4cqw,2rem)] leading-[1.15] font-semibold tracking-tight">
                   Soft Signal
                 </h2>
-                <p className="mt-2 text-xs">The Quiet Hours</p>
-                <p className="mt-1 text-xs text-muted">
+                <p className="mt-0.5 text-xs">The Quiet Hours</p>
+                <p className="music-duration mt-0.5 text-xs text-muted">
                   {tracks.length} songs ·{' '}
                   {trackTime(
                     tracks.reduce((total, item) => total + item.length, 0),
@@ -153,7 +154,7 @@ export function MusicApp() {
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-3 p-4">
+            <div className="music-actions flex items-center gap-3 bg-linear-to-b from-[#1a303d] to-transparent px-4 py-2.5">
               <Button
                 variant="unstyled"
                 size="icon"
@@ -196,7 +197,7 @@ export function MusicApp() {
                       aria-label={`Play ${item.title}`}
                       aria-pressed={index === i}
                       onClick={() => selectTrack(i)}
-                      className="h-11 w-full min-w-0 justify-start gap-3 rounded-md px-2 text-xs font-normal aria-pressed:bg-inset"
+                      className="music-track h-8.5 w-full min-w-0 justify-start gap-3 rounded-md px-2 text-xs font-normal aria-pressed:bg-inset"
                     >
                       <span className="w-4 shrink-0 text-center text-muted tabular-nums">
                         {index === i && playing ? (
@@ -205,7 +206,6 @@ export function MusicApp() {
                           i + 1
                         )}
                       </span>
-                      <AlbumArtwork className="size-8" decorative />
                       <span
                         className={cn(
                           'min-w-0 flex-1 truncate text-left',
@@ -237,11 +237,11 @@ export function MusicApp() {
               }
             }}
             className={cn(
-              'min-h-0 min-w-0 flex-col rounded-lg bg-surface p-3 text-xs @2xl/window:w-48 @2xl/window:flex-none',
+              'min-h-0 min-w-0 flex-col rounded-lg bg-[#121212] p-3 text-xs @2xl/window:w-48 @2xl/window:flex-none',
               queueOpen ? 'flex flex-1' : 'hidden',
             )}
           >
-            <div className="mb-4 flex items-center justify-between">
+            <div className="music-queue-title mb-4 flex items-center justify-between">
               <h3 className="text-sm font-medium">Queue</h3>
               <DemoIconButton
                 label="Close queue"
