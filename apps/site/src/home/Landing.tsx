@@ -16,9 +16,9 @@ import { SearchTrigger } from '@/components/site/SearchTrigger';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { buttonVariants } from '@/components/ui/button';
 import catalogSummary from '@/data/catalog-summary.json';
-import { assetPath } from '@/lib/navigation';
 import { useReducedMotionPreference } from '@/lib/use-media-query';
 import { DesktopShowcase } from '@/home/desktop/DesktopShowcase';
+import { ForYou } from '@/home/ForYou';
 import { IconSpecimen } from '@/home/IconSpecimen';
 import * as fy from 'fyicons';
 
@@ -114,7 +114,7 @@ export default function Landing() {
           className="mx-auto grid max-w-135 grid-cols-1 items-center gap-6 px-2 pt-8 pb-12 md:max-w-292 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-8 md:px-6 md:py-14 lg:gap-18 lg:px-8 lg:pt-18 lg:pb-16"
         >
           <div className="hero-copy pt-8 pb-0 md:pt-13 md:pb-7">
-            <h1 className="hero-headline text-[clamp(32px,7vw,48px)] leading-[1.125] tracking-[-0.035em] md:text-[clamp(28px,3.3vw,42px)]">
+            <h1 className="hero-headline text-[clamp(32px,7vw,48px)] leading-[1.125] tracking-[-0.035em] max-[375px]:text-[8.5vw] md:text-[clamp(28px,3.3vw,42px)]">
               <span className="block font-normal whitespace-nowrap">
                 Some icons I made{' '}
                 <span className="relative inline-block">
@@ -127,15 +127,7 @@ export default function Landing() {
                 </span>
               </span>
               <span className="block whitespace-nowrap">
-                now <span className="font-bold text-ink">for you.</span>
-                {/* oxlint-disable-next-line nextjs/no-img-element -- A 16px static SVG; next/image would serve it unoptimized, so it saves no bandwidth. */}
-                <img
-                  src={assetPath('/favicon.svg')}
-                  alt=""
-                  width={16}
-                  height={16}
-                  className="ml-[0.19em] inline-block size-[0.9524em] align-[-0.12em]"
-                />
+                now <ForYou />
               </span>
             </h1>
 
