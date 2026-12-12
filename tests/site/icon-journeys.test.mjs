@@ -22,10 +22,25 @@ function pickCategory(catalog, id) {
 }
 const tileIds = (h) => h.tiles.map((tile) => tile.dataset.id).sort();
 
-function captureDownloads(t, window) {
+function assertIconDownload(link, icon) {
+  assert.ok(link, 'icon download link exists');
+  assert.equal(link.closest('[inert]'), null, 'icon download is available');
+  assert.equal(link.download, icon.filename);
+  assert.equal(
+    link.href,
+    `https://example.test/icon-sources/${icon.sha256}.svg`,
+  );
+}
+
+function captureSelectionDownload(t, window) {
   const blobs = new Map();
   const downloads = [];
-  const listeners = new Set();
+  const { promise, resolve, reject } = Promise.withResolvers();
+  const timeout = setTimeout(
+    () => reject(new Error('Download did not complete')),
+    10_000,
+  );
+  t.after(() => clearTimeout(timeout));
   t.mock.method(URL, 'createObjectURL', (blob) => {
     const url = `blob:download-${blobs.size}`;
     blobs.set(url, blob);
@@ -35,26 +50,12 @@ function captureDownloads(t, window) {
   t.mock.method(window.HTMLAnchorElement.prototype, 'click', function () {
     downloads.push({
       filename: this.download,
-      href: this.href,
       blob: blobs.get(this.href),
     });
-    for (const resolve of listeners) resolve();
-    listeners.clear();
+    clearTimeout(timeout);
+    resolve();
   });
-  function nextDownload() {
-    return new Promise((resolve, reject) => {
-      const timeout = setTimeout(
-        () => reject(new Error('Download did not complete')),
-        10_000,
-      );
-      t.after(() => clearTimeout(timeout));
-      listeners.add(() => {
-        clearTimeout(timeout);
-        resolve();
-      });
-    });
-  }
-  return { downloads, nextDownload };
+  return { downloads, completed: promise };
 }
 
 const click = (element) =>
@@ -164,7 +165,6 @@ for (const [sort, label, field] of [
 for (const mobile of [false, true]) {
   test(`${mobile ? 'mobile' : 'desktop'} users can find, inspect, copy and download an icon`, async (t) => {
     const h = await mountApp(t, 'https://example.test/icons/', { mobile });
-    const { downloads } = captureDownloads(t, h.window);
     const copied = [];
     Object.defineProperty(h.window.navigator, 'clipboard', {
       configurable: true,
@@ -231,16 +231,12 @@ for (const mobile of [false, true]) {
     );
     await click(copyButton);
     assert.deepEqual(copied, [sourceSvg]);
-    await click(
-      h.document.querySelector('#inspector button[aria-label="Download SVG"]'),
+    assertIconDownload(
+      h.document.querySelector(
+        '#inspector a[aria-label="Download SVG"][download]',
+      ),
+      icon,
     );
-    assert.equal(downloads.length, 1);
-    assert.equal(downloads[0].filename, icon.filename);
-    assert.equal(
-      downloads[0].href,
-      `https://example.test/icon-sources/${icon.sha256}.svg`,
-    );
-    assert.equal(downloads[0].blob, undefined);
     // Clipboard denial must report failure rather than claiming another success.
     h.window.navigator.clipboard.writeText = async () => {
       throw new Error('denied');
@@ -512,7 +508,6 @@ test('a search for a category name finds the icons of that category', async (t) 
 test('users can filter, save and remove icons, then export the selection or full library', async (t) => {
   const h = await mountApp(t, 'https://example.test/icons/', { actions: true });
   const category = pickCategory(h.catalog);
-  const { downloads, nextDownload } = captureDownloads(t, h.window);
   let copiedCommand;
   Object.defineProperty(h.window.navigator, 'clipboard', {
     configurable: true,
@@ -566,6 +561,7 @@ test('users can filter, save and remove icons, then export the selection or full
   );
   await click(dialog.querySelector('[data-remove-icon]'));
   assert.equal(dialog.querySelectorAll('li').length, 1);
+  assertIconDownload(dialog.querySelector('li a[download]'), selected[1]);
   await copyShadcnCommand();
   assert.equal(
     copiedCommand,
@@ -585,7 +581,7 @@ test('users can filter, save and remove icons, then export the selection or full
     if (String(url).includes('/icon-sources/')) await sourceGate.promise;
     return fetchSource(url, ...args);
   });
-  const selectedDownload = nextDownload();
+  const { downloads, completed } = captureSelectionDownload(t, h.window);
   await click(dialog.querySelector('button[data-download-icons="selected"]'));
   assert.equal(
     downloads.length,
@@ -594,8 +590,9 @@ test('users can filter, save and remove icons, then export the selection or full
   );
   await act(async () => {
     sourceGate.resolve();
-    await selectedDownload;
+    await completed;
   });
+  assert.equal(downloads.length, 1);
   assert.equal(downloads[0].filename, 'fyicons-selected.zip');
   const { blob } = downloads[0];
   assert.equal(blob.type, 'application/zip');
@@ -605,15 +602,10 @@ test('users can filter, save and remove icons, then export the selection or full
   const { categories, ...expectedIcon } = selected[1];
   assert.ok(categories.includes(category.id));
   assert.deepEqual(manifest.icons, [expectedIcon]);
-  const fullDownload = nextDownload();
-  await click(h.document.querySelector('button[data-download-icons="all"]'));
-  await act(async () => {
-    await fullDownload;
-  });
-  assert.equal(downloads.length, 2);
-  assert.equal(downloads[1].filename, 'fyicons.zip');
-  assert.equal(downloads[1].href, 'https://example.test/downloads/fyicons.zip');
-  assert.equal(downloads[1].blob, undefined, 'full ZIP is served as a file');
+  const fullDownload = h.document.querySelector('a[data-download-icons="all"]');
+  assert.ok(fullDownload, 'full library download link exists');
+  assert.equal(fullDownload.download, 'fyicons.zip');
+  assert.equal(fullDownload.href, 'https://example.test/downloads/fyicons.zip');
   await h.remount();
   await click(h.document.querySelector('button[data-selection-trigger]'));
   const restored = h.document.querySelectorAll(
