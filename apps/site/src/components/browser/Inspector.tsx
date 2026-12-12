@@ -49,6 +49,7 @@ import {
 } from '@/components/browser/InspectorActions';
 import { InspectorLink } from '@/components/browser/InspectorLink';
 import { InspectorGap } from '@/components/browser/InspectorGap';
+import { PrototypeInspector } from '@/components/browser/PrototypeInspector';
 import '@/components/browser/MobileInspector.css';
 
 type Props = {
@@ -343,15 +344,32 @@ function InspectorView(
       onCloseComplete();
     },
   };
-  return mobile ? (
+  if (!mobile) return <DesktopInspector {...layout} />;
+  return prefersCurrentInspector() ? (
     <MobileInspector
       {...layout}
       snapPoint={snapPoint}
       onSnapPointChange={setSnapPoint}
     />
   ) : (
-    <DesktopInspector {...layout} />
+    <PrototypeInspector
+      item={props.item}
+      open={props.open}
+      close={props.close}
+      finalFocus={props.finalFocus}
+      onOpenChangeComplete={layout.onOpenChangeComplete}
+    />
   );
+}
+
+// POC: small screens get the inspector study. `?inspector=current` in the URL
+// that loads the page restores the production one. The icon filters rewrite
+// the URL, so the first read is kept until the next page load.
+let currentInspector: boolean | undefined;
+function prefersCurrentInspector() {
+  currentInspector ??=
+    new URLSearchParams(location.search).get('inspector') === 'current';
+  return currentInspector;
 }
 
 const compactHeightStyle: CSSVariables = {

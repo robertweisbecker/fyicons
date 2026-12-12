@@ -151,8 +151,13 @@ export function createDomFixture(t, url, { mobile = false } = {}) {
       if (!url.startsWith(sourceRoot.href) && !url.startsWith(publicRoot.href))
         return nextLoad(url, context);
       const filename = fileURLToPath(url);
+      // A CSS module's default export is its class names. Tests do not use them.
       if (filename.endsWith('.css'))
-        return { format: 'module', source: '', shortCircuit: true };
+        return {
+          format: 'module',
+          source: 'export default {}',
+          shortCircuit: true,
+        };
       const source = readFileSync(new URL(url), 'utf8');
       if (filename.endsWith('.json') || new URL(url).searchParams.has('raw'))
         return {
