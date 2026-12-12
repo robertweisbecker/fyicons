@@ -1,4 +1,4 @@
-import { startTransition, useEffect, useState } from 'react';
+import { memo, startTransition, useEffect, useState } from 'react';
 import { IconTile } from '@/components/browser/IconTile';
 import { TilePlaceholders } from '@/components/browser/TilePlaceholders';
 import { GridFocusRoot } from '@/components/GridFocus';
@@ -9,7 +9,7 @@ import type { IconRecord } from '@/lib/catalog';
 const initialTileCount = 96;
 const batchSize = 160;
 
-export function IconTiles({
+export const IconTiles = memo(function IconTiles({
   icons,
   inspectedId,
   selectedIds,
@@ -51,4 +51,4 @@ export function IconTiles({
       <TilePlaceholders start={limit} count={icons.length - limit} />
     </GridFocusRoot>
   );
-}
+});
