@@ -1,226 +1,278 @@
 import { useState } from 'react';
+import { Popover } from '@base-ui/react/popover';
+import {
+  IconArrowsRepost,
+  IconBell,
+  IconBellSlash,
+  IconBird,
+  IconBookmark,
+  IconBookmarkFill,
+  IconCalendarSimpleDays,
+  IconChartHistogram,
+  IconCheck,
+  IconChatRound,
+  IconEllipsis,
+  IconEmojiMelt,
+  IconEnvelope,
+  IconHeartAlt,
+  IconHeartAltFill,
+  IconHomeBirdhouse,
+  IconImages,
+  IconMapMarkerRound,
+  IconPinFill,
+  IconPosts,
+  IconQuill,
+  IconSearch,
+  IconShare,
+  IconSparkles,
+  IconUser,
+  IconVerifiedFill,
+} from 'fyicons';
 import { createIconLookup } from '@/components/icon-lookup';
 import { Button } from '@/components/ui/button';
-import { ToggleGroup } from '@/components/ui/toggle-group';
 import { Toggle } from '@/components/ui/toggle';
-import { createDemoControls, createGlyph } from '@/home/DemoControls';
+import { ToggleGroup } from '@/components/ui/toggle-group';
+import { createDemoControls } from '@/home/DemoControls';
 import { Window } from '@/home/desktop/Window';
-import * as fy from 'fyicons';
 
-const Icon = createIconLookup({
-  'arrow-left': fy.IconArrowLeft,
-  'arrows-repost': fy.IconArrowsRepost,
-  'at-sign': fy.IconAtSign,
-  bell: fy.IconBell,
-  'bell-slash': fy.IconBellSlash,
-  bird: fy.IconBird,
-  bookmark: fy.IconBookmark,
-  'bookmark-fill': fy.IconBookmarkFill,
-  briefcase: fy.IconBriefcase,
-  'calendar-simple-days': fy.IconCalendarSimpleDays,
-  'chart-histogram': fy.IconChartHistogram,
-  'chat-round': fy.IconChatRound,
-  check: fy.IconCheck,
-  'chevron-right': fy.IconChevronRight,
-  ellipsis: fy.IconEllipsis,
-  'emoji-melt': fy.IconEmojiMelt,
-  'heart-alt': fy.IconHeartAlt,
-  'heart-alt-fill': fy.IconHeartAltFill,
-  'home-birdhouse': fy.IconHomeBirdhouse,
-  images: fy.IconImages,
-  link: fy.IconLink,
-  'map-marker-round': fy.IconMapMarkerRound,
-  plus: fy.IconPlus,
-  posts: fy.IconPosts,
-  quill: fy.IconQuill,
-  search: fy.IconSearch,
-  share: fy.IconShare,
-  sparkles: fy.IconSparkles,
-  'users-three-fill': fy.IconUsersThreeFill,
-  'users-two-fill': fy.IconUsersTwoFill,
-  'verified-fill': fy.IconVerifiedFill,
-  videos: fy.IconVideos,
-});
+const { DemoToggle } = createDemoControls(
+  createIconLookup({
+    bell: IconBell,
+    off: IconBellSlash,
+    bookmark: IconBookmark,
+    saved: IconBookmarkFill,
+  }),
+);
 
-function SocialPost() {
+const profileTabs = [
+  ['Posts', IconPosts],
+  ['Replies', IconChatRound],
+  ['Highlights', IconSparkles],
+  ['Media', IconImages],
+] as const;
+
+function PostDetails({ replies = false }: { replies?: boolean }) {
+  const label = replies ? 'Reply' : 'Post views';
   return (
-    <div className="w-full">
-      <p className="mb-3 text-lg leading-7 text-balance text-ink">
-        “i'm not owned! im not owned!!”, i continue to insist as i slowly shrink
-        and transform into a corn cob
+    <Popover.Root>
+      <Popover.Trigger
+        render={<Button size="sm" variant="ghost" />}
+        aria-label={label}
+        aria-description={replies ? '202 replies' : '242K views'}
+        className="rounded-full px-1.5 font-normal hover:text-sky-500 data-popup-open:text-sky-500"
+      >
+        {replies ? <IconChatRound /> : <IconChartHistogram />}
+        <span className="hidden @sm/window:inline">
+          {replies ? '202' : '242K'}
+        </span>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Positioner
+          side="top"
+          sideOffset={8}
+          collisionPadding={12}
+          className="z-50"
+        >
+          <Popover.Popup className="max-w-(--available-width) rounded-xl bg-dialog p-3 text-xs text-ink shadow-lg ring-1 ring-line">
+            <Popover.Title className="font-medium">
+              {replies ? 'Replying to @dril' : '242K views'}
+            </Popover.Title>
+            {replies && (
+              <textarea
+                aria-label="Reply draft"
+                placeholder="Post your reply"
+                rows={2}
+                className="mt-2 block w-52 max-w-full resize-none rounded-lg bg-inset p-2"
+              />
+            )}
+          </Popover.Popup>
+        </Popover.Positioner>
+      </Popover.Portal>
+    </Popover.Root>
+  );
+}
+
+function PinnedPost() {
+  return (
+    <article className="border-b border-line px-3 pt-2 pb-1 @md/window:px-4">
+      <p className="mb-1 ml-10 flex items-center gap-1.5 text-[11px] font-medium text-muted">
+        <IconPinFill size={12} />
+        Pinned
       </p>
-      <p className="text-xs leading-5 text-muted">4:20 PM ∙ Nov 10, 2011</p>
-      <div className="my-3 flex flex-wrap items-center justify-between gap-x-1 gap-y-2 border-y border-line py-3 text-xs text-muted">
-        <span className="flex items-center gap-1">
-          <Glyph name="chat-round" />
-          202
+      <div className="flex gap-2">
+        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-sky-200 text-sky-950">
+          <IconEmojiMelt size={20} />
         </span>
-        <span className="flex items-center gap-1">
-          <DemoToggle
-            label="Repost"
-            icon="arrows-repost"
-            size="icon-sm"
-            className="data-pressed:text-emerald-700 dark:data-pressed:text-emerald-400"
-          />
-          32K
-        </span>
-        <span className="flex items-center gap-1">
-          <DemoToggle
-            label="Like post"
-            icon="heart-alt"
-            activeIcon="heart-alt-fill"
-            size="icon-sm"
-            defaultPressed
-            className="data-pressed:bg-transparent data-pressed:text-rose-500"
-          />
-          57K
-        </span>
-        <span className="flex items-center gap-1">
-          <DemoToggle
-            label="Bookmark post"
-            icon="bookmark"
-            activeIcon="bookmark-fill"
-            size="icon-sm"
-            className="data-pressed:bg-transparent data-pressed:text-sky-500"
-          />
-          6.8K
-        </span>
-        <span className="flex items-center gap-1 max-sm:hidden">
-          <Glyph name="chart-histogram" />
-          242K
-        </span>
-        <Glyph name="share" />
+        <div className="min-w-0 flex-1">
+          <p className="flex items-center gap-1 text-xs text-muted">
+            <strong className="text-ink">wint</strong>
+            <IconVerifiedFill className="text-sky-500" />
+            @dril · Nov 10, 2011 <IconEllipsis className="ml-auto" />
+          </p>
+          <p className="mt-1 text-[13px] leading-[1.4]">
+            “i'm not owned! im not owned!!”, i continue to insist as i slowly
+            shrink and transform into a corn cob
+          </p>
+          <div className="mt-1 -ml-1.5 flex items-center justify-between text-xs text-muted">
+            <PostDetails replies />
+            <Toggle
+              size="sm"
+              aria-label="Repost"
+              aria-description="32K reposts"
+              className="rounded-full px-1.5 hover:text-emerald-600 data-pressed:bg-transparent data-pressed:text-emerald-600 dark:data-pressed:text-emerald-400"
+            >
+              <IconArrowsRepost />
+              <span className="hidden @sm/window:inline">32K</span>
+            </Toggle>
+            <Toggle
+              size="sm"
+              aria-label="Like post"
+              aria-description="57K likes"
+              defaultPressed
+              className="rounded-full px-1.5 hover:text-rose-500 data-pressed:bg-transparent data-pressed:text-rose-500"
+            >
+              <IconHeartAlt className="group-data-pressed/toggle:hidden" />
+              <IconHeartAltFill className="hidden group-data-pressed/toggle:block" />
+              57K
+            </Toggle>
+            <PostDetails />
+            <span className="flex items-center gap-1.5">
+              <DemoToggle
+                label="Bookmark post"
+                icon="bookmark"
+                activeIcon="saved"
+                size="icon-sm"
+                className="rounded-full data-pressed:bg-transparent data-pressed:text-sky-500"
+              />
+              <IconShare />
+            </span>
+          </div>
+        </div>
       </div>
-    </div>
+    </article>
   );
 }
 
 export function SocialApp() {
   const [following, setFollowing] = useState(true);
+  const [view, setView] = useState(['Posts']);
   return (
     <Window
       title={
         <>
-          <Icon name="bird" /> Bird App
+          <IconBird />
+          Bird App
         </>
       }
     >
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain p-4 text-muted">
-        <div className="mb-4 flex items-center gap-2 text-base font-semibold text-ink">
-          <Glyph name="arrow-left" />
-          Post
-          <div className="ml-auto flex gap-2">
-            <Glyph name="sparkles" />
-            <Glyph name="search" />
-            <Glyph name="quill" />
-            <Glyph name="home-birdhouse" />
-          </div>
-        </div>
-        <div className="mb-3 flex items-center gap-2 @md/window:gap-3">
-          <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-sky-300 text-sky-950 @min-[18rem]/window:size-10 @md/window:size-14">
-            <Icon name="emoji-melt" className="size-6 @md/window:size-8" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="flex items-center gap-1 text-sm font-semibold text-ink @md/window:text-base">
-              wint
-              <Icon name="verified-fill" className="text-sky-500" />
-            </p>
-            <p className="flex items-center gap-1 text-sm text-muted">
-              <Icon name="at-sign" />
-              dril
-            </p>
-          </div>
-          <div className="flex shrink-0 items-center gap-1 @md/window:gap-2">
-            <Glyph
-              name="ellipsis"
-              className="hidden size-8 rounded-full border border-line @sm/window:inline-flex"
-            />
-            <Glyph
-              name="chat-round"
-              className="hidden size-8 rounded-full border border-line @sm/window:inline-flex"
-            />
-            <DemoToggle
-              label="Tweet notifications"
-              icon="bell"
-              activeIcon="bell-slash"
-              size="icon"
-              className="rounded-full outline outline-line"
-            />
-            <Button
-              aria-pressed={following}
-              onClick={() => setFollowing(!following)}
-              className="rounded-full"
-              variant={following ? 'default' : 'outline'}
-            >
-              <Icon name={following ? 'check' : 'plus'} />
-              Follow
-            </Button>
-          </div>
-        </div>
-        <div className="mb-2 flex flex-wrap gap-x-3 gap-y-1 text-xs leading-5 text-muted">
-          <span className="inline-flex items-center gap-1">
-            <Icon name="briefcase" />
-            Entertainment &amp; Recreation
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <Icon name="map-marker-round" />
-            LA
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <Icon name="link" />
-            <span className="text-sky-600 dark:text-sky-400">example.com</span>
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <Icon name="calendar-simple-days" />
-            Joined September 2008
-            <Icon name="chevron-right" />
-          </span>
-          <span className="flex items-center gap-1">
-            <Icon name="users-two-fill" />
-            <span>
-              <b className="text-ink">408</b> following
-            </span>
-          </span>
-          <span className="flex items-center gap-1">
-            <Icon name="users-three-fill" />
-            <span>
-              <b className="text-ink">1.6M</b> followers
-            </span>
-          </span>
-        </div>
-        <ToggleGroup
-          defaultValue={['posts']}
-          aria-label="Profile view"
-          className="gap-0 border-b border-line"
+      <div className="[container-type:size] mx-auto flex min-h-0 w-full max-w-3xl flex-1">
+        <aside
+          aria-label="Bird navigation"
+          className="hidden w-15 shrink-0 flex-col items-center gap-4 overflow-y-auto overscroll-contain py-3 @md/window:flex"
         >
-          {(
-            [
-              ['posts', 'Posts'],
-              ['chat-round', 'Replies'],
-              ['videos', 'Videos'],
-              ['images', 'Photos'],
-            ] as const
-          ).map(([icon, label]) => (
-            <Toggle
-              key={icon}
-              value={icon}
-              variant="unstyled"
-              size="unstyled"
-              className="flex h-11 min-w-0 flex-1 flex-col gap-0.5 border-b-2 border-transparent px-2 py-1 text-xs leading-4 font-normal hover:bg-current/5 data-pressed:border-sky-600 data-pressed:text-ink"
-            >
-              <Icon name={icon} />
-              {label}
-            </Toggle>
-          ))}
-        </ToggleGroup>
-        <div className="mt-6">
-          <SocialPost />
-        </div>
+          <IconBird className="text-sky-500" size={20} />
+          <IconHomeBirdhouse />
+          <IconSearch />
+          <IconBell />
+          <IconEnvelope />
+          <IconBookmark />
+          <IconUser />
+          <IconEllipsis />
+          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-surface">
+            <IconQuill />
+          </span>
+        </aside>
+        <section
+          aria-label="Profile"
+          className="min-w-0 flex-1 overflow-y-auto overscroll-contain border-line @md/window:border-l @3xl/window:border-r"
+        >
+          <div className="h-[clamp(2.75rem,calc(36cqh-3.75rem),7.5rem)] bg-linear-to-tr from-sky-200 via-sky-100 to-blue-200 dark:from-sky-950 dark:via-sky-900 dark:to-blue-900" />
+          <div className="px-3 @md/window:px-4">
+            <div className="flex h-10 items-center gap-2">
+              <span className="-mt-8 mr-auto grid size-15 place-items-center rounded-full bg-sky-200 text-sky-950 ring-3 ring-surface">
+                <IconEmojiMelt size={32} />
+              </span>
+              <span className="hidden size-7 place-items-center rounded-full border border-border @sm/window:grid">
+                <IconEllipsis />
+              </span>
+              <span className="hidden size-7 place-items-center rounded-full border border-border @sm/window:grid">
+                <IconEnvelope />
+              </span>
+              <DemoToggle
+                icon="bell"
+                activeIcon="off"
+                label="Mute notifications"
+                size="icon-sm"
+                className="rounded-full border border-border"
+              />
+              <Button
+                size="sm"
+                variant={following ? 'outline' : 'default'}
+                aria-pressed={following}
+                className="rounded-full px-3"
+                onClick={() => setFollowing(!following)}
+              >
+                {following && <IconCheck />}
+                {following ? 'Following' : 'Follow'}
+              </Button>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+              <div className="mr-auto @lg/window:w-full">
+                <strong className="flex items-center gap-1 text-base text-ink">
+                  wint <IconVerifiedFill className="text-sky-500" />
+                </strong>
+                @dril
+              </div>
+              <span className="hidden items-center gap-1 @lg/window:flex">
+                <IconMapMarkerRound />
+                LA
+              </span>
+              <span className="hidden items-center gap-1 @xl/window:flex">
+                <IconCalendarSimpleDays />
+                Joined September 2008
+              </span>
+              <span>
+                <b className="text-ink">408</b> Following
+              </span>
+              <span>
+                <b className="text-ink">1.6M</b> Followers
+              </span>
+            </div>
+          </div>
+          <ToggleGroup
+            aria-label="Profile view"
+            value={view}
+            onValueChange={(v) => {
+              if (v.length) setView(v);
+            }}
+            className="mt-1 gap-0 border-b border-line"
+          >
+            {profileTabs.map(([label, Icon]) => (
+              <Toggle
+                key={label}
+                variant="unstyled"
+                size="unstyled"
+                value={label}
+                className="group h-11 min-w-0 flex-1 text-xs text-muted hover:bg-hover data-pressed:font-semibold data-pressed:text-ink @sm/window:h-9"
+              >
+                <span className="relative flex h-full flex-col items-center justify-center gap-0.5 group-data-pressed:after:absolute group-data-pressed:after:inset-x-0 group-data-pressed:after:bottom-0 group-data-pressed:after:h-[3px] group-data-pressed:after:rounded-full group-data-pressed:after:bg-sky-500 @sm/window:flex-row @sm/window:gap-1.5">
+                  <Icon />
+                  {label}
+                </span>
+              </Toggle>
+            ))}
+          </ToggleGroup>
+          <div hidden={view[0] !== 'Posts' && view[0] !== 'Highlights'}>
+            <PinnedPost />
+          </div>
+          {(view[0] === 'Replies' || view[0] === 'Media') && (
+            <p className="flex items-center justify-center gap-2 py-9 text-xs text-muted">
+              {view[0] === 'Media' ? <IconImages /> : <IconChatRound />}No{' '}
+              {view[0].toLowerCase()} to show
+            </p>
+          )}
+        </section>
       </div>
     </Window>
   );
 }
-
-const Glyph = createGlyph(Icon);
-
-const { DemoToggle } = createDemoControls(Icon);

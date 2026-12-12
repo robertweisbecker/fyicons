@@ -33,13 +33,8 @@ export const reviewChanges = [
   },
 ];
 
-export const reviewFiles: ProjectFile[] = [
-  ...reviewChanges.map(({ path }): ProjectFile => ({
-    path,
-    icon: 'atom-react',
-    change: 'M',
-  })),
-  { path: 'docs/TODO.md', icon: 'markdown-fill' },
-  { path: 'README.md', icon: 'markdown-fill' },
-  { path: 'robots.txt', icon: 'file-text' },
-];
+export const reviewFiles = reviewChanges.map(({ path }): ProjectFile => ({
+  path,
+  icon: 'atom-react',
+  change: 'M',
+}));

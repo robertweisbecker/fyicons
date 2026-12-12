@@ -1,26 +1,21 @@
 'use client';
 
-import { createContext, useContext, useSyncExternalStore } from 'react';
+import { createContext, useContext } from 'react';
 import { useShortcutHint } from '@ui-sdk/react/shortcuts';
 import { IconSearch, IconKbdCommandK } from 'fyicons';
 
 import { Button } from '@/components/ui/button';
+import { useHydrated } from '@/lib/use-hydrated';
 
 export const SearchTriggerContext = createContext<
   ((trigger: HTMLElement) => void) | null
 >(null);
 
-const subscribe = () => () => {};
-
 export function SearchTrigger({ iconCount }: { iconCount: number }) {
   const openSearch = useContext(SearchTriggerContext);
   const hint = useShortcutHint('mod+k');
   // The static HTML cannot know the platform, so show no keys until hydration.
-  const hydrated = useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
-  );
+  const hydrated = useHydrated();
   if (!openSearch) {
     throw new Error('SearchTrigger must be rendered within SiteShell.');
   }

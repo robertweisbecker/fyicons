@@ -174,13 +174,18 @@ export function MusicPlayer({
   return (
     <footer
       aria-label="Now playing"
-      className="grid shrink-0 items-center gap-2 bg-neutral-950 p-3 text-xs @3xl/window:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_auto] @3xl/window:gap-4"
+      className="grid shrink-0 grid-cols-1 items-center gap-1 bg-neutral-950 px-3 py-1.5 text-xs @min-[25rem]/window:grid-cols-[minmax(0,1fr)_auto] @min-[25rem]/window:py-2 @3xl/window:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_auto] @3xl/window:gap-4"
     >
       <div className="flex min-w-0 items-center gap-2.5">
-        <AlbumArtwork className="size-10 @3xl/window:size-12" decorative />
+        <AlbumArtwork
+          className="size-6 @min-[25rem]/window:size-8 @3xl/window:size-12"
+          decorative
+        />
         <div className="min-w-0" aria-live="polite">
           <p className="truncate font-medium">{track.title}</p>
-          <p className="mt-1 truncate text-muted">{track.artist}</p>
+          <p className="mt-1 hidden truncate text-muted @min-[25rem]/window:block">
+            {track.artist}
+          </p>
         </div>
         <DemoToggle
           label="Save track"
@@ -198,7 +203,7 @@ export function MusicPlayer({
           className="ml-auto text-muted data-pressed:bg-transparent data-pressed:text-green-400 @3xl/window:ml-0"
         />
       </div>
-      <div className="min-w-0">
+      <div className="min-w-0 @max-3xl/window:col-span-full @max-3xl/window:row-start-2">
         <div className="flex items-center justify-center gap-3">
           <DemoToggle
             label="Shuffle"
@@ -242,7 +247,7 @@ export function MusicPlayer({
             className="relative text-muted aria-pressed:bg-transparent aria-pressed:text-green-400 aria-pressed:after:absolute aria-pressed:after:-bottom-0.5 aria-pressed:after:size-1 aria-pressed:after:rounded-full aria-pressed:after:bg-current"
           />
         </div>
-        <div className="mt-1 flex items-center gap-2 text-[10px] text-muted tabular-nums">
+        <div className="flex items-center gap-2 text-[10px] text-muted tabular-nums @min-[25rem]/window:mt-1">
           <span className="w-7 text-right">{trackTime(position)}</span>
           <PlayerSlider
             label="Playback position"
