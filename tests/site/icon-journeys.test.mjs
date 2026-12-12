@@ -70,17 +70,22 @@ const click = (element) =>
     element.click();
   });
 
-async function search(t, h, value) {
+async function typeSearch(h, value) {
   const input = h.document.querySelector('input[aria-label="Search icons"]');
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(
+      h.window.HTMLInputElement.prototype,
+      'value',
+    ).set.call(input, value);
+    input.dispatchEvent(new h.window.Event('input', { bubbles: true }));
+  });
+  return input;
+}
+
+async function search(t, h, value) {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   try {
-    await act(async () => {
-      Object.getOwnPropertyDescriptor(
-        h.window.HTMLInputElement.prototype,
-        'value',
-      ).set.call(input, value);
-      input.dispatchEvent(new h.window.Event('input', { bubbles: true }));
-    });
+    await typeSearch(h, value);
     await act(async () => t.mock.timers.runAll());
     assert.equal(new URL(h.window.location.href).searchParams.get('q'), value);
   } finally {
@@ -379,18 +384,43 @@ test('a pending SVG copy closes the menu and retries from the same toast', async
   assert.doesNotMatch(toast.textContent, /Retry/);
 });
 
-test('a category link shows its icons without a request', async (t) => {
+test('Reset clears a pending search before the URL changes', async (t) => {
+  const h = await mountApp(t, 'https://example.test/icons/');
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const input = await typeSearch(h, 'no-such-fyicon-987654321');
+  assert.equal(h.tiles.length, 0);
+  await click(
+    [...h.document.querySelectorAll('button')].find(
+      (button) => button.textContent === 'Reset filters',
+    ),
+  );
+  assert.equal(input.value, '');
+  assert.equal(h.tiles.length, h.catalog.icons.length);
+  await act(async () => t.mock.timers.runAll());
+  assert.equal(h.window.location.search, '');
+});
+
+test('a category link shows its icons and reselecting it cancels a pending search', async (t) => {
   const [{ id }] = categoryRules.categories;
   const h = await mountApp(t, `https://example.test/icons/?category=${id}`);
   const category = pickCategory(h.catalog, id);
+  const expected = category.icons.map(({ id }) => id).sort();
   assert.deepEqual(h.requests, []);
-  assert.deepEqual(tileIds(h), category.icons.map(({ id }) => id).sort());
-  assert.equal(
-    h.document.querySelector(
-      `[role="listbox"][aria-label="Icon categories"] [role="option"][aria-label="${category.name}"]`,
-    ).textContent,
-    `${category.name}${category.icons.length}`,
+  assert.deepEqual(tileIds(h), expected);
+  const option = h.document.querySelector(
+    `[role="listbox"][aria-label="Icon categories"] [role="option"][aria-label="${category.name}"]`,
   );
+  assert.equal(option.textContent, `${category.name}${category.icons.length}`);
+
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const input = await typeSearch(h, 'no-such-fyicon-987654321');
+  assert.equal(h.tiles.length, 0);
+  await click(option);
+  assert.equal(input.value, '');
+  assert.deepEqual(tileIds(h), expected);
+  await act(async () => t.mock.timers.runAll());
+  assert.equal(h.window.location.search, `?category=${id}`);
+  assert.equal(h.window.history.length, 1);
 });
 
 test('the category list is one tab stop that browses with keys and selects on Enter', async (t) => {
