@@ -49,7 +49,9 @@ export function searchIcons(
   compare?: (a: IconRecord, b: IconRecord) => number,
 ) {
   const term = query.toLowerCase().trim();
-  const queryWords = term.split(/\s+/);
+  // `&` in `people & users` is not a word. An empty query matches every icon.
+  const typedWords = term.split(/\s+/).filter((word) => /[a-z0-9]/.test(word));
+  const queryWords = typedWords.length ? typedWords : [''];
   const words = queryWords.map((word) => ({
     word,
     handAdded: related(added, word),
