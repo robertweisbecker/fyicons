@@ -49,8 +49,10 @@ export function searchIcons(
   compare?: (a: IconRecord, b: IconRecord) => number,
 ) {
   const term = query.toLowerCase().trim();
-  // `&` in `people & users` is not a word. An empty query matches every icon.
-  const typedWords = term.split(/\s+/).filter((word) => /[a-z0-9]/.test(word));
+  // Spaces, hyphens, and other punctuation separate words: `chart-d` is
+  // `chart d`, and `&` in `people & users` is not a word. An empty query
+  // matches every icon.
+  const typedWords = term.split(/[^a-z0-9]+/).filter(Boolean);
   const queryWords = typedWords.length ? typedWords : [''];
   const words = queryWords.map((word) => ({
     word,

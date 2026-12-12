@@ -579,6 +579,10 @@ test('a search lists names that start a word with the query before names that co
         icons.some((icon) => icon.name.includes(start) && !starts(icon, start)),
     );
   assert.ok(query, 'a word start that is also inside other words exists');
+  // A name that is typed or pasted with its hyphens, complete or not.
+  const typed = icons.find(({ name }) => /-[a-z]{2,}$/.test(name));
+  assert.equal(searchIcons(icons, typed.name)[0], typed);
+  assert.ok(searchIcons(icons, typed.name.slice(0, -1)).includes(typed));
   for (const sort of ['relevance', 'alphabetical']) {
     const results = searchIcons(icons, query, sort);
     const lastStart = results.findLastIndex((icon) => starts(icon, query));
