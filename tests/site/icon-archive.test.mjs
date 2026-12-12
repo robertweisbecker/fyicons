@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -79,7 +79,16 @@ test('prebuilt full ZIP preserves the same files, metadata, and checksums', asyn
   const directory = await mkdtemp(join(tmpdir(), 'fyicons-site-archive-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
   const output = pathToFileURL(join(directory, 'downloads', 'fyicons.zip'));
-  const result = await buildSiteArchive(output);
+  // An earlier build's source, and a file that the build did not generate.
+  const sources = new URL('../icon-sources/', output);
+  const stale = new URL(`${'0'.repeat(64)}.svg`, sources);
+  const foreign = new URL('notes.svg', sources);
+  await mkdir(sources, { recursive: true });
+  await Promise.all([writeFile(stale, '<svg/>'), writeFile(foreign, '<svg/>')]);
+  const result = await buildSiteArchive(output, { prune: true });
+  assert.equal(result.pruned, 1);
+  await assert.rejects(readFile(stale), { code: 'ENOENT' });
+  await readFile(foreign);
   const bytes = await readFile(output);
   assert.equal(result.count, catalog.icons.length);
   assert.equal(result.bytes, bytes.byteLength);

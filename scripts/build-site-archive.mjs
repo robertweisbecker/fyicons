@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { decodeCatalog } from '../apps/site/src/lib/catalog-codec.ts';
@@ -8,8 +8,14 @@ import { createIconArchive } from '../apps/site/src/lib/icon-archive.ts';
 const root = new URL('../', import.meta.url);
 const defaultOutput = new URL('apps/site/public/downloads/fyicons.zip', root);
 
-/** Build the same complete archive as selection downloads, outside the browser. */
-export async function buildSiteArchive(output = defaultOutput) {
+/**
+ * Build the same complete archive as selection downloads, outside the browser.
+ * With `prune`, also delete the icon sources that earlier builds left behind.
+ */
+export async function buildSiteArchive(
+  output = defaultOutput,
+  { prune = false } = {},
+) {
   const [compact, readme, license] = await Promise.all([
     readFile(new URL('apps/site/src/data/catalog-runtime.json', root), 'utf8'),
     readFile(new URL('apps/site/src/data/README.txt', root), 'utf8'),
@@ -51,13 +57,30 @@ export async function buildSiteArchive(output = defaultOutput) {
   }
   await mkdir(dirname(fileURLToPath(output)), { recursive: true });
   await writeFile(output, archive);
-  return { count: icons.length, bytes: archive.byteLength };
+  // Sources are named by checksum, so an edited icon leaves its old file in
+  // place. Delete only after a complete build, and only files with a generated
+  // name. A development session keeps them, because an open tab can still
+  // request one.
+  let pruned = 0;
+  if (prune) {
+    const current = new Set(icons.map((icon) => `${icon.sha256}.svg`));
+    const stale = (await readdir(sourceDirectory)).filter(
+      (name) => /^[a-f0-9]{64}\.svg$/.test(name) && !current.has(name),
+    );
+    await Promise.all(stale.map((name) => rm(new URL(name, sourceDirectory))));
+    pruned = stale.length;
+  }
+  return { count: icons.length, bytes: archive.byteLength, pruned };
 }
 
 if (
   process.argv[1] &&
   pathToFileURL(process.argv[1]).href === import.meta.url
 ) {
-  const { count, bytes } = await buildSiteArchive();
+  const { count, bytes, pruned } = await buildSiteArchive(defaultOutput, {
+    prune: process.argv.includes('--prune'),
+  });
   console.log(`Built website download: ${count} icons, ${bytes} bytes.`);
+  if (pruned > 0)
+    console.log(`Deleted icon sources from earlier builds: ${pruned}.`);
 }
