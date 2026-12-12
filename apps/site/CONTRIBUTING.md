@@ -96,16 +96,24 @@ To correct the synonyms, edit [`apps/site/search-synonyms.json`](search-synonyms
 }
 ```
 
-A query is one lowercase word. Each word in `add` must be a complete word of an icon name: `agent` finds `agent`, `agent-sub`, and the other names with that word. You can add words for any query, also one that the model does not know.
+A query is one lowercase word. Each word in `add` is a complete word of an icon name: `agent` finds `agent`, `agent-sub`, and the other names with that word. A word with a hyphen is the start of icon names: `sign-in` finds `sign-in` but not `at-sign`. You can add words for any query, also one that the model does not know.
 
-Search ranks the icons for each query in this order:
+Search ranks the icons for each query word in this order:
 
-1. The query is a complete word of the name.
+1. The word is a complete word of the name. An icon with the whole query as its name is first.
 2. A word from `add` is in the name.
-3. The query is part of a name, then part of the category or ID.
-4. A generated synonym is in the name.
+3. The word is the start of a name word: `pho` finds `phone`.
+4. The word is a complete word of a category name.
+5. A generated synonym is in the name.
+6. The word is inside a name word, or is the start of a category word: `pho` finds `microphone`. This needs three letters or more.
 
-Thus `bot` lists `user-bot`, then the agent icons, then the `bottom` icons. The synonym tables also relate icons for Similar icons, so an edit here can change those lists. The search dialog uses this order. The icon browser sorts groups 1 to 3 together by name or release, and always puts group 4 last.
+Groups 1 to 3 are strong matches. Groups 4 to 6 are guesses. For a query of more than one word, the weakest word sets the group of the icon. Thus `bot` lists `user-bot`, then the agent icons, then the `bottom` icons.
+
+The search dialog uses this order. In a group, names that start with the query come first. The icon browser sorts the strong matches by name or release, then the guesses, and always puts the icon with the query as its name first.
+
+Search matches the hyphenated name only. It does not match text across words (`bells` is not in `bell-slash`), the Figma layer name, or parts of an ID. A complete ID finds its icon.
+
+The synonym tables also relate icons for Similar icons, so an edit here can change those lists.
 
 The model's [training data](https://github.com/antfu/gpu-icons-search/blob/main/THIRD_PARTY_NOTICES.md) contains names and search terms of other icon sets, but no artwork.
 
