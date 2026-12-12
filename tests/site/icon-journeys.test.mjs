@@ -84,7 +84,11 @@ async function search(t, h, value) {
       input.dispatchEvent(new h.window.Event('input', { bubbles: true }));
     });
     await act(async () => t.mock.timers.runAll());
-    assert.equal(new URL(h.window.location.href).searchParams.get('q'), value);
+    if (value)
+      assert.equal(
+        new URL(h.window.location.href).searchParams.get('q'),
+        value,
+      );
   } finally {
     t.mock.timers.reset();
   }
@@ -484,7 +488,7 @@ test('a search for a category name finds the icons of that category', async (t) 
   );
 });
 
-test('a search finds synonym matches and lists them after the strong matches in every sort', async (t) => {
+test('a search finds synonym matches and lists them after the strong matches by relevance', async (t) => {
   const h = await mountApp(t, 'https://example.test/icons/');
   const viaSynonym = (words) =>
     h.catalog.icons.filter(({ name }) =>
@@ -522,21 +526,76 @@ test('a search finds synonym matches and lists them after the strong matches in 
   );
   assert.ok(synonymOnly.size > 0);
   await search(t, h, query);
-  for (const sort of ['alphabetical', 'addedAt']) {
-    await click(h.document.querySelector('[data-icon-sort]'));
-    await click(h.document.querySelector(`[data-sort-value="${sort}"]`));
-    const shown = h.tiles.map((tile) => tile.dataset.id);
-    assert.ok([...synonymOnly].every((id) => shown.includes(id)));
-    // Names with a word that starts with the query are strong matches.
-    const firstSynonym = shown.findIndex((id) => synonymOnly.has(id));
-    const lastByName = shown.findLastIndex((id) =>
-      h.catalog.byId
-        .get(id)
-        .name.split('-')
-        .some((word) => word.startsWith(query)),
-    );
-    assert.ok(lastByName < firstSynonym, `${sort}: strong matches come first`);
+  const sortTrigger = () => h.document.querySelector('[data-icon-sort]');
+  const names = () =>
+    h.tiles.map((tile) => h.catalog.byId.get(tile.dataset.id).name);
+  // A search starts in order of relevance.
+  assert.match(sortTrigger().getAttribute('aria-label'), /Relevance/);
+  const shown = h.tiles.map((tile) => tile.dataset.id);
+  assert.ok([...synonymOnly].every((id) => shown.includes(id)));
+  // Names with a word that starts with the query are strong matches.
+  const firstSynonym = shown.findIndex((id) => synonymOnly.has(id));
+  const lastByName = shown.findLastIndex((id) =>
+    h.catalog.byId
+      .get(id)
+      .name.split('-')
+      .some((word) => word.startsWith(query)),
+  );
+  assert.ok(lastByName < firstSynonym, 'strong matches come first');
+
+  // Name (A to Z) lists the same icons by name only.
+  await click(sortTrigger());
+  await click(h.document.querySelector('[data-sort-value="alphabetical"]'));
+  const collator = new Intl.Collator('en', {
+    numeric: true,
+    sensitivity: 'base',
+  });
+  const key = (name) => name.replace(/-(?=\d)/g, '');
+  assert.deepEqual(
+    names(),
+    names().sort((a, b) => collator.compare(key(a), key(b))),
+  );
+  assert.equal(h.tiles.length, shown.length);
+
+  // Relevance is an option only while a search has results.
+  await click(sortTrigger());
+  assert.ok(h.document.querySelector('[data-sort-value="relevance"]'));
+  await click(h.document.querySelector('[data-sort-value="relevance"]'));
+  assert.deepEqual(
+    h.tiles.map((tile) => tile.dataset.id),
+    shown,
+  );
+  await search(t, h, '');
+  assert.match(sortTrigger().getAttribute('aria-label'), /Name/);
+  await click(sortTrigger());
+  assert.equal(h.document.querySelector('[data-sort-value="relevance"]'), null);
+});
+
+test('a search with a typing error or a plural finds the corrected word', async (t) => {
+  const fixture = createDomFixture(t, 'https://example.test/');
+  const { icons } = await fixture.load('lib/catalog.ts');
+  const { searchIcons } = await fixture.load('lib/icon-search.ts');
+  const ids = (query) => searchIcons(icons, query).map(({ id }) => id);
+  // A name word of eight or more letters that is not the start of another.
+  const words = [...new Set(icons.flatMap(({ name }) => name.split('-')))];
+  const word = words.find(
+    (candidate) =>
+      candidate.length >= 8 &&
+      words.every(
+        (other) => other === candidate || !other.startsWith(candidate),
+      ),
+  );
+  assert.ok(word);
+  const expected = ids(word);
+  assert.ok(expected.length > 0);
+  // One wrong letter, two letters in the wrong order, and a plural.
+  const wrongLetter = `${word.slice(0, 4)}${word[4] === 'q' ? 'z' : 'q'}${word.slice(5)}`;
+  const swapped = `${word.slice(0, 3)}${word[4]}${word[3]}${word.slice(5)}`;
+  for (const typed of [wrongLetter, swapped, `${word}s`]) {
+    assert.deepEqual(ids(typed), expected, typed);
   }
+  // A word that is not near a known word finds nothing.
+  assert.deepEqual(ids('qqqqzzzz'), []);
 });
 
 test('a hand-added synonym ranks before partial text matches in the search dialog', async (t) => {
@@ -583,14 +642,12 @@ test('a search lists names that start a word with the query before names that co
   const typed = icons.find(({ name }) => /-[a-z]{2,}$/.test(name));
   assert.equal(searchIcons(icons, typed.name)[0], typed);
   assert.ok(searchIcons(icons, typed.name.slice(0, -1)).includes(typed));
-  for (const sort of ['relevance', 'alphabetical']) {
-    const results = searchIcons(icons, query, sort);
-    const lastStart = results.findLastIndex((icon) => starts(icon, query));
-    const firstInside = results.findIndex(
-      (icon) => icon.name.includes(query) && !starts(icon, query),
-    );
-    assert.ok(firstInside > lastStart, `${sort}: word starts come first`);
-  }
+  const results = searchIcons(icons, query);
+  const lastStart = results.findLastIndex((icon) => starts(icon, query));
+  const firstInside = results.findIndex(
+    (icon) => icon.name.includes(query) && !starts(icon, query),
+  );
+  assert.ok(firstInside > lastStart, 'word starts come first');
 });
 
 test('users can filter, save and remove icons, then export the selection or full library', async (t) => {

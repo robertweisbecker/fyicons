@@ -109,7 +109,9 @@ Search ranks the icons for each query word in this order:
 
 Groups 1 to 3 are strong matches. Groups 4 to 6 are guesses. For a query of more than one word, the weakest word sets the group of the icon. Thus `bot` lists `user-bot`, then the agent icons, then the `bottom` icons.
 
-The search dialog uses this order. In a group, names that start with the query come first. The icon browser sorts the strong matches by name or release, then the guesses, and always puts the icon with the query as its name first.
+The search dialog uses this order. In a group, names that start with the query come first. In the icon browser, a search starts with the sort option Relevance, which uses the same order. The option is available only while a search has results. The other sort options list all matches by name or by release, and stay selected until the search is cleared.
+
+When a query finds nothing, the search runs again with corrected words. A word that is not in an icon name or a synonym table loses a plural or verb ending (`stars`, `filled`), or becomes the nearest known word with the same first letter (`calender` becomes `calendar`). Words of fewer than four letters are not corrected.
 
 Search matches the hyphenated name only. It does not match text across words (`bells` is not in `bell-slash`), the Figma layer name, or parts of an ID. A complete ID finds its icon.
 
