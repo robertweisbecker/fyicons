@@ -467,7 +467,10 @@ test('a link to an unknown category shows all icons', async (t) => {
 });
 
 test('a search for a category name finds the icons of that category', async (t) => {
-  const [{ id, name }] = categoryRules.categories;
+  // A name with punctuation, such as `People & users`, when there is one.
+  const { id, name } =
+    categoryRules.categories.find(({ name }) => /[^\w\s]/.test(name)) ??
+    categoryRules.categories[0];
   const query = name.toLowerCase();
   const h = await mountApp(
     t,
