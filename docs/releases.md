@@ -4,13 +4,17 @@
 
 The release line starts at `fyicons@0.1.0` under MIT. The root workspace stays private. The publishable package is [`packages/fyicons`](../packages/fyicons/).
 
-React is the package's only runtime peer dependency. The tarball contains ESM modules, TypeScript declarations, SVG files, metadata, documentation, and the MIT license. Website code, fonts, catalogs, and the dynamic icon registry stay outside it.
+React is the package's only runtime peer dependency. The tarball contains ESM modules, TypeScript declarations, a browser bundle, SVG files, metadata, documentation, and the MIT license. Website code, fonts, catalogs, and the dynamic icon registry stay outside it.
 
 Generated React sources are in `packages/fyicons/src/`. The package builder uses the same prepared source as the website generator. Each icon has a module and declaration in `dist/icons/`. `dist/index.js` supplies named exports. Icon modules have no `use client` directive. They can render on the server, including under an async parent. Keep `useId` for instance-safe references. Consumers use their own Client Components for event handlers or refs.
 
 Package `dist/`, `svg/`, `manifest.json`, and the copied `LICENSE` are generated and ignored by Git. Package metadata keeps the source date version and adds `packageVersion`. The root [`LICENSE`](../LICENSE) is also included in SVG ZIP downloads.
 
 The optional `fyicons/client` entry exports `FyiProvider` and provider-aware wrappers around the same icons. In the npm package, `dist/client.js` re-exports each wrapper from its own module in `dist/client/`. This lets bundlers load the artwork for the imported icons. The public client entry and the provider carry the `use client` directive. The regular entry and shadcn items remain context-free and do not import the provider runtime.
+
+`dist/fyicons.js` is the browser bundle. It is one classic script for pages without React or a build step. It contains the artwork of every icon and defines the `fy-icon` element. The package builder writes it from the same prepared icons and from the element source in `scripts/lib/browser-element-runtime.js`. CDNs that mirror npm serve the file by its path, so it is not in `exports`. The package declares no side effects, and this file defines a global element.
+
+The bundle build fails when an icon's root element differs from the standard root, or when an icon contains an ID, a mask, a clip path, or a `use` element. The element puts the same markup into each instance and does not rewrite IDs. Add instance-safe IDs to the element before you remove this guard. Manifest aliases that are not current names become the former names in the element's console hints.
 
 ## Build artifacts
 
@@ -119,7 +123,7 @@ npm run typecheck
 npm run verify:release
 ```
 
-`verify:release` builds and packs the package, validates the source registry, and installs the tarball in temporary consumer projects. It checks that SVG exports add the default classes and otherwise preserve the source bytes, and that the license text is exact. It tests React 18 and 19, server rendering, hydration, refs, event handlers, and accessible names. It also tests NodeNext and Bundler declarations, Vite tree shaking, shadcn installs with a custom alias, and a production Next.js build.
+`verify:release` builds and packs the package, validates the source registry, and installs the tarball in temporary consumer projects. It checks that SVG exports add the default classes and otherwise preserve the source bytes, and that the license text is exact. It tests React 18 and 19, server rendering, hydration, refs, event handlers, and accessible names. It runs the browser bundle and checks that each icon draws the markup of its SVG file. It also tests NodeNext and Bundler declarations, Vite tree shaking, shadcn installs with a custom alias, and a production Next.js build.
 
 The registry fixture uses shadcn's source loader for two icons. It writes two temporary payloads for the CLI install test. This checks source resolution, shared files, license text, and installation without building all item JSON files. A real GitHub install remains a separate publication check.
 

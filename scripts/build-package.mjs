@@ -5,6 +5,10 @@ import { fileURLToPath } from 'node:url';
 import { prepareRepositoryIcons } from './lib/prepare-icons.mjs';
 import { renderClientDistribution } from './lib/react-provider.mjs';
 import { generatedHeader } from './lib/react-icons.mjs';
+import {
+  browserBundleFile,
+  renderBrowserBundle,
+} from './lib/browser-element.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const target = path.join(root, 'packages/fyicons');
@@ -72,6 +76,11 @@ for (const icon of prepared.exportedIcons) {
 const pkg = JSON.parse(
   await readFile(path.join(target, 'package.json'), 'utf8'),
 );
+// One classic script for pages without a build step. It defines <fy-icon>.
+await writeFile(
+  path.join(stage, 'dist', browserBundleFile),
+  renderBrowserBundle(prepared.icons, pkg.version),
+);
 const manifest = {
   ...prepared.manifest,
   packageVersion: pkg.version,
@@ -88,5 +97,5 @@ for (const name of ['dist', 'svg', 'manifest.json', 'LICENSE']) {
 }
 await rm(stage, { recursive: true, force: true });
 console.log(
-  `Built fyicons@${pkg.version}: ${prepared.icons.length} icons, ESM and declarations.`,
+  `Built fyicons@${pkg.version}: ${prepared.icons.length} icons, ESM, declarations, and the browser bundle.`,
 );

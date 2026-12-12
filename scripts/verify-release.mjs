@@ -51,6 +51,7 @@ assert.equal(
   fileNames.filter((file) => /^dist\/icons\/.*\.js$/.test(file)).length,
   manifest.icons.length,
 );
+assert.ok(fileNames.includes('dist/fyicons.js'));
 const scratch = await mkdtemp(path.join(tmpdir(), 'fyicons-consumers-'));
 console.log(`Fresh consumers: ${scratch}`);
 // Resolve two items with shadcn's source loader. Temporary payloads let the
@@ -193,6 +194,36 @@ for (const reactVersion of ['18.3.1', sitePkg.dependencies.react]) {
       `${icon.filename}: export must only add default classes`,
     );
   }
+  // The browser bundle must draw each icon with the markup of its SVG file.
+  const page = new JSDOM('<!doctype html><body></body>', {
+    runScripts: 'dangerously',
+  });
+  // jsdom has no constructed stylesheets; the element calls this method.
+  page.window.CSSStyleSheet.prototype.replaceSync = () => {};
+  page.window.eval(
+    await readFile(path.join(installed, 'dist/fyicons.js'), 'utf8'),
+  );
+  assert.equal(page.window.FYIcons.version, pkg.version);
+  assert.deepEqual(
+    [...page.window.FYIcons.names],
+    manifest.icons.map(({ name }) => name),
+  );
+  for (const icon of manifest.icons) {
+    const element = page.window.document.createElement('fy-icon');
+    element.setAttribute('name', icon.name);
+    page.window.document.body.replaceChildren(element);
+    const source = page.window.document.createElement('template');
+    source.innerHTML = await readFile(
+      path.join(root, 'icons', icon.filename),
+      'utf8',
+    );
+    assert.equal(
+      element.firstElementChild.innerHTML,
+      source.content.firstElementChild.innerHTML,
+      `${icon.name}: the browser bundle must draw the source artwork`,
+    );
+  }
+  page.window.close();
   await write(
     cwd,
     'react-composition.mjs',
@@ -539,6 +570,7 @@ await write(path.join(root, 'artifacts'), 'verification.json', {
     'event handlers',
     'accessible names',
     'decorative defaults and icon classes',
+    'browser bundle artwork',
     'NodeNext types',
     'Bundler types',
     'Vite tree shaking',
