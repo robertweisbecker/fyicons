@@ -6,7 +6,7 @@ import {
   type RefObject,
 } from 'react';
 import { Button } from '@/components/ui/button';
-import { byName } from '@/lib/catalog';
+import { getIconComponentName } from '@/lib/icon-names';
 
 const colors = ['#7543b7', '#096986', '#a03963', '#80531b', '#08705b'];
 
@@ -47,11 +47,10 @@ function measureIcons(content: HTMLElement, layer: HTMLElement) {
     const nameClass = [...svg.classList].find(
       (c) => c.startsWith('fy-') && c !== 'fy-icon',
     );
-    const name = nameClass && byName.get(nameClass.slice(3))?.componentName;
-    if (!name) continue;
+    if (!nameClass) continue;
     icons.push({
       node: svg,
-      name,
+      name: getIconComponentName(nameClass.slice(3)),
       x: rect.left - bounds.left,
       y: rect.top - bounds.top,
       w: rect.width,
