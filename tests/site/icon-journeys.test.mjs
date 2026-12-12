@@ -5,7 +5,9 @@ import { act } from 'react';
 import { unzipSync, strFromU8 } from 'fflate';
 import releaseHistory from '../../apps/site/src/data/icon-releases.json' with { type: 'json' };
 import categoryRules from '../../apps/site/public/icon-categories.json' with { type: 'json' };
+import searchSynonyms from '../../apps/site/src/data/search-synonyms.json' with { type: 'json' };
 import { mountApp } from './helpers/app-harness.mjs';
+import { createDomFixture } from './helpers/dom-fixture.mjs';
 
 // A category of the current rules that has some of the icons, not all of them.
 function pickCategory(catalog, id) {
@@ -82,7 +84,11 @@ async function search(t, h, value) {
       input.dispatchEvent(new h.window.Event('input', { bubbles: true }));
     });
     await act(async () => t.mock.timers.runAll());
-    assert.equal(new URL(h.window.location.href).searchParams.get('q'), value);
+    if (value)
+      assert.equal(
+        new URL(h.window.location.href).searchParams.get('q'),
+        value,
+      );
   } finally {
     t.mock.timers.reset();
   }
@@ -465,7 +471,10 @@ test('a link to an unknown category shows all icons', async (t) => {
 });
 
 test('a search for a category name finds the icons of that category', async (t) => {
-  const [{ id, name }] = categoryRules.categories;
+  // A name with punctuation, such as `People & users`, when there is one.
+  const { id, name } =
+    categoryRules.categories.find(({ name }) => /[^\w\s]/.test(name)) ??
+    categoryRules.categories[0];
   const query = name.toLowerCase();
   const h = await mountApp(
     t,
@@ -477,6 +486,168 @@ test('a search for a category name finds the icons of that category', async (t) 
     h.document.querySelector('input[aria-label="Search icons"]').value,
     query,
   );
+});
+
+test('a search finds synonym matches and lists them after the strong matches by relevance', async (t) => {
+  const h = await mountApp(t, 'https://example.test/icons/');
+  const viaSynonym = (words) =>
+    h.catalog.icons.filter(({ name }) =>
+      name.split('-').some((word) => words.includes(word)),
+    );
+  // A query that is in some icon names and has synonyms in other names.
+  const entry = Object.entries(searchSynonyms.synonyms).find(
+    ([query, words]) =>
+      h.catalog.icons.some(({ name }) => name.split('-').includes(query)) &&
+      viaSynonym(words).some(({ name }) => !name.includes(query)) &&
+      // A category name that contains the query would match every icon in it.
+      h.catalog.categories.every(
+        ({ name }) => !name.toLowerCase().includes(query),
+      ),
+  );
+  assert.ok(entry, 'a synonym with text matches and synonym matches exists');
+  const [query, words] = entry;
+  // Icons that only a synonym finds: no text of theirs contains the query.
+  const categoryNames = new Map(
+    h.catalog.categories.map(({ id, name }) => [id, name]),
+  );
+  const synonymOnly = new Set(
+    viaSynonym(words)
+      .filter(
+        (icon) =>
+          ![
+            icon.name,
+            icon.originalName,
+            icon.componentName,
+            icon.id,
+            ...icon.categories.map((id) => categoryNames.get(id)),
+          ].some((text) => text.toLowerCase().includes(query)),
+      )
+      .map(({ id }) => id),
+  );
+  assert.ok(synonymOnly.size > 0);
+  await search(t, h, query);
+  const sortTrigger = () => h.document.querySelector('[data-icon-sort]');
+  const names = () =>
+    h.tiles.map((tile) => h.catalog.byId.get(tile.dataset.id).name);
+  // A search starts in order of relevance.
+  assert.match(sortTrigger().getAttribute('aria-label'), /Relevance/);
+  const shown = h.tiles.map((tile) => tile.dataset.id);
+  assert.ok([...synonymOnly].every((id) => shown.includes(id)));
+  // Names with a word that starts with the query are strong matches.
+  const firstSynonym = shown.findIndex((id) => synonymOnly.has(id));
+  const lastByName = shown.findLastIndex((id) =>
+    h.catalog.byId
+      .get(id)
+      .name.split('-')
+      .some((word) => word.startsWith(query)),
+  );
+  assert.ok(lastByName < firstSynonym, 'strong matches come first');
+
+  // Name (A to Z) lists the same icons by name only.
+  await click(sortTrigger());
+  await click(h.document.querySelector('[data-sort-value="alphabetical"]'));
+  const collator = new Intl.Collator('en', {
+    numeric: true,
+    sensitivity: 'base',
+  });
+  const key = (name) => name.replace(/-(?=\d)/g, '');
+  assert.deepEqual(
+    names(),
+    names().sort((a, b) => collator.compare(key(a), key(b))),
+  );
+  assert.equal(h.tiles.length, shown.length);
+
+  // Relevance is an option only while a search has results.
+  await click(sortTrigger());
+  assert.ok(h.document.querySelector('[data-sort-value="relevance"]'));
+  await click(h.document.querySelector('[data-sort-value="relevance"]'));
+  assert.deepEqual(
+    h.tiles.map((tile) => tile.dataset.id),
+    shown,
+  );
+  await search(t, h, '');
+  assert.match(sortTrigger().getAttribute('aria-label'), /Name/);
+  await click(sortTrigger());
+  assert.equal(h.document.querySelector('[data-sort-value="relevance"]'), null);
+});
+
+test('a search with a typing error or a plural finds the corrected word', async (t) => {
+  const fixture = createDomFixture(t, 'https://example.test/');
+  const { icons } = await fixture.load('lib/catalog.ts');
+  const { searchIcons } = await fixture.load('lib/icon-search.ts');
+  const ids = (query) => searchIcons(icons, query).map(({ id }) => id);
+  // A name word of eight or more letters that is not the start of another.
+  const words = [...new Set(icons.flatMap(({ name }) => name.split('-')))];
+  const word = words.find(
+    (candidate) =>
+      candidate.length >= 8 &&
+      words.every(
+        (other) => other === candidate || !other.startsWith(candidate),
+      ),
+  );
+  assert.ok(word);
+  const expected = ids(word);
+  assert.ok(expected.length > 0);
+  // One wrong letter, two letters in the wrong order, and a plural.
+  const wrongLetter = `${word.slice(0, 4)}${word[4] === 'q' ? 'z' : 'q'}${word.slice(5)}`;
+  const swapped = `${word.slice(0, 3)}${word[4]}${word[3]}${word.slice(5)}`;
+  for (const typed of [wrongLetter, swapped, `${word}s`]) {
+    assert.deepEqual(ids(typed), expected, typed);
+  }
+  // A word that is not near a known word finds nothing.
+  assert.deepEqual(ids('qqqqzzzz'), []);
+});
+
+test('a hand-added synonym ranks before partial text matches in the search dialog', async (t) => {
+  const fixture = createDomFixture(t, 'https://example.test/');
+  const { icons } = await fixture.load('lib/catalog.ts');
+  const { searchIcons } = await fixture.load('lib/icon-search.ts');
+  const wordsOf = ({ name }) => name.split('-');
+  // A hand-added query that is also a part of longer words in other names.
+  const entry = Object.entries(searchSynonyms.added).find(([query]) =>
+    icons.some(
+      (icon) => icon.name.includes(query) && !wordsOf(icon).includes(query),
+    ),
+  );
+  assert.ok(entry, 'a hand-added query with partial text matches exists');
+  const [query, words] = entry;
+  const results = searchIcons(icons, query);
+  const lastAdded = results.findLastIndex((icon) =>
+    wordsOf(icon).some((word) => words.includes(word)),
+  );
+  const firstPartial = results.findIndex(
+    (icon) =>
+      !wordsOf(icon).includes(query) &&
+      !wordsOf(icon).some((word) => words.includes(word)),
+  );
+  assert.ok(lastAdded >= 0 && lastAdded < firstPartial);
+});
+
+test('a search lists names that start a word with the query before names that contain it', async (t) => {
+  const fixture = createDomFixture(t, 'https://example.test/');
+  const { icons } = await fixture.load('lib/catalog.ts');
+  const { searchIcons } = await fixture.load('lib/icon-search.ts');
+  const starts = (icon, query) =>
+    icon.name.split('-').some((word) => word.startsWith(query));
+  // The first three letters of a name that are also inside other words.
+  const query = icons
+    .map(({ name }) => name.slice(0, 3))
+    .find(
+      (start) =>
+        /^[a-z]{3}$/.test(start) &&
+        icons.some((icon) => icon.name.includes(start) && !starts(icon, start)),
+    );
+  assert.ok(query, 'a word start that is also inside other words exists');
+  // A name that is typed or pasted with its hyphens, complete or not.
+  const typed = icons.find(({ name }) => /-[a-z]{2,}$/.test(name));
+  assert.equal(searchIcons(icons, typed.name)[0], typed);
+  assert.ok(searchIcons(icons, typed.name.slice(0, -1)).includes(typed));
+  const results = searchIcons(icons, query);
+  const lastStart = results.findLastIndex((icon) => starts(icon, query));
+  const firstInside = results.findIndex(
+    (icon) => icon.name.includes(query) && !starts(icon, query),
+  );
+  assert.ok(firstInside > lastStart, 'word starts come first');
 });
 
 test('users can filter, save and remove icons, then export the selection or full library', async (t) => {
