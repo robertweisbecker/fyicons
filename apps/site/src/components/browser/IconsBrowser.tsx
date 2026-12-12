@@ -59,11 +59,31 @@ const sortOptions = {
   alphabetical: { label: 'Name (A to Z)', icon: 'sort-down' },
   addedAt: { label: 'Newest', icon: 'fire-alt-fill' },
   updatedAt: { label: 'Last updated', icon: 'history' },
+  relevance: { label: 'Relevance', icon: 'view-text' },
 };
-type IconSort = keyof typeof sortOptions;
+type SortOption = keyof typeof sortOptions;
+type IconSort = Exclude<SortOption, 'relevance'>;
+const sortItem = (value: SortOption) => ({ ...sortOptions[value], value });
 const sortItems = (['alphabetical', 'addedAt', 'updatedAt'] as const).map(
-  (value) => ({ ...sortOptions[value], value }),
+  sortItem,
 );
+const searchSortItems = [sortItem('relevance'), ...sortItems];
+
+/**
+ * A search starts in order of relevance. A different sort stays until the
+ * search is cleared.
+ */
+function useRelevance(searching: boolean) {
+  const [off, setOff] = useState(false);
+  if (!searching && off) setOff(false);
+  return [searching && !off, setOff] as const;
+}
+
+/** Relevance is an option only while a search has results. */
+function sortChoice(sort: IconSort, byRelevance: boolean, available: boolean) {
+  const value: SortOption = byRelevance && available ? 'relevance' : sort;
+  return { value, items: available ? searchSortItems : sortItems };
+}
 const categoryOptions = getCategoryOptions(icons, categories);
 
 // The inspector and its animation library load after the page becomes
@@ -100,6 +120,8 @@ export function IconsBrowser() {
   const [showFilled, setShowFilled] = useState(true);
   const [previewSize, setPreviewSize] = useState(defaultPreviewSize);
   const [sort, setSort] = useState<IconSort>('alphabetical');
+  const searching = query.trim() !== '';
+  const [byRelevance, setRelevanceOff] = useRelevance(searching);
   const inspectorDocked =
     usePreference(inspectorDockedPreference).value === 'true';
   const gridAnchor = useRef<{ element: HTMLElement; top: number } | null>(null);
@@ -116,13 +138,18 @@ export function IconsBrowser() {
           (showFilled || !icon.name.split('-').includes('fill')),
       ),
       query,
-      'alphabetical',
+      byRelevance ? 'relevance' : 'alphabetical',
       sort === 'alphabetical'
         ? undefined
         : (a, b) =>
             getIconReleaseOrder(b.id, field) - getIconReleaseOrder(a.id, field),
     );
-  }, [query, activeCategory, showFilled, sort]);
+  }, [query, activeCategory, showFilled, sort, byRelevance]);
+  const { value: shownSort, items: shownSortItems } = sortChoice(
+    sort,
+    byRelevance,
+    searching && visible.length > 0,
+  );
   const selectedIcons = useMemo(
     () =>
       selectedIds.flatMap((id) => {
@@ -261,21 +288,23 @@ export function IconsBrowser() {
   const sortControl = (
     <Select
       size="sm"
-      items={sortItems}
-      value={sort}
+      items={shownSortItems}
+      value={shownSort}
       onValueChange={(value) => {
-        if (value !== null) setSort(value);
+        if (value === null) return;
+        setRelevanceOff(value !== 'relevance' && searching);
+        if (value !== 'relevance') setSort(value);
       }}
     >
       <SelectTrigger
         data-icon-sort
-        aria-label={`Sort icons by ${sortOptions[sort].label}`}
+        aria-label={`Sort icons by ${sortOptions[shownSort].label}`}
         variant="text"
       >
         <SelectValue />
       </SelectTrigger>
       <SelectContent aria-label="Sort icons by">
-        {sortItems.map(({ value, label, icon }) => (
+        {shownSortItems.map(({ value, label, icon }) => (
           <SelectItem
             key={value}
             value={value}
