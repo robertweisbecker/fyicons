@@ -9,6 +9,8 @@ on:
       - icons/**
       - packages/fyicons/**
       - package.json
+      # Lockfile-only updates can change the generator's dependencies.
+      - package-lock.json
       - scripts/sync-icons.mjs
       - scripts/generate-icons.mjs
       - scripts/build-package.mjs
