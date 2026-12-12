@@ -3,6 +3,26 @@ name: Bundle size
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
+    # Run only when the PR can change the published package. Website-only PRs
+    # get the website page size report (site-size.yml) instead.
+    paths:
+      - icons/**
+      - packages/fyicons/**
+      - package.json
+      - scripts/sync-icons.mjs
+      - scripts/generate-icons.mjs
+      - scripts/build-package.mjs
+      - scripts/compare-bundle-size.mjs
+      - scripts/publish-bundle-size.mjs
+      - scripts/lib/bundle-size.mjs
+      - scripts/lib/pr-comment.mjs
+      - scripts/lib/icon-*.mjs
+      - scripts/lib/react-*.mjs
+      - scripts/lib/prepare-icons.mjs
+      - scripts/lib/svg-*.mjs
+      - .nvmrc
+      - .github/workflows/bundle-size.yml
+      - .github/workflows/bundle-size-comment.yml
   workflow_dispatch:
     inputs:
       pr:

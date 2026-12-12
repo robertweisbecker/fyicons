@@ -22,6 +22,7 @@ on:
       - scripts/lib/react-*.mjs
       - scripts/lib/prepare-icons.mjs
       - scripts/lib/svg-*.mjs
+      - scripts/lib/sync-categories.mjs
       - .github/workflows/icon-preview.yml
       - .github/workflows/icon-preview-comment.yml
 
