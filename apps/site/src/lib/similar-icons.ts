@@ -4,8 +4,8 @@ import { byName, type IconRecord } from '@/lib/catalog';
 const similar = new Map(Object.entries(data.similar));
 
 /**
- * Icons whose outline is close to that of the given icon, closest first.
- * The comparison uses shape only, so some results have a different meaning.
+ * Related icons for the given icon, closest first. The generator scores name
+ * words, synonyms, categories, and outline: see scripts/generate-search-data.mjs.
  */
 export function getSimilarIcons(icon: IconRecord): IconRecord[] {
   return (similar.get(icon.name) ?? []).flatMap((name) => {
