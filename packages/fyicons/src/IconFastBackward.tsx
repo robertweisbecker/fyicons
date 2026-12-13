@@ -3,6 +3,6 @@ import type { IconProps } from './types';
 import SvgRoot, { useIdPrefix } from './base';
 const IconFastBackward = /* @__PURE__ */React.forwardRef<SVGSVGElement, IconProps>(function IconFastBackward(props, ref) {
   const idPrefix = useIdPrefix();
-  return <SvgRoot fill="none" viewBox="0 0 16 16" {...props} ref={ref} idPrefix={idPrefix} iconName="fast-backward"><path fill="currentColor" d="M7.618 2.998a.967.967 0 0 1 1.38.874v2.889l4.428-3.544.122-.084a.967.967 0 0 1 1.448.838v8.058a.966.966 0 0 1-1.57.754L8.998 9.238v2.89a.967.967 0 0 1-1.503.805l-6.188-4.13a.966.966 0 0 1 0-1.607l6.188-4.128zM1.904 8l6.094 4.065v-8.13zm7.147 0 4.945 3.96V4.04z" />{props.children}</SvgRoot>;
+  return <SvgRoot fill="none" viewBox="0 0 16 16" {...props} ref={ref} idPrefix={idPrefix} iconName="fast-backward"><path fill="currentColor" d="M15 3.87a.966.966 0 0 0-1.502-.803L9 6.065V3.872a.967.967 0 0 0-1.38-.874l-.123.07L1.31 7.195a.966.966 0 0 0 0 1.607l6.188 4.13A.967.967 0 0 0 9 12.127V9.933l4.498 3A.966.966 0 0 0 15 12.128zm-1 8.195L9 8.731V7.267l5-3.334zm-6 0L1.906 8 8 3.934z" />{props.children}</SvgRoot>;
 });
 export default IconFastBackward;
