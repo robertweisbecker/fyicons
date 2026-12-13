@@ -4,12 +4,12 @@ import { EditableIconExample } from '@/components/docs/GettingStartedExamples';
 export const metadata = {
   title: 'Getting Started',
   description:
-    'Get started with FYIcons: install React components, add editable source with shadcn, or download SVG files.',
+    'Use FYIcons in plain HTML, install React components, add editable source with shadcn, or download SVG files.',
 };
 
 # Getting started
 
-Add icons to your project with SVG or React components.
+Use icons in plain HTML, as React components, or as SVG files.
 
 ## React
 
@@ -114,8 +114,28 @@ Download the complete collection as a ZIP:
 
 <DownloadIconsButton size="lg" />
 
-For a smaller collection, open the [icons page](/icons/) on a desktop screen, save icons with the bookmark button on their tiles, open **Saved**, and choose **Download all**. You can also download an individual icon with the download button in its saved row.
+For a smaller ZIP, open the [icons page](/icons/) on a desktop screen and bookmark the icons you want. Open **Saved** and choose **Download ZIP**. You can also download an individual icon with the download button in its saved row.
 
 Each ZIP contains SVG files, a README, the MIT license, and a manifest with icon names, filenames, and SHA-256 checksums. The preview size control does not change the downloaded files; they keep their 16×16 canvas.
 
 Use the SVG in your markup as you would any other SVG. Keep the default classes to allow [global styling](/docs/styling/#default-classes).
+
+## Plain HTML
+
+On a desktop screen, bookmark the icons you want on the [icons page](/icons/). Open **Saved** and select **HTML**.
+
+1. Copy the JavaScript into a file named `fyicons.js` next to your HTML file. It includes only the icons you saved.
+2. Copy the HTML into your page.
+
+Here is an example with Sun and Moon.
+
+```html
+<script defer src="./fyicons.js"></script>
+
+<button type="button" aria-label="Light mode">
+  <fy-icon name="sun"></fy-icon>
+</button>
+<fy-icon name="moon" size="24" aria-label="Night"></fy-icon>
+```
+
+Load the script once per page. If you change the set, copy the updated JavaScript and HTML. Icons inherit the text color and start at 16 px. Give an icon-only button an accessible name. Use `aria-label` on the icon when it conveys meaning on its own.
