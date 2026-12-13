@@ -1,0 +1,8 @@
+import * as React from 'react';
+import type { IconProps } from './types';
+import SvgRoot, { useIdPrefix } from './base';
+const IconLaurel = /* @__PURE__ */React.forwardRef<SVGSVGElement, IconProps>(function IconLaurel(props, ref) {
+  const idPrefix = useIdPrefix();
+  return <SvgRoot fill="none" viewBox="0 0 16 16" {...props} ref={ref} idPrefix={idPrefix} iconName="laurel"><path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" d="M2.997 2.589c-.753.492-.81 1.257-.5 2 .338.805 1.998 1.006 1.998 1.006s.184-.944 0-1.5c-.262-.787-1.498-1.506-1.498-1.506" /><path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" d="M1.498 6.09s.506 1.002 1 1.249c.699.35 2-.25 2-.25s0-1-.75-1.5c-1.027-.685-2.25.5-2.25.5m0 2.5s.801.913 1.5 1c.866.108 2-1 2-1s-.802-.912-1.5-1c-.867-.108-2 1-2 1" /><path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" d="M2.498 11.59s1.172.276 2 0c.829-.277 1-2 1-2s-1.301-.35-2 0c-.494.246-1 2-1 2m3-2c2.5.5 5 5 5 5m2.185-12.084c.834.34 1.036 1.08.872 1.868-.177.855-1.768 1.368-1.768 1.368s-.361-.891-.286-1.472c.106-.822 1.182-1.764 1.182-1.764" /><path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" d="M14.5 6.09s-.507 1.002-1 1.249c-.699.35-2-.25-2-.25s0-1 .75-1.5c1.027-.685 2.25.5 2.25.5m0 2.5s-.802.913-1.5 1c-.867.108-2-1-2-1s.801-.912 1.5-1c.866-.108 2 1 2 1" /><path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" d="M13.5 11.59s-1.172.276-2 0c-.829-.277-1-2-1-2s1.3-.35 2 0c.493.246 1 2 1 2m-3.001-2c-2.5.5-5 5-5 5" />{props.children}</SvgRoot>;
+});
+export default IconLaurel;
