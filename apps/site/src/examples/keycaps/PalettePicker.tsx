@@ -44,11 +44,11 @@ export function PalettePicker({
       }}
     >
       <SelectTrigger
-        className="ml-auto px-2 text-ink"
+        className="ml-auto px-1 text-ink sm:px-2"
         aria-label={`Color scheme, ${value}`}
       >
         <Swatch name={value} />
-        {value}
+        <span className="hidden min-[400px]:inline">{value}</span>
       </SelectTrigger>
       <SelectContent
         aria-label="Color schemes"

@@ -4,6 +4,7 @@ import { dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { decodeCatalog } from '../apps/site/src/lib/catalog-codec.ts';
 import { createIconArchive } from '../apps/site/src/lib/icon-archive.ts';
+import { getIconComponentName } from '../apps/site/src/lib/icon-names.ts';
 
 const root = new URL('../', import.meta.url);
 const defaultOutput = new URL('apps/site/public/downloads/fyicons.zip', root);
@@ -24,6 +25,12 @@ export async function buildSiteArchive(
   const { icons: catalogIcons, ...metadata } = decodeCatalog(
     JSON.parse(compact),
   );
+  for (const { name, componentName } of catalogIcons) {
+    if (getIconComponentName(name) !== componentName)
+      throw new Error(
+        `Examples must label "${name}" as ${componentName}. Handle this name in apps/site/src/lib/icon-names.ts.`,
+      );
+  }
   const icons = [];
   for (let index = 0; index < catalogIcons.length; index += 24) {
     icons.push(
