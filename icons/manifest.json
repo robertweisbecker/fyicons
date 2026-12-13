@@ -28507,6 +28507,1166 @@
       "componentName": "IconAir",
       "addedAt": "2026-12-05T09:02:10.228Z",
       "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "1971:12437",
+      "originalName": "couch-modern",
+      "baseName": "couch-modern",
+      "name": "couch-modern",
+      "width": 16,
+      "height": 16,
+      "filename": "couch-modern-16.svg",
+      "file": "svgs/1971-12437.svg",
+      "notes": [],
+      "aliases": [
+        "1971-12437.svg",
+        "couch",
+        "couch-16.svg"
+      ],
+      "componentName": "IconCouchModern",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "1972:12444",
+      "originalName": "bed-side",
+      "baseName": "bed-side",
+      "name": "bed-side",
+      "width": 16,
+      "height": 16,
+      "filename": "bed-side-16.svg",
+      "file": "svgs/1972-12444.svg",
+      "notes": [],
+      "aliases": [
+        "1972-12444.svg",
+        "bed",
+        "bed-16.svg"
+      ],
+      "componentName": "IconBedSide",
+      "addedAt": "2026-12-05T09:02:10.228Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2080:2856",
+      "originalName": "bed-double",
+      "baseName": "bed-double",
+      "name": "bed-double",
+      "width": 16,
+      "height": 16,
+      "filename": "bed-double-16.svg",
+      "file": "svgs/2080-2856.svg",
+      "notes": [],
+      "aliases": [
+        "2080-2856.svg"
+      ],
+      "componentName": "IconBedDouble",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2082:2882",
+      "originalName": "armchair",
+      "baseName": "armchair",
+      "name": "armchair",
+      "width": 16,
+      "height": 16,
+      "filename": "armchair-16.svg",
+      "file": "svgs/2082-2882.svg",
+      "notes": [],
+      "aliases": [
+        "2082-2882.svg"
+      ],
+      "componentName": "IconArmchair",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2082:2898",
+      "originalName": "camp",
+      "baseName": "camp",
+      "name": "camp",
+      "width": 16,
+      "height": 16,
+      "filename": "camp-16.svg",
+      "file": "svgs/2082-2898.svg",
+      "notes": [],
+      "aliases": [
+        "2082-2898.svg"
+      ],
+      "componentName": "IconCamp",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2082:2899",
+      "originalName": "barn",
+      "baseName": "barn",
+      "name": "barn",
+      "width": 16,
+      "height": 16,
+      "filename": "barn-16.svg",
+      "file": "svgs/2082-2899.svg",
+      "notes": [],
+      "aliases": [
+        "2082-2899.svg"
+      ],
+      "componentName": "IconBarn",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2083:2908",
+      "originalName": "armchair-simple",
+      "baseName": "armchair-simple",
+      "name": "armchair-simple",
+      "width": 16,
+      "height": 16,
+      "filename": "armchair-simple-16.svg",
+      "file": "svgs/2083-2908.svg",
+      "notes": [],
+      "aliases": [
+        "2083-2908.svg"
+      ],
+      "componentName": "IconArmchairSimple",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2083:2916",
+      "originalName": "pillow",
+      "baseName": "pillow",
+      "name": "pillow",
+      "width": 16,
+      "height": 16,
+      "filename": "pillow-16.svg",
+      "file": "svgs/2083-2916.svg",
+      "notes": [],
+      "aliases": [
+        "2083-2916.svg"
+      ],
+      "componentName": "IconPillow",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2091:3114",
+      "originalName": "frog-face",
+      "baseName": "frog-face",
+      "name": "frog-face",
+      "width": 16,
+      "height": 16,
+      "filename": "frog-face-16.svg",
+      "file": "svgs/2091-3114.svg",
+      "notes": [],
+      "aliases": [
+        "2091-3114.svg"
+      ],
+      "componentName": "IconFrogFace",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2091:3122",
+      "originalName": "shark",
+      "baseName": "shark",
+      "name": "shark",
+      "width": 16,
+      "height": 16,
+      "filename": "shark-16.svg",
+      "file": "svgs/2091-3122.svg",
+      "notes": [],
+      "aliases": [
+        "2091-3122.svg"
+      ],
+      "componentName": "IconShark",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2091:3134",
+      "originalName": "sheet",
+      "baseName": "sheet",
+      "name": "sheet",
+      "width": 16,
+      "height": 16,
+      "filename": "sheet-16.svg",
+      "file": "svgs/2091-3134.svg",
+      "notes": [],
+      "aliases": [
+        "2091-3134.svg"
+      ],
+      "componentName": "IconSheet",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2120:13060",
+      "originalName": "van",
+      "baseName": "van",
+      "name": "van",
+      "width": 16,
+      "height": 16,
+      "filename": "van-16.svg",
+      "file": "svgs/2120-13060.svg",
+      "notes": [],
+      "aliases": [
+        "2120-13060.svg"
+      ],
+      "componentName": "IconVan",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2126:13093",
+      "originalName": "arrows-move",
+      "baseName": "arrows-move",
+      "name": "arrows-move",
+      "width": 16,
+      "height": 16,
+      "filename": "arrows-move-16.svg",
+      "file": "svgs/2126-13093.svg",
+      "notes": [],
+      "aliases": [
+        "2126-13093.svg"
+      ],
+      "componentName": "IconArrowsMove",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2126:13108",
+      "originalName": "chart-scatter",
+      "baseName": "chart-scatter",
+      "name": "chart-scatter",
+      "width": 16,
+      "height": 16,
+      "filename": "chart-scatter-16.svg",
+      "file": "svgs/2126-13108.svg",
+      "notes": [],
+      "aliases": [
+        "2126-13108.svg"
+      ],
+      "componentName": "IconChartScatter",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2126:13117",
+      "originalName": "chart-area",
+      "baseName": "chart-area",
+      "name": "chart-area",
+      "width": 16,
+      "height": 16,
+      "filename": "chart-area-16.svg",
+      "file": "svgs/2126-13117.svg",
+      "notes": [],
+      "aliases": [
+        "2126-13117.svg"
+      ],
+      "componentName": "IconChartArea",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2129:13166",
+      "originalName": "mountain",
+      "baseName": "mountain",
+      "name": "mountain",
+      "width": 16,
+      "height": 16,
+      "filename": "mountain-16.svg",
+      "file": "svgs/2129-13166.svg",
+      "notes": [],
+      "aliases": [
+        "2129-13166.svg"
+      ],
+      "componentName": "IconMountain",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2151:1660",
+      "originalName": "sphere",
+      "baseName": "sphere",
+      "name": "sphere",
+      "width": 16,
+      "height": 16,
+      "filename": "sphere-16.svg",
+      "file": "svgs/2151-1660.svg",
+      "notes": [],
+      "aliases": [
+        "2151-1660.svg"
+      ],
+      "componentName": "IconSphere",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2153:1817",
+      "originalName": "flower-stem",
+      "baseName": "flower-stem",
+      "name": "flower-stem",
+      "width": 16,
+      "height": 16,
+      "filename": "flower-stem-16.svg",
+      "file": "svgs/2153-1817.svg",
+      "notes": [],
+      "aliases": [
+        "2153-1817.svg"
+      ],
+      "componentName": "IconFlowerStem",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2154:1880",
+      "originalName": "emoji-fire",
+      "baseName": "emoji-fire",
+      "name": "emoji-fire",
+      "width": 16,
+      "height": 16,
+      "filename": "emoji-fire-16.svg",
+      "file": "svgs/2154-1880.svg",
+      "notes": [],
+      "aliases": [
+        "2154-1880.svg"
+      ],
+      "componentName": "IconEmojiFire",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2155:11731",
+      "originalName": "image-slash",
+      "baseName": "image-slash",
+      "name": "image-slash",
+      "width": 16,
+      "height": 16,
+      "filename": "image-slash-16.svg",
+      "file": "svgs/2155-11731.svg",
+      "notes": [],
+      "aliases": [
+        "2155-11731.svg"
+      ],
+      "componentName": "IconImageSlash",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2155:11744",
+      "originalName": "banjo",
+      "baseName": "banjo",
+      "name": "banjo",
+      "width": 16,
+      "height": 16,
+      "filename": "banjo-16.svg",
+      "file": "svgs/2155-11744.svg",
+      "notes": [],
+      "aliases": [
+        "2155-11744.svg"
+      ],
+      "componentName": "IconBanjo",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2155:11773",
+      "originalName": "airplane-arrival",
+      "baseName": "airplane-arrival",
+      "name": "airplane-arrival",
+      "width": 16,
+      "height": 16,
+      "filename": "airplane-arrival-16.svg",
+      "file": "svgs/2155-11773.svg",
+      "notes": [],
+      "aliases": [
+        "2155-11773.svg"
+      ],
+      "componentName": "IconAirplaneArrival",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2155:11784",
+      "originalName": "airplane-departure",
+      "baseName": "airplane-departure",
+      "name": "airplane-departure",
+      "width": 16,
+      "height": 16,
+      "filename": "airplane-departure-16.svg",
+      "file": "svgs/2155-11784.svg",
+      "notes": [],
+      "aliases": [
+        "2155-11784.svg"
+      ],
+      "componentName": "IconAirplaneDeparture",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2155:11869",
+      "originalName": "folder-badge-cloud",
+      "baseName": "folder-badge-cloud",
+      "name": "folder-badge-cloud",
+      "width": 16,
+      "height": 16,
+      "filename": "folder-badge-cloud-16.svg",
+      "file": "svgs/2155-11869.svg",
+      "notes": [],
+      "aliases": [
+        "2155-11869.svg"
+      ],
+      "componentName": "IconFolderBadgeCloud",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2155:11905",
+      "originalName": "folder-cloud",
+      "baseName": "folder-cloud",
+      "name": "folder-cloud",
+      "width": 16,
+      "height": 16,
+      "filename": "folder-cloud-16.svg",
+      "file": "svgs/2155-11905.svg",
+      "notes": [],
+      "aliases": [
+        "2155-11905.svg"
+      ],
+      "componentName": "IconFolderCloud",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2155:11932",
+      "originalName": "folder-lock",
+      "baseName": "folder-lock",
+      "name": "folder-lock",
+      "width": 16,
+      "height": 16,
+      "filename": "folder-lock-16.svg",
+      "file": "svgs/2155-11932.svg",
+      "notes": [],
+      "aliases": [
+        "2155-11932.svg"
+      ],
+      "componentName": "IconFolderLock",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2155:12013",
+      "originalName": "folder-user",
+      "baseName": "folder-user",
+      "name": "folder-user",
+      "width": 16,
+      "height": 16,
+      "filename": "folder-user-16.svg",
+      "file": "svgs/2155-12013.svg",
+      "notes": [],
+      "aliases": [
+        "2155-12013.svg"
+      ],
+      "componentName": "IconFolderUser",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2155:12123",
+      "originalName": "file-up",
+      "baseName": "file-up",
+      "name": "file-up",
+      "width": 16,
+      "height": 16,
+      "filename": "file-up-16.svg",
+      "file": "svgs/2155-12123.svg",
+      "notes": [],
+      "aliases": [
+        "2155-12123.svg"
+      ],
+      "componentName": "IconFileUp",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2184:11875",
+      "originalName": "box-front-open",
+      "baseName": "box-front-open",
+      "name": "box-front-open",
+      "width": 16,
+      "height": 16,
+      "filename": "box-front-open-16.svg",
+      "file": "svgs/2184-11875.svg",
+      "notes": [],
+      "aliases": [
+        "2184-11875.svg"
+      ],
+      "componentName": "IconBoxFrontOpen",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2191:1759",
+      "originalName": "trash-open",
+      "baseName": "trash-open",
+      "name": "trash-open",
+      "width": 16,
+      "height": 16,
+      "filename": "trash-open-16.svg",
+      "file": "svgs/2191-1759.svg",
+      "notes": [],
+      "aliases": [
+        "2191-1759.svg"
+      ],
+      "componentName": "IconTrashOpen",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2191:1772",
+      "originalName": "laptop-remote",
+      "baseName": "laptop-remote",
+      "name": "laptop-remote",
+      "width": 16,
+      "height": 16,
+      "filename": "laptop-remote-16.svg",
+      "file": "svgs/2191-1772.svg",
+      "notes": [],
+      "aliases": [
+        "2191-1772.svg"
+      ],
+      "componentName": "IconLaptopRemote",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2211:1842",
+      "originalName": "swipe-x",
+      "baseName": "swipe-x",
+      "name": "swipe-x",
+      "width": 16,
+      "height": 16,
+      "filename": "swipe-x-16.svg",
+      "file": "svgs/2211-1842.svg",
+      "notes": [],
+      "aliases": [
+        "2211-1842.svg"
+      ],
+      "componentName": "IconSwipeX",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2217:2968",
+      "originalName": "margin",
+      "baseName": "margin",
+      "name": "margin",
+      "width": 16,
+      "height": 16,
+      "filename": "margin-16.svg",
+      "file": "svgs/2217-2968.svg",
+      "notes": [],
+      "aliases": [
+        "2217-2968.svg"
+      ],
+      "componentName": "IconMargin",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2217:3012",
+      "originalName": "padding",
+      "baseName": "padding",
+      "name": "padding",
+      "width": 16,
+      "height": 16,
+      "filename": "padding-16.svg",
+      "file": "svgs/2217-3012.svg",
+      "notes": [],
+      "aliases": [
+        "2217-3012.svg"
+      ],
+      "componentName": "IconPadding",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2219:1848",
+      "originalName": "hand-heart",
+      "baseName": "hand-heart",
+      "name": "hand-heart",
+      "width": 16,
+      "height": 16,
+      "filename": "hand-heart-16.svg",
+      "file": "svgs/2219-1848.svg",
+      "notes": [],
+      "aliases": [
+        "2219-1848.svg"
+      ],
+      "componentName": "IconHandHeart",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2220:1894",
+      "originalName": "hand-dollar",
+      "baseName": "hand-dollar",
+      "name": "hand-dollar",
+      "width": 16,
+      "height": 16,
+      "filename": "hand-dollar-16.svg",
+      "file": "svgs/2220-1894.svg",
+      "notes": [],
+      "aliases": [
+        "2220-1894.svg"
+      ],
+      "componentName": "IconHandDollar",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2223:2014",
+      "originalName": "smoke",
+      "baseName": "smoke",
+      "name": "smoke",
+      "width": 16,
+      "height": 16,
+      "filename": "smoke-16.svg",
+      "file": "svgs/2223-2014.svg",
+      "notes": [],
+      "aliases": [
+        "2223-2014.svg"
+      ],
+      "componentName": "IconSmoke",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2225:2320",
+      "originalName": "stadium",
+      "baseName": "stadium",
+      "name": "stadium",
+      "width": 16,
+      "height": 16,
+      "filename": "stadium-16.svg",
+      "file": "svgs/2225-2320.svg",
+      "notes": [],
+      "aliases": [
+        "2225-2320.svg"
+      ],
+      "componentName": "IconStadium",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2227:1767",
+      "originalName": "waves",
+      "baseName": "waves",
+      "name": "waves",
+      "width": 16,
+      "height": 16,
+      "filename": "waves-16.svg",
+      "file": "svgs/2227-1767.svg",
+      "notes": [],
+      "aliases": [
+        "2227-1767.svg"
+      ],
+      "componentName": "IconWaves",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2227:1806",
+      "originalName": "emoji-laughing",
+      "baseName": "emoji-laughing",
+      "name": "emoji-laughing",
+      "width": 16,
+      "height": 16,
+      "filename": "emoji-laughing-16.svg",
+      "file": "svgs/2227-1806.svg",
+      "notes": [],
+      "aliases": [
+        "2227-1806.svg"
+      ],
+      "componentName": "IconEmojiLaughing",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2227:1898",
+      "originalName": "bowl-chopsticks",
+      "baseName": "bowl-chopsticks",
+      "name": "bowl-chopsticks",
+      "width": 16,
+      "height": 16,
+      "filename": "bowl-chopsticks-16.svg",
+      "file": "svgs/2227-1898.svg",
+      "notes": [],
+      "aliases": [
+        "2227-1898.svg"
+      ],
+      "componentName": "IconBowlChopsticks",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2230:2094",
+      "originalName": "heart-handshake",
+      "baseName": "heart-handshake",
+      "name": "heart-handshake",
+      "width": 16,
+      "height": 16,
+      "filename": "heart-handshake-16.svg",
+      "file": "svgs/2230-2094.svg",
+      "notes": [],
+      "aliases": [
+        "2230-2094.svg"
+      ],
+      "componentName": "IconHeartHandshake",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2231:2542",
+      "originalName": "disc",
+      "baseName": "disc",
+      "name": "disc",
+      "width": 16,
+      "height": 16,
+      "filename": "disc-16.svg",
+      "file": "svgs/2231-2542.svg",
+      "notes": [],
+      "aliases": [
+        "2231-2542.svg"
+      ],
+      "componentName": "IconDisc",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2231:2667",
+      "originalName": "pointer-terminal",
+      "baseName": "pointer-terminal",
+      "name": "pointer-terminal",
+      "width": 16,
+      "height": 16,
+      "filename": "pointer-terminal-16.svg",
+      "file": "svgs/2231-2667.svg",
+      "notes": [],
+      "aliases": [
+        "2231-2667.svg"
+      ],
+      "componentName": "IconPointerTerminal",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2231:2748",
+      "originalName": "mobile-fold-side",
+      "baseName": "mobile-fold-side",
+      "name": "mobile-fold-side",
+      "width": 16,
+      "height": 16,
+      "filename": "mobile-fold-side-16.svg",
+      "file": "svgs/2231-2748.svg",
+      "notes": [],
+      "aliases": [
+        "2231-2748.svg"
+      ],
+      "componentName": "IconMobileFoldSide",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2231:2895",
+      "originalName": "shapes-overlap",
+      "baseName": "shapes-overlap",
+      "name": "shapes-overlap",
+      "width": 16,
+      "height": 16,
+      "filename": "shapes-overlap-16.svg",
+      "file": "svgs/2231-2895.svg",
+      "notes": [],
+      "aliases": [
+        "2231-2895.svg"
+      ],
+      "componentName": "IconShapesOverlap",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2233:2942",
+      "originalName": "plant",
+      "baseName": "plant",
+      "name": "plant",
+      "width": 16,
+      "height": 16,
+      "filename": "plant-16.svg",
+      "file": "svgs/2233-2942.svg",
+      "notes": [],
+      "aliases": [
+        "2233-2942.svg"
+      ],
+      "componentName": "IconPlant",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2240:3239",
+      "originalName": "christmas-tree",
+      "baseName": "christmas-tree",
+      "name": "christmas-tree",
+      "width": 16,
+      "height": 16,
+      "filename": "christmas-tree-16.svg",
+      "file": "svgs/2240-3239.svg",
+      "notes": [],
+      "aliases": [
+        "2240-3239.svg"
+      ],
+      "componentName": "IconChristmasTree",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2244:1832",
+      "originalName": "school",
+      "baseName": "school",
+      "name": "school",
+      "width": 16,
+      "height": 16,
+      "filename": "school-16.svg",
+      "file": "svgs/2244-1832.svg",
+      "notes": [],
+      "aliases": [
+        "2244-1832.svg"
+      ],
+      "componentName": "IconSchool",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2244:1833",
+      "originalName": "amphitheater",
+      "baseName": "amphitheater",
+      "name": "amphitheater",
+      "width": 16,
+      "height": 16,
+      "filename": "amphitheater-16.svg",
+      "file": "svgs/2244-1833.svg",
+      "notes": [],
+      "aliases": [
+        "2244-1833.svg"
+      ],
+      "componentName": "IconAmphitheater",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2244:2077",
+      "originalName": "bar-code",
+      "baseName": "bar-code",
+      "name": "bar-code",
+      "width": 16,
+      "height": 16,
+      "filename": "bar-code-16.svg",
+      "file": "svgs/2244-2077.svg",
+      "notes": [],
+      "aliases": [
+        "2244-2077.svg"
+      ],
+      "componentName": "IconBarCode",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2245:2221",
+      "originalName": "calendar-badge-x",
+      "baseName": "calendar-badge-x",
+      "name": "calendar-badge-x",
+      "width": 16,
+      "height": 16,
+      "filename": "calendar-badge-x-16.svg",
+      "file": "svgs/2245-2221.svg",
+      "notes": [],
+      "aliases": [
+        "2245-2221.svg"
+      ],
+      "componentName": "IconCalendarBadgeX",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2245:2254",
+      "originalName": "calendar-badge-clock",
+      "baseName": "calendar-badge-clock",
+      "name": "calendar-badge-clock",
+      "width": 16,
+      "height": 16,
+      "filename": "calendar-badge-clock-16.svg",
+      "file": "svgs/2245-2254.svg",
+      "notes": [],
+      "aliases": [
+        "2245-2254.svg"
+      ],
+      "componentName": "IconCalendarBadgeClock",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2245:2304",
+      "originalName": "bird-fill",
+      "baseName": "bird-fill",
+      "name": "bird-fill",
+      "width": 16,
+      "height": 16,
+      "filename": "bird-fill-16.svg",
+      "file": "svgs/2245-2304.svg",
+      "notes": [],
+      "aliases": [
+        "2245-2304.svg"
+      ],
+      "componentName": "IconBirdFill",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2246:2371",
+      "originalName": "calendar-check",
+      "baseName": "calendar-check",
+      "name": "calendar-check",
+      "width": 16,
+      "height": 16,
+      "filename": "calendar-check-16.svg",
+      "file": "svgs/2246-2371.svg",
+      "notes": [],
+      "aliases": [
+        "2246-2371.svg"
+      ],
+      "componentName": "IconCalendarCheck",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2248:2636",
+      "originalName": "laurel",
+      "baseName": "laurel",
+      "name": "laurel",
+      "width": 16,
+      "height": 16,
+      "filename": "laurel-16.svg",
+      "file": "svgs/2248-2636.svg",
+      "notes": [],
+      "aliases": [
+        "2248-2636.svg"
+      ],
+      "componentName": "IconLaurel",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2253:1732",
+      "originalName": "keylines",
+      "baseName": "keylines",
+      "name": "keylines",
+      "width": 16,
+      "height": 16,
+      "filename": "keylines-16.svg",
+      "file": "svgs/2253-1732.svg",
+      "notes": [],
+      "aliases": [
+        "2253-1732.svg"
+      ],
+      "componentName": "IconKeylines",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2253:1803",
+      "originalName": "pages",
+      "baseName": "pages",
+      "name": "pages",
+      "width": 16,
+      "height": 16,
+      "filename": "pages-16.svg",
+      "file": "svgs/2253-1803.svg",
+      "notes": [],
+      "aliases": [
+        "2253-1803.svg"
+      ],
+      "componentName": "IconPages",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2256:1764",
+      "originalName": "question",
+      "baseName": "question",
+      "name": "question",
+      "width": 16,
+      "height": 16,
+      "filename": "question-16.svg",
+      "file": "svgs/2256-1764.svg",
+      "notes": [],
+      "aliases": [
+        "2256-1764.svg"
+      ],
+      "componentName": "IconQuestion",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2256:1870",
+      "originalName": "anvil",
+      "baseName": "anvil",
+      "name": "anvil",
+      "width": 16,
+      "height": 16,
+      "filename": "anvil-16.svg",
+      "file": "svgs/2256-1870.svg",
+      "notes": [],
+      "aliases": [
+        "2256-1870.svg"
+      ],
+      "componentName": "IconAnvil",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2256:1981",
+      "originalName": "bicycle",
+      "baseName": "bicycle",
+      "name": "bicycle",
+      "width": 16,
+      "height": 16,
+      "filename": "bicycle-16.svg",
+      "file": "svgs/2256-1981.svg",
+      "notes": [],
+      "aliases": [
+        "2256-1981.svg"
+      ],
+      "componentName": "IconBicycle",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2256:2111",
+      "originalName": "sledgehammer",
+      "baseName": "sledgehammer",
+      "name": "sledgehammer",
+      "width": 16,
+      "height": 16,
+      "filename": "sledgehammer-16.svg",
+      "file": "svgs/2256-2111.svg",
+      "notes": [],
+      "aliases": [
+        "2256-2111.svg"
+      ],
+      "componentName": "IconSledgehammer",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2256:2112",
+      "originalName": "call-bell",
+      "baseName": "call-bell",
+      "name": "call-bell",
+      "width": 16,
+      "height": 16,
+      "filename": "call-bell-16.svg",
+      "file": "svgs/2256-2112.svg",
+      "notes": [],
+      "aliases": [
+        "2256-2112.svg"
+      ],
+      "componentName": "IconCallBell",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2256:2207",
+      "originalName": "dial",
+      "baseName": "dial",
+      "name": "dial",
+      "width": 16,
+      "height": 16,
+      "filename": "dial-16.svg",
+      "file": "svgs/2256-2207.svg",
+      "notes": [],
+      "aliases": [
+        "2256-2207.svg"
+      ],
+      "componentName": "IconDial",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2256:2232",
+      "originalName": "dial-min",
+      "baseName": "dial-min",
+      "name": "dial-min",
+      "width": 16,
+      "height": 16,
+      "filename": "dial-min-16.svg",
+      "file": "svgs/2256-2232.svg",
+      "notes": [],
+      "aliases": [
+        "2256-2232.svg"
+      ],
+      "componentName": "IconDialMin",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2256:2257",
+      "originalName": "dial-max",
+      "baseName": "dial-max",
+      "name": "dial-max",
+      "width": 16,
+      "height": 16,
+      "filename": "dial-max-16.svg",
+      "file": "svgs/2256-2257.svg",
+      "notes": [],
+      "aliases": [
+        "2256-2257.svg"
+      ],
+      "componentName": "IconDialMax",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2256:2270",
+      "originalName": "divider",
+      "baseName": "divider",
+      "name": "divider",
+      "width": 16,
+      "height": 16,
+      "filename": "divider-16.svg",
+      "file": "svgs/2256-2270.svg",
+      "notes": [],
+      "aliases": [
+        "2256-2270.svg"
+      ],
+      "componentName": "IconDivider",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2256:2284",
+      "originalName": "divider-v",
+      "baseName": "divider-v",
+      "name": "divider-v",
+      "width": 16,
+      "height": 16,
+      "filename": "divider-v-16.svg",
+      "file": "svgs/2256-2284.svg",
+      "notes": [],
+      "aliases": [
+        "2256-2284.svg"
+      ],
+      "componentName": "IconDividerV",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
     }
   ]
 }
