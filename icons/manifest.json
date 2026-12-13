@@ -4083,7 +4083,7 @@
       ],
       "notes": [],
       "componentName": "IconHeading4",
-      "updatedAt": "2026-11-14T05:06:25.731Z"
+      "updatedAt": "2026-12-13T09:51:28.106Z"
     },
     {
       "id": "748:4522",
@@ -4099,7 +4099,7 @@
       ],
       "notes": [],
       "componentName": "IconHeading5",
-      "updatedAt": "2026-10-28T06:48:53.832Z"
+      "updatedAt": "2026-12-13T09:51:28.106Z"
     },
     {
       "id": "748:4540",
@@ -11665,7 +11665,7 @@
       ],
       "notes": [],
       "componentName": "IconSeek30",
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "updatedAt": "2026-12-13T09:51:28.106Z"
     },
     {
       "id": "841:13535",
@@ -11681,7 +11681,7 @@
       ],
       "notes": [],
       "componentName": "IconSeek15",
-      "updatedAt": "2026-10-28T06:48:53.832Z"
+      "updatedAt": "2026-12-13T09:51:28.106Z"
     },
     {
       "id": "841:13536",
@@ -11697,7 +11697,7 @@
       ],
       "notes": [],
       "componentName": "IconSeekBack15",
-      "updatedAt": "2026-10-28T06:48:53.832Z"
+      "updatedAt": "2026-12-13T09:51:28.106Z"
     },
     {
       "id": "841:13377",
@@ -14827,7 +14827,7 @@
       ],
       "notes": [],
       "componentName": "IconCalculator",
-      "updatedAt": "2026-10-28T06:48:53.832Z"
+      "updatedAt": "2026-12-13T09:51:28.106Z"
     },
     {
       "id": "378:8251",
@@ -17561,7 +17561,7 @@
       ],
       "notes": [],
       "componentName": "IconNumbersTilt",
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "updatedAt": "2026-12-13T09:51:28.106Z"
     },
     {
       "id": "487:1663",
@@ -18283,7 +18283,7 @@
       "variantProperties": {
         "fill": "false"
       },
-      "updatedAt": "2026-11-28T07:03:03.638Z"
+      "updatedAt": "2026-12-13T09:51:28.106Z"
     },
     {
       "id": "1350:3044",
@@ -18307,7 +18307,7 @@
         "fill": "true"
       },
       "addedAt": "2026-11-04T00:50:54.581Z",
-      "updatedAt": "2026-11-28T07:03:03.638Z"
+      "updatedAt": "2026-12-13T09:51:28.106Z"
     },
     {
       "id": "667:1106",
@@ -18383,7 +18383,7 @@
       ],
       "notes": [],
       "componentName": "IconSquareNumber5",
-      "updatedAt": "2026-11-28T07:03:03.638Z"
+      "updatedAt": "2026-12-13T09:51:28.106Z"
     },
     {
       "id": "1350:3037",
@@ -18407,7 +18407,7 @@
       "notes": [],
       "componentName": "IconSquareNumber5Fill",
       "addedAt": "2026-11-04T00:50:54.581Z",
-      "updatedAt": "2026-11-28T07:03:03.638Z"
+      "updatedAt": "2026-12-13T09:51:28.106Z"
     },
     {
       "id": "667:1108",
@@ -24739,11 +24739,14 @@
       "width": 16,
       "height": 16,
       "filename": "hundred-points-16.svg",
-      "aliases": [],
+      "aliases": [
+        "1584-12177.svg"
+      ],
       "file": "svgs/1584-12177.svg",
       "componentName": "IconHundredPoints",
       "addedAt": "2026-11-11T08:10:29.866Z",
-      "updatedAt": "2026-11-11T08:10:29.866Z"
+      "updatedAt": "2026-12-13T09:51:28.106Z",
+      "notes": []
     },
     {
       "id": "1583:11976",
@@ -29731,6 +29734,735 @@
         "2244-1900.svg"
       ],
       "componentName": "IconBuilding",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2104:12695",
+      "originalName": "fill=false",
+      "baseName": "circle-number-2",
+      "name": "circle-number-2",
+      "width": 16,
+      "height": 16,
+      "filename": "circle-number-2-16.svg",
+      "file": "svgs/2104-12695.svg",
+      "notes": [],
+      "aliases": [
+        "2104-12695.svg"
+      ],
+      "variantSetId": "2104:12694",
+      "variantSetName": "circle-number-2",
+      "variantProperties": {
+        "fill": "false"
+      },
+      "componentName": "IconCircleNumber2",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2104:12699",
+      "originalName": "fill=true",
+      "baseName": "circle-number-2",
+      "name": "circle-number-2-fill",
+      "width": 16,
+      "height": 16,
+      "filename": "circle-number-2-fill-16.svg",
+      "file": "svgs/2104-12699.svg",
+      "notes": [],
+      "aliases": [
+        "2104-12699.svg"
+      ],
+      "variantSetId": "2104:12694",
+      "variantSetName": "circle-number-2",
+      "variantProperties": {
+        "fill": "true"
+      },
+      "componentName": "IconCircleNumber2Fill",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2104:12704",
+      "originalName": "fill=false",
+      "baseName": "circle-number-7",
+      "name": "circle-number-7",
+      "width": 16,
+      "height": 16,
+      "filename": "circle-number-7-16.svg",
+      "file": "svgs/2104-12704.svg",
+      "notes": [],
+      "aliases": [
+        "2104-12704.svg"
+      ],
+      "variantSetId": "2104:12703",
+      "variantSetName": "circle-number-7",
+      "variantProperties": {
+        "fill": "false"
+      },
+      "componentName": "IconCircleNumber7",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2104:12708",
+      "originalName": "fill=true",
+      "baseName": "circle-number-7",
+      "name": "circle-number-7-fill",
+      "width": 16,
+      "height": 16,
+      "filename": "circle-number-7-fill-16.svg",
+      "file": "svgs/2104-12708.svg",
+      "notes": [],
+      "aliases": [
+        "2104-12708.svg"
+      ],
+      "variantSetId": "2104:12703",
+      "variantSetName": "circle-number-7",
+      "variantProperties": {
+        "fill": "true"
+      },
+      "componentName": "IconCircleNumber7Fill",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2104:12713",
+      "originalName": "fill=false",
+      "baseName": "circle-number-1",
+      "name": "circle-number-1",
+      "width": 16,
+      "height": 16,
+      "filename": "circle-number-1-16.svg",
+      "file": "svgs/2104-12713.svg",
+      "notes": [],
+      "aliases": [
+        "2104-12713.svg"
+      ],
+      "variantSetId": "2104:12712",
+      "variantSetName": "circle-number-1",
+      "variantProperties": {
+        "fill": "false"
+      },
+      "componentName": "IconCircleNumber1",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2104:12717",
+      "originalName": "fill=true",
+      "baseName": "circle-number-1",
+      "name": "circle-number-1-fill",
+      "width": 16,
+      "height": 16,
+      "filename": "circle-number-1-fill-16.svg",
+      "file": "svgs/2104-12717.svg",
+      "notes": [],
+      "aliases": [
+        "2104-12717.svg"
+      ],
+      "variantSetId": "2104:12712",
+      "variantSetName": "circle-number-1",
+      "variantProperties": {
+        "fill": "true"
+      },
+      "componentName": "IconCircleNumber1Fill",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2104:12722",
+      "originalName": "fill=false",
+      "baseName": "circle-number-6",
+      "name": "circle-number-6",
+      "width": 16,
+      "height": 16,
+      "filename": "circle-number-6-16.svg",
+      "file": "svgs/2104-12722.svg",
+      "notes": [],
+      "aliases": [
+        "2104-12722.svg"
+      ],
+      "variantSetId": "2104:12721",
+      "variantSetName": "circle-number-6",
+      "variantProperties": {
+        "fill": "false"
+      },
+      "componentName": "IconCircleNumber6",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2104:12726",
+      "originalName": "fill=true",
+      "baseName": "circle-number-6",
+      "name": "circle-number-6-fill",
+      "width": 16,
+      "height": 16,
+      "filename": "circle-number-6-fill-16.svg",
+      "file": "svgs/2104-12726.svg",
+      "notes": [],
+      "aliases": [
+        "2104-12726.svg"
+      ],
+      "variantSetId": "2104:12721",
+      "variantSetName": "circle-number-6",
+      "variantProperties": {
+        "fill": "true"
+      },
+      "componentName": "IconCircleNumber6Fill",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2104:12731",
+      "originalName": "fill=false",
+      "baseName": "circle-number-3",
+      "name": "circle-number-3",
+      "width": 16,
+      "height": 16,
+      "filename": "circle-number-3-16.svg",
+      "file": "svgs/2104-12731.svg",
+      "notes": [],
+      "aliases": [
+        "2104-12731.svg"
+      ],
+      "variantSetId": "2104:12730",
+      "variantSetName": "circle-number-3",
+      "variantProperties": {
+        "fill": "false"
+      },
+      "componentName": "IconCircleNumber3",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2104:12735",
+      "originalName": "fill=true",
+      "baseName": "circle-number-3",
+      "name": "circle-number-3-fill",
+      "width": 16,
+      "height": 16,
+      "filename": "circle-number-3-fill-16.svg",
+      "file": "svgs/2104-12735.svg",
+      "notes": [],
+      "aliases": [
+        "2104-12735.svg"
+      ],
+      "variantSetId": "2104:12730",
+      "variantSetName": "circle-number-3",
+      "variantProperties": {
+        "fill": "true"
+      },
+      "componentName": "IconCircleNumber3Fill",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2104:12740",
+      "originalName": "fill=false",
+      "baseName": "circle-number-8",
+      "name": "circle-number-8",
+      "width": 16,
+      "height": 16,
+      "filename": "circle-number-8-16.svg",
+      "file": "svgs/2104-12740.svg",
+      "notes": [],
+      "aliases": [
+        "2104-12740.svg"
+      ],
+      "variantSetId": "2104:12739",
+      "variantSetName": "circle-number-8",
+      "variantProperties": {
+        "fill": "false"
+      },
+      "componentName": "IconCircleNumber8",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2104:12744",
+      "originalName": "fill=true",
+      "baseName": "circle-number-8",
+      "name": "circle-number-8-fill",
+      "width": 16,
+      "height": 16,
+      "filename": "circle-number-8-fill-16.svg",
+      "file": "svgs/2104-12744.svg",
+      "notes": [],
+      "aliases": [
+        "2104-12744.svg"
+      ],
+      "variantSetId": "2104:12739",
+      "variantSetName": "circle-number-8",
+      "variantProperties": {
+        "fill": "true"
+      },
+      "componentName": "IconCircleNumber8Fill",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2104:12749",
+      "originalName": "fill=false",
+      "baseName": "circle-number-4",
+      "name": "circle-number-4",
+      "width": 16,
+      "height": 16,
+      "filename": "circle-number-4-16.svg",
+      "file": "svgs/2104-12749.svg",
+      "notes": [],
+      "aliases": [
+        "2104-12749.svg"
+      ],
+      "variantSetId": "2104:12748",
+      "variantSetName": "circle-number-4",
+      "variantProperties": {
+        "fill": "false"
+      },
+      "componentName": "IconCircleNumber4",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2104:12753",
+      "originalName": "fill=true",
+      "baseName": "circle-number-4",
+      "name": "circle-number-4-fill",
+      "width": 16,
+      "height": 16,
+      "filename": "circle-number-4-fill-16.svg",
+      "file": "svgs/2104-12753.svg",
+      "notes": [],
+      "aliases": [
+        "2104-12753.svg"
+      ],
+      "variantSetId": "2104:12748",
+      "variantSetName": "circle-number-4",
+      "variantProperties": {
+        "fill": "true"
+      },
+      "componentName": "IconCircleNumber4Fill",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2104:12758",
+      "originalName": "fill=false",
+      "baseName": "circle-number-9",
+      "name": "circle-number-9",
+      "width": 16,
+      "height": 16,
+      "filename": "circle-number-9-16.svg",
+      "file": "svgs/2104-12758.svg",
+      "notes": [],
+      "aliases": [
+        "2104-12758.svg"
+      ],
+      "variantSetId": "2104:12757",
+      "variantSetName": "circle-number-9",
+      "variantProperties": {
+        "fill": "false"
+      },
+      "componentName": "IconCircleNumber9",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2104:12762",
+      "originalName": "fill=true",
+      "baseName": "circle-number-9",
+      "name": "circle-number-9-fill",
+      "width": 16,
+      "height": 16,
+      "filename": "circle-number-9-fill-16.svg",
+      "file": "svgs/2104-12762.svg",
+      "notes": [],
+      "aliases": [
+        "2104-12762.svg"
+      ],
+      "variantSetId": "2104:12757",
+      "variantSetName": "circle-number-9",
+      "variantProperties": {
+        "fill": "true"
+      },
+      "componentName": "IconCircleNumber9Fill",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2104:12767",
+      "originalName": "fill=false",
+      "baseName": "circle-number-5",
+      "name": "circle-number-5",
+      "width": 16,
+      "height": 16,
+      "filename": "circle-number-5-16.svg",
+      "file": "svgs/2104-12767.svg",
+      "notes": [],
+      "aliases": [
+        "2104-12767.svg"
+      ],
+      "variantSetId": "2104:12766",
+      "variantSetName": "circle-number-5",
+      "variantProperties": {
+        "fill": "false"
+      },
+      "componentName": "IconCircleNumber5",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2104:12771",
+      "originalName": "fill=true",
+      "baseName": "circle-number-5",
+      "name": "circle-number-5-fill",
+      "width": 16,
+      "height": 16,
+      "filename": "circle-number-5-fill-16.svg",
+      "file": "svgs/2104-12771.svg",
+      "notes": [],
+      "aliases": [
+        "2104-12771.svg"
+      ],
+      "variantSetId": "2104:12766",
+      "variantSetName": "circle-number-5",
+      "variantProperties": {
+        "fill": "true"
+      },
+      "componentName": "IconCircleNumber5Fill",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2104:12776",
+      "originalName": "fill=false",
+      "baseName": "circle-number-0",
+      "name": "circle-number-0",
+      "width": 16,
+      "height": 16,
+      "filename": "circle-number-0-16.svg",
+      "file": "svgs/2104-12776.svg",
+      "notes": [],
+      "aliases": [
+        "2104-12776.svg"
+      ],
+      "variantSetId": "2104:12775",
+      "variantSetName": "circle-number-0",
+      "variantProperties": {
+        "fill": "false"
+      },
+      "componentName": "IconCircleNumber0",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2104:12780",
+      "originalName": "fill=true",
+      "baseName": "circle-number-0",
+      "name": "circle-number-0-fill",
+      "width": 16,
+      "height": 16,
+      "filename": "circle-number-0-fill-16.svg",
+      "file": "svgs/2104-12780.svg",
+      "notes": [],
+      "aliases": [
+        "2104-12780.svg"
+      ],
+      "variantSetId": "2104:12775",
+      "variantSetName": "circle-number-0",
+      "variantProperties": {
+        "fill": "true"
+      },
+      "componentName": "IconCircleNumber0Fill",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2153:2471",
+      "originalName": "calendar-date",
+      "baseName": "calendar-date",
+      "name": "calendar-date",
+      "width": 16,
+      "height": 16,
+      "filename": "calendar-date-16.svg",
+      "file": "svgs/2153-2471.svg",
+      "notes": [],
+      "aliases": [
+        "2153-2471.svg"
+      ],
+      "componentName": "IconCalendarDate",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2155:12104",
+      "originalName": "file-mp4",
+      "baseName": "file-mp4",
+      "name": "file-mp4",
+      "width": 16,
+      "height": 16,
+      "filename": "file-mp4-16.svg",
+      "file": "svgs/2155-12104.svg",
+      "notes": [],
+      "aliases": [
+        "2155-12104.svg"
+      ],
+      "componentName": "IconFileMp4",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2155:12105",
+      "originalName": "file-mp3",
+      "baseName": "file-mp3",
+      "name": "file-mp3",
+      "width": 16,
+      "height": 16,
+      "filename": "file-mp3-16.svg",
+      "file": "svgs/2155-12105.svg",
+      "notes": [],
+      "aliases": [
+        "2155-12105.svg"
+      ],
+      "componentName": "IconFileMp3",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2155:12151",
+      "originalName": "number-1",
+      "baseName": "number-1",
+      "name": "number-1",
+      "width": 16,
+      "height": 16,
+      "filename": "number-1-16.svg",
+      "file": "svgs/2155-12151.svg",
+      "notes": [],
+      "aliases": [
+        "2155-12151.svg"
+      ],
+      "componentName": "IconNumber1",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2155:12158",
+      "originalName": "number-2",
+      "baseName": "number-2",
+      "name": "number-2",
+      "width": 16,
+      "height": 16,
+      "filename": "number-2-16.svg",
+      "file": "svgs/2155-12158.svg",
+      "notes": [],
+      "aliases": [
+        "2155-12158.svg"
+      ],
+      "componentName": "IconNumber2",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2155:12167",
+      "originalName": "number-3",
+      "baseName": "number-3",
+      "name": "number-3",
+      "width": 16,
+      "height": 16,
+      "filename": "number-3-16.svg",
+      "file": "svgs/2155-12167.svg",
+      "notes": [],
+      "aliases": [
+        "2155-12167.svg"
+      ],
+      "componentName": "IconNumber3",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2155:12174",
+      "originalName": "number-4",
+      "baseName": "number-4",
+      "name": "number-4",
+      "width": 16,
+      "height": 16,
+      "filename": "number-4-16.svg",
+      "file": "svgs/2155-12174.svg",
+      "notes": [],
+      "aliases": [
+        "2155-12174.svg"
+      ],
+      "componentName": "IconNumber4",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2155:12181",
+      "originalName": "number-5",
+      "baseName": "number-5",
+      "name": "number-5",
+      "width": 16,
+      "height": 16,
+      "filename": "number-5-16.svg",
+      "file": "svgs/2155-12181.svg",
+      "notes": [],
+      "aliases": [
+        "2155-12181.svg"
+      ],
+      "componentName": "IconNumber5",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2155:12192",
+      "originalName": "number-6",
+      "baseName": "number-6",
+      "name": "number-6",
+      "width": 16,
+      "height": 16,
+      "filename": "number-6-16.svg",
+      "file": "svgs/2155-12192.svg",
+      "notes": [],
+      "aliases": [
+        "2155-12192.svg"
+      ],
+      "componentName": "IconNumber6",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2155:12203",
+      "originalName": "number-7",
+      "baseName": "number-7",
+      "name": "number-7",
+      "width": 16,
+      "height": 16,
+      "filename": "number-7-16.svg",
+      "file": "svgs/2155-12203.svg",
+      "notes": [],
+      "aliases": [
+        "2155-12203.svg"
+      ],
+      "componentName": "IconNumber7",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2155:12220",
+      "originalName": "number-8",
+      "baseName": "number-8",
+      "name": "number-8",
+      "width": 16,
+      "height": 16,
+      "filename": "number-8-16.svg",
+      "file": "svgs/2155-12220.svg",
+      "notes": [],
+      "aliases": [
+        "2155-12220.svg"
+      ],
+      "componentName": "IconNumber8",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2155:12229",
+      "originalName": "number-9",
+      "baseName": "number-9",
+      "name": "number-9",
+      "width": 16,
+      "height": 16,
+      "filename": "number-9-16.svg",
+      "file": "svgs/2155-12229.svg",
+      "notes": [],
+      "aliases": [
+        "2155-12229.svg"
+      ],
+      "componentName": "IconNumber9",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2155:12237",
+      "originalName": "number-0",
+      "baseName": "number-0",
+      "name": "number-0",
+      "width": 16,
+      "height": 16,
+      "filename": "number-0-16.svg",
+      "file": "svgs/2155-12237.svg",
+      "notes": [],
+      "aliases": [
+        "2155-12237.svg"
+      ],
+      "componentName": "IconNumber0",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2169:12295",
+      "originalName": "number-9-alt",
+      "baseName": "number-9-alt",
+      "name": "number-9-alt",
+      "width": 16,
+      "height": 16,
+      "filename": "number-9-alt-16.svg",
+      "file": "svgs/2169-12295.svg",
+      "notes": [],
+      "aliases": [
+        "2169-12295.svg"
+      ],
+      "componentName": "IconNumber9Alt",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2184:11832",
+      "originalName": "function",
+      "baseName": "function",
+      "name": "function",
+      "width": 16,
+      "height": 16,
+      "filename": "function-16.svg",
+      "file": "svgs/2184-11832.svg",
+      "notes": [],
+      "aliases": [
+        "2184-11832.svg"
+      ],
+      "componentName": "IconFunction",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2227:1897",
+      "originalName": "calculator-sm",
+      "baseName": "calculator-sm",
+      "name": "calculator-sm",
+      "width": 16,
+      "height": 16,
+      "filename": "calculator-sm-16.svg",
+      "file": "svgs/2227-1897.svg",
+      "notes": [],
+      "aliases": [
+        "2227-1897.svg"
+      ],
+      "componentName": "IconCalculatorSm",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2256:2113",
+      "originalName": "sigma",
+      "baseName": "sigma",
+      "name": "sigma",
+      "width": 16,
+      "height": 16,
+      "filename": "sigma-16.svg",
+      "file": "svgs/2256-2113.svg",
+      "notes": [],
+      "aliases": [
+        "2256-2113.svg"
+      ],
+      "componentName": "IconSigma",
       "addedAt": "2026-12-13T09:51:28.106Z",
       "updatedAt": "2026-12-13T09:51:28.106Z"
     }
