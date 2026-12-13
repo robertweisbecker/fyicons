@@ -1657,4 +1657,11 @@ export const iconBySourceId: Record<string, ComponentType<IconProps>> = {
   "2184:11832": icons.IconFunction,
   "2227:1897": icons.IconCalculatorSm,
   "2256:2113": icons.IconSigma,
+  "2266:2424": icons.IconPig,
+  "2266:2445": icons.IconPigFace,
+  "2266:2446": icons.IconJackOLantern,
+  "2266:2447": icons.IconEmojiRobot,
+  "2266:2448": icons.IconEmojiRobotFill,
+  "2267:2458": icons.IconExplosion,
+  "2268:2459": icons.IconScribbles,
 };

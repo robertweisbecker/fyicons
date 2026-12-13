@@ -30465,6 +30465,125 @@
       "componentName": "IconSigma",
       "addedAt": "2026-12-13T09:51:28.106Z",
       "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2266:2424",
+      "originalName": "pig",
+      "width": 16,
+      "height": 16,
+      "name": "pig",
+      "baseName": "pig",
+      "filename": "pig-16.svg",
+      "aliases": [
+        "2266-2424.svg"
+      ],
+      "notes": [],
+      "file": "svgs/2266-2424.svg",
+      "addedAt": "2026-12-13T10:16:42.889Z",
+      "updatedAt": "2026-12-13T10:16:42.889Z",
+      "componentName": "IconPig"
+    },
+    {
+      "id": "2266:2445",
+      "originalName": "pig-face",
+      "width": 16,
+      "height": 16,
+      "name": "pig-face",
+      "baseName": "pig-face",
+      "filename": "pig-face-16.svg",
+      "aliases": [
+        "2266-2445.svg"
+      ],
+      "notes": [],
+      "file": "svgs/2266-2445.svg",
+      "addedAt": "2026-12-13T10:16:42.889Z",
+      "updatedAt": "2026-12-13T10:16:42.889Z",
+      "componentName": "IconPigFace"
+    },
+    {
+      "id": "2266:2446",
+      "originalName": "jack-o-lantern",
+      "width": 16,
+      "height": 16,
+      "name": "jack-o-lantern",
+      "baseName": "jack-o-lantern",
+      "filename": "jack-o-lantern-16.svg",
+      "aliases": [
+        "2266-2446.svg"
+      ],
+      "notes": [],
+      "file": "svgs/2266-2446.svg",
+      "addedAt": "2026-12-13T10:16:42.889Z",
+      "updatedAt": "2026-12-13T10:16:42.889Z",
+      "componentName": "IconJackOLantern"
+    },
+    {
+      "id": "2266:2447",
+      "originalName": "emoji-robot",
+      "width": 16,
+      "height": 16,
+      "name": "emoji-robot",
+      "baseName": "emoji-robot",
+      "filename": "emoji-robot-16.svg",
+      "aliases": [
+        "2266-2447.svg"
+      ],
+      "notes": [],
+      "file": "svgs/2266-2447.svg",
+      "addedAt": "2026-12-13T10:16:42.889Z",
+      "updatedAt": "2026-12-13T10:16:42.889Z",
+      "componentName": "IconEmojiRobot"
+    },
+    {
+      "id": "2266:2448",
+      "originalName": "emoji-robot-fill",
+      "width": 16,
+      "height": 16,
+      "name": "emoji-robot-fill",
+      "baseName": "emoji-robot-fill",
+      "filename": "emoji-robot-fill-16.svg",
+      "aliases": [
+        "2266-2448.svg"
+      ],
+      "notes": [],
+      "file": "svgs/2266-2448.svg",
+      "addedAt": "2026-12-13T10:16:42.889Z",
+      "updatedAt": "2026-12-13T10:16:42.889Z",
+      "componentName": "IconEmojiRobotFill"
+    },
+    {
+      "id": "2267:2458",
+      "originalName": "explosion",
+      "width": 16,
+      "height": 16,
+      "name": "explosion",
+      "baseName": "explosion",
+      "filename": "explosion-16.svg",
+      "aliases": [
+        "2267-2458.svg"
+      ],
+      "notes": [],
+      "file": "svgs/2267-2458.svg",
+      "addedAt": "2026-12-13T10:16:42.889Z",
+      "updatedAt": "2026-12-13T10:16:42.889Z",
+      "componentName": "IconExplosion"
+    },
+    {
+      "id": "2268:2459",
+      "originalName": "scribbles",
+      "width": 16,
+      "height": 16,
+      "name": "scribbles",
+      "baseName": "scribbles",
+      "filename": "scribbles-16.svg",
+      "aliases": [
+        "2268-2459.svg"
+      ],
+      "notes": [],
+      "file": "svgs/2268-2459.svg",
+      "addedAt": "2026-12-13T10:16:42.889Z",
+      "updatedAt": "2026-12-13T10:16:42.889Z",
+      "componentName": "IconScribbles"
     }
   ]
 }
