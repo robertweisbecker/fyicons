@@ -192,7 +192,7 @@ export const layouts: Layout[] = [
         label: 'Microphone',
         states: ['Off', 'Recording'],
         suggestions: [
-          ['microphone', 'microphone-narrow', 'waveform'],
+          ['microphone', 'microphone-sm', 'waveform'],
           ['microphone-fill', 'stop-fill', 'waveform'],
         ],
       },
