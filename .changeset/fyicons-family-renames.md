@@ -2,12 +2,4 @@
 "fyicons": minor
 ---
 
-Rename seven icons and add `browsers`, `building` and `microphone-slash`. Update React imports, SVG filenames, `fy-` classes and shadcn item names. Old names remain search aliases only.
-
-- `browser-simple` (`IconBrowserSimple`) → `browser-square` (`IconBrowserSquare`)
-- `browser-simple-fill` (`IconBrowserSimpleFill`) → `browser-square-fill` (`IconBrowserSquareFill`)
-- `office` (`IconOffice`) → `buildings` (`IconBuildings`)
-- `microphone-narrow` (`IconMicrophoneNarrow`) → `microphone-sm` (`IconMicrophoneSm`)
-- `microphone-narrow-fill` (`IconMicrophoneNarrowFill`) → `microphone-sm-fill` (`IconMicrophoneSmFill`)
-- `microphone-wide` (`IconMicrophoneWide`) → `microphone-lg` (`IconMicrophoneLg`)
-- `microphone-wide-fill` (`IconMicrophoneWideFill`) → `microphone-lg-fill` (`IconMicrophoneLgFill`)
+Rename seven browser, building and microphone icons and add three related designs. Replace `IconOffice` with `IconBuildings` and follow the [0.9.0 migration guide](https://github.com/robertweisbecker/fyicons/blob/main/docs/v0.9.0-migration.md) for all seven mappings.
