@@ -41,13 +41,11 @@ export function createBrowserBundle(
   icons: readonly BrowserIcon[],
   version: string,
   runtime: string,
-  license: string,
 ) {
   const markup = Object.fromEntries(
     icons.map((icon) => [icon.name, artwork(icon)]),
   );
   const bundle =
-    `/*! fyicons ${version} | https://fyicons.com/\n${license.trim()}\n*/\n` +
     '(() => {\n' +
     `const VERSION = ${JSON.stringify(version)};\n` +
     `const OPEN = ${JSON.stringify(open)};\n` +

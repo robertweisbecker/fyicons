@@ -9,5 +9,6 @@ const [runtime, license] = await Promise.all([
 ]);
 
 export function renderBrowserBundle(icons, version) {
-  return createBrowserBundle(icons, version, runtime, license);
+  const notice = `/*! fyicons ${version} | https://fyicons.com/\n${license.trim()}\n*/\n`;
+  return notice + createBrowserBundle(icons, version, runtime);
 }
