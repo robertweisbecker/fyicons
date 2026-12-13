@@ -17,6 +17,8 @@ on:
       - scripts/compare-bundle-size.mjs
       - scripts/publish-bundle-size.mjs
       - scripts/lib/bundle-size.mjs
+      - scripts/lib/browser-*
+      - LICENSE
       - scripts/lib/pr-comment.mjs
       - scripts/lib/icon-*.mjs
       - scripts/lib/react-*.mjs

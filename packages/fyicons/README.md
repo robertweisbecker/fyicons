@@ -131,6 +131,30 @@ Use icons in either Server Components or Client Components. Static icons do not 
 
 The optional `fyicons/client` entry exports Client Components. A Server Component can render `FyiProvider` and pass serializable defaults to it. Icons from the client entry consume those defaults; icons rendered as Server Components keep their own props and defaults. Regular imports do not load the provider runtime.
 
+## Use in plain HTML
+
+Copy `dist/fyicons.js` from the package to your site. Load the file once. It includes every icon and works without React or a build step.
+
+```html
+<script defer src="./fyicons.js"></script>
+
+<button type="button" aria-label="Light mode">
+  <fy-icon name="sun"></fy-icon>
+</button>
+```
+
+To load the script from jsDelivr, use `https://cdn.jsdelivr.net/npm/fyicons@VERSION/dist/fyicons.js`. Replace `VERSION` with the exact [published version](https://www.npmjs.com/package/fyicons?activeTab=versions) that contains the script.
+
+- **Name.** Use an icon name from the [library](https://fyicons.com/icons/). An unknown name shows a dashed box. The console warns once per unknown name and suggests matches when available.
+- **Size.** Icons are 16 px. Set `size="24"` for another size in pixels. Set `--fy-icon-size` on a parent for a group of icons, or set CSS `width` and `height` on `fy-icon`.
+- **Color.** An icon inherits the text color. The SVG is in a shadow root. Use `fy-icon::part(svg)` to style the SVG directly.
+- **Accessibility.** Icons are decorative by default. Give an icon-only button an accessible name, as in the example. For a meaningful standalone icon, add `aria-label` or `aria-labelledby` to `fy-icon`.
+- **Changes.** Set the `name` or `size` attribute or property to update an icon. You can set these properties before the script loads.
+
+`window.FYIcons` gives the loaded `version`, the list of `names`, and `has(name)`.
+
+The full script is about 185 kB with Brotli compression. In React, import the components so your bundler can include only the icons you use. A page that enforces Trusted Types must allow the `fyicons` policy.
+
 ## SVG files and editable source
 
 The package includes SVG files in `svg/` and a `manifest.json` file with names, source IDs, and aliases. The SVG exports have the same `fy-icon` and `fy-{icon-name}` classes as React components, with the original artwork preserved. Style inline SVGs with CSS `color`, `width`, and `height`. You can also [browse and download SVGs](https://fyicons.com/icons/) without installing the package.

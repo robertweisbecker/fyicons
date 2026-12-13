@@ -7,6 +7,7 @@ export const bundleLabels = {
   svg: 'SVG collection',
   react: '`fyicons`',
   client: '`fyicons/client`',
+  browser: '`dist/fyicons.js`',
 };
 
 export function measureBytes(bytes) {
@@ -28,6 +29,14 @@ export async function measureBundles(root, rolldown) {
     svg.gzip += size.gzip;
   }
   const result = { svg };
+  // Measure the exact classic script that a CDN serves. Older releases omit it.
+  try {
+    const script = await readFile(path.join(directory, 'dist', 'fyicons.js'));
+    result.browser = { ...measureBytes(script), count: 1 };
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    result.browser = { raw: 0, gzip: 0, count: 0 };
+  }
   for (const [key, entry] of [
     ['react', 'index'],
     ['client', 'client'],
@@ -112,8 +121,9 @@ export function renderBundleComment(report, repository, runId) {
     `| Bundle | Raw / minified size · before → after | Gzip size · before → after |\n| --- | --- | --- |\n${rows.join('\n')}\n\n` +
     `<details>\n<summary>Measurement details</summary>\n\n` +
     `Text uses decimal KB (1 KB = 1,000 bytes) above 1 KB, with two decimal places. The JSON report retains exact byte counts.\n\n` +
-    `SVG: ${report.before.svg.count} → ${report.after.svg.count} files. Sizes sum the published SVG files; gzip compresses each file separately at level 9. This is not a ZIP size.\n\n` +
-    `React: minified ESM bundles containing all exports of each entry point, with React and its JSX runtime external. Each row is a separate bundle. Individual imports can be smaller through tree shaking. Types, source maps, metadata, and documentation are excluded.\n\n` +
+    `The SVG row sums ${report.before.svg.count} → ${report.after.svg.count} published files. Each file is compressed separately with gzip level 9.\n\n` +
+    `The React rows measure separate minified ESM bundles containing all exports of each entry point, with React and its JSX runtime external. Individual imports can be smaller through tree shaking. Types, source maps, metadata, and documentation are excluded.\n\n` +
+    `The browser row measures the standalone script as shipped, including the full icon collection. A revision without the script shows 0 B.\n\n` +
     `Both revisions use Node ${report.tools.node} and Rolldown ${report.tools.rolldown}. Each package is built with its own lockfile. The base is the PR merge-base.\n\n</details>\n`
   );
 }
