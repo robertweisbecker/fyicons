@@ -14,7 +14,7 @@ The optional `fyicons/client` entry exports `FyiProvider` and provider-aware wra
 
 `dist/fyicons.js` is the browser bundle. It is one classic script for pages without React or a build step. It contains the artwork of every icon and defines the `fy-icon` element. The package builder writes it from the same prepared icons and from the element source in `scripts/lib/browser-element-runtime.js`. CDNs that mirror npm serve the file by its path, so it is not in `exports`. The package declares no side effects, and this file defines a global element.
 
-The bundle build fails when an icon's root element differs from the standard root, or when an icon contains an ID, a mask, a clip path, or a `use` element. The element puts the same markup into each instance and does not rewrite IDs. Add instance-safe IDs to the element before you remove this guard. Manifest aliases that are not current names become the former names in the element's console hints.
+The script keeps each SVG in a separate shadow root. This scopes masks, clips, and local references to the icon that owns them. The builder stores the common root once and keeps other SVG roots intact. The element exposes the SVG as `part="svg"`. Manifest aliases supply search hints for missing names. Only current names draw an icon.
 
 ## Build artifacts
 
@@ -82,6 +82,8 @@ For a local preview bundle, add `--pr-preview` to `diff:icons`. This writes PNGs
 The [bundle-size workflow](../.github/workflows/bundle-size.yml) compares the PR merge-base with its current head. A [separate publisher](../.github/workflows/bundle-size-comment.yml) updates one bot comment with before-and-after sizes, gzip sizes, and percentage changes. Values above 1 KB use decimal KB (1 KB = 1,000 bytes) with two decimal places, including size changes. The JSON report keeps exact byte counts. It runs for open PRs in this repository after each push that can change the package: icon sources, `packages/fyicons`, the root `package.json` or `package-lock.json`, or the scripts that build or measure the package. Website-only PRs get the [website page size report](../apps/site/CONTRIBUTING.md#deploy-the-website) instead. To measure an existing PR, run **Bundle size** from the Actions tab on `main` and enter its PR number.
 
 The SVG row sums the published SVG files, with each file compressed separately at gzip level 9. It is not the ZIP download size. The React rows measure separate minified ESM bundles for all exports of `fyicons` and `fyicons/client`. React and its JSX runtime remain external. These totals exclude declarations, source maps, metadata, and documentation. Consumers that import a subset of icons can receive smaller bundles through tree shaking.
+
+The `dist/fyicons.js` row measures the standalone browser script as shipped and with gzip level 9. A revision without the script has a size of 0 B. The script adds no bytes to the React entry points.
 
 Both revisions use the same Node and Rolldown versions. Each revision builds with its own lockfile. The workflow summary and downloadable JSON report record the fixed revisions and exact measurements. The comment is informational; size growth does not fail a PR.
 
@@ -152,6 +154,7 @@ For a manual release:
 6. Confirm that the exact version is public, `latest` points to it, and its `dist.integrity` matches the checked tarball. An accepted upload alone does not confirm public availability.
 7. Create and push `fyicons@<version>` at the verified commit. Create its GitHub release from the reviewed notes. Attach the tarball and public icon comparison files. Review attachments for local paths and private information; upload selected files, not the whole `artifacts/` directory.
 8. Install the public npm version in a fresh consumer project outside the workspace. Test the shadcn GitHub install from the same release tag, including shared files and the license.
+9. Test the plain HTML example with the exact published version in the jsDelivr URL. Check that `window.FYIcons.version` matches that version and that the icon appears.
 
 Never use publication as a readiness check. Keep existing published versions and tags unchanged. A correction to a published package needs a new version.
 

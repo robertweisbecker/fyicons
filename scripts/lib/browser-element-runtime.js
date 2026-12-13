@@ -1,6 +1,4 @@
-// Source of the <fy-icon> element. The bundle builder wraps this file in a
-// function and defines VERSION, ICONS (name -> inner SVG markup), and RENAMED
-// (former name -> current name, or a list of current names).
+// The bundle builder supplies VERSION, OPEN, ICONS and ALIASES.
 
 if (customElements.get('fy-icon')) {
   // The first copy on a page stays in use.
@@ -11,8 +9,6 @@ if (customElements.get('fy-icon')) {
     );
   }
 } else {
-  const OPEN =
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" aria-hidden="true">';
   const names = Object.keys(ICONS);
 
   // The defaults are in each element's shadow root. Page styles are in an outer
@@ -21,7 +17,7 @@ if (customElements.get('fy-icon')) {
   sheet.replaceSync(
     ':host{display:inline-block;width:var(--fy-icon-size,16px);height:var(--fy-icon-size,16px)}' +
       ':host([hidden]){display:none}' +
-      '::slotted(svg){display:block;width:100%;height:100%}',
+      'svg[part="svg"]{display:block;width:100%;height:100%}',
   );
 
   // Each distinct size becomes one rule, so the element needs no inline style.
@@ -48,7 +44,10 @@ if (customElements.get('fy-icon')) {
   const parse = (markup) => {
     const template = document.createElement('template');
     template.innerHTML = policy ? policy.createHTML(markup) : markup;
-    return template.content.firstElementChild;
+    const svg = template.content.firstElementChild;
+    svg.setAttribute('part', 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    return svg;
   };
   // Resolves after the page's own scripts had a chance to set a name.
   const settled = () =>
@@ -60,7 +59,13 @@ if (customElements.get('fy-icon')) {
     });
   const cache = new Map();
   const artwork = (name) => {
-    if (!cache.has(name)) cache.set(name, parse(OPEN + ICONS[name] + '</svg>'));
+    if (!cache.has(name)) {
+      const icon = ICONS[name];
+      cache.set(
+        name,
+        parse(typeof icon === 'string' ? OPEN + icon + '</svg>' : icon.svg),
+      );
+    }
     return cache.get(name).cloneNode(true);
   };
   const missing = (name) => {
@@ -90,20 +95,20 @@ if (customElements.get('fy-icon')) {
     }
     return row[b.length];
   };
-  const quote = (list) => list.map((name) => `"${name}"`).join(' or ');
   const suggest = (name) => {
-    if (Object.hasOwn(RENAMED, name)) {
-      return `It was renamed to ${quote([].concat(RENAMED[name]))}.`;
+    if (Object.hasOwn(ALIASES, name)) {
+      const matches = ALIASES[name].map((match) => `"${match}"`);
+      return `Did you mean ${matches.join(' or ')}?`;
     }
+    const limit = Math.max(2, Math.floor(name.length / 3));
     let best = null;
-    let bestScore = Infinity;
+    let bestScore = limit + 1;
     for (const candidate of names) {
+      if (Math.abs(name.length - candidate.length) >= bestScore) continue;
       const score = distance(name, candidate);
       if (score < bestScore) [best, bestScore] = [candidate, score];
     }
-    if (bestScore <= Math.max(2, Math.floor(name.length / 3))) {
-      return `Did you mean "${best}"?`;
-    }
+    if (best) return `Did you mean "${best}"?`;
     const related = names
       .filter((candidate) => candidate.includes(name))
       .slice(0, 3);
@@ -113,7 +118,7 @@ if (customElements.get('fy-icon')) {
   const warn = (key, message) => {
     if (warned.has(key)) return;
     warned.add(key);
-    console.warn('[fyicons] ' + message);
+    console.warn('[fyicons] ' + message());
   };
 
   class FYIconElement extends HTMLElement {
@@ -123,24 +128,15 @@ if (customElements.get('fy-icon')) {
       'aria-label',
       'aria-labelledby',
     ];
-    // A library that morphs the DOM removes children that its new markup does
-    // not have. Draw again when that takes the artwork away.
-    static #children = new MutationObserver((records) => {
-      for (const element of new Set(records.map(({ target }) => target))) {
-        if (element.isConnected) element.#sync();
-      }
-    });
     #internals = null;
     #drawn;
-    #svg = null;
     #waiting = false;
 
     constructor() {
       super();
-      // The artwork stays in the light DOM and shows through the slot.
+      // Each icon has its own tree for local SVG IDs and references.
       const root = this.attachShadow({ mode: 'open' });
       root.adoptedStyleSheets = [sheet];
-      root.append(document.createElement('slot'));
       try {
         this.#internals = this.attachInternals();
       } catch {}
@@ -160,7 +156,13 @@ if (customElements.get('fy-icon')) {
     }
 
     connectedCallback() {
-      FYIconElement.#children.observe(this, { childList: true });
+      // Assignments before a deferred script runs shadow the prototype setters.
+      for (const key of ['name', 'size']) {
+        if (!Object.hasOwn(this, key)) continue;
+        const value = this[key];
+        delete this[key];
+        this[key] = value;
+      }
       this.#sync();
     }
 
@@ -169,7 +171,8 @@ if (customElements.get('fy-icon')) {
         if (value !== null && !useSize(value)) {
           warn(
             'size:' + value,
-            `size="${value}" is not a number of pixels. Use CSS for other units.`,
+            () =>
+              `size="${value}" is not a number of pixels. Use CSS for other units.`,
           );
         }
         return;
@@ -182,7 +185,7 @@ if (customElements.get('fy-icon')) {
       if (this.#internals && 'role' in this.#internals) {
         const labeled =
           Boolean(this.getAttribute('aria-label')?.trim()) ||
-          this.hasAttribute('aria-labelledby');
+          Boolean(this.getAttribute('aria-labelledby')?.trim());
         this.#internals.role = labeled ? 'img' : null;
       }
       const name = this.name;
@@ -196,26 +199,21 @@ if (customElements.get('fy-icon')) {
         });
         return;
       }
-      if (this.#drawn === name && this.#svg && this.#svg.parentNode === this) {
-        return;
-      }
-      this.#draw(name);
+      if (this.#drawn !== name) this.#draw(name);
     }
 
     #draw(name) {
       if (Object.hasOwn(ICONS, name)) {
-        this.#svg = artwork(name);
+        this.shadowRoot.replaceChildren(artwork(name));
       } else {
-        this.#svg = missing(name);
+        this.shadowRoot.replaceChildren(missing(name));
         if (name) {
-          warn(
-            'name:' + name,
+          warn('name:' + name, () =>
             `Unknown icon "${name}". ${suggest(name)}`.trim(),
           );
-        } else warn('name:', '<fy-icon> has no name.');
+        } else warn('name:', () => '<fy-icon> has no name.');
       }
       this.#drawn = name;
-      this.replaceChildren(this.#svg);
     }
   }
 

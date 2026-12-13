@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 import { loadRegistryItem } from 'shadcn/registry';
+import { browserPage } from '../tests/package/helpers/browser-element.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const run = (command, args, cwd = root, env = {}) =>
@@ -81,6 +82,41 @@ const write = async (cwd, file, content) => {
     typeof content === 'string' ? content : JSON.stringify(content, null, 2),
   );
 };
+async function verifyBrowserBundle(installed) {
+  const script = await readFile(
+    path.join(installed, 'dist/fyicons.js'),
+    'utf8',
+  );
+  const { window, document, warnings } = browserPage('', script);
+  try {
+    assert.equal(window.FYIcons.version, pkg.version);
+    assert.deepEqual(
+      [...window.FYIcons.names],
+      manifest.icons.map(({ name }) => name),
+    );
+    const element = document.createElement('fy-icon');
+    const source = document.createElement('template');
+    for (const icon of manifest.icons) {
+      element.name = icon.name;
+      if (!element.isConnected) document.body.append(element);
+      source.innerHTML = await readFile(
+        path.join(root, 'icons', icon.filename),
+        'utf8',
+      );
+      const expected = source.content.firstElementChild;
+      expected.setAttribute('aria-hidden', 'true');
+      expected.setAttribute('part', 'svg');
+      assert.ok(
+        expected.isEqualNode(element.shadowRoot.firstElementChild),
+        `${icon.name}: the browser bundle must draw the source artwork`,
+      );
+    }
+    assert.deepEqual(warnings, []);
+  } finally {
+    window.close();
+  }
+}
+
 const smoke = `import assert from 'node:assert/strict';
 import { act, createElement, createRef } from 'react';
 import { renderToString } from 'react-dom/server';
@@ -194,36 +230,8 @@ for (const reactVersion of ['18.3.1', sitePkg.dependencies.react]) {
       `${icon.filename}: export must only add default classes`,
     );
   }
-  // The browser bundle must draw each icon with the markup of its SVG file.
-  const page = new JSDOM('<!doctype html><body></body>', {
-    runScripts: 'dangerously',
-  });
-  // jsdom has no constructed stylesheets; the element calls this method.
-  page.window.CSSStyleSheet.prototype.replaceSync = () => {};
-  page.window.eval(
-    await readFile(path.join(installed, 'dist/fyicons.js'), 'utf8'),
-  );
-  assert.equal(page.window.FYIcons.version, pkg.version);
-  assert.deepEqual(
-    [...page.window.FYIcons.names],
-    manifest.icons.map(({ name }) => name),
-  );
-  for (const icon of manifest.icons) {
-    const element = page.window.document.createElement('fy-icon');
-    element.setAttribute('name', icon.name);
-    page.window.document.body.replaceChildren(element);
-    const source = page.window.document.createElement('template');
-    source.innerHTML = await readFile(
-      path.join(root, 'icons', icon.filename),
-      'utf8',
-    );
-    assert.equal(
-      element.firstElementChild.innerHTML,
-      source.content.firstElementChild.innerHTML,
-      `${icon.name}: the browser bundle must draw the source artwork`,
-    );
-  }
-  page.window.close();
+  // The classic script is identical for both React consumers.
+  if (isNext) await verifyBrowserBundle(installed);
   await write(
     cwd,
     'react-composition.mjs',
