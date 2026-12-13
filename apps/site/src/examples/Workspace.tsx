@@ -23,7 +23,7 @@ import {
   IconCloud,
   IconCar,
   IconSuitcase,
-  IconOffice,
+  IconBuildings,
   IconRepeat,
   IconArchive,
   IconCircleQuestion,
@@ -375,7 +375,7 @@ const billTags = {
   Hosting: [IconCloud, 'text-blue-700 dark:text-blue-300'],
   'Car payment': [IconCar, 'text-violet-700 dark:text-violet-300'],
   Travel: [IconSuitcase, 'text-orange-700 dark:text-orange-300'],
-  Rent: [IconOffice, 'text-teal-700 dark:text-teal-300'],
+  Rent: [IconBuildings, 'text-teal-700 dark:text-teal-300'],
   Recurring: [IconRepeat, 'text-zinc-700 dark:text-zinc-300'],
 } as const;
 const bills: [

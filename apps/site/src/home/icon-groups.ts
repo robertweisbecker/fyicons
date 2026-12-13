@@ -199,7 +199,7 @@ export const iconGroups = [
       ['briefcase', 'shop', 'box-taped', 'truck', 'car'],
       ['calculator', 'credit-card', 'cash', 'coin', 'coins'],
       ['ticket', 'top-hat', 'cowboy-hat', 'hat', 'hat-side'],
-      ['airplane-tilt', 'bullhorn', 'office', 'institution', 'archway'],
+      ['airplane-tilt', 'bullhorn', 'buildings', 'institution', 'archway'],
     ],
   },
   {
@@ -266,7 +266,7 @@ export const iconGroups = [
         'television-antenna',
         'browser',
         'browser-solid',
-        'browser-simple',
+        'browser-square',
         'browser-landscape-simple',
       ],
     ],

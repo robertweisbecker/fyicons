@@ -6,8 +6,8 @@
     "source": {
       "id": "sha256:b727b72e59b4359b61b1a32b4e0dddabd8150bb2dab37491bb9353d5cc6aa618"
     },
-    "count": 1545,
-    "native16Count": 1545,
+    "count": 1548,
+    "native16Count": 1548,
     "duplicateGroups": {
       "chart-donut": [
         {
@@ -309,14 +309,14 @@
           "file": "icons/cookie-bite-fill-16.svg"
         }
       ],
-      "browser-simple": [
+      "browser-square": [
         {
           "id": "506:4097",
-          "file": "icons/browser-simple-16.svg"
+          "file": "icons/browser-square-16.svg"
         },
         {
           "id": "1341:1748",
-          "file": "icons/browser-simple-fill-16.svg"
+          "file": "icons/browser-square-fill-16.svg"
         }
       ],
       "footer": [
@@ -1529,24 +1529,24 @@
           "file": "icons/microphone-fill-16.svg"
         }
       ],
-      "microphone-narrow": [
+      "microphone-sm": [
         {
           "id": "485:547",
-          "file": "icons/microphone-narrow-16.svg"
+          "file": "icons/microphone-sm-16.svg"
         },
         {
           "id": "748:4673",
-          "file": "icons/microphone-narrow-fill-16.svg"
+          "file": "icons/microphone-sm-fill-16.svg"
         }
       ],
-      "microphone-wide": [
+      "microphone-lg": [
         {
           "id": "416:12064",
-          "file": "icons/microphone-wide-16.svg"
+          "file": "icons/microphone-lg-16.svg"
         },
         {
           "id": "748:4672",
-          "file": "icons/microphone-wide-fill-16.svg"
+          "file": "icons/microphone-lg-fill-16.svg"
         }
       ],
       "folder-tree": [
@@ -2458,8 +2458,8 @@
     ["372:5522","browser",null,null,null,"browser","browser","browser-16.svg",["372-5522.svg"],[],"IconBrowser","2026-10-28T06:48:53.832Z","78a4ed60bc5c4fbc7efe73eb45682dd2924737ff8e2769cb76f7aac116295c16",false,1,null],
     ["671:285","browser-solid",null,null,null,"browser-solid","browser-solid","browser-solid-16.svg",["671-285.svg","browser-chrome","browser-chrome-16.svg","browser-fill","browser-fill-16.svg"],[],"IconBrowserSolid","2026-10-28T06:48:53.832Z","88ac98d193ee9f926a6a519f7250661751922bf5ecb9307a13c58c5c59b73a32",false,1,null],
     ["671:287","browser-url",null,null,null,"browser-url","browser-url","browser-url-16.svg",["671-287.svg"],[],"IconBrowserUrl","2026-10-28T06:48:53.832Z","5258623daf612a35969d13a81a7490d5fcf7fb548bc06e752b5a6ca528337ac6",false,1,null],
-    ["506:4097","fill=false","1341:1749","browser-simple",{"fill":"false"},"browser-simple","browser-simple","browser-simple-16.svg",["506-4097.svg"],[],"IconBrowserSimple","2026-11-04T00:50:54.581Z","385b994ca3f31f968483c00d7cc19cce3e72d2ebcaeae5c28212cc790c30b033",true,2,null],
-    ["1341:1748","fill=true","1341:1749","browser-simple",{"fill":"true"},"browser-simple-fill","browser-simple","browser-simple-fill-16.svg",["1341-1748.svg"],[],"IconBrowserSimpleFill","2026-11-04T00:50:54.581Z","3f12009946a0887f1e0f56ee343b93ef972429f54b309cdaa2029713ea85c407",true,2,"2026-11-04T00:50:54.581Z"],
+    ["506:4097","fill=false","1341:1749","browser-square",{"fill":"false"},"browser-square","browser-square","browser-square-16.svg",["506-4097.svg","browser-simple","browser-simple-16.svg"],[],"IconBrowserSquare","2026-12-13T09:51:28.106Z","e07e8dc4dbba76a2e477ef17780add99cbf6bd5bf16200bd88150194060d87b8",true,2,null],
+    ["1341:1748","fill=true","1341:1749","browser-square",{"fill":"true"},"browser-square-fill","browser-square","browser-square-fill-16.svg",["1341-1748.svg","browser-simple-fill","browser-simple-fill-16.svg"],[],"IconBrowserSquareFill","2026-12-13T09:51:28.106Z","0664ef8b4cfc4de396db511262d745f3f893805783db01b57044ae37d35f6c32",true,2,"2026-11-04T00:50:54.581Z"],
     ["701:1751","browser-pointer",null,null,null,"browser-pointer","browser-pointer","browser-pointer-16.svg",["701-1751.svg","browser-use","browser-use-16.svg"],[],"IconBrowserPointer","2026-10-28T06:48:53.832Z","92af35ff68affb43ac952689a91de14295d9883f5561e501ad25315715455535",false,1,null],
     ["506:4079","browser-landscape-simple",null,null,null,"browser-landscape-simple","browser-landscape-simple","browser-landscape-simple-16.svg",["506-4079.svg","browser-simple-rect","browser-simple-rect-16.svg"],[],"IconBrowserLandscapeSimple","2026-10-28T06:48:53.832Z","45baa54e52aaa32c5dd484b614352250ac0aabd7dd3f737f2b4ff4852e899b60",false,1,null],
     ["102:5446","layout-columns",null,null,null,"layout-columns","layout-columns","layout-columns-16.svg",["102-5446.svg","columns","columns-16.svg"],[],"IconLayoutColumns","2026-10-28T06:48:53.832Z","e598260665bed0efe326b9430e545689433c6b2d85cc96bbb04c708f888a7e0f",false,1,null],
@@ -3004,7 +3004,7 @@
     ["816:11006","flow-v",null,null,null,"flow-v","flow-v","flow-v-16.svg",["816-11006.svg"],[],"IconFlowV","2026-10-28T06:48:53.832Z","212a43d26ac63f14de4f6b1cc84ef9f2f3371010df6f7f730304548f068c3361",false,1,null],
     ["378:8257","archway",null,null,null,"archway","archway","archway-16.svg",["378-8257.svg","building-arch","building-arch-16.svg"],[],"IconArchway","2026-12-05T07:09:32.597Z","a76b6668306199aa6e38534e60afb7577da6322ae85b7d2f9bdeb61c03fa8cc1",false,1,null],
     ["498:814","institution",null,null,null,"institution","institution","institution-16.svg",["498-814.svg","building-landmark","building-landmark-16.svg"],[],"IconInstitution","2026-12-05T07:09:32.597Z","67995dc3bb9248592a0c7a53cfd1b2a9fd7f1d46bb98adac600aef9527232b5e",false,1,null],
-    ["498:775","office",null,null,null,"office","office","office-16.svg",["498-775.svg","building-office","building-office-16.svg"],[],"IconOffice","2026-12-05T07:09:32.597Z","0130ad10b3a731fc144929e9d2388ac67f01cef0914515055438a3bb81235cd1",false,1,null],
+    ["498:775","buildings",null,null,null,"buildings","buildings","buildings-16.svg",["498-775.svg","building-office","building-office-16.svg","office","office-16.svg"],[],"IconBuildings","2026-12-13T09:51:28.106Z","40cb3ce2053d29aef98bd62b714456f002bffb5b080d527b88f9e56edc4b0883",false,1,null],
     ["1018:806","sign",null,null,null,"sign","sign","sign-16.svg",["1018-806.svg"],[],"IconSign","2026-11-24T14:04:07.352Z","18fcbf94b343d47eed87aa273141829e0927e5f184a26d3ca307d842673d003b",false,1,null],
     ["610:12482","cash",null,null,null,"cash","cash","cash-16.svg",["610-12482.svg","bills","bills-16.svg"],[],"IconCash","2026-10-28T06:48:53.832Z","4d02f96a4c4e758e209b59f581efadbbcb3c62cc38bded00a09fa43f87bb56e6",false,1,null],
     ["342:7953","coin",null,null,null,"coin","coin","coin-16.svg",["342-7953.svg"],[],"IconCoin","2026-12-05T07:09:32.602Z","ceb08aae5ab57b15c91c3a1e1d19a2a646e39a12ff956fb35af9c619c7897df7",false,1,null],
@@ -3248,10 +3248,10 @@
     ["741:7694","fill=true","741:7762","folder-open",{"fill":"true"},"folder-open-fill","folder-open","folder-open-fill-16.svg",["741-7694.svg"],[],"IconFolderOpenFill","2026-11-24T14:04:07.352Z","e162aa879842462440d3986db90300253bbe078d95373f74689cf692a5cbf39a",true,2,null],
     ["58:9539","fill=false","748:4675","microphone",{"fill":"false"},"microphone","microphone","microphone-16.svg",["58-9539.svg"],[],"IconMicrophone","2026-10-28T06:48:53.832Z","50540dab02248d9b85f61866089ae37339312888be524da928d30929ecad548b",true,2,null],
     ["748:4674","fill=true","748:4675","microphone",{"fill":"true"},"microphone-fill","microphone","microphone-fill-16.svg",["748-4674.svg"],[],"IconMicrophoneFill","2026-10-28T06:48:53.832Z","0324b525058ea55b3e13b37d05dbe9c251108eb7d20ddcff3e71486844a88ff8",true,2,null],
-    ["485:547","fill=false","748:4676","microphone-narrow",{"fill":"false"},"microphone-narrow","microphone-narrow","microphone-narrow-16.svg",["485-547.svg"],[],"IconMicrophoneNarrow","2026-11-24T14:04:07.352Z","5312f27f7de47e3720dd442476fff3ed85a94dc30bd62c40305d1c473b17bdf0",true,2,null],
-    ["748:4673","fill=true","748:4676","microphone-narrow",{"fill":"true"},"microphone-narrow-fill","microphone-narrow","microphone-narrow-fill-16.svg",["748-4673.svg"],[],"IconMicrophoneNarrowFill","2026-11-16T09:24:06.578Z","89268953f2a55b179fe8b190ce2a94dd17b843b9c9b16443c015d77fc9c05048",true,2,null],
-    ["416:12064","fill=false","748:4677","microphone-wide",{"fill":"false"},"microphone-wide","microphone-wide","microphone-wide-16.svg",["416-12064.svg"],[],"IconMicrophoneWide","2026-11-24T14:04:07.352Z","5577fce69a2cc2721bea63b9ac456af434df62c16720b65a656a8a428d4f98c8",true,2,null],
-    ["748:4672","fill=true","748:4677","microphone-wide",{"fill":"true"},"microphone-wide-fill","microphone-wide","microphone-wide-fill-16.svg",["748-4672.svg"],[],"IconMicrophoneWideFill","2026-10-28T06:48:53.832Z","25495fa05bddaf5e9f01439ca220c74c4ae02db96913eb9b3edc1fa5c2739225",true,2,null],
+    ["485:547","fill=false","748:4676","microphone-sm",{"fill":"false"},"microphone-sm","microphone-sm","microphone-sm-16.svg",["485-547.svg","microphone-narrow","microphone-narrow-16.svg"],[],"IconMicrophoneSm","2026-12-13T09:51:28.106Z","448ec0db5593c51bc76b16ed316c95f1a6c87cf8d1881f553c2a1b111fc86ea7",true,2,null],
+    ["748:4673","fill=true","748:4676","microphone-sm",{"fill":"true"},"microphone-sm-fill","microphone-sm","microphone-sm-fill-16.svg",["748-4673.svg","microphone-narrow-fill","microphone-narrow-fill-16.svg"],[],"IconMicrophoneSmFill","2026-12-13T09:51:28.106Z","a67f5f0f72f05b01804940ed0a3c6d127827e48c1d7cdc7da187066ae13170b2",true,2,null],
+    ["416:12064","fill=false","748:4677","microphone-lg",{"fill":"false"},"microphone-lg","microphone-lg","microphone-lg-16.svg",["416-12064.svg","microphone-wide","microphone-wide-16.svg"],[],"IconMicrophoneLg","2026-12-13T09:51:28.106Z","775bfec8d48dd6dd5c2d2b70f82ad3c0b1444af6beaeb89eef06a90d4cd79c47",true,2,null],
+    ["748:4672","fill=true","748:4677","microphone-lg",{"fill":"true"},"microphone-lg-fill","microphone-lg","microphone-lg-fill-16.svg",["748-4672.svg","microphone-wide-fill","microphone-wide-fill-16.svg"],[],"IconMicrophoneLgFill","2026-12-13T09:51:28.106Z","9698d82284ada4c61aac0755eeacb4083a1bf2a85d318ee4f0e58001387b03a7",true,2,null],
     ["749:5010","folder-git",null,null,null,"folder-git","folder-git","folder-git-16.svg",["749-5010.svg","folder-worktree","folder-worktree-16.svg"],[],"IconFolderGit","2026-11-06T00:41:40.347Z","833eff026aed4f7f41c481c1309e630c3b2bf69c17d6df3478f395e70e87e7cb",false,1,null],
     ["738:7465","fill=false","749:4987","folder-tree",{"fill":"false"},"folder-tree","folder-tree","folder-tree-16.svg",["738-7465.svg","folder-view","folder-view-16.svg"],[],"IconFolderTree","2026-11-06T00:41:40.347Z","9f63a71048402b2ae1e10d9406b24fb8c0cb2cc6f50490bc07a31ceec36910d3",true,2,null],
     ["749:4998","fill=true","749:4987","folder-tree",{"fill":"true"},"folder-tree-fill","folder-tree","folder-tree-fill-16.svg",["749-4998.svg","folder-view-fill","folder-view-fill-16.svg"],[],"IconFolderTreeFill","2026-11-06T00:41:40.347Z","f637beaaf7ccbf93609ee2aafceca2acd7f9e8b86ca46ff8dd37819ceb508929",true,2,null],
@@ -3705,6 +3705,9 @@
     ["2072:2566","cast",null,null,null,"cast","cast","cast-16.svg",["2072-2566.svg"],[],"IconCast","2026-12-05T09:02:10.228Z","079ad0a73a33a947ea17c86d60b0e68f6ef3b68974002c236cd330efd405717a",false,1,"2026-12-05T09:02:10.228Z"],
     ["2072:2588","air-play",null,null,null,"air-play","air-play","air-play-16.svg",["2072-2588.svg"],[],"IconAirPlay","2026-12-05T09:02:10.228Z","9a97eca28b14db16e650c3aa0e6d59edb510017a6c6a3d5ba67333d2b5fb6696",false,1,"2026-12-05T09:02:10.228Z"],
     ["2072:2606","wind",null,null,null,"wind","wind","wind-16.svg",["2072-2606.svg"],[],"IconWind","2026-12-05T09:02:10.228Z","bb5e8411d4fbea6712d7eec3428e1ffd19605063e7ef4367a787d8f395ecf944",false,1,"2026-12-05T09:02:10.228Z"],
-    ["2072:2616","air",null,null,null,"air","air","air-16.svg",["2072-2616.svg"],[],"IconAir","2026-12-05T09:02:10.228Z","ffbb7dbd7e8ebfc67258878314124457e3738c54526f4b382b2b610efc773984",false,1,"2026-12-05T09:02:10.228Z"]
+    ["2072:2616","air",null,null,null,"air","air","air-16.svg",["2072-2616.svg"],[],"IconAir","2026-12-05T09:02:10.228Z","ffbb7dbd7e8ebfc67258878314124457e3738c54526f4b382b2b610efc773984",false,1,"2026-12-05T09:02:10.228Z"],
+    ["2104:12970","browsers",null,null,null,"browsers","browsers","browsers-16.svg",["2104-12970.svg"],[],"IconBrowsers","2026-12-13T09:51:28.106Z","bf0a0e2174b72873b5913f7e638a483d764c3e95dc550a62bcca5c6a0a6b2df1",false,1,"2026-12-13T09:51:28.106Z"],
+    ["2154:1887","microphone-slash",null,null,null,"microphone-slash","microphone-slash","microphone-slash-16.svg",["2154-1887.svg"],[],"IconMicrophoneSlash","2026-12-13T09:51:28.106Z","1b67e32a1491a346264ab3a921fcf36c5207712a993a541fccf103286f5736ba",false,1,"2026-12-13T09:51:28.106Z"],
+    ["2244:1900","building",null,null,null,"building","building","building-16.svg",["2244-1900.svg"],[],"IconBuilding","2026-12-13T09:51:28.106Z","603041bfe6f8259db9cc24962f5f82bb7869f2e482116a9177361de2d8f3ae83",false,1,"2026-12-13T09:51:28.106Z"]
   ]
 }

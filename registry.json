@@ -8321,14 +8321,14 @@
       "type": "registry:component"
     },
     {
-      "name": "browser-simple",
-      "title": "IconBrowserSimple",
-      "description": "The browser-simple icon from FYIcons 0.8.0.",
+      "name": "browser-square",
+      "title": "IconBrowserSquare",
+      "description": "The browser-square icon from FYIcons 0.8.0.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconBrowserSimple.tsx",
+          "path": "packages/fyicons/src/IconBrowserSquare.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconBrowserSimple.tsx"
+          "target": "@components/fyicons/IconBrowserSquare.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -8349,14 +8349,14 @@
       "type": "registry:component"
     },
     {
-      "name": "browser-simple-fill",
-      "title": "IconBrowserSimpleFill",
-      "description": "The browser-simple-fill icon from FYIcons 0.8.0.",
+      "name": "browser-square-fill",
+      "title": "IconBrowserSquareFill",
+      "description": "The browser-square-fill icon from FYIcons 0.8.0.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconBrowserSimpleFill.tsx",
+          "path": "packages/fyicons/src/IconBrowserSquareFill.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconBrowserSimpleFill.tsx"
+          "target": "@components/fyicons/IconBrowserSquareFill.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -23609,14 +23609,14 @@
       "type": "registry:component"
     },
     {
-      "name": "office",
-      "title": "IconOffice",
-      "description": "The office icon from FYIcons 0.8.0.",
+      "name": "buildings",
+      "title": "IconBuildings",
+      "description": "The buildings icon from FYIcons 0.8.0.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconOffice.tsx",
+          "path": "packages/fyicons/src/IconBuildings.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconOffice.tsx"
+          "target": "@components/fyicons/IconBuildings.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -30441,14 +30441,14 @@
       "type": "registry:component"
     },
     {
-      "name": "microphone-narrow",
-      "title": "IconMicrophoneNarrow",
-      "description": "The microphone-narrow icon from FYIcons 0.8.0.",
+      "name": "microphone-sm",
+      "title": "IconMicrophoneSm",
+      "description": "The microphone-sm icon from FYIcons 0.8.0.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconMicrophoneNarrow.tsx",
+          "path": "packages/fyicons/src/IconMicrophoneSm.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconMicrophoneNarrow.tsx"
+          "target": "@components/fyicons/IconMicrophoneSm.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -30469,14 +30469,14 @@
       "type": "registry:component"
     },
     {
-      "name": "microphone-narrow-fill",
-      "title": "IconMicrophoneNarrowFill",
-      "description": "The microphone-narrow-fill icon from FYIcons 0.8.0.",
+      "name": "microphone-sm-fill",
+      "title": "IconMicrophoneSmFill",
+      "description": "The microphone-sm-fill icon from FYIcons 0.8.0.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconMicrophoneNarrowFill.tsx",
+          "path": "packages/fyicons/src/IconMicrophoneSmFill.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconMicrophoneNarrowFill.tsx"
+          "target": "@components/fyicons/IconMicrophoneSmFill.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -30497,14 +30497,14 @@
       "type": "registry:component"
     },
     {
-      "name": "microphone-wide",
-      "title": "IconMicrophoneWide",
-      "description": "The microphone-wide icon from FYIcons 0.8.0.",
+      "name": "microphone-lg",
+      "title": "IconMicrophoneLg",
+      "description": "The microphone-lg icon from FYIcons 0.8.0.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconMicrophoneWide.tsx",
+          "path": "packages/fyicons/src/IconMicrophoneLg.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconMicrophoneWide.tsx"
+          "target": "@components/fyicons/IconMicrophoneLg.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -30525,14 +30525,14 @@
       "type": "registry:component"
     },
     {
-      "name": "microphone-wide-fill",
-      "title": "IconMicrophoneWideFill",
-      "description": "The microphone-wide-fill icon from FYIcons 0.8.0.",
+      "name": "microphone-lg-fill",
+      "title": "IconMicrophoneLgFill",
+      "description": "The microphone-lg-fill icon from FYIcons 0.8.0.",
       "files": [
         {
-          "path": "packages/fyicons/src/IconMicrophoneWideFill.tsx",
+          "path": "packages/fyicons/src/IconMicrophoneLgFill.tsx",
           "type": "registry:file",
-          "target": "@components/fyicons/IconMicrophoneWideFill.tsx"
+          "target": "@components/fyicons/IconMicrophoneLgFill.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
@@ -43245,6 +43245,90 @@
           "path": "packages/fyicons/src/IconAir.tsx",
           "type": "registry:file",
           "target": "@components/fyicons/IconAir.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "browsers",
+      "title": "IconBrowsers",
+      "description": "The browsers icon from FYIcons 0.8.0.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconBrowsers.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconBrowsers.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "microphone-slash",
+      "title": "IconMicrophoneSlash",
+      "description": "The microphone-slash icon from FYIcons 0.8.0.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconMicrophoneSlash.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconMicrophoneSlash.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "building",
+      "title": "IconBuilding",
+      "description": "The building icon from FYIcons 0.8.0.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconBuilding.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconBuilding.tsx"
         },
         {
           "path": "packages/fyicons/src/base.tsx",
