@@ -5470,45 +5470,49 @@
     {
       "id": "506:4097",
       "originalName": "fill=false",
+      "baseName": "browser-square",
+      "name": "browser-square",
       "width": 16,
       "height": 16,
+      "filename": "browser-square-16.svg",
+      "file": "svgs/506-4097.svg",
+      "notes": [],
+      "aliases": [
+        "506-4097.svg",
+        "browser-simple",
+        "browser-simple-16.svg"
+      ],
       "variantSetId": "1341:1749",
-      "variantSetName": "browser-simple",
+      "variantSetName": "browser-square",
       "variantProperties": {
         "fill": "false"
       },
-      "name": "browser-simple",
-      "baseName": "browser-simple",
-      "filename": "browser-simple-16.svg",
-      "file": "svgs/506-4097.svg",
-      "aliases": [
-        "506-4097.svg"
-      ],
-      "notes": [],
-      "componentName": "IconBrowserSimple",
-      "updatedAt": "2026-11-04T00:50:54.581Z"
+      "componentName": "IconBrowserSquare",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
     },
     {
       "id": "1341:1748",
       "originalName": "fill=true",
+      "baseName": "browser-square",
+      "name": "browser-square-fill",
       "width": 16,
       "height": 16,
+      "filename": "browser-square-fill-16.svg",
+      "file": "svgs/1341-1748.svg",
+      "notes": [],
+      "aliases": [
+        "1341-1748.svg",
+        "browser-simple-fill",
+        "browser-simple-fill-16.svg"
+      ],
       "variantSetId": "1341:1749",
-      "variantSetName": "browser-simple",
+      "variantSetName": "browser-square",
       "variantProperties": {
         "fill": "true"
       },
-      "name": "browser-simple-fill",
-      "baseName": "browser-simple",
-      "filename": "browser-simple-fill-16.svg",
-      "file": "svgs/1341-1748.svg",
-      "aliases": [
-        "1341-1748.svg"
-      ],
-      "notes": [],
-      "componentName": "IconBrowserSimpleFill",
+      "componentName": "IconBrowserSquareFill",
       "addedAt": "2026-11-04T00:50:54.581Z",
-      "updatedAt": "2026-11-04T00:50:54.581Z"
+      "updatedAt": "2026-12-13T09:51:28.106Z"
     },
     {
       "id": "701:1751",
@@ -15578,21 +15582,23 @@
     },
     {
       "id": "498:775",
-      "originalName": "office",
+      "originalName": "buildings",
+      "baseName": "buildings",
+      "name": "buildings",
       "width": 16,
       "height": 16,
-      "name": "office",
-      "baseName": "office",
-      "filename": "office-16.svg",
+      "filename": "buildings-16.svg",
       "file": "svgs/498-775.svg",
+      "notes": [],
       "aliases": [
         "498-775.svg",
         "building-office",
-        "building-office-16.svg"
+        "building-office-16.svg",
+        "office",
+        "office-16.svg"
       ],
-      "notes": [],
-      "componentName": "IconOffice",
-      "updatedAt": "2026-12-05T07:09:32.597Z"
+      "componentName": "IconBuildings",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
     },
     {
       "id": "1018:806",
@@ -20226,86 +20232,94 @@
     {
       "id": "485:547",
       "originalName": "fill=false",
+      "baseName": "microphone-sm",
+      "name": "microphone-sm",
       "width": 16,
       "height": 16,
-      "name": "microphone-narrow",
-      "baseName": "microphone-narrow",
-      "filename": "microphone-narrow-16.svg",
+      "filename": "microphone-sm-16.svg",
       "file": "svgs/485-547.svg",
-      "aliases": [
-        "485-547.svg"
-      ],
       "notes": [],
-      "componentName": "IconMicrophoneNarrow",
+      "aliases": [
+        "485-547.svg",
+        "microphone-narrow",
+        "microphone-narrow-16.svg"
+      ],
       "variantSetId": "748:4676",
-      "variantSetName": "microphone-narrow",
+      "variantSetName": "microphone-sm",
       "variantProperties": {
         "fill": "false"
       },
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "componentName": "IconMicrophoneSm",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
     },
     {
       "id": "748:4673",
       "originalName": "fill=true",
+      "baseName": "microphone-sm",
+      "name": "microphone-sm-fill",
       "width": 16,
       "height": 16,
-      "name": "microphone-narrow-fill",
-      "baseName": "microphone-narrow",
-      "filename": "microphone-narrow-fill-16.svg",
+      "filename": "microphone-sm-fill-16.svg",
       "file": "svgs/748-4673.svg",
-      "aliases": [
-        "748-4673.svg"
-      ],
       "notes": [],
-      "componentName": "IconMicrophoneNarrowFill",
+      "aliases": [
+        "748-4673.svg",
+        "microphone-narrow-fill",
+        "microphone-narrow-fill-16.svg"
+      ],
       "variantSetId": "748:4676",
-      "variantSetName": "microphone-narrow",
+      "variantSetName": "microphone-sm",
       "variantProperties": {
         "fill": "true"
       },
-      "updatedAt": "2026-11-16T09:24:06.578Z"
+      "componentName": "IconMicrophoneSmFill",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
     },
     {
       "id": "416:12064",
       "originalName": "fill=false",
+      "baseName": "microphone-lg",
+      "name": "microphone-lg",
       "width": 16,
       "height": 16,
-      "name": "microphone-wide",
-      "baseName": "microphone-wide",
-      "filename": "microphone-wide-16.svg",
+      "filename": "microphone-lg-16.svg",
       "file": "svgs/416-12064.svg",
-      "aliases": [
-        "416-12064.svg"
-      ],
       "notes": [],
-      "componentName": "IconMicrophoneWide",
+      "aliases": [
+        "416-12064.svg",
+        "microphone-wide",
+        "microphone-wide-16.svg"
+      ],
       "variantSetId": "748:4677",
-      "variantSetName": "microphone-wide",
+      "variantSetName": "microphone-lg",
       "variantProperties": {
         "fill": "false"
       },
-      "updatedAt": "2026-11-24T14:04:07.352Z"
+      "componentName": "IconMicrophoneLg",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
     },
     {
       "id": "748:4672",
       "originalName": "fill=true",
+      "baseName": "microphone-lg",
+      "name": "microphone-lg-fill",
       "width": 16,
       "height": 16,
+      "filename": "microphone-lg-fill-16.svg",
+      "file": "svgs/748-4672.svg",
+      "notes": [],
+      "aliases": [
+        "748-4672.svg",
+        "microphone-wide-fill",
+        "microphone-wide-fill-16.svg"
+      ],
       "variantSetId": "748:4677",
-      "variantSetName": "microphone-wide",
+      "variantSetName": "microphone-lg",
       "variantProperties": {
         "fill": "true"
       },
-      "name": "microphone-wide-fill",
-      "baseName": "microphone-wide",
-      "filename": "microphone-wide-fill-16.svg",
-      "file": "svgs/748-4672.svg",
-      "aliases": [
-        "748-4672.svg"
-      ],
-      "notes": [],
-      "componentName": "IconMicrophoneWideFill",
-      "updatedAt": "2026-10-28T06:48:53.832Z"
+      "componentName": "IconMicrophoneLgFill",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
     },
     {
       "id": "749:5010",
@@ -29666,6 +29680,57 @@
         "2256-2284.svg"
       ],
       "componentName": "IconDividerV",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2104:12970",
+      "originalName": "browsers",
+      "baseName": "browsers",
+      "name": "browsers",
+      "width": 16,
+      "height": 16,
+      "filename": "browsers-16.svg",
+      "file": "svgs/2104-12970.svg",
+      "notes": [],
+      "aliases": [
+        "2104-12970.svg"
+      ],
+      "componentName": "IconBrowsers",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2154:1887",
+      "originalName": "microphone-slash",
+      "baseName": "microphone-slash",
+      "name": "microphone-slash",
+      "width": 16,
+      "height": 16,
+      "filename": "microphone-slash-16.svg",
+      "file": "svgs/2154-1887.svg",
+      "notes": [],
+      "aliases": [
+        "2154-1887.svg"
+      ],
+      "componentName": "IconMicrophoneSlash",
+      "addedAt": "2026-12-13T09:51:28.106Z",
+      "updatedAt": "2026-12-13T09:51:28.106Z"
+    },
+    {
+      "id": "2244:1900",
+      "originalName": "building",
+      "baseName": "building",
+      "name": "building",
+      "width": 16,
+      "height": 16,
+      "filename": "building-16.svg",
+      "file": "svgs/2244-1900.svg",
+      "notes": [],
+      "aliases": [
+        "2244-1900.svg"
+      ],
+      "componentName": "IconBuilding",
       "addedAt": "2026-12-13T09:51:28.106Z",
       "updatedAt": "2026-12-13T09:51:28.106Z"
     }
