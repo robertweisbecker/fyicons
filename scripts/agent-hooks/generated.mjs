@@ -5,6 +5,8 @@ const commands = [
   ['apps/site/src/data/catalog-runtime.json', 'npm run generate:icons'],
   ['apps/site/src/data/catalog-summary.json', 'npm run generate:icons'],
   ['apps/site/public/icon-categories.schema.json', 'npm run generate:icons'],
+  ['apps/site/src/data/search-synonyms.json', 'npm run generate:search'],
+  ['apps/site/src/data/similar-icons.json', 'npm run generate:search'],
   ['registry.json', 'npm run generate:registry'],
   ['apps/site/src/data/icon-releases.json', 'npm run version:packages'],
 ];
