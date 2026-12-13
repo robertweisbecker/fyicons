@@ -3,6 +3,7 @@ import { Dialog } from '@base-ui/react/dialog';
 import { Tabs } from '@base-ui/react/tabs';
 import { CodeBlock } from '@/components/CodeBlock';
 import { CatalogIcon } from '@/components/CatalogIcon';
+import { SavedIconsHtml } from '@/components/browser/SavedIconsHtml';
 import { UIIcon } from '@/components/UIIcon';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -56,13 +57,16 @@ function SelectedIconsCode({ icons }: { icons: IconRecord[] }) {
       <Tabs.List
         aria-label="Selected icon code"
         activateOnFocus
-        className="group/code-tabs relative isolate grid w-fit grid-cols-2 gap-1"
+        className="group/code-tabs relative isolate flex w-fit gap-1"
       >
         <Tabs.Tab value="jsx" className={codeTabClassName}>
           React JSX
         </Tabs.Tab>
         <Tabs.Tab value="shadcn" className={codeTabClassName}>
           shadcn CLI
+        </Tabs.Tab>
+        <Tabs.Tab value="html" className={codeTabClassName}>
+          HTML
         </Tabs.Tab>
         <Tabs.Indicator
           aria-hidden="true"
@@ -86,6 +90,9 @@ function SelectedIconsCode({ icons }: { icons: IconRecord[] }) {
         >
           <code>{shadcnCommand}</code>
         </CodeBlock>
+      </Tabs.Panel>
+      <Tabs.Panel value="html">
+        <SavedIconsHtml key={names.join(' ')} icons={icons} />
       </Tabs.Panel>
     </Tabs.Root>
   );
@@ -224,7 +231,7 @@ export function SelectedIconsDialog({
           ) : (
             <div className="flex min-h-40 flex-col items-center justify-center gap-3 pt-3 pb-6 text-sm text-muted">
               <CatalogIcon name="view-pointer" size={24} />
-              Hover and check icons to download multiple at once.
+              Use the bookmark on an icon to save it here.
             </div>
           )}
           <div className="flex shrink-0 justify-end gap-2 border-t border-line p-4">
@@ -248,7 +255,7 @@ export function SelectedIconsDialog({
                     : undefined
                 }
               />
-              {packing ? 'Preparing…' : 'Download zip'}
+              {packing ? 'Preparing…' : 'Download ZIP'}
             </Button>
           </div>
         </Dialog.Popup>

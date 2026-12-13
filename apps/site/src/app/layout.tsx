@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: 'FYIcons — 16×16px icons', template: '%s — FYIcons' },
   description:
-    'Small icons for your apps. Download SVGs, use typed React components, or add editable icons with shadcn.',
+    'Use 16×16 icons in plain HTML or React, download SVGs, or add editable icons with shadcn.',
   icons: { icon: assetPath('/favicon.svg') },
   openGraph: {
     type: 'website',

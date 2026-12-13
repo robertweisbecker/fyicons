@@ -6,6 +6,7 @@ import { unzipSync, strFromU8 } from 'fflate';
 import releaseHistory from '../../apps/site/src/data/icon-releases.json' with { type: 'json' };
 import categoryRules from '../../apps/site/public/icon-categories.json' with { type: 'json' };
 import searchSynonyms from '../../apps/site/src/data/search-synonyms.json' with { type: 'json' };
+import { browserPage } from '../package/helpers/browser-element.mjs';
 import { mountApp } from './helpers/app-harness.mjs';
 import { createDomFixture } from './helpers/dom-fixture.mjs';
 
@@ -679,12 +680,12 @@ test('a search lists names that start a word with the query before names that co
 test('users can filter, save and remove icons, then export the selection or full library', async (t) => {
   const h = await mountApp(t, 'https://example.test/icons/', { actions: true });
   const category = pickCategory(h.catalog);
-  let copiedCommand;
+  let copiedCode;
   Object.defineProperty(h.window.navigator, 'clipboard', {
     configurable: true,
     value: {
       writeText: async (text) => {
-        copiedCommand = text;
+        copiedCode = text;
       },
     },
   });
@@ -727,7 +728,7 @@ test('users can filter, save and remove icons, then export the selection or full
   assert.equal(shadcnTab.getAttribute('aria-selected'), 'true');
   await copyShadcnCommand();
   assert.equal(
-    copiedCommand,
+    copiedCode,
     `npx shadcn@latest add robertweisbecker/fyicons/${selected[0].name} robertweisbecker/fyicons/${selected[1].name}`,
   );
   await click(dialog.querySelector('[data-remove-icon]'));
@@ -735,7 +736,7 @@ test('users can filter, save and remove icons, then export the selection or full
   assertIconDownload(dialog.querySelector('li a[download]'), selected[1]);
   await copyShadcnCommand();
   assert.equal(
-    copiedCommand,
+    copiedCode,
     `npx shadcn@latest add robertweisbecker/fyicons/${selected[1].name}`,
   );
   await click(jsxTab);
@@ -787,6 +788,42 @@ test('users can filter, save and remove icons, then export the selection or full
     [`Remove ${h.catalog.getIconDisplayName(selected[1])}`],
     'only the remaining icon is restored from storage',
   );
+
+  // The copied example and the script must agree after removing an icon.
+  const saved = h.document.querySelector('[data-selection-dialog]');
+  await click(
+    [...saved.querySelectorAll('[role="tab"]')].find(
+      (tab) => tab.textContent === 'HTML',
+    ),
+  );
+  const downloadsBeforeCopy = downloads.length;
+  await click(saved.querySelector('button[aria-label="Copy HTML"]'));
+  const html = copiedCode;
+  await click(saved.querySelector('button[aria-label="Copy JavaScript"]'));
+  assert.equal(
+    downloads.length,
+    downloadsBeforeCopy,
+    'neither copy action downloads a file',
+  );
+  const page = browserPage(html, copiedCode);
+  t.after(() => page.window.close());
+  assert.equal(
+    page.document.querySelector('script[defer]').getAttribute('src'),
+    './fyicons.js',
+  );
+  assert.deepEqual([...page.window.FYIcons.names], [selected[1].name]);
+  const elements = [...page.document.querySelectorAll('fy-icon')];
+  assert.deepEqual(
+    elements.map((icon) => icon.name),
+    [selected[1].name],
+  );
+  const template = page.document.createElement('template');
+  template.innerHTML = strFromU8(archive[expectedIcon.file]);
+  const expected = template.content.firstElementChild;
+  expected.setAttribute('part', 'svg');
+  expected.setAttribute('aria-hidden', 'true');
+  assert.ok(expected.isEqualNode(elements[0].shadowRoot.firstElementChild));
+  assert.deepEqual(page.warnings, []);
 });
 
 test('the icon grid has two tab stops: arrows follow the layout, the active tile and its toggle take Tab, and the open inspector follows focus', async (t) => {
