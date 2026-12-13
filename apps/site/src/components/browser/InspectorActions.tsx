@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
 import type { IconRecord } from '@/lib/catalog';
-import { downloadIcon } from '@/lib/downloads';
+import { iconSourceUrl } from '@/lib/icon-source';
 import { cn } from '@/lib/utils';
 import { CatalogIcon } from '@/components/CatalogIcon';
 import { IconCopyButton } from '@/components/browser/IconCopyButton';
 import { ToggleIcon } from '@/components/ToggleIcon';
-import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
 import { Toggle } from '@/components/ui/toggle';
 import { Tooltip } from '@/components/ui/tooltip';
 
@@ -19,16 +19,19 @@ export function IconDownloadButton({
   children?: ReactNode;
 }) {
   return (
-    <Button
-      variant="neutral"
-      size="lg"
+    <a
+      href={iconSourceUrl(item)}
+      download={item.filename}
       aria-label="Download SVG"
-      className={cn('size-11 rounded-full p-0', className)}
-      onClick={() => downloadIcon(item)}
+      className={cn(
+        buttonVariants({ variant: 'neutral', size: 'lg' }),
+        'size-11 rounded-full p-0',
+        className,
+      )}
     >
       <CatalogIcon name="download-square" />
       {children}
-    </Button>
+    </a>
   );
 }
 

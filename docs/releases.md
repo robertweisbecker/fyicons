@@ -4,13 +4,17 @@
 
 The release line starts at `fyicons@0.1.0` under MIT. The root workspace stays private. The publishable package is [`packages/fyicons`](../packages/fyicons/).
 
-React is the package's only runtime peer dependency. The tarball contains ESM modules, TypeScript declarations, SVG files, metadata, documentation, and the MIT license. Website code, fonts, catalogs, and the dynamic icon registry stay outside it.
+React is the package's only runtime peer dependency. The tarball contains ESM modules, TypeScript declarations, a browser bundle, SVG files, metadata, documentation, and the MIT license. Website code, fonts, catalogs, and the dynamic icon registry stay outside it.
 
 Generated React sources are in `packages/fyicons/src/`. The package builder uses the same prepared source as the website generator. Each icon has a module and declaration in `dist/icons/`. `dist/index.js` supplies named exports. Icon modules have no `use client` directive. They can render on the server, including under an async parent. Keep `useId` for instance-safe references. Consumers use their own Client Components for event handlers or refs.
 
 Package `dist/`, `svg/`, `manifest.json`, and the copied `LICENSE` are generated and ignored by Git. Package metadata keeps the source date version and adds `packageVersion`. The root [`LICENSE`](../LICENSE) is also included in SVG ZIP downloads.
 
 The optional `fyicons/client` entry exports `FyiProvider` and provider-aware wrappers around the same icons. In the npm package, `dist/client.js` re-exports each wrapper from its own module in `dist/client/`. This lets bundlers load the artwork for the imported icons. The public client entry and the provider carry the `use client` directive. The regular entry and shadcn items remain context-free and do not import the provider runtime.
+
+`dist/fyicons.js` is the browser bundle. It is one classic script for pages without React or a build step. It contains the artwork of every icon and defines the `fy-icon` element. The package builder writes it from the same prepared icons and from the element source in `scripts/lib/browser-element-runtime.js`. CDNs that mirror npm serve the file by its path, so it is not in `exports`. The package declares no side effects, and this file defines a global element.
+
+The script keeps each SVG in a separate shadow root. This scopes masks, clips, and local references to the icon that owns them. The builder stores the common root once and keeps other SVG roots intact. The element exposes the SVG as `part="svg"`. Manifest aliases supply search hints for missing names. Only current names draw an icon.
 
 ## Build artifacts
 
@@ -65,7 +69,7 @@ Each icon card shows both sizes in one view, with the overlay first. On a narrow
 
 ### Review icons in a pull request
 
-The [icon preview workflow](../.github/workflows/icon-preview.yml) produces before-and-after PNGs after each push to a pull request. For branches in this repository, a [separate publisher](../.github/workflows/icon-preview-comment.yml) updates a summary and separate bot comments for additions, updated artwork, subtle rendering or SVG-only changes, renames, removals, and metadata changes. New icons and both visual-change groups show images at 16 and 64 px on light and dark backgrounds. Each artwork preview puts the overlay first when pixels differ, then the 16 px before/after pair, then the 64 px before/after pair. The overlay uses 64 px where available; pink shows the old icon and blue shows the new icon, each at 50% opacity. Comments keep only names, counts, and a summary with revision and artifact links. Renames without artwork changes, metadata-only changes, and removals appear as text lists. Renamed exports appear together. Large groups span numbered comments to stay below GitHub’s size limit. Every icon remains included. Existing comments update in place; unused bot pages are removed after an update. Each comment compares the PR merge-base with its current head; outdated runs do not replace a newer report.
+The [icon preview workflow](../.github/workflows/icon-preview.yml) produces before-and-after PNGs after each push to a pull request that changes icon sources, category rules, the package, or the scripts that build or compare them. Website-only pull requests skip it and get no icon comments; the workflow's `paths` list sets the scope. For branches in this repository, a [separate publisher](../.github/workflows/icon-preview-comment.yml) updates a summary and separate bot comments for additions, updated artwork, subtle rendering or SVG-only changes, renames, removals, and metadata changes. New icons and both visual-change groups show images at 16 and 64 px on light and dark backgrounds. Each artwork preview puts the overlay first when pixels differ, then the 16 px before/after pair, then the 64 px before/after pair. The overlay uses 64 px where available; pink shows the old icon and blue shows the new icon, each at 50% opacity. Comments keep only names, counts, and a summary with revision and artifact links. Renames without artwork changes, metadata-only changes, and removals appear as text lists. Renamed exports appear together. Large groups span numbered comments to stay below GitHub’s size limit. Every icon remains included. Existing comments update in place; unused bot pages are removed after an update. Each comment compares the PR merge-base with its current head; outdated runs do not replace a newer report.
 
 Images live on the separate `codex/icon-previews` branch and use immutable commit URLs. They do not enter the website or npm package. No HTML hosting or artifact download is needed to view the comment. The interactive HTML report remains in the release-check artifact.
 
@@ -75,9 +79,11 @@ For a local preview bundle, add `--pr-preview` to `diff:icons`. This writes PNGs
 
 ### Compare bundle sizes in a pull request
 
-The [bundle-size workflow](../.github/workflows/bundle-size.yml) compares the PR merge-base with its current head. A [separate publisher](../.github/workflows/bundle-size-comment.yml) updates one bot comment with before-and-after sizes, gzip sizes, and percentage changes. Values above 1 KB use decimal KB (1 KB = 1,000 bytes) with two decimal places, including size changes. The JSON report keeps exact byte counts. It runs for open PRs in this repository after each push. To measure an existing PR, run **Bundle size** from the Actions tab on `main` and enter its PR number.
+The [bundle-size workflow](../.github/workflows/bundle-size.yml) compares the PR merge-base with its current head. A [separate publisher](../.github/workflows/bundle-size-comment.yml) updates one bot comment with before-and-after sizes, gzip sizes, and percentage changes. Values above 1 KB use decimal KB (1 KB = 1,000 bytes) with two decimal places, including size changes. The JSON report keeps exact byte counts. It runs for open PRs in this repository after each push that can change the package: icon sources, `packages/fyicons`, the root `package.json` or `package-lock.json`, or the scripts that build or measure the package. Website-only PRs get the [website page size report](../apps/site/CONTRIBUTING.md#deploy-the-website) instead. To measure an existing PR, run **Bundle size** from the Actions tab on `main` and enter its PR number.
 
 The SVG row sums the published SVG files, with each file compressed separately at gzip level 9. It is not the ZIP download size. The React rows measure separate minified ESM bundles for all exports of `fyicons` and `fyicons/client`. React and its JSX runtime remain external. These totals exclude declarations, source maps, metadata, and documentation. Consumers that import a subset of icons can receive smaller bundles through tree shaking.
+
+The `dist/fyicons.js` row measures the standalone browser script as shipped and with gzip level 9. A revision without the script has a size of 0 B. The script adds no bytes to the React entry points.
 
 Both revisions use the same Node and Rolldown versions. Each revision builds with its own lockfile. The workflow summary and downloadable JSON report record the fixed revisions and exact measurements. The comment is informational; size growth does not fail a PR.
 
@@ -119,7 +125,7 @@ npm run typecheck
 npm run verify:release
 ```
 
-`verify:release` builds and packs the package, validates the source registry, and installs the tarball in temporary consumer projects. It checks that SVG exports add the default classes and otherwise preserve the source bytes, and that the license text is exact. It tests React 18 and 19, server rendering, hydration, refs, event handlers, and accessible names. It also tests NodeNext and Bundler declarations, Vite tree shaking, shadcn installs with a custom alias, and a production Next.js build.
+`verify:release` builds and packs the package, validates the source registry, and installs the tarball in temporary consumer projects. It checks that SVG exports add the default classes and otherwise preserve the source bytes, and that the license text is exact. It tests React 18 and 19, server rendering, hydration, refs, event handlers, and accessible names. It runs the browser bundle and checks that each icon draws the markup of its SVG file. It also tests NodeNext and Bundler declarations, Vite tree shaking, shadcn installs with a custom alias, and a production Next.js build.
 
 The registry fixture uses shadcn's source loader for two icons. It writes two temporary payloads for the CLI install test. This checks source resolution, shared files, license text, and installation without building all item JSON files. A real GitHub install remains a separate publication check.
 
@@ -148,6 +154,7 @@ For a manual release:
 6. Confirm that the exact version is public, `latest` points to it, and its `dist.integrity` matches the checked tarball. An accepted upload alone does not confirm public availability.
 7. Create and push `fyicons@<version>` at the verified commit. Create its GitHub release from the reviewed notes. Attach the tarball and public icon comparison files. Review attachments for local paths and private information; upload selected files, not the whole `artifacts/` directory.
 8. Install the public npm version in a fresh consumer project outside the workspace. Test the shadcn GitHub install from the same release tag, including shared files and the license.
+9. Test the plain HTML example with the exact published version in the jsDelivr URL. Check that `window.FYIcons.version` matches that version and that the icon appears.
 
 Never use publication as a readiness check. Keep existing published versions and tags unchanged. A correction to a published package needs a new version.
 

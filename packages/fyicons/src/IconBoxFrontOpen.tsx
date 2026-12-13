@@ -1,0 +1,8 @@
+import * as React from 'react';
+import type { IconProps } from './types';
+import SvgRoot, { useIdPrefix } from './base';
+const IconBoxFrontOpen = /* @__PURE__ */React.forwardRef<SVGSVGElement, IconProps>(function IconBoxFrontOpen(props, ref) {
+  const idPrefix = useIdPrefix();
+  return <SvgRoot fill="none" viewBox="0 0 16 16" {...props} ref={ref} idPrefix={idPrefix} iconName="box-front-open"><path stroke="currentColor" strokeLinejoin="round" d="M2.5 5v7A1.5 1.5 0 0 0 4 13.5h8a1.5 1.5 0 0 0 1.5-1.5V5m0 .5h-11" /><path fill="currentColor" d="m2.5 5.5.411-.285A.5.5 0 0 1 3 5.5zM3 6a.5.5 0 0 1-1 0zM.55 2.684l.411-.285zM2.5 5.5l-.411.285-1.95-2.817.411-.284.411-.285 1.95 2.816zM.776 2.292l.04-.498 4.55.364-.04.498-.04.498-4.55-.364zm6.211 1.53.456-.207.762 1.678-.455.207-.455.207-.763-1.678zM2.5 5.5H3V6H2v-.5zm2.826-2.844.04-.498a2.5 2.5 0 0 1 2.077 1.457l-.456.207-.455.207a1.5 1.5 0 0 0-1.246-.875zM.55 2.684l-.41.284a.75.75 0 0 1 .676-1.174l-.04.498-.04.498A.25.25 0 0 0 .96 2.4z" /><path fill="currentColor" d="m13.5 5.5-.411-.285A.5.5 0 0 0 13 5.5zM13 6a.5.5 0 0 0 1 0zm2.45-3.316-.411-.285zM13.5 5.5l.411.285 1.95-2.817-.411-.284-.411-.285-1.95 2.816zm1.724-3.208-.04-.498-4.55.364.04.498.04.498 4.55-.364zm-6.211 1.53-.456-.207-.762 1.678.455.207.455.207.763-1.678zM13.5 5.5H13V6h1v-.5zm-2.826-2.844-.04-.498a2.5 2.5 0 0 0-2.077 1.457l.456.207.455.207a1.5 1.5 0 0 1 1.246-.875zm4.776.028.41.284a.75.75 0 0 0-.675-1.174l.04.498.04.498a.25.25 0 0 1-.226-.391z" /><path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" d="M9.5 8.5h-3" />{props.children}</SvgRoot>;
+});
+export default IconBoxFrontOpen;

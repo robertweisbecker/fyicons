@@ -53,4 +53,5 @@ jobs:
       - run: npm run build
       - run: npm run lint
       - run: npm run verify:site
-      - run: npm test
+      # The site prebuild already built the package. Skip the pretest rebuild.
+      - run: npm --ignore-scripts test

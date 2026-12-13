@@ -24,10 +24,25 @@ function pickCategory(catalog, id) {
 }
 const tileIds = (h) => h.tiles.map((tile) => tile.dataset.id).sort();
 
-function captureDownloads(t, window) {
+function assertIconDownload(link, icon) {
+  assert.ok(link, 'icon download link exists');
+  assert.equal(link.closest('[inert]'), null, 'icon download is available');
+  assert.equal(link.download, icon.filename);
+  assert.equal(
+    link.href,
+    `https://example.test/icon-sources/${icon.sha256}.svg`,
+  );
+}
+
+function captureSelectionDownload(t, window) {
   const blobs = new Map();
   const downloads = [];
-  const listeners = new Set();
+  const { promise, resolve, reject } = Promise.withResolvers();
+  const timeout = setTimeout(
+    () => reject(new Error('Download did not complete')),
+    10_000,
+  );
+  t.after(() => clearTimeout(timeout));
   t.mock.method(URL, 'createObjectURL', (blob) => {
     const url = `blob:download-${blobs.size}`;
     blobs.set(url, blob);
@@ -37,26 +52,12 @@ function captureDownloads(t, window) {
   t.mock.method(window.HTMLAnchorElement.prototype, 'click', function () {
     downloads.push({
       filename: this.download,
-      href: this.href,
       blob: blobs.get(this.href),
     });
-    for (const resolve of listeners) resolve();
-    listeners.clear();
+    clearTimeout(timeout);
+    resolve();
   });
-  function nextDownload() {
-    return new Promise((resolve, reject) => {
-      const timeout = setTimeout(
-        () => reject(new Error('Download did not complete')),
-        10_000,
-      );
-      t.after(() => clearTimeout(timeout));
-      listeners.add(() => {
-        clearTimeout(timeout);
-        resolve();
-      });
-    });
-  }
-  return { downloads, nextDownload };
+  return { downloads, completed: promise };
 }
 
 const click = (element) =>
@@ -72,17 +73,22 @@ const click = (element) =>
     element.click();
   });
 
-async function search(t, h, value) {
+async function typeSearch(h, value) {
   const input = h.document.querySelector('input[aria-label="Search icons"]');
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(
+      h.window.HTMLInputElement.prototype,
+      'value',
+    ).set.call(input, value);
+    input.dispatchEvent(new h.window.Event('input', { bubbles: true }));
+  });
+  return input;
+}
+
+async function search(t, h, value) {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   try {
-    await act(async () => {
-      Object.getOwnPropertyDescriptor(
-        h.window.HTMLInputElement.prototype,
-        'value',
-      ).set.call(input, value);
-      input.dispatchEvent(new h.window.Event('input', { bubbles: true }));
-    });
+    await typeSearch(h, value);
     await act(async () => t.mock.timers.runAll());
     if (value)
       assert.equal(
@@ -165,7 +171,6 @@ for (const [sort, label, field] of [
 for (const mobile of [false, true]) {
   test(`${mobile ? 'mobile' : 'desktop'} users can find, inspect, copy and download an icon`, async (t) => {
     const h = await mountApp(t, 'https://example.test/icons/', { mobile });
-    const { downloads } = captureDownloads(t, h.window);
     const copied = [];
     Object.defineProperty(h.window.navigator, 'clipboard', {
       configurable: true,
@@ -232,16 +237,12 @@ for (const mobile of [false, true]) {
     );
     await click(copyButton);
     assert.deepEqual(copied, [sourceSvg]);
-    await click(
-      h.document.querySelector('#inspector button[aria-label="Download SVG"]'),
+    assertIconDownload(
+      h.document.querySelector(
+        '#inspector a[aria-label="Download SVG"][download]',
+      ),
+      icon,
     );
-    assert.equal(downloads.length, 1);
-    assert.equal(downloads[0].filename, icon.filename);
-    assert.equal(
-      downloads[0].href,
-      `https://example.test/icon-sources/${icon.sha256}.svg`,
-    );
-    assert.equal(downloads[0].blob, undefined);
     // Clipboard denial must report failure rather than claiming another success.
     h.window.navigator.clipboard.writeText = async () => {
       throw new Error('denied');
@@ -385,18 +386,43 @@ test('a pending SVG copy closes the menu and retries from the same toast', async
   assert.doesNotMatch(toast.textContent, /Retry/);
 });
 
-test('a category link shows its icons without a request', async (t) => {
+test('Reset clears a pending search before the URL changes', async (t) => {
+  const h = await mountApp(t, 'https://example.test/icons/');
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const input = await typeSearch(h, 'no-such-fyicon-987654321');
+  assert.equal(h.tiles.length, 0);
+  await click(
+    [...h.document.querySelectorAll('button')].find(
+      (button) => button.textContent === 'Reset filters',
+    ),
+  );
+  assert.equal(input.value, '');
+  assert.equal(h.tiles.length, h.catalog.icons.length);
+  await act(async () => t.mock.timers.runAll());
+  assert.equal(h.window.location.search, '');
+});
+
+test('a category link shows its icons and reselecting it cancels a pending search', async (t) => {
   const [{ id }] = categoryRules.categories;
   const h = await mountApp(t, `https://example.test/icons/?category=${id}`);
   const category = pickCategory(h.catalog, id);
+  const expected = category.icons.map(({ id }) => id).sort();
   assert.deepEqual(h.requests, []);
-  assert.deepEqual(tileIds(h), category.icons.map(({ id }) => id).sort());
-  assert.equal(
-    h.document.querySelector(
-      `[role="listbox"][aria-label="Icon categories"] [role="option"][aria-label="${category.name}"]`,
-    ).textContent,
-    `${category.name}${category.icons.length}`,
+  assert.deepEqual(tileIds(h), expected);
+  const option = h.document.querySelector(
+    `[role="listbox"][aria-label="Icon categories"] [role="option"][aria-label="${category.name}"]`,
   );
+  assert.equal(option.textContent, `${category.name}${category.icons.length}`);
+
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const input = await typeSearch(h, 'no-such-fyicon-987654321');
+  assert.equal(h.tiles.length, 0);
+  await click(option);
+  assert.equal(input.value, '');
+  assert.deepEqual(tileIds(h), expected);
+  await act(async () => t.mock.timers.runAll());
+  assert.equal(h.window.location.search, `?category=${id}`);
+  assert.equal(h.window.history.length, 1);
 });
 
 test('the category list is one tab stop that browses with keys and selects on Enter', async (t) => {
@@ -653,7 +679,6 @@ test('a search lists names that start a word with the query before names that co
 test('users can filter, save and remove icons, then export the selection or full library', async (t) => {
   const h = await mountApp(t, 'https://example.test/icons/', { actions: true });
   const category = pickCategory(h.catalog);
-  const { downloads, nextDownload } = captureDownloads(t, h.window);
   let copiedCommand;
   Object.defineProperty(h.window.navigator, 'clipboard', {
     configurable: true,
@@ -707,6 +732,7 @@ test('users can filter, save and remove icons, then export the selection or full
   );
   await click(dialog.querySelector('[data-remove-icon]'));
   assert.equal(dialog.querySelectorAll('li').length, 1);
+  assertIconDownload(dialog.querySelector('li a[download]'), selected[1]);
   await copyShadcnCommand();
   assert.equal(
     copiedCommand,
@@ -726,7 +752,7 @@ test('users can filter, save and remove icons, then export the selection or full
     if (String(url).includes('/icon-sources/')) await sourceGate.promise;
     return fetchSource(url, ...args);
   });
-  const selectedDownload = nextDownload();
+  const { downloads, completed } = captureSelectionDownload(t, h.window);
   await click(dialog.querySelector('button[data-download-icons="selected"]'));
   assert.equal(
     downloads.length,
@@ -735,8 +761,9 @@ test('users can filter, save and remove icons, then export the selection or full
   );
   await act(async () => {
     sourceGate.resolve();
-    await selectedDownload;
+    await completed;
   });
+  assert.equal(downloads.length, 1);
   assert.equal(downloads[0].filename, 'fyicons-selected.zip');
   const { blob } = downloads[0];
   assert.equal(blob.type, 'application/zip');
@@ -746,15 +773,10 @@ test('users can filter, save and remove icons, then export the selection or full
   const { categories, ...expectedIcon } = selected[1];
   assert.ok(categories.includes(category.id));
   assert.deepEqual(manifest.icons, [expectedIcon]);
-  const fullDownload = nextDownload();
-  await click(h.document.querySelector('button[data-download-icons="all"]'));
-  await act(async () => {
-    await fullDownload;
-  });
-  assert.equal(downloads.length, 2);
-  assert.equal(downloads[1].filename, 'fyicons.zip');
-  assert.equal(downloads[1].href, 'https://example.test/downloads/fyicons.zip');
-  assert.equal(downloads[1].blob, undefined, 'full ZIP is served as a file');
+  const fullDownload = h.document.querySelector('a[data-download-icons="all"]');
+  assert.ok(fullDownload, 'full library download link exists');
+  assert.equal(fullDownload.download, 'fyicons.zip');
+  assert.equal(fullDownload.href, 'https://example.test/downloads/fyicons.zip');
   await h.remount();
   await click(h.document.querySelector('button[data-selection-trigger]'));
   const restored = h.document.querySelectorAll(
@@ -783,11 +805,11 @@ test('the icon grid has two tab stops: arrows follow the layout, the active tile
       list.flatMap((element, index) => (element.tabIndex === 0 ? [index] : [])),
     );
   assert.deepEqual(stops(), [[0], [0]]);
-  // jsdom has no layout. Place the tiles in rows of four, so that the last row
-  // is short.
-  const columns = 4;
+  // Pick a layout with a short last row as the catalog grows.
+  assert.ok(tiles.length > 0);
+  let columns = 4;
+  while (tiles.length % columns === 0) columns++;
   const last = tiles.length - 1;
-  assert.notEqual(tiles.length % columns, 0);
   const measure = h.window.Element.prototype.getBoundingClientRect;
   t.mock.method(
     h.window.Element.prototype,

@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 import { loadRegistryItem } from 'shadcn/registry';
+import { browserPage } from '../tests/package/helpers/browser-element.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const run = (command, args, cwd = root, env = {}) =>
@@ -51,6 +52,7 @@ assert.equal(
   fileNames.filter((file) => /^dist\/icons\/.*\.js$/.test(file)).length,
   manifest.icons.length,
 );
+assert.ok(fileNames.includes('dist/fyicons.js'));
 const scratch = await mkdtemp(path.join(tmpdir(), 'fyicons-consumers-'));
 console.log(`Fresh consumers: ${scratch}`);
 // Resolve two items with shadcn's source loader. Temporary payloads let the
@@ -80,6 +82,41 @@ const write = async (cwd, file, content) => {
     typeof content === 'string' ? content : JSON.stringify(content, null, 2),
   );
 };
+async function verifyBrowserBundle(installed) {
+  const script = await readFile(
+    path.join(installed, 'dist/fyicons.js'),
+    'utf8',
+  );
+  const { window, document, warnings } = browserPage('', script);
+  try {
+    assert.equal(window.FYIcons.version, pkg.version);
+    assert.deepEqual(
+      [...window.FYIcons.names],
+      manifest.icons.map(({ name }) => name),
+    );
+    const element = document.createElement('fy-icon');
+    const source = document.createElement('template');
+    for (const icon of manifest.icons) {
+      element.name = icon.name;
+      if (!element.isConnected) document.body.append(element);
+      source.innerHTML = await readFile(
+        path.join(root, 'icons', icon.filename),
+        'utf8',
+      );
+      const expected = source.content.firstElementChild;
+      expected.setAttribute('aria-hidden', 'true');
+      expected.setAttribute('part', 'svg');
+      assert.ok(
+        expected.isEqualNode(element.shadowRoot.firstElementChild),
+        `${icon.name}: the browser bundle must draw the source artwork`,
+      );
+    }
+    assert.deepEqual(warnings, []);
+  } finally {
+    window.close();
+  }
+}
+
 const smoke = `import assert from 'node:assert/strict';
 import { act, createElement, createRef } from 'react';
 import { renderToString } from 'react-dom/server';
@@ -193,6 +230,8 @@ for (const reactVersion of ['18.3.1', sitePkg.dependencies.react]) {
       `${icon.filename}: export must only add default classes`,
     );
   }
+  // The classic script is identical for both React consumers.
+  if (isNext) await verifyBrowserBundle(installed);
   await write(
     cwd,
     'react-composition.mjs',
@@ -539,6 +578,7 @@ await write(path.join(root, 'artifacts'), 'verification.json', {
     'event handlers',
     'accessible names',
     'decorative defaults and icon classes',
+    'browser bundle artwork',
     'NodeNext types',
     'Bundler types',
     'Vite tree shaking',

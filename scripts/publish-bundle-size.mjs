@@ -6,58 +6,21 @@ import {
   renderBundleComment,
   validateBundleReport,
 } from './lib/bundle-size.mjs';
+import { publishReportComment } from './lib/pr-comment.mjs';
 
 export async function publishBundleSize({ report, repository, run, api }) {
   validateBundleReport(report);
-  if (
-    run.conclusion !== 'success' ||
-    run.head_repository?.full_name !== repository ||
-    !['pull_request', 'workflow_dispatch'].includes(run.event) ||
-    (run.event === 'pull_request' ? report.head : report.workflowSha) !==
-      run.head_sha
-  )
-    throw new Error('Report does not match its successful workflow.');
   const body = renderBundleComment(report, repository, run.id);
-  const prPath = `/repos/${repository}/pulls/${report.number}`;
-  const isCurrent = (pr) =>
-    pr.state === 'open' &&
-    pr.head.repo?.full_name === repository &&
-    pr.base.repo.full_name === repository &&
-    pr.head.sha === report.head &&
-    pr.base.sha === report.baseTip;
-  if (!isCurrent(await api('GET', prPath))) return { skipped: true };
-  const comparison = await api(
-    'GET',
-    `/repos/${repository}/compare/${report.baseTip}...${report.head}`,
-  );
-  if (comparison.merge_base_commit?.sha !== report.base)
-    throw new Error('Invalid comparison base.');
-  let previous;
-  for (let page = 1; ; page++) {
-    const comments = await api(
-      'GET',
-      `/repos/${repository}/issues/${report.number}/comments?per_page=100&page=${page}`,
-    );
-    previous ??= comments.find(
-      (comment) =>
-        comment.user.login === 'github-actions[bot]' &&
-        comment.body.startsWith(bundleSizeMarker + '\n'),
-    );
-    if (comments.length < 100) break;
-  }
-  if (!isCurrent(await api('GET', prPath))) return { skipped: true };
-  const saved = previous
-    ? await api(
-        'PATCH',
-        `/repos/${repository}/issues/comments/${previous.id}`,
-        { body },
-      )
-    : await api(
-        'POST',
-        `/repos/${repository}/issues/${report.number}/comments`,
-        { body },
-      );
-  return { url: saved.html_url };
+  return publishReportComment({
+    report,
+    repository,
+    run,
+    api,
+    marker: bundleSizeMarker,
+    body,
+    events: ['pull_request', 'workflow_dispatch'],
+    headSha: run.event === 'pull_request' ? report.head : report.workflowSha,
+  });
 }
 
 async function main() {

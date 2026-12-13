@@ -21,6 +21,7 @@ const sizes = {
   svg: { raw: 200, gzip: 100, count: 2 },
   react: { raw: 300, gzip: 150, count: 2 },
   client: { raw: 400, gzip: 200, count: 3 },
+  browser: { raw: 0, gzip: 0, count: 0 },
 };
 const report = {
   version: 1,
@@ -35,6 +36,7 @@ const report = {
     ...sizes,
     svg: { raw: 100, gzip: 50, count: 1 },
     react: { raw: 330, gzip: 165, count: 2 },
+    browser: { raw: 510, gzip: 210, count: 1 },
   },
 };
 const pr = {
@@ -50,7 +52,7 @@ const run = {
   head_repository: { full_name: repository },
 };
 
-test('measures published SVGs and real minified React bundles with the runtime external', async () => {
+test('measures published SVGs, minified React bundles and the optional classic script', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'bundle-size-test-'));
   try {
     const pkg = path.join(root, 'packages/fyicons');
@@ -82,7 +84,19 @@ test('measures published SVGs and real minified React bundles with the runtime e
       'React must remain external',
     );
     assert.ok(measured.client.raw > measured.react.raw);
-    assert.deepEqual(await measureBundles(root, rolldown), measured);
+    assert.deepEqual(measured.browser, { raw: 0, gzip: 0, count: 0 });
+    const script = Buffer.from(
+      '/* keep this comment */\nwindow.FYIcons = {};\n',
+    );
+    await writeFile(path.join(pkg, 'dist', 'fyicons.js'), script);
+    assert.deepEqual(await measureBundles(root, rolldown), {
+      ...measured,
+      browser: {
+        raw: script.length,
+        gzip: gzipSync(script, { level: 9 }).length,
+        count: 1,
+      },
+    });
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -95,14 +109,17 @@ test('comment reports both sizes, signed changes, unchanged rows and a zero base
   assert.match(text, /\+30 B \(\+10.00%\)/);
   assert.match(text, /— \*\*0 B \(0.00%\)/);
   assert.match(text, /actions\/runs\/123/);
+  assert.match(text, /dist\/fyicons\.js.*0 B → 510 B.*0 B → 210 B/);
   const larger = {
     ...report,
     before: {
+      ...sizes,
       svg: { raw: 1000, gzip: 999, count: 2 },
       react: { raw: 42221, gzip: 1000, count: 2 },
       client: { raw: 1000, gzip: 1000, count: 3 },
     },
     after: {
+      ...sizes,
       svg: { raw: 1001, gzip: 1000, count: 2 },
       react: { raw: 40468, gzip: 1001, count: 2 },
       client: { raw: 3000, gzip: 1000, count: 3 },
@@ -130,6 +147,10 @@ test('comment reports both sizes, signed changes, unchanged rows and a zero base
     { ...report, tools: { node: '<img>', rolldown: '1' } },
     { ...report, after: { ...sizes, svg: { raw: -1, gzip: 4, count: 2 } } },
     { ...report, after: { ...sizes, react: { raw: 1.5, gzip: 4, count: 2 } } },
+    {
+      ...report,
+      after: { ...sizes, browser: { raw: '1', gzip: 4, count: 1 } },
+    },
   ])
     assert.throws(() => validateBundleReport(invalid), /Invalid bundle/);
 });

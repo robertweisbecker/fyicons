@@ -15,8 +15,11 @@
 .keycap-field-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 8px;
   width: 100%;
+  /* Align the taller palette picker with the card header and leave space for Inspect. */
+  margin-block: -6px 6px;
+  padding-inline-end: 6.25rem;
   color: #28332c;
   color: oklch(
     from var(--field-color) clamp(0.2, (0.65 - l) * 100, 0.97) 0.01 h
