@@ -9,14 +9,18 @@ import { GlobalSearch } from '@/components/site/Search';
 import { SearchTriggerContext } from '@/components/site/SearchTrigger';
 import { ToastProvider } from '@/components/ui/toast';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { usePreference } from '@/lib/preferences';
+import { usePreference } from '@ui-sdk/react/preferences';
+import { useShortcut } from '@ui-sdk/react/shortcuts';
+import { themePreference } from '@/lib/preferences';
 import { isEditableTarget } from '@/lib/keyboard';
 import { isSameRoute } from '@/lib/navigation';
-import { isTheme, themeStorageKey, type Theme } from '@/lib/theme';
+import type { Theme } from '@/lib/theme';
 import {
   IconInspectionProvider,
   useIconInspection,
 } from '@/lib/icon-inspection';
+
+const outsideWidgets = () => !isEditableTarget(document.activeElement);
 
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
@@ -30,11 +34,7 @@ function SiteContent({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const inspection = useIconInspection();
-  const [theme, setTheme] = usePreference<Theme>(
-    themeStorageKey,
-    'light',
-    isTheme,
-  );
+  const { value: theme } = usePreference(themePreference);
   const [searchOpen, setSearchOpen] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const returnFocus = useRef<HTMLElement>(null);
@@ -51,27 +51,29 @@ function SiteContent({ children }: { children: ReactNode }) {
   }
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#0a0a0a' : '#f5f5f5');
-  }, [theme]);
-
-  useEffect(() => {
-    const key = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || isEditableTarget(event.target)) return;
-      const shortcut =
-        (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
-      const slash =
-        event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey;
-      if (!shortcut && !slash) return;
-      event.preventDefault();
-      if (shortcut && searchOpen) setSearchOpen(false);
-      else openSearch();
+    const apply = ({ value }: { value: Theme }) => {
+      document.documentElement.dataset.theme = value;
+      document
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute('content', value === 'dark' ? '#0a0a0a' : '#f5f5f5');
     };
-    document.addEventListener('keydown', key);
-    return () => document.removeEventListener('keydown', key);
-  });
+    apply(themePreference.get());
+    return themePreference.subscribe(apply);
+  }, []);
+
+  useShortcut(
+    'mod+k',
+    () => (searchOpen ? setSearchOpen(false) : openSearch()),
+    {
+      when: () => searchOpen || outsideWidgets(),
+      description: 'Open or close the icon search',
+    },
+  );
+  const slash = () => (searchOpen ? input.current?.focus() : openSearch());
+  const slashOptions = { when: outsideWidgets, description: 'Search icons' };
+  useShortcut('/', slash, slashOptions);
+  // Layouts such as German type a slash with Shift.
+  useShortcut('shift+/', slash, slashOptions);
 
   return (
     <ToastProvider>
@@ -89,7 +91,9 @@ function SiteContent({ children }: { children: ReactNode }) {
           </a>
           <SiteHeader
             theme={theme}
-            toggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            toggleTheme={() =>
+              themePreference.set(theme === 'dark' ? 'light' : 'dark')
+            }
           />
           <GlobalSearch
             open={searchOpen}

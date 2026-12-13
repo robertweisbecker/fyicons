@@ -7,10 +7,9 @@ import {
 import { play } from '@/lib/sounds';
 import { palettes, type PaletteName } from '@/examples/keycaps/palettes';
 
-const items = (Object.keys(palettes) as PaletteName[]).map((name) => ({
-  label: name,
-  value: name,
-}));
+const items = Object.keys(palettes)
+  .filter((name): name is PaletteName => name in palettes)
+  .map((name) => ({ label: name, value: name }));
 
 function Swatch({ name }: { name: PaletteName }) {
   const { background, case: shell, command, secondary } = palettes[name];

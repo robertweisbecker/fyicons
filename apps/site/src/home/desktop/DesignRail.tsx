@@ -1,20 +1,13 @@
 import { createIconLookup } from '@/components/icon-lookup';
-import { createGlyph } from '@/home/Study';
-import {
-  IconFile,
-  IconSparkle,
-  IconCirclePlus,
-  IconToolbox,
-  IconLineHorizontal,
-  IconToken,
-  IconBookOpen3,
-} from 'fyicons';
+import { createGlyph } from '@/home/DemoControls';
+import { cn } from '@/lib/utils';
+import * as fy from 'fyicons';
 
 /** The compact rail moved from the standalone Examples study. */
 export function DesignRail() {
   return (
     <div
-      className="flex w-10 shrink-0 flex-col items-center gap-3 border-r border-line bg-surface px-1 py-2 text-[10px] text-muted @3xl/window:w-15 @3xl/window:px-2"
+      className="flex w-10 shrink-0 flex-col items-center gap-3 overflow-y-auto overscroll-contain border-r border-line bg-surface px-1 py-2 text-[10px] text-muted @3xl/window:w-15 @3xl/window:px-2"
       aria-label="Design navigation"
       data-figma-id="732:5383"
     >
@@ -37,13 +30,11 @@ export function DesignRail() {
         >
           <Glyph
             name={icon}
-            className={
-              label === 'File'
-                ? 'size-6 rounded-md bg-selection text-control-accent @3xl/window:size-7'
-                : !label
-                  ? 'text-border'
-                  : ''
-            }
+            className={cn(
+              label === 'File' &&
+                'size-6 rounded-md bg-selection text-control-accent @3xl/window:size-7',
+              !label && 'text-border',
+            )}
           />
           {label && (
             <span
@@ -59,13 +50,13 @@ export function DesignRail() {
 }
 
 const Icon = createIconLookup({
-  file: IconFile,
-  sparkle: IconSparkle,
-  'circle-plus': IconCirclePlus,
-  toolbox: IconToolbox,
-  'line-horizontal': IconLineHorizontal,
-  token: IconToken,
-  'book-open-3': IconBookOpen3,
+  file: fy.IconFile,
+  sparkle: fy.IconSparkle,
+  'circle-plus': fy.IconCirclePlus,
+  toolbox: fy.IconToolbox,
+  'line-horizontal': fy.IconLineHorizontal,
+  token: fy.IconToken,
+  'book-open-3': fy.IconBookOpen3,
 });
 
 const Glyph = createGlyph(Icon);

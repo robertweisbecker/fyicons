@@ -387,9 +387,72 @@ test('a category link shows its icons without a request', async (t) => {
   assert.deepEqual(tileIds(h), category.icons.map(({ id }) => id).sort());
   assert.equal(
     h.document.querySelector(
-      `[aria-label="Icon categories"] button[aria-label="${category.name}"]`,
+      `[role="listbox"][aria-label="Icon categories"] [role="option"][aria-label="${category.name}"]`,
     ).textContent,
     `${category.name}${category.icons.length}`,
+  );
+});
+
+test('the category list is one tab stop that browses with keys and selects on Enter', async (t) => {
+  const h = await mountApp(t, 'https://example.test/icons/');
+  const { KeyboardEvent } = h.window;
+  const list = h.document.querySelector(
+    '[role="listbox"][aria-label="Icon categories"]',
+  );
+  const options = [...list.querySelectorAll('[role="option"]')];
+  const names = options.map((option) => option.getAttribute('aria-label'));
+  assert.equal(names[0], 'All');
+  assert.ok(names.every((name) => !/\d/.test(name)));
+  assert.deepEqual(
+    options.map((option) => option.tabIndex),
+    options.map((_, index) => (index === 0 ? 0 : -1)),
+  );
+  assert.equal(options[0].getAttribute('aria-selected'), 'true');
+
+  const press = (key) =>
+    act(async () =>
+      h.document.activeElement.dispatchEvent(
+        new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }),
+      ),
+    );
+  await act(async () => options[0].focus());
+  await press('ArrowDown');
+  assert.equal(h.document.activeElement, options[1]);
+  const revealed = [];
+  t.mock.method(h.window.Element.prototype, 'scrollIntoView', function () {
+    revealed.push(this);
+  });
+  await press('End');
+  assert.equal(h.document.activeElement, options.at(-1));
+  assert.equal(revealed.at(-1), options.at(-1));
+  await press('Home');
+  assert.equal(h.document.activeElement, options[0]);
+  const letter = names.at(-1)[0].toLowerCase();
+  await press(letter);
+  assert.equal(
+    h.document.activeElement,
+    options.find(
+      (option, index) =>
+        index > 0 && names[index].toLowerCase().startsWith(letter),
+    ),
+  );
+  assert.equal(
+    new URLSearchParams(h.window.location.search).get('category'),
+    null,
+  );
+  assert.equal(h.tiles.length, h.catalog.icons.length);
+
+  const chosen = h.document.activeElement.getAttribute('aria-label');
+  await press('Enter');
+  const category = h.catalog.categories.find(({ name }) => name === chosen);
+  assert.equal(
+    new URLSearchParams(h.window.location.search).get('category'),
+    category.id,
+  );
+  assert.equal(h.document.activeElement.getAttribute('aria-selected'), 'true');
+  assert.equal(
+    list.querySelectorAll('[role="option"][aria-selected="true"]').length,
+    1,
   );
 });
 
@@ -431,7 +494,7 @@ test('users can filter, save and remove icons, then export the selection or full
   });
   await click(
     h.document.querySelector(
-      `[aria-label="Icon categories"] button[aria-label="${category.name}"]`,
+      `[role="listbox"][aria-label="Icon categories"] [role="option"][aria-label="${category.name}"]`,
     ),
   );
   assert.equal(
@@ -444,7 +507,12 @@ test('users can filter, save and remove icons, then export the selection or full
     .map((tile) => h.catalog.byId.get(tile.dataset.id));
   for (const icon of selected) {
     const tile = h.tiles.find((element) => element.dataset.id === icon.id);
-    await click(tile.parentElement.querySelector('[role="checkbox"]'));
+    const toggle = tile.parentElement.querySelector(
+      'button[aria-label^="Select "]',
+    );
+    await click(toggle);
+    assert.equal(toggle.getAttribute('aria-pressed'), 'true');
+    assert.equal(tile.getAttribute('aria-pressed'), 'false');
   }
   await click(h.document.querySelector('button[data-selection-trigger]'));
   const dialog = h.document.querySelector('[data-selection-dialog]');
@@ -525,5 +593,114 @@ test('users can filter, save and remove icons, then export the selection or full
     [...restored].map((button) => button.getAttribute('aria-label')),
     [`Remove ${h.catalog.getIconDisplayName(selected[1])}`],
     'only the remaining icon is restored from storage',
+  );
+});
+
+test('the icon grid has two tab stops: arrows follow the layout, the active tile and its toggle take Tab, and the open inspector follows focus', async (t) => {
+  const h = await mountApp(t, 'https://example.test/icons/');
+  const tiles = h.tiles;
+  assert.equal(tiles.length, h.catalog.icons.length);
+  const toggles = [
+    ...h.document.querySelectorAll(
+      '[data-icon-tile] button[aria-label^="Select "]',
+    ),
+  ];
+  assert.equal(toggles.length, tiles.length);
+  // The tile with the tab stop, and the toggle with the tab stop.
+  const stops = () =>
+    [tiles, toggles].map((list) =>
+      list.flatMap((element, index) => (element.tabIndex === 0 ? [index] : [])),
+    );
+  assert.deepEqual(stops(), [[0], [0]]);
+  // jsdom has no layout. Place the tiles in rows of four, so that the last row
+  // is short.
+  const columns = 4;
+  const last = tiles.length - 1;
+  assert.notEqual(tiles.length % columns, 0);
+  const measure = h.window.Element.prototype.getBoundingClientRect;
+  t.mock.method(
+    h.window.Element.prototype,
+    'getBoundingClientRect',
+    function () {
+      const index = tiles.indexOf(this);
+      if (index < 0) return measure.call(this);
+      const left = (index % columns) * 100;
+      const top = Math.floor(index / columns) * 100;
+      return { left, top, right: left + 80, bottom: top + 80 };
+    },
+  );
+  const key = async (name, init = {}) => {
+    const event = new h.window.KeyboardEvent('keydown', {
+      key: name,
+      bubbles: true,
+      cancelable: true,
+      ...init,
+    });
+    await act(async () => h.document.activeElement.dispatchEvent(event));
+    return event;
+  };
+  const focused = () => tiles.indexOf(h.document.activeElement);
+
+  await act(async () => tiles[0].focus());
+  const edge = await key('ArrowUp');
+  assert.equal(focused(), 0, 'Up on the first row stays');
+  assert.ok(edge.defaultPrevented, 'and does not scroll the page');
+  await key('ArrowLeft');
+  assert.equal(focused(), 0, 'Left on the first tile stays');
+  await key('ArrowRight');
+  assert.equal(focused(), 1);
+  await key('ArrowDown');
+  assert.equal(focused(), 1 + columns, 'Down moves one row');
+  await key('Home');
+  assert.equal(focused(), columns, 'Home goes to the start of the row');
+  await key('End');
+  assert.equal(focused(), 2 * columns - 1, 'End goes to the end of the row');
+  await key('ArrowRight');
+  assert.equal(focused(), 2 * columns, 'Right continues on the next row');
+  await key('End', { ctrlKey: true });
+  assert.equal(focused(), last);
+  await key('ArrowDown');
+  assert.equal(focused(), last, 'Down on the last row stays');
+  await key('ArrowUp');
+  await key('End');
+  await key('ArrowDown');
+  assert.equal(focused(), last, 'Down past a short last row goes to its end');
+  await key('Home', { metaKey: true });
+  assert.equal(focused(), 0);
+  assert.deepEqual(stops(), [[0], [0]]);
+
+  const space = await key(' ');
+  assert.ok(!space.defaultPrevented, 'Space on a tile is its native press');
+  assert.equal(toggles[0].getAttribute('aria-pressed'), 'false');
+  await key('ArrowRight');
+  assert.deepEqual(stops(), [[1], [1]], 'the toggle stop moves with the tile');
+  await click(toggles[1]);
+  assert.equal(toggles[1].getAttribute('aria-pressed'), 'true');
+  assert.equal(
+    h.document.querySelectorAll('.icon-tile[aria-pressed="true"]').length,
+    0,
+    'neither focus nor a toggle opens the inspector',
+  );
+  await act(async () => toggles[3].focus());
+  assert.deepEqual(stops(), [[3], [3]], 'a focused toggle takes the tab stop');
+  await act(async () => toggles[1].focus());
+  await key('ArrowDown');
+  assert.equal(
+    focused(),
+    1 + columns,
+    'an arrow on a toggle moves from its tile',
+  );
+  await key('ArrowUp');
+
+  await click(tiles[1]);
+  assert.equal(tiles[1].getAttribute('aria-pressed'), 'true');
+  // The inspector takes focus when it opens.
+  await act(async () => tiles[1].focus());
+  await key('ArrowRight');
+  assert.equal(focused(), 2);
+  assert.deepEqual(
+    tiles.filter((tile) => tile.getAttribute('aria-pressed') === 'true'),
+    [tiles[2]],
+    'the open inspector follows focus by one tile',
   );
 });

@@ -16,37 +16,34 @@ import { SearchTrigger } from '@/components/site/SearchTrigger';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { buttonVariants } from '@/components/ui/button';
 import catalogSummary from '@/data/catalog-summary.json';
-import { assetPath } from '@/lib/navigation';
 import { useReducedMotionPreference } from '@/lib/use-media-query';
 import { DesktopShowcase } from '@/home/desktop/DesktopShowcase';
-import { IconExampleCard } from '@/home/IconExampleCard';
+import { ForYou } from '@/home/ForYou';
 import { IconSpecimen } from '@/home/IconSpecimen';
-import '@/home/Landing.css';
-import {
-  IconEyeClosed,
-  IconEyePupil,
-  IconPenToolAlt,
-  IconArrowRight,
-  IconAtomReact,
-  IconAsterisk,
-  IconVectorSvg,
-  IconShapes,
-  IconGridRuler,
-  IconBorderWidth,
-} from 'fyicons';
+import * as fy from 'fyicons';
 
 const Icon = createIconLookup({
-  'eye-closed': IconEyeClosed,
-  'eye-pupil': IconEyePupil,
-  'pen-tool-alt': IconPenToolAlt,
-  'arrow-right': IconArrowRight,
-  'atom-react': IconAtomReact,
-  asterisk: IconAsterisk,
-  'vector-svg': IconVectorSvg,
-  shapes: IconShapes,
-  'grid-ruler': IconGridRuler,
-  'border-width': IconBorderWidth,
+  'eye-closed': fy.IconEyeClosed,
+  'eye-pupil': fy.IconEyePupil,
+  'pen-tool-alt': fy.IconPenToolAlt,
+  'arrow-right': fy.IconArrowRight,
+  'atom-react': fy.IconAtomReact,
+  asterisk: fy.IconAsterisk,
+  'vector-svg': fy.IconVectorSvg,
+  shapes: fy.IconShapes,
+  'grid-ruler': fy.IconGridRuler,
+  'border-width': fy.IconBorderWidth,
 });
+
+const features = [
+  {
+    icon: 'shapes',
+    label: `${catalogSummary.count.toLocaleString('en-US')} icons`,
+    className: 'text-lg tracking-tight',
+  },
+  { icon: 'grid-ruler', label: '16×16 grid', className: 'text-lg' },
+  { icon: 'border-width', label: '1px stroke', className: 'text-lg' },
+] as const;
 
 const loadVariants = () =>
   import('@/home/VariantExamples').then((module) => module.VariantExamples);
@@ -70,7 +67,7 @@ function BlinkingEyes() {
   const [closed, setClosed] = useState(false);
 
   useEffect(() => {
-    if (reducedMotion) return;
+    if (reducedMotion) return undefined;
 
     let timer: number;
     function scheduleBlink() {
@@ -117,23 +114,20 @@ export default function Landing() {
           className="mx-auto grid max-w-135 grid-cols-1 items-center gap-6 px-2 pt-8 pb-12 md:max-w-292 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-8 md:px-6 md:py-14 lg:gap-18 lg:px-8 lg:pt-18 lg:pb-16"
         >
           <div className="hero-copy pt-8 pb-0 md:pt-13 md:pb-7">
-            <h1 className="hero-headline text-[clamp(32px,7vw,48px)] leading-[1.125] tracking-[-0.035em] md:text-[clamp(28px,3.3vw,42px)]">
-              <span className="hero-headline-line font-normal">
+            <h1 className="hero-headline text-[clamp(32px,7vw,48px)] leading-[1.125] tracking-[-0.035em] max-[375px]:text-[8.5vw] md:text-[clamp(28px,3.3vw,42px)]">
+              <span className="block font-normal whitespace-nowrap">
                 Some icons I made{' '}
-                <span className="hero-pen-word">
+                <span className="relative inline-block">
                   for me,
-                  <Icon name="pen-tool-alt" className="hero-pen opacity-30" />
+                  {/* Match the Figma pen's arc to the f's terminal, in headline-relative units. */}
+                  <Icon
+                    name="pen-tool-alt"
+                    className="pointer-events-none absolute top-[-0.8631em] left-[-0.31em] size-[0.9524em] opacity-30"
+                  />
                 </span>
               </span>
-              <span className="hero-headline-line">
-                now <span className="font-bold text-ink">for you.</span>
-                <img
-                  src={assetPath('/favicon.svg')}
-                  alt=""
-                  width={16}
-                  height={16}
-                  className="ml-[0.19em] inline-block size-[0.9524em] align-[-0.12em]"
-                />
+              <span className="block whitespace-nowrap">
+                now <ForYou />
               </span>
             </h1>
 
@@ -257,21 +251,12 @@ export default function Landing() {
               Features
             </h2>
             <div className="grid grid-cols-3 border-y border-y-line py-10">
-              <div className="flex flex-col items-center gap-5">
-                <Icon name="shapes" className="size-8" />
-                <p className="text-lg tracking-tight">
-                  {catalogSummary.count.toLocaleString('en-US')} icons
-                </p>
-              </div>
-              <div className="flex flex-col items-center gap-5">
-                <Icon name="grid-ruler" className="size-8" />
-
-                <p className="text-lg">16×16 grid</p>
-              </div>
-              <div className="flex flex-col items-center gap-5">
-                <Icon name="border-width" className="size-8" />
-                <p className="text-lg">1px stroke</p>
-              </div>
+              {features.map(({ icon, label, className }) => (
+                <div key={icon} className="flex flex-col items-center gap-5">
+                  <Icon name={icon} className="size-8" />
+                  <p className={className}>{label}</p>
+                </div>
+              ))}
             </div>
           </div>
           <section

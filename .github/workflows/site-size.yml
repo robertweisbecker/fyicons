@@ -1,0 +1,52 @@
+name: Website page sizes
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    # The same scope as the website build check in pages.yml.
+    paths:
+      - apps/site/**
+      - packages/**
+      - icons/**
+      - scripts/**
+      - '*.json'
+      - .nvmrc
+      - .github/workflows/site-size.yml
+      - .github/workflows/site-size-comment.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-size-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  measure:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # The measurement code uses only Node built-ins, so this checkout needs
+      # no install. The script installs and builds each revision on its own.
+      - name: Build and measure the merge-base and head websites
+        env:
+          SITE_SIZE_PR: ${{ github.event.pull_request.number }}
+          SITE_SIZE_BASE: ${{ github.event.pull_request.base.sha }}
+          SITE_SIZE_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/compare-site-size.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-size
+          path: artifacts/site-size/
+          retention-days: 14
+          if-no-files-found: error

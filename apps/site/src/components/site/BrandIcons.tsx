@@ -5,8 +5,8 @@ type BrandIconProps = ComponentProps<'svg'> & {
 };
 
 function BrandIcon({ size = 16, ...props }: BrandIconProps) {
-  const hasLabel = Boolean(
-    props['aria-label']?.trim() || props['aria-labelledby']?.trim(),
+  const hasLabel = [props['aria-label'], props['aria-labelledby']].some(
+    (value) => Boolean(value?.trim()),
   );
 
   return (

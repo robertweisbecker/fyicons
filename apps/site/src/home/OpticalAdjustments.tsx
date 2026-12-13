@@ -6,22 +6,16 @@ import { ToggleGroup } from '@/components/ui/toggle-group';
 import { createDemoControls } from '@/home/DemoControls';
 import { OpticalStudy, StudyTile } from '@/home/optical/OpticalStudy';
 import { formatPixels } from '@/home/optical/OpticalDrawings';
-import {
-  IconApps,
-  IconFont,
-  IconGrid,
-  IconMath,
-  IconPointerSwarm,
-  IconShapes,
-} from 'fyicons';
+import { opticalTiles } from '@/home/optical/optical-tiles';
+import * as fy from 'fyicons';
 
 const Icon = createIconLookup({
-  apps: IconApps,
-  font: IconFont,
-  grid: IconGrid,
-  math: IconMath,
-  'pointer-swarm': IconPointerSwarm,
-  shapes: IconShapes,
+  apps: fy.IconApps,
+  font: fy.IconFont,
+  grid: fy.IconGrid,
+  math: fy.IconMath,
+  'pointer-swarm': fy.IconPointerSwarm,
+  shapes: fy.IconShapes,
 });
 
 function OpticalGrid({ children }: { children: ReactNode }) {
@@ -147,8 +141,7 @@ function CurvesCard() {
     <StudyTile
       className="@container/curves flex flex-col pb-6 @min-[900px]/study:col-span-2"
       captionClassName="mx-(--optical-pad) mt-auto pt-2 @xl/curves:absolute @xl/curves:start-(--optical-pad) @xl/curves:bottom-6 @xl/curves:m-0 @xl/curves:w-2/5"
-      title="Curves and ink traps"
-      description="Weight varies in typographic bowls, with thinning at intersections."
+      {...opticalTiles.curves}
       descriptionId={descriptionId}
     >
       <div className="me-(--optical-pad) grid w-4/5 max-w-72 justify-items-center gap-1 self-end">
@@ -218,18 +211,24 @@ function ShapeGuides() {
   );
 }
 
+const shapeOptions = [
+  { value: 'grid', label: 'Grid' },
+  { value: 'shapes', label: 'Shapes' },
+  { value: 'pointer-swarm', label: 'PointerSwarm' },
+  { value: 'apps', label: 'Apps' },
+  { value: 'math', label: 'Math' },
+] as const;
+
 function ShapesCard() {
   const descriptionId = useId();
   const previewId = useId();
-  const [icon, setIcon] = useState<
-    'grid' | 'shapes' | 'pointer-swarm' | 'apps' | 'math'
-  >('shapes');
+  const [icon, setIcon] =
+    useState<(typeof shapeOptions)[number]['value']>('shapes');
 
   return (
     <StudyTile
       className="flex flex-col gap-5 px-(--optical-pad) py-6"
-      title="Balanced shapes"
-      description="Round and pointed shapes extend past square bounds."
+      {...opticalTiles.shapes}
       descriptionId={descriptionId}
     >
       <div className="grid flex-1 place-items-center">
@@ -246,9 +245,6 @@ function ShapesCard() {
             <svg
               className="pointer-events-none absolute inset-0 size-full overflow-visible"
               viewBox="0 0 16 16"
-              // fill="none"
-              // stroke="currentColor"
-              // strokeWidth=".125"
               aria-hidden="true"
             >
               <ShapeGuides />
@@ -258,26 +254,12 @@ function ShapesCard() {
             aria-label="Balanced shape example"
             value={[icon]}
             onValueChange={([value]) => {
-              if (
-                value === 'grid' ||
-                value === 'shapes' ||
-                value === 'apps' ||
-                value === 'pointer-swarm' ||
-                value === 'math'
-              )
-                setIcon(value);
+              const option = shapeOptions.find((item) => item.value === value);
+              if (option) setIcon(option.value);
             }}
             className="rounded-xl bg-inset p-1"
           >
-            {(
-              [
-                { value: 'grid', label: 'Grid' },
-                { value: 'shapes', label: 'Shapes' },
-                { value: 'pointer-swarm', label: 'PointerSwarm' },
-                { value: 'apps', label: 'Apps' },
-                { value: 'math', label: 'Math' },
-              ] as const
-            ).map(({ value, label }) => (
+            {shapeOptions.map(({ value, label }) => (
               <DemoToggle
                 key={value}
                 value={value}

@@ -14,6 +14,7 @@ import {
   PlayDrawing,
   WarningDrawing,
 } from '@/home/optical/OpticalDrawings';
+import { opticalTiles } from '@/home/optical/optical-tiles';
 import '@/home/optical/OpticalStudy.css';
 
 export function StudyTile({
@@ -87,8 +88,7 @@ export function OpticalStudy({
         <StudyTile
           className="col-span-full grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center gap-(--optical-pad) px-(--optical-pad) @min-[900px]/study:col-span-2"
           captionClassName="col-start-1 row-start-1"
-          title="Optical centering"
-          description="Alignment baked into icons, so you don't have to think about it."
+          {...opticalTiles.centering}
           onReplay={animate ? replayCenter : undefined}
         >
           <DrawingStage
@@ -103,8 +103,7 @@ export function OpticalStudy({
         <StudyTile
           className="col-span-full min-h-95 @min-[900px]/study:col-span-1"
           captionClassName="absolute inset-x-(--optical-pad) bottom-6"
-          title="Ovals & overshoots"
-          description="Dots and terminals with added weight for legibility at small sizes."
+          {...opticalTiles.overshoots}
           onReplay={animate ? replayWarning : undefined}
         >
           <DrawingStage

@@ -1,13 +1,7 @@
 'use client';
 
-import {
-  Suspense,
-  useState,
-  useSyncExternalStore,
-  type ReactNode,
-} from 'react';
-
-const subscribe = () => () => {};
+import { Suspense, useState, type ReactNode } from 'react';
+import { useHydrated } from '@/lib/use-hydrated';
 
 /**
  * Shows a fallback while a navigation within the site loads a heavy route. The
@@ -21,13 +15,9 @@ export function NavigationBoundary({
   fallback: ReactNode;
   children: ReactNode;
 }) {
-  const prerendered = useSyncExternalStore(
-    subscribe,
-    () => false,
-    () => true,
-  );
+  const hydrated = useHydrated();
   // Keep the first answer. A later change would remount the route.
-  const [inline] = useState(prerendered);
+  const [inline] = useState(!hydrated);
   return inline ? (
     children
   ) : (

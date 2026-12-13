@@ -12,8 +12,8 @@ type ArchiveMetadata = {
 };
 
 /** Preserve the catalog's classed SVG exports and their matching checksums. */
-export function createIconArchive<T extends ArchiveIcon>(
-  selection: readonly T[],
+export function createIconArchive(
+  selection: readonly ArchiveIcon[],
   metadata: ArchiveMetadata,
   readme: string,
   license: string,

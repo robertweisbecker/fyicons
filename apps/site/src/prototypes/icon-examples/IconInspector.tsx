@@ -2,8 +2,9 @@
 
 import { useEffect, useImperativeHandle, useState, type Ref } from 'react';
 import { DialRoot, useDialKitController, type DialConfig } from 'dialkit';
+import { usePreference } from '@ui-sdk/react/preferences';
 import { icons } from '@/lib/catalog';
-import { useTheme } from '@/lib/use-theme';
+import { themePreference } from '@/lib/preferences';
 import type { IconMapping } from '@/prototypes/icon-examples/model';
 import 'dialkit/styles.css';
 
@@ -47,7 +48,7 @@ export function IconInspector({
       }) satisfies DialConfig,
   );
   const dial = useDialKitController(name, config, { id });
-  const theme = useTheme();
+  const theme = usePreference(themePreference).value;
   useImperativeHandle(
     ref,
     () => ({ assign: (name: string) => dial.setValue('icon', name) }),

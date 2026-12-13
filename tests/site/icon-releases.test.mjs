@@ -10,6 +10,7 @@ test('icon tiles announce additions in the latest two minor release lines and in
   const { icons } = await fixture.load('lib/catalog.ts');
   const { default: history } = await fixture.load('data/icon-releases.json');
   const { IconTile } = await fixture.load('components/browser/IconTile.tsx');
+  const { GridFocusRoot } = await fixture.load('components/GridFocus.tsx');
   const { IconReleaseInfo } = await fixture.load(
     'components/browser/IconReleaseInfo.tsx',
   );
@@ -39,12 +40,16 @@ test('icon tiles announce additions in the latest two minor release lines and in
   assert.ok(samples.size, 'Release history supplies representative icons');
   for (const [kind, { icon, added, updated }] of samples) {
     fixture.window.document.body.innerHTML = renderToStaticMarkup(
-      createElement(IconTile, {
-        icon,
-        inspected: false,
-        selected: false,
-        inspect() {},
-      }),
+      createElement(
+        GridFocusRoot,
+        null,
+        createElement(IconTile, {
+          icon,
+          inspected: false,
+          selected: false,
+          inspect() {},
+        }),
+      ),
     );
     const tile = fixture.window.document.querySelector('.icon-tile');
     assert.equal(

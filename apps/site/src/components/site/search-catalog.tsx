@@ -1,35 +1,18 @@
 import { Autocomplete } from '@base-ui/react/autocomplete';
-import { useState, useEffect } from 'react';
 import { CatalogIcon } from '@/components/CatalogIcon';
 import { icons, getIconDisplayName, type IconRecord } from '@/lib/catalog';
 import { searchIcons } from '@/lib/icon-search';
+import { useMediaQuery } from '@/lib/use-media-query';
 
 // Tailwind's lg, md, and sm viewport breakpoints. Base UI needs the same
 // column count for the rendered rows and arrow-key navigation.
-const gridBreakpoints = [
-  { query: '(min-width: 64rem)', columns: 8 },
-  { query: '(min-width: 48rem)', columns: 6 },
-  { query: '(min-width: 40rem)', columns: 4 },
-];
-
-function getSearchColumns() {
-  return (
-    gridBreakpoints.find(({ query }) => matchMedia(query).matches)?.columns ?? 3
-  );
-}
-
 function useSearchColumns() {
-  const [columns, setColumns] = useState(8);
-  useEffect(() => {
-    const queries = gridBreakpoints.map(({ query }) => matchMedia(query));
-    const update = () => setColumns(getSearchColumns());
-    update();
-    queries.forEach((query) => query.addEventListener('change', update));
-    return () => {
-      queries.forEach((query) => query.removeEventListener('change', update));
-    };
-  }, []);
-  return columns;
+  const lg = useMediaQuery('(min-width: 64rem)');
+  const md = useMediaQuery('(min-width: 48rem)');
+  const sm = useMediaQuery('(min-width: 40rem)');
+  if (lg) return 8;
+  if (md) return 6;
+  return sm ? 4 : 3;
 }
 
 export function SearchResults({

@@ -11,6 +11,28 @@ export const guides = {
 export type Guide = keyof typeof guides;
 export const guideStrokeWidth = 1;
 
+function isGuide(key: string): key is Guide {
+  return key in guides;
+}
+export const guideShapes = Object.keys(guides).filter(isGuide);
+
+/** Outer dimensions, including the centered 1px stroke. */
+export function guideDimensions(shape: Guide) {
+  const { width, height } = guides[shape];
+  return `${width + guideStrokeWidth} × ${height + guideStrokeWidth}`;
+}
+
+export function GuideCaption({ shape }: { shape: Guide }) {
+  return (
+    <figcaption className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
+      <span>{guides[shape].label}</span>
+      <span className="font-mono text-xs text-muted">
+        {guideDimensions(shape)}
+      </span>
+    </figcaption>
+  );
+}
+
 export function GuideShape({
   shape,
   outerBounds = false,

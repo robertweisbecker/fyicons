@@ -1,5 +1,19 @@
 import { IconExampleCard, VariantExampleGrid } from '@/home/IconExampleCard';
-import { guides, guideStrokeWidth } from '@/home/construction-guides';
+import { guideShapes, GuideCaption } from '@/home/construction-guides';
+import { opticalTiles } from '@/home/optical/optical-tiles';
+
+const opticalPlaceholderTiles = [
+  {
+    ...opticalTiles.centering,
+    size: 'h-65 @min-[600px]/study:h-95 @min-[900px]/study:col-span-2',
+  },
+  { ...opticalTiles.overshoots, size: 'h-95' },
+  { ...opticalTiles.shapes, size: 'h-83' },
+  {
+    ...opticalTiles.curves,
+    size: 'h-95 @min-[900px]/study:col-span-2 @min-[900px]/study:h-83',
+  },
+];
 
 export function VariantPlaceholder() {
   return (
@@ -24,15 +38,10 @@ export function ConstructionPlaceholder() {
       aria-busy="true"
       className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4"
     >
-      {Object.values(guides).map(({ label, width, height }) => (
-        <figure key={label} className="min-w-0 space-y-3">
+      {guideShapes.map((shape) => (
+        <figure key={shape} className="min-w-0 space-y-3">
           <div className="aspect-square rounded-2xl bg-surface" />
-          <figcaption className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
-            <span>{label}</span>
-            <span className="font-mono text-xs text-muted">
-              {width + guideStrokeWidth} × {height + guideStrokeWidth}
-            </span>
-          </figcaption>
+          <GuideCaption shape={shape} />
         </figure>
       ))}
     </div>
@@ -50,28 +59,7 @@ export function OpticalPlaceholder() {
         </p>
       </div>
       <div className="grid grid-cols-1 gap-3.5 @min-[600px]/study:grid-cols-2 @min-[900px]/study:grid-cols-3">
-        {[
-          [
-            'Optical centering',
-            "Alignment baked into icons, so you don't have to think about it.",
-            'h-65 @min-[600px]/study:h-95 @min-[900px]/study:col-span-2',
-          ],
-          [
-            'Ovals & overshoots',
-            'Dots and terminals with added weight for legibility at small sizes.',
-            'h-95',
-          ],
-          [
-            'Balanced shapes',
-            'Round and pointed shapes extend past square bounds.',
-            'h-83',
-          ],
-          [
-            'Curves and ink traps',
-            'Weight varies in typographic bowls, with thinning at intersections.',
-            'h-95 @min-[900px]/study:col-span-2 @min-[900px]/study:h-83',
-          ],
-        ].map(([title, description, size]) => (
+        {opticalPlaceholderTiles.map(({ title, description, size }) => (
           <figure
             key={title}
             className={`flex items-end rounded-2xl bg-surface p-6 ${size}`}

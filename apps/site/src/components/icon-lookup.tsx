@@ -22,39 +22,30 @@ export function createIconRenderer<Name extends string = string>(
 ) {
   return memo(
     forwardRef<SVGSVGElement, IconProps<Name>>(function Icon(
-      { name, className = '', title, size, style, ...props },
+      { name, className, title, size, style, ...props },
       ref,
     ) {
       const { Component, sourceId } = resolve(name);
-
+      const named = Boolean(title) || Boolean(props['aria-label']);
+      const labelled = named || Boolean(props['aria-labelledby']);
+      // Generated icons default the size to 16 and set their own viewBox and fill.
       return (
         <Component
           {...props}
           ref={ref}
           size={size}
-          width={props.width ?? size ?? 16}
-          height={props.height ?? size ?? 16}
-          viewBox={props.viewBox ?? '0 0 16 16'}
-          fill={props.fill ?? 'none'}
-          aria-hidden={
-            props['aria-hidden'] ??
-            (title || props['aria-label'] || props['aria-labelledby']
-              ? undefined
-              : true)
-          }
+          aria-hidden={props['aria-hidden'] ?? (labelled ? undefined : true)}
           aria-label={props['aria-label'] ?? title}
-          role={
-            title || props['aria-label'] ? (props.role ?? 'img') : props.role
-          }
+          role={named ? (props.role ?? 'img') : props.role}
           focusable={props.focusable ?? false}
           data-source-id={sourceId}
           className={cn(
             'icon block shrink-0',
-            size == null ? 'size-4' : '',
+            size === undefined && 'size-4',
             className,
           )}
           style={
-            size == null
+            size === undefined
               ? style
               : {
                   width: props.width ?? size,

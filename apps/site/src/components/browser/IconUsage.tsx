@@ -18,7 +18,9 @@ function UsageSection({
   children: ReactNode;
 }) {
   return (
+    // Keep arrow keys in the code blocks from changing the inspected icon.
     <div
+      role="presentation"
       className="flex min-w-0 flex-col gap-1 p-1"
       onKeyDown={(event) => {
         if (arrowKeyStep(event.key)) event.stopPropagation();

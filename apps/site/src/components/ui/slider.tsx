@@ -7,17 +7,9 @@ export function SliderControl({
   getAriaValueText,
 }: Pick<Slider.Thumb.Props, 'getAriaValueText'>) {
   return (
-    <Slider.Control
-      className={cn(
-        'flex h-6 min-w-0 flex-1 touch-none items-center select-none',
-      )}
-    >
-      <Slider.Track
-        className={cn('relative h-1.5 w-full rounded-md bg-control-track/50')}
-      >
-        <Slider.Indicator
-          className={cn('rounded-[inherit] bg-control-accent')}
-        />
+    <Slider.Control className="flex h-6 min-w-0 flex-1 touch-none items-center select-none">
+      <Slider.Track className="relative h-1.5 w-full rounded-md bg-control-track/50">
+        <Slider.Indicator className="rounded-[inherit] bg-control-accent" />
         <Slider.Thumb
           className={cn(
             'relative block size-5 cursor-grab rounded-md bg-white shadow-sm outline outline-offset-(--surface-outline-offset) outline-line focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current active:cursor-grabbing data-dragging:cursor-grabbing',

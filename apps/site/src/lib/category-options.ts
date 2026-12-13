@@ -17,15 +17,15 @@ export function getCategoryOptions(
   for (const icon of icons) {
     for (const id of icon.categories) counts.set(id, (counts.get(id) ?? 0) + 1);
   }
+  const options = categories.map((category) => ({
+    value: category.id,
+    label: category.name,
+    icon: names.has(category.icon) ? category.icon : 'tag',
+    count: counts.get(category.id) ?? 0,
+  }));
+  options.sort((a, b) => a.label.localeCompare(b.label, 'en'));
   return [
     { value: 'all', label: 'All', icon: 'grid', count: icons.length },
-    ...categories
-      .map((category) => ({
-        value: category.id,
-        label: category.name,
-        icon: names.has(category.icon) ? category.icon : 'tag',
-        count: counts.get(category.id) ?? 0,
-      }))
-      .sort((a, b) => a.label.localeCompare(b.label, 'en')),
+    ...options,
   ];
 }

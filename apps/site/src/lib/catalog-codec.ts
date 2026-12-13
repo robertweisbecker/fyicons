@@ -49,6 +49,7 @@ export function decodeCatalog(compact: CompactCatalog): Catalog {
     ...metadata,
     source: { id: metadata.source?.id ?? '' },
     icons: iconRows.map((row) => {
+      // oxlint-disable-next-line typescript/consistent-type-assertions, typescript/no-unsafe-type-assertion -- Trusted generated rows: the icon build validates every record, and fixtures omit fields this decoder must not invent.
       const { sourceUrl: _sourceUrl, ...icon } = Object.fromEntries(
         iconFields.flatMap((field, index) =>
           row[index] === null ? [] : [[field, row[index]]],
@@ -61,5 +62,5 @@ export function decodeCatalog(compact: CompactCatalog): Catalog {
         file: `icons/${icon.filename}`,
       };
     }),
-  } as unknown as Catalog;
+  };
 }

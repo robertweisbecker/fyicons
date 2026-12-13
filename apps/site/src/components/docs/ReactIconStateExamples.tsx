@@ -28,6 +28,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Toggle } from '@/components/ui/toggle';
 import { Slider, SliderControl } from '@/components/ui/slider';
+import { DocsFrame } from '@/components/docs/DocsExample';
 import { levelSteps } from '@/lib/icon-progress';
 
 export function ToggleStateExample() {
@@ -40,11 +41,9 @@ export function ToggleStateExample() {
   const Sidebar = open ? IconPanelLeft : IconPanelLeftClosed;
 
   return (
-    <div
-      data-not-typeset=""
-      role="group"
+    <DocsFrame
       aria-label="Like and favorite examples"
-      className="my-6 flex flex-wrap justify-center gap-3 rounded-xl border border-line bg-surface p-5 sm:p-8"
+      className="flex flex-wrap justify-center gap-3"
     >
       <Toggle
         variant="outline"
@@ -96,35 +95,53 @@ export function ToggleStateExample() {
         <Sidebar />
         Sidebar
       </Toggle>
-    </div>
+    </DocsFrame>
   );
 }
+
+const mediaToggles = [
+  {
+    key: 'captions',
+    label: 'Closed captions',
+    off: IconClosedCaptions,
+    on: IconClosedCaptionsFill,
+  },
+  {
+    key: 'audioDescriptions',
+    label: 'Audio descriptions',
+    off: IconAudioDescription,
+    on: IconAudioDescriptionFill,
+  },
+  {
+    key: 'pictureInPicture',
+    label: 'Picture in picture',
+    off: IconPictureInPictureEnter,
+    on: IconPictureInPictureExit,
+  },
+  {
+    key: 'fullscreen',
+    label: 'Fullscreen',
+    off: IconFullscreen,
+    on: IconFullscreenExit,
+  },
+] as const;
+
+type MediaToggle = (typeof mediaToggles)[number]['key'];
 
 export function MediaStateExample() {
   const [playing, setPlaying] = useState(false);
   const [volume, setVolume] = useState(true);
-  const [captions, setCaptions] = useState(false);
-  const [fullscreen, setFullscreen] = useState(false);
-  const [pictureInPicture, setPictureInPicture] = useState(false);
-  const [audioDescriptions, setAudioDescriptions] = useState(false);
+  const [pressed, setPressed] = useState<Record<MediaToggle, boolean>>({
+    captions: false,
+    audioDescriptions: false,
+    pictureInPicture: false,
+    fullscreen: false,
+  });
   const Playback = playing ? IconPauseFill : IconPlayFill;
   const Volume = volume ? IconVolumeHighFill : IconVolumeX;
-  const Captions = captions ? IconClosedCaptionsFill : IconClosedCaptions;
-  const AudioDescription = audioDescriptions
-    ? IconAudioDescriptionFill
-    : IconAudioDescription;
-  const Fullscreen = fullscreen ? IconFullscreenExit : IconFullscreen;
-  const PictureInPicture = pictureInPicture
-    ? IconPictureInPictureExit
-    : IconPictureInPictureEnter;
 
   return (
-    <div
-      data-not-typeset=""
-      role="group"
-      aria-label="Video control bar example"
-      className="my-6 rounded-xl border border-line bg-surface p-2 sm:p-4"
-    >
+    <DocsFrame aria-label="Video control bar example" className="p-2 sm:p-4">
       <div className="mx-auto flex w-fit items-center gap-1 rounded-lg bg-dialog p-1 shadow-sm ring ring-line">
         <Button
           variant="ghost"
@@ -148,50 +165,29 @@ export function MediaStateExample() {
         <span className="px-1 text-xs whitespace-nowrap tabular-nums">
           0:42<span> / 3:18</span>
         </span>
-        <Toggle
-          size="icon"
-          pressed={captions}
-          onPressedChange={setCaptions}
-          aria-label="Closed captions"
-          className="touch-manipulation"
-        >
-          <Captions />
-        </Toggle>
-        <Toggle
-          size="icon"
-          pressed={audioDescriptions}
-          onPressedChange={setAudioDescriptions}
-          aria-label="Audio descriptions"
-          className="touch-manipulation"
-        >
-          <AudioDescription />
-        </Toggle>
-        <Toggle
-          size="icon"
-          pressed={pictureInPicture}
-          onPressedChange={setPictureInPicture}
-          aria-label="Picture in picture"
-          className="touch-manipulation"
-        >
-          <PictureInPicture />
-        </Toggle>
-        <Toggle
-          size="icon"
-          pressed={fullscreen}
-          onPressedChange={setFullscreen}
-          aria-label="Fullscreen"
-          className="touch-manipulation"
-        >
-          <Fullscreen />
-        </Toggle>
+        {mediaToggles.map(({ key, label, off: Off, on: On }) => (
+          <Toggle
+            key={key}
+            size="icon"
+            pressed={pressed[key]}
+            onPressedChange={(next) =>
+              setPressed((current) => ({ ...current, [key]: next }))
+            }
+            aria-label={label}
+            className="touch-manipulation"
+          >
+            {pressed[key] ? <On /> : <Off />}
+          </Toggle>
+        ))}
       </div>
-    </div>
+    </DocsFrame>
   );
 }
 
 export function LevelStateExample() {
   const [level, setLevel] = useState(50);
-  const currentStep = levelSteps.find(({ value }) => value === level)!;
+  const currentStep =
+    levelSteps.find(({ value }) => value === level) ?? levelSteps[0];
   const previews = Object.entries(currentStep.icons).map(([name, Icon]) => {
     const description = name
       .replace(/^Icon/, '')
@@ -200,11 +196,9 @@ export function LevelStateExample() {
   });
 
   return (
-    <div
-      data-not-typeset=""
-      role="group"
+    <DocsFrame
       aria-label="Meters and progress example"
-      className="my-6 overflow-hidden rounded-xl border border-line bg-surface"
+      className="overflow-hidden p-0 sm:p-0"
     >
       <div className="p-5 sm:p-8">
         <div className="mx-auto grid max-w-2xl grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-x-3 gap-y-6">
@@ -241,7 +235,7 @@ export function LevelStateExample() {
           <div className="mb-2 flex items-center justify-between gap-4 text-xs">
             <Slider.Label>Level</Slider.Label>
             <Slider.Value className="text-muted tabular-nums">
-              {(value) => `${value}%`}
+              {([value]) => `${value}%`}
             </Slider.Value>
           </div>
           <SliderControl
@@ -251,6 +245,6 @@ export function LevelStateExample() {
           />
         </Slider.Root>
       </div>
-    </div>
+    </DocsFrame>
   );
 }

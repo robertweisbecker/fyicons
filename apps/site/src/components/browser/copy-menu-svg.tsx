@@ -18,18 +18,19 @@ export function copyMenuSvg(icon: IconRecord, readyText?: string) {
       type,
       title,
       data: {
-        icon:
-          type === 'loading' ? (
+        icon: {
+          loading: (
             <IconSpinner className="animate-spin motion-reduce:animate-none" />
-          ) : type === 'error' ? (
-            <IconWarning />
-          ) : (
-            <CatalogIcon name={icon.id} />
           ),
+          error: <IconWarning />,
+          success: <CatalogIcon name={icon.id} />,
+        }[type],
       },
       timeout: type === 'error' ? 0 : undefined,
       actionProps:
-        type === 'error' ? { children: 'Retry', onClick: run } : undefined,
+        type === 'error'
+          ? { children: 'Retry', onClick: () => void run() }
+          : undefined,
     };
     if (toastId) toastManager.update(toastId, options);
     else
@@ -57,8 +58,10 @@ export function copyMenuSvg(icon: IconRecord, readyText?: string) {
             loadFailed = true;
           },
         );
+        // Insecure contexts have no clipboard object.
         if (
-          typeof navigator.clipboard?.writeText === 'function' &&
+          'clipboard' in navigator &&
+          typeof navigator.clipboard.writeText === 'function' &&
           (typeof ClipboardItem === 'undefined' ||
             typeof navigator.clipboard.write !== 'function')
         ) {
@@ -85,5 +88,5 @@ export function copyMenuSvg(icon: IconRecord, readyText?: string) {
     );
   }
 
-  return run();
+  void run();
 }

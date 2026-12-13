@@ -19,6 +19,7 @@ export function ProgressIcons() {
         <span
           role="img"
           aria-label={`${description}: ${level} percent`}
+          // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Focus reveals the tooltip; the image has no action, so a button role would misstate it.
           tabIndex={0}
           className="grid size-8 place-items-center justify-self-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current sm:size-11"
         >
@@ -47,6 +48,7 @@ export function ProgressIcons() {
               <span
                 role="img"
                 aria-label={`${rating} out of 4 stars`}
+                // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Focus reveals the tooltip; the image has no action, so a button role would misstate it.
                 tabIndex={0}
                 className="flex min-h-11 items-center justify-center gap-0.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current sm:gap-1"
               >
@@ -82,7 +84,7 @@ export function ProgressIcons() {
             }
           />
           <Slider.Value className="text-right text-sm whitespace-nowrap text-muted tabular-nums">
-            {(value) => `${value}%`}
+            {([value]) => `${value}%`}
           </Slider.Value>
         </Slider.Root>
       </div>

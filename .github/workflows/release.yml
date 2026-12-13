@@ -102,6 +102,7 @@ jobs:
       - run: npm run check:registry
       - run: npm test
       - run: npm run build
+      - run: npm run verify:site
       - name: Verify website release notes and icon metadata
         run: npm run verify:site-release
       - run: npm run verify:release

@@ -2,9 +2,8 @@ import { useLayoutEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 
 /**
- * Reports the URL filters to `useIconFilters`. A static export cannot
- * prerender `useSearchParams`, so this component keeps that limit out of the
- * icon browser. Render it in its own Suspense boundary.
+ * Reports the URL filters to `useIconFilters` after hydration. Keep this
+ * component in its own Suspense boundary so Next.js can prerender the grid.
  */
 export function IconFilterParams({
   onChange,

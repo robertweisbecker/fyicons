@@ -15,19 +15,19 @@ npm run dev
 
 `dev` generates the icons, builds the icon package, and starts Next.js at http://localhost:3000. Next.js also prints a network address. Use it to open the site on another device on the same network. After an SVG edit during a running development session, run `npm run generate:icons` again.
 
-`npm run build` generates the icons, builds the icon package, checks TypeScript, and exports the static website to `apps/site/out/`. `npm run preview` serves that export at http://127.0.0.1:4173. For a TypeScript check without a full site build, use `npm run typecheck`.
+`npm run build` generates the icons, builds the icon package, checks TypeScript, and builds the Next.js site in `apps/site/.next/`. `npm run preview` starts its production server at http://127.0.0.1:4173. For a TypeScript check without a full site build, use `npm run typecheck`.
 
 Website dependencies and Next.js settings stay in `apps/site`. The site imports the built icon package through its public exports. Its generated catalog lookup registry is `apps/site/src/icons/registry.ts`; do not edit it by hand.
 
 ## Check website changes
 
-For website behavior, run `npm run test:site` and `npm run build`. Check affected screen widths, keyboard controls, accessible names, and browser errors. Use the static preview to check exported routes.
+For website behavior, run `npm run test:site`, `npm run build`, and `npm run lint`. The lint step uses type information after `npm run build:package`. Check affected screen widths, keyboard controls, accessible names, and browser errors. Run `npm run verify:site` after the build to check routes and assets over HTTP.
 
 `tests/site/` protects finding and inspecting icons, copying SVGs, downloading individual icons and selections, working links, saved preferences, and catalog integrity. Its DOM helpers are in `tests/site/helpers/`. `npm run test:site` builds the icon package first because the site imports it. Category source validation and release-history generation tests live in `tests/package/`. Run `npm test` for both suites when changing shared behavior.
 
 Add a test when a failure would block a core user task or damage saved data, downloads, or private-source boundaries. Extend existing coverage when possible. A UI fix does not need a new regression test by default. Check scroll highlighting, gesture details, animation, and layout in the browser. Do not copy current category assignments or historical release IDs into expected results.
 
-The DOM tests exercise production controls and capture clipboard and download output. They do not verify browser layout, native keyboard activation, or Next.js route transitions. Keep the static build checks and browser checks below; a passing DOM test is not evidence that those behaviors work.
+The DOM tests exercise production controls and capture clipboard and download output. They do not verify browser layout, native keyboard activation, or Next.js route transitions. Keep the production build checks and browser checks below; a passing DOM test is not evidence that those behaviors work.
 
 For changes to the ZIP README or archive contents, run `node --test tests/site/icon-archive.test.mjs`. Tests use temporary fixtures and in-memory archives. Verify ZIP contents with tests; do not use browser download controls or Save As dialogs for verification.
 
@@ -52,15 +52,19 @@ All paths in this list are in `apps/site/src/`.
 
 Use PascalCase file names for components and kebab-case for other modules. Import site source with the `@/` alias, also from the same folder, so that a file can move without changes to its own imports. Use a relative path only for a file outside `apps/site/src/`. Vendored source in `vendor/` keeps its own imports.
 
+`npm run lint` runs oxlint with type-aware rules from `.oxlintrc.json`. It rejects `any` flows, type assertions other than `as const`, non-null assertions, unhandled promises, nested ternaries, and incorrect hook dependencies. Narrow types with guards or `satisfies` instead of an assertion. Model exclusive states as a discriminated union, not as optional flags. Vendored code, prototypes, and generated files are excluded. Do not add a disable comment unless the rule is wrong for that line; explain the reason in the comment.
+
 Use the shared controls in `apps/site/src/components/ui/`. Keep Tailwind utilities with their components. When a server-rendered placeholder must match the layout of a client component, put the classes that they share in a module without client code, such as `components/layout-classes.ts` or `components/browser/browser-layout.ts`. Keep conditional class names complete so Tailwind can detect them. `apps/site/src/styles.css` contains theme tokens and base rules. The root layout loads it through `site.css`, which does not scan the prototypes. The development-only prototypes layout loads `styles.css` directly, so prototype classes stay out of the website CSS.
 
 Use the shared Badge as a button or link for interactive category badges. Keep accessible names and keyboard behavior when changing controls.
+
+A visible control does not need to be 44 × 44 px. WCAG defines a target as the area that accepts pointer input, and that area can include padding or invisible space around the visible element. On touch screens, make sure each control has enough tappable area and spacing from its neighbors. Do not enlarge a control's visible box only to reach 44 px, and do not report a smaller visible button as an accessibility failure.
 
 Routes live in `apps/site/src/app/`. The public pages are `/`, `/icons/`, `/examples/`, and `/docs/`. Add a docs page as `apps/site/src/app/docs/topic/page.mdx`; nesting another folder creates a subpage. Set its exported `metadata` title and description, then add its link to `apps/site/src/lib/docs-navigation.ts`. The shared docs layout keeps the sidebar mounted between pages. The Sidebar components also render the icon category filters.
 
 Use the Prototypes link in the local development header, or open `/prototypes/` directly, to review internal studies. The link and `page.dev.tsx` routes are included only in development.
 
-Keep browser APIs inside Client Components and effects. Docs content renders as static HTML. Icon filters use query parameters (`category`, `q`, and `icon`), and Next.js handles page navigation. Test direct entry, refresh, and Back/Forward for nested pages in the static preview, not only in the dev server.
+Keep browser APIs inside Client Components and effects. Docs content renders as static HTML. Icon filters use query parameters (`category`, `q`, and `icon`), and Next.js handles page navigation. Test direct entry, refresh, and Back/Forward for nested pages in the production preview.
 
 The website uses local font files. Keep their notices in `apps/site/public/licenses/`. The icon package uses the root MIT license; the fonts have separate licenses.
 
@@ -72,7 +76,7 @@ Development startup and production builds generate `public/downloads/fyicons.zip
 
 ## Edit category rules
 
-Follow [Icon sources](../../docs/icon-sources.md#category-rules) for rule syntax and generation. The site applies the category rules when it builds; the browser does not request them. A running dev server shows saved rules without a restart. The static preview shows them only after a new `npm run build`. The export still includes the rules file, and production builds minify it without changing its data.
+Follow [Icon sources](../../docs/icon-sources.md#category-rules) for rule syntax and generation. The site applies the category rules when it builds; the browser does not request them. A running dev server shows saved rules without a restart. Build again to use updated rules in the production preview. The public rules file is also available at its original URL.
 
 ## Icon release history
 
@@ -92,20 +96,26 @@ node scripts/generate-icon-releases.mjs --check
 
 ## Deploy the website
 
-[The Pages workflow](../../.github/workflows/pages.yml) builds, tests, and deploys `apps/site/out/` from `main`. Pull requests run checks without deployment. Root documentation changes do not trigger a site build. Files under `apps/site/`, including this guide, match the workflow’s build paths. Changes to the ZIP README do trigger a build because downloads include that file.
+Use Vercel’s Next.js preset with Node 24, the project root set to `apps/site`, and access to files outside that directory. Install dependencies from the repository root with `npm ci`. Run `npm run build` from the site workspace so its prebuild hooks prepare the local icon package, SVG sources, and ZIP. Vercel creates Git previews. [GitHub Actions](../../.github/workflows/pages.yml) builds and verifies the site and runs the tests.
 
-For a new GitHub Pages deployment, select **GitHub Actions** as the deployment source in the repository settings. The Next.js app uses static export with trailing slashes. For a project subpath, set `NEXT_PUBLIC_BASE_PATH=/project-name` when building and previewing. All routes must be known at build time; server actions and runtime API routes are not available. The build checks exported routes and docs links. It reports the total export size and warns above 7.25 MiB, including pre-rendered HTML and Next.js route payloads. This warning does not block deployment. Demo backdrops use static CSS gradients and make no image requests. Release artifacts stay outside `apps/site/out/`.
+Public pages are prerendered with trailing slashes. To serve them under a prefix, set `NEXT_PUBLIC_BASE_PATH` at build time and use the same value for preview and verification. The size report totals the uncompressed bytes in `public/`, `.next/static/`, and the prerendered HTML and RSC files in `.next/server/app/`, including segment payloads. The total is for information; it has no budget, because most of it is the ZIP and the per-icon files that a page does not load.
+
+The report also lists the first load of each page: the gzip-compressed size of the HTML, its style sheets, its scripts, and the preloaded font. It does not count the scripts for old browsers, code that loads after the page is interactive, or fonts that load on use. It warns when a page is above its budget: 550 KiB for `/`, 500 KiB for the `/docs/` pages, 600 KiB for `/examples/`, and 950 KiB for `/icons/`. The budgets are in `scripts/lib/site-size.mjs`. Lower a budget when a page becomes smaller, so that the warning continues to show regressions.
+
+On pull requests that can change the website, the [website page size workflow](../../.github/workflows/site-size.yml) builds the PR merge-base and the PR head and measures both. A [separate publisher](../../.github/workflows/site-size-comment.yml) then keeps one bot comment up to date with each page's first load before and after, the change, and the budget.
+
+Enable Web Analytics and free Speed Insights in the Vercel project. The production layout loads both collectors. Both collectors send the page origin and pathname. They omit query parameters and fragments. The site sends `Referrer-Policy: strict-origin` so the browser sends only the origin in the `Referer` header on HTTPS collector requests. Check the request header and the reported URL on a filtered production visit and after client-side navigation.
 
 Keep host credentials, DNS account details, and personal setup notes outside the repository. Use the host's documentation for domain setup.
 
 ## Performance loading boundaries
 
-The generated runtime catalog contains metadata only. `src/data/catalog-summary.json` supplies counts without loading the catalog. Build and development startup generate checksum-addressed `public/icon-sources/` files and the full ZIP from the canonical package SVG exports. Copy actions fetch and verify an individual source; single downloads use its URL. Custom ZIPs resolve at most six sources concurrently and are created only after every source succeeds. These generated public files are ignored by Git.
+The generated runtime catalog contains metadata only. `src/data/catalog-summary.json` supplies counts without loading the catalog. Build and development startup generate checksum-addressed `public/icon-sources/` files and the full ZIP from the canonical package SVG exports. Copy actions fetch and verify an individual source; single downloads use its URL. Custom ZIPs resolve at most six sources concurrently and are created only after every source succeeds. These generated public files are ignored by Git. A source file has the checksum of its SVG as its name, so an edited icon leaves its old file in `public/icon-sources/`. The production build deletes those old files after it writes the current ones. Development startup keeps them, because an open tab can still request one.
 
 Use named React imports from `fyicons` for fixed interface icons. The icon inspector loads after `/icons/` becomes interactive; its Suspense placeholder keeps the inspector's layout gap. Keep the full dynamic icon registry in browsing and search code. Disable automatic prefetch for heavy routes, including the React documentation examples. Keep shared clipboard controls independent of the catalog. Global search mounts its input during the opening gesture, then loads its data and results. Heavy homepage demos load within 600 px of the viewport, on focus, or when targeted by an anchor. Their outer layout and meaningful headings stay rendered. Preserve these boundaries when adding demonstrations or navigation links. Use `SiteLink` or `IconsLink` for links to `/icons/`, so they preload on intent.
 
-The `/icons/` HTML contains the filters and the first 96 tiles. Keep `useSearchParams` in `IconFilterParams`, inside its own Suspense boundary. In any other place it removes the page from the static HTML. Do not put the page content in a Suspense boundary: React sends a large boundary hidden, and visitors see the fallback first. `NavigationBoundary` adds the boundary and the skeleton only for navigation within the site. It is in the route layout because the page waits for its own code. The build checks that the tiles are visible in the exported HTML.
+The `/icons/` HTML contains the filters and the first 96 tiles. Keep `useSearchParams` in `IconFilterParams`, inside its own Suspense boundary. In any other place it removes the page from the static HTML. Do not put the page content in a Suspense boundary: React sends a large boundary hidden, and visitors see the fallback first. `NavigationBoundary` adds the boundary and the skeleton only for navigation within the site. It is in the route layout because the page waits for its own code. The build checks that the tiles are visible in the initial HTML.
 
-The other tiles mount in batches after hydration and replace placeholders of the same height. Placeholder keys are grid positions, which keep the scroll position stable. Tile checkboxes mount after hydration. Keep the tile props and handlers stable so that `IconTile` can skip renders. The page includes the category filters, which the site resolves from the rules when it builds. The root layout marks links with a category or a search, and the grid shows placeholders until their filters apply. `IconsLink` starts to load the route on mouse hover or keyboard focus.
+The other tiles mount in batches after hydration and replace placeholders of the same height. Placeholder keys are grid positions, which keep the scroll position stable. Tile select buttons mount after hydration. Keep the tile props and handlers stable so that `IconTile` can skip renders. The page includes the category filters, which the site resolves from the rules when it builds. The root layout marks links with a category or a search, and the grid shows placeholders until their filters apply. `IconsLink` starts to load the route on mouse hover or keyboard focus.
 
-GitHub Pages controls HTTP cache headers. Its current asset responses use `max-age=600`. Next.js response-header configuration does not apply to a static export, so it cannot remove the remaining cache-lifetime warning.
+Next.js sets immutable cache headers on its hashed framework assets. Files served from `public/`, including the full-library ZIP, use the default public-file cache policy.

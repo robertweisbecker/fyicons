@@ -130,14 +130,19 @@ const progressIcons = [
   IconProgressPie80,
   IconCircleCheckFill,
 ];
+function queueTitle(done: boolean, running: boolean) {
+  if (done) return 'Uploads complete';
+  return running ? 'Uploading files' : 'Transfer queue';
+}
 export function Uploads() {
   const [steps, setSteps] = useState<number[]>(() =>
     transfers.map((file) => file[3]),
   );
   const [running, setRunning] = useState(false);
   const done = steps.every((s) => s === 4);
+  const active = running && !done;
   useEffect(() => {
-    if (!running || done) return;
+    if (!active) return undefined;
     const timer = setInterval(
       () =>
         setSteps((values) => {
@@ -147,23 +152,17 @@ export function Uploads() {
       1100,
     );
     return () => clearInterval(timer);
-  }, [running, done]);
+  }, [active]);
   return (
     <div>
       <div className="flex items-center justify-between gap-1 border-b border-line pb-2">
-        <strong className="text-sm">
-          {done
-            ? 'Uploads complete'
-            : running
-              ? 'Uploading files'
-              : 'Transfer queue'}
-        </strong>
+        <strong className="text-sm">{queueTitle(done, running)}</strong>
         <div className="flex">
           <IconButton
             size="icon-sm"
             disabled={done}
-            icon={running && !done ? <IconPauseFill /> : <IconPlayFill />}
-            label={running && !done ? 'Pause uploads' : 'Resume uploads'}
+            icon={active ? <IconPauseFill /> : <IconPlayFill />}
+            label={active ? 'Pause uploads' : 'Resume uploads'}
             onClick={() => setRunning(!running)}
           />
           <IconButton

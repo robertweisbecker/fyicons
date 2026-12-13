@@ -2,6 +2,7 @@
 
 import {
   useEffect,
+  useEffectEvent,
   useLayoutEffect,
   useRef,
   useState,
@@ -42,12 +43,17 @@ const keys = [
   { label: 'slash', name: 'Slash', Glyph: IconSlash },
 ];
 
+const soundKeys: Partial<Record<string, 'delete' | 'enter'>> = {
+  del: 'delete',
+  ret: 'enter',
+};
+
 function keySoundOptions(index: number) {
   const { label } = keys[index];
   return {
     theme: label === 'del' ? 'mech' : 'press',
     volume: 0.65,
-    key: label === 'del' ? 'delete' : label === 'ret' ? 'enter' : 'printable',
+    key: soundKeys[label] ?? 'printable',
   } as const;
 }
 
@@ -58,12 +64,15 @@ const inks = [
   'color-mix(in srgb, var(--case-color) 45%, var(--field-color))',
 ];
 
+type CSSVariables = Record<`--${string}`, string>;
+
 const release = spring({
   stiffness: 661,
   damping: 11,
   mass: 0.6,
   keyframes: [0, 1],
 }).toString();
+const trayStyle: CSSVariables = { '--release': release };
 const fleckSize = 20;
 const flightDistance = 65;
 const rampTime = 2470;
@@ -71,15 +80,23 @@ const peakCount = 24;
 
 type StreamPulse = { ramp: number; radialHeading: number };
 
-function fleck(size: number, ink: number, dx: number, dy: number) {
-  return {
+function fleck(
+  size: number,
+  ink: number,
+  dx: number,
+  dy: number,
+): CSSProperties {
+  const variables: CSSVariables = {
     '--dx': dx + 'px',
     '--dy': dy + 'px',
     '--turn': (Math.random() - 0.5) * 230 + 'deg',
     '--flight-variation': Math.random() * 90 + 'ms',
+  };
+  return {
+    ...variables,
     color: inks[ink % inks.length],
     width: (0.76 + Math.random() * 0.48) * size,
-  } as CSSProperties;
+  };
 }
 
 function scatter(count: number, pulse?: StreamPulse) {
@@ -132,7 +149,8 @@ function shakeNeighbors(
 ) {
   const amount = 4.6;
   const radius = 2.5;
-  const grid = getComputedStyle(trigger.parentElement!);
+  if (!trigger.parentElement) return;
+  const grid = getComputedStyle(trigger.parentElement);
   const origin = trigger.getBoundingClientRect();
   const pitchX = origin.width + parseFloat(grid.columnGap);
   const pitchY = origin.height + parseFloat(grid.rowGap);
@@ -148,7 +166,8 @@ function shakeNeighbors(
     const strength = amount * Math.exp(-0.95 * (rings - 1));
     const translate = (fraction: number) =>
       `translate(${(dx / distance) * strength * fraction}px, ${(dy / distance) * strength * fraction}px) rotate(${(dx / distance) * strength * fraction * 0.48}deg)`;
-    const cap = button.firstElementChild!;
+    const cap = button.firstElementChild;
+    if (!cap) continue;
     // Separate the wave from the face's downward travel. Nearby presses can overlap.
     const waves = cap.getAnimations();
     if (waves.length >= 3) waves[0].cancel();
@@ -169,6 +188,12 @@ function shakeNeighbors(
 export function Keypad({ heading }: { heading?: ReactNode }) {
   const [palette, setPalette] = useState<PaletteName>('Sage');
   const colors = palettes[palette];
+  const fieldStyle: CSSVariables = {
+    '--field-color': colors.background,
+    '--case-color': colors.case,
+    '--command-color': colors.command,
+    '--secondary-color': colors.secondary,
+  };
   const field = useRef<HTMLDivElement>(null);
   const serial = useRef(0);
   const holds = useRef(
@@ -210,18 +235,21 @@ export function Keypad({ heading }: { heading?: ReactNode }) {
     }
   }
 
+  const releaseAll = useEffectEvent(() => {
+    for (const button of holds.current.keys()) releaseKey(button);
+  });
   useEffect(() => {
-    function releaseAll() {
-      for (const button of holds.current.keys()) releaseKey(button);
+    function onBlur() {
+      releaseAll();
     }
     function onVisibilityChange() {
       if (document.hidden) releaseAll();
     }
-    window.addEventListener('blur', releaseAll);
+    window.addEventListener('blur', onBlur);
     document.addEventListener('visibilitychange', onVisibilityChange);
     return () => {
       releaseAll();
-      window.removeEventListener('blur', releaseAll);
+      window.removeEventListener('blur', onBlur);
       document.removeEventListener('visibilitychange', onVisibilityChange);
     };
   }, []);
@@ -233,8 +261,9 @@ export function Keypad({ heading }: { heading?: ReactNode }) {
     pulse?: StreamPulse,
   ) {
     const root = field.current;
-    if (!root || !count) return;
-    const rect = button.querySelector('svg')!.getBoundingClientRect();
+    const glyph = button.querySelector('svg');
+    if (!root || !glyph || !count) return;
+    const rect = glyph.getBoundingClientRect();
     const frame = root.getBoundingClientRect();
     const y = rect.y - frame.y + rect.height / 2;
     const locked = lock.current;
@@ -291,18 +320,7 @@ export function Keypad({ heading }: { heading?: ReactNode }) {
   }
 
   return (
-    <div
-      className="keycap-field"
-      ref={field}
-      style={
-        {
-          '--field-color': colors.background,
-          '--case-color': colors.case,
-          '--command-color': colors.command,
-          '--secondary-color': colors.secondary,
-        } as CSSProperties
-      }
-    >
+    <div className="keycap-field" ref={field} style={fieldStyle}>
       <div className="keycap-field-header">
         {heading}
         <PalettePicker value={palette} onChange={setPalette} />
@@ -312,11 +330,7 @@ export function Keypad({ heading }: { heading?: ReactNode }) {
         role="group"
         aria-label="Keyboard icon keys"
         data-caps-locked={capsLocked}
-        style={
-          {
-            '--release': release,
-          } as CSSProperties
-        }
+        style={trayStyle}
       >
         <span className="keycap-caps-lamp" aria-hidden="true" />
         {keys.map(({ label, name, Glyph, tone }, index) => (
@@ -388,12 +402,7 @@ export function Keypad({ heading }: { heading?: ReactNode }) {
               key={burst.id}
               className="keycap-burst"
               data-plume={burst.plume || undefined}
-              style={
-                {
-                  left: burst.x,
-                  top: burst.y,
-                } as CSSProperties
-              }
+              style={{ left: burst.x, top: burst.y }}
               onAnimationEnd={(e) => {
                 if (e.target === e.currentTarget)
                   setBursts((all) =>

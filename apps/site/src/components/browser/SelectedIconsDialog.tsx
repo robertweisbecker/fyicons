@@ -153,6 +153,7 @@ export function SelectedIconsDialog({
           </div>
           {icons.length ? (
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2">
+              {/* oxlint-disable-next-line jsx-a11y/no-redundant-roles -- Safari drops list semantics from lists without bullets; the role restores them. */}
               <ul role="list" aria-label="Selected icons">
                 {icons.map((icon) => {
                   const name = getIconDisplayName(icon);
@@ -207,9 +208,11 @@ export function SelectedIconsDialog({
             <Button
               data-download-icons="selected"
               disabled={!icons.length || packing}
-              onClick={async () => {
-                if (await onDownload()) setOpen(false);
-              }}
+              onClick={() =>
+                void onDownload().then((done) => {
+                  if (done) setOpen(false);
+                })
+              }
             >
               <CatalogIcon
                 name={packing ? 'spinner' : 'folder-zip'}

@@ -5,11 +5,12 @@ import {
   IconVectorPath,
 } from 'fyicons';
 import {
+  guideDimensions,
   guides,
-  guideStrokeWidth,
+  guideShapes,
+  GuideCaption,
   GuideShape,
   PixelGrid,
-  type Guide,
 } from '@/home/construction-guides';
 
 const constructionIcons = {
@@ -22,11 +23,10 @@ const constructionIcons = {
 export function Construction() {
   return (
     <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4">
-      {(Object.keys(guides) as Guide[]).map((shape) => {
-        const { label, width, height, color } = guides[shape];
+      {guideShapes.map((shape) => {
+        const { label, color } = guides[shape];
         const { Icon: ExampleIcon, name } = constructionIcons[shape];
-        // Include the centered 1px stroke in the guide's outer dimensions.
-        const dimensions = `${width + guideStrokeWidth} × ${height + guideStrokeWidth}`;
+        const dimensions = guideDimensions(shape);
         return (
           <figure key={shape} className="min-w-0 space-y-3">
             <div className="grid aspect-square place-items-center rounded-2xl bg-surface p-6 sm:p-8">
@@ -43,7 +43,6 @@ export function Construction() {
                   className="**:stroke-current **:[fill-opacity:0.25]"
                   strokeDasharray="0.5 .25"
                   strokeWidth="0.125"
-
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
@@ -58,10 +57,7 @@ export function Construction() {
                 </g>
               </svg>
             </div>
-            <figcaption className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
-              <span>{label}</span>
-              <span className="font-mono text-xs text-muted">{dimensions}</span>
-            </figcaption>
+            <GuideCaption shape={shape} />
           </figure>
         );
       })}

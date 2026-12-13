@@ -24,19 +24,25 @@ const weekday = new Intl.DateTimeFormat('en-US', {
   timeZone: weatherTimeZone,
   weekday: 'long',
 });
-const days = [
-  'Sunday',
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
-];
-const nightConditions = {
+const days = 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(
+  ' ',
+);
+const nightConditions: Partial<
+  Record<keyof typeof conditions, { label: string; Icon: typeof IconMoon }>
+> = {
   Sunny: { label: 'Clear', Icon: IconMoon },
   'Partly cloudy': { label: 'Partly cloudy', Icon: IconCloud },
 };
+const locationSteps = [
+  ['Previous location', -1, IconChevronLeftSm],
+  ['Next location', 1, IconChevronRightSm],
+] as const;
+
+function readSky(now: Date | null, latitude: number, longitude: number) {
+  if (!now) return { sun: null, night: false };
+  const sun = getSunTimes(now, latitude, longitude);
+  return { sun, night: now < sun.sunrise || now >= sun.sunset };
+}
 
 function Temperature({
   value,
@@ -69,23 +75,14 @@ export function Weather({ heading }: { heading?: ReactNode }) {
   const today = week[0];
   const dayName = now ? weekday.format(now) : '';
   const firstDay = days.indexOf(dayName);
-  const sun = now && getSunTimes(now, latitude, longitude);
-  const night = now && sun && (now < sun.sunrise || now >= sun.sunset);
+  const { sun, night } = readSky(now, latitude, longitude);
   const labelClass = cn(
     'opacity-60',
     night ? 'mix-blend-screen' : 'mix-blend-multiply',
   );
-  const nightReading =
-    night &&
-    (today.condition === 'Partly cloudy' || today.condition === 'Sunny')
-      ? nightConditions[today.condition]
-      : null;
+  const nightReading = night ? nightConditions[today.condition] : undefined;
   const condition = conditions[today.condition];
   const CurrentIcon = nightReading?.Icon ?? condition.Icon;
-
-  function changeLocation(step: number) {
-    setIndex((i) => (i + step + forecasts.length) % forecasts.length);
-  }
 
   return (
     <div
@@ -112,24 +109,22 @@ export function Weather({ heading }: { heading?: ReactNode }) {
             </time>
           </div>
           <div role="group" aria-label="Saved locations" className="flex gap-1">
-            <Button
-              variant="ghost"
-              size="icon-xs"
-              aria-label="Previous location"
-              className="rounded-full bg-current/10 focus-visible:outline-current"
-              onClick={() => changeLocation(-1)}
-            >
-              <IconChevronLeftSm />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon-xs"
-              aria-label="Next location"
-              className="rounded-full bg-current/10 focus-visible:outline-current"
-              onClick={() => changeLocation(1)}
-            >
-              <IconChevronRightSm />
-            </Button>
+            {locationSteps.map(([label, step, Glyph]) => (
+              <Button
+                key={label}
+                variant="ghost"
+                size="icon-xs"
+                aria-label={label}
+                className="rounded-full bg-current/10 focus-visible:outline-current"
+                onClick={() =>
+                  setIndex(
+                    (i) => (i + step + forecasts.length) % forecasts.length,
+                  )
+                }
+              >
+                <Glyph />
+              </Button>
+            ))}
           </div>
         </div>
         <div
@@ -170,26 +165,23 @@ export function Weather({ heading }: { heading?: ReactNode }) {
           </div>
         </div>
         <dl className="flex justify-between gap-2 border-t border-current/15 pt-2 text-xs tabular-nums">
-          <div className="relative pl-7">
-            <dt className="text-[11px]">
-              <IconSunrise
-                size={20}
-                className="absolute inset-y-0 left-0 my-auto"
-              />
-              <span className={labelClass}>Sunrise</span>
-            </dt>
-            <dd>{sun ? time.format(sun.sunrise) : '…'}</dd>
-          </div>
-          <div className="relative pl-7">
-            <dt className="text-[11px]">
-              <IconSunset
-                size={20}
-                className="absolute inset-y-0 left-0 my-auto"
-              />
-              <span className={labelClass}>Sunset</span>
-            </dt>
-            <dd>{sun ? time.format(sun.sunset) : '…'}</dd>
-          </div>
+          {(
+            [
+              ['Sunrise', IconSunrise, sun?.sunrise],
+              ['Sunset', IconSunset, sun?.sunset],
+            ] as const
+          ).map(([label, Glyph, at]) => (
+            <div key={label} className="relative pl-7">
+              <dt className="text-[11px]">
+                <Glyph
+                  size={20}
+                  className="absolute inset-y-0 left-0 my-auto"
+                />
+                <span className={labelClass}>{label}</span>
+              </dt>
+              <dd>{at ? time.format(at) : '…'}</dd>
+            </div>
+          ))}
         </dl>
       </div>
       <div className="mx-3 rounded-t-2xl bg-[#f6fafb] px-3 pt-3 pb-3.5 text-[#18354b] shadow-[0_-1px_4px_#18354b0c] sm:mx-4">
@@ -201,8 +193,8 @@ export function Weather({ heading }: { heading?: ReactNode }) {
           </span>
         </div>
         <ol aria-label={city + ' weekly forecast'} className="grid grid-cols-7">
-          {week.map(({ high, low, condition }, offset) => {
-            const { Icon, ink } = conditions[condition];
+          {week.map(({ high, low, condition: dayCondition }, offset) => {
+            const { Icon, ink } = conditions[dayCondition];
             const day = now ? days[(firstDay + offset) % 7].slice(0, 3) : '…';
             return (
               <li key={offset} className="flex flex-col items-center text-xs">
@@ -211,7 +203,7 @@ export function Weather({ heading }: { heading?: ReactNode }) {
                 </span>
                 <Icon
                   size={18}
-                  aria-label={condition}
+                  aria-label={dayCondition}
                   className={cn('my-1', ink)}
                 />
                 <span>

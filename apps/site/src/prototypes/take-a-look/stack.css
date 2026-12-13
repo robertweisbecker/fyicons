@@ -1,0 +1,203 @@
+.look-desktop {
+  background:
+    linear-gradient(light-dark(transparent, #160f3a70) 0 100%),
+    radial-gradient(
+      ellipse 69% 66% at 90% 118%,
+      #504682 60%,
+      transparent 60.5%
+    ),
+    radial-gradient(
+      ellipse 95% 87% at -6% 110%,
+      #394c86 60%,
+      transparent 60.5%
+    ),
+    radial-gradient(
+      ellipse 116% 107% at 99% 96%,
+      #8582ba 60%,
+      transparent 60.5%
+    ),
+    radial-gradient(ellipse at 78% 64%, #ffdaae 16%, transparent 64%),
+    linear-gradient(160deg, #7cb3ef, #c9c4f2 34%, #f6b9bc 72%);
+}
+.look-workspace {
+  container-type: size;
+}
+.look-window {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(var(--width), 100% - 1.5rem);
+  height: var(--height);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px #20144333,
+    0 9px 28px #20144330;
+  transform: translate(-50%, -50%) translate(var(--x), var(--y))
+    scale(var(--zoom));
+  transition:
+    transform 280ms cubic-bezier(0.23, 1, 0.32, 1),
+    z-index 0ms linear 190ms;
+}
+.look-window[data-window='Files'] {
+  z-index: 1;
+  --width: min(46rem, 76cqw);
+  --height: 84%;
+  --zoom: 0.55;
+  --x: -26cqw;
+  --y: -21cqh;
+}
+.look-window[data-window='Chat'] {
+  z-index: 2;
+  --width: min(38rem, 64cqw);
+  --height: 91%;
+  --zoom: 0.53;
+  --x: 1cqw;
+  --y: -23cqh;
+}
+.look-window[data-window='Social'] {
+  z-index: 3;
+  --width: min(29rem, 48cqw);
+  --height: 80%;
+  --zoom: 0.6;
+  --x: 33cqw;
+  --y: -16cqh;
+}
+.look-window[data-window='Code'] {
+  z-index: 4;
+  --width: min(51rem, 82cqw);
+  --height: 90%;
+  --zoom: 0.55;
+  --x: -23cqw;
+  --y: 19cqh;
+}
+.look-window[data-window='Media'] {
+  z-index: 6;
+  --width: min(49rem, 80cqw);
+  --height: 84%;
+  --zoom: 0.54;
+  --x: 25cqw;
+  --y: 21cqh;
+}
+.look-window[data-window='Design'] {
+  z-index: 5;
+  --width: min(47rem, 75cqw);
+  --height: 91%;
+  --zoom: 0.6;
+  --x: -7cqw;
+  --y: -5cqh;
+}
+.look-workspace::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 -4rem;
+  z-index: 7;
+  pointer-events: none;
+  background: #15152e;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+.look-workspace[data-inspecting]::after {
+  opacity: 0.28;
+}
+.look-workspace[data-inspecting] .look-window {
+  transition-delay: 0ms;
+}
+.look-window[data-focused] {
+  z-index: 8;
+  transform: translate(-50%, -50%) translate(0, 0) scale(1);
+  box-shadow: 0 18px 60px #1c103955;
+}
+@media (hover: hover) and (pointer: fine) {
+  .look-window:not([data-focused]):hover {
+    transform: translate(-50%, -50%) translate(var(--x), var(--y))
+      scale(calc(var(--zoom) * 1.02));
+    outline: 3px solid #ffffffcc;
+  }
+}
+.look-dock {
+  display: flex;
+  align-self: center;
+  align-items: center;
+  gap: clamp(4px, 0.8cqw, 8px);
+  padding: 6px;
+  margin-bottom: 10px;
+  background: #19193463;
+  border-radius: 17px;
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 0 0 1px #ffffff5c inset,
+    0 6px 20px #170f4133;
+  color: white;
+}
+.look-dock button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(30px, 9cqw, 36px);
+  aspect-ratio: 1;
+  border-radius: 29%;
+  cursor: pointer;
+  background-image: linear-gradient(#ffffff30, transparent 56%, #0001);
+  box-shadow:
+    inset 0 1px 1px #fff7,
+    inset 0 -1px 1px #0003,
+    0 1px 3px #17102c66;
+  transition: transform 160ms ease-out;
+}
+.look-dock svg {
+  width: 56%;
+  height: 56%;
+}
+.look-dock button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: white;
+}
+.look-dock button:focus-visible {
+  outline-color: white;
+}
+@media (hover: hover) and (pointer: fine) {
+  .look-dock button:hover {
+    transform: translateY(-3px);
+  }
+}
+@container (width < 42rem) {
+  .look-window {
+    width: calc(100% - 1.5rem);
+  }
+  .look-window[data-window='Files'] {
+    --x: -23cqw;
+    --y: -27cqh;
+    --zoom: 0.46;
+  }
+  .look-window[data-window='Chat'] {
+    --x: 22cqw;
+    --y: -26cqh;
+    --zoom: 0.43;
+  }
+  .look-window[data-window='Code'] {
+    --x: -23cqw;
+    --y: 24cqh;
+    --zoom: 0.46;
+  }
+  .look-window[data-window='Social'] {
+    --x: 22cqw;
+    --y: 27cqh;
+    --zoom: 0.46;
+  }
+  .look-window[data-window='Media'] {
+    --x: 19cqw;
+    --y: 2cqh;
+    --zoom: 0.54;
+  }
+  .look-window[data-window='Design'] {
+    --x: -13cqw;
+    --y: -4cqh;
+    --zoom: 0.55;
+  }
+}

@@ -40,7 +40,7 @@ export function mobileDocSections(
 ) {
   const mobileHeadings = headings.filter(({ level }) => level === 2);
   const activeIndex = headings.findIndex(({ id }) => id === active);
-  let current = mobileHeadings[0];
+  let current = mobileHeadings.at(0);
   for (let index = 0; index <= activeIndex; index++) {
     if (headings[index].level === 2) current = headings[index];
   }

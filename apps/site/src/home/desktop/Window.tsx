@@ -1,38 +1,6 @@
 import { type ReactNode } from 'react';
-import { createIconLookup } from '@/components/icon-lookup';
 import { cn } from '@/lib/utils';
 import { TooltipGroup } from '@/components/ui/tooltip';
-import {
-  IconArrowClockwise,
-  IconArrowLeft,
-  IconArrowRight,
-  IconCircleUserFill,
-  IconCircleXFill,
-  IconEllipsisV,
-  IconGas,
-  IconInfo,
-  IconPlus,
-  IconPuzzlePiece,
-  IconStarFill,
-  IconVideoFill,
-  IconZoomIn,
-} from 'fyicons';
-
-const Icon = createIconLookup({
-  'arrow-clockwise': IconArrowClockwise,
-  'arrow-left': IconArrowLeft,
-  'arrow-right': IconArrowRight,
-  'circle-user-fill': IconCircleUserFill,
-  'circle-x-fill': IconCircleXFill,
-  'ellipsis-v': IconEllipsisV,
-  gas: IconGas,
-  info: IconInfo,
-  plus: IconPlus,
-  'puzzle-piece': IconPuzzlePiece,
-  'star-fill': IconStarFill,
-  'video-fill': IconVideoFill,
-  'zoom-in': IconZoomIn,
-});
 
 export function Window({
   title,
@@ -61,70 +29,5 @@ export function Window({
         {children}
       </TooltipGroup>
     </div>
-  );
-}
-
-export function BrowserWindow({
-  title,
-  address,
-  children,
-}: {
-  title: string;
-  address: string;
-  children: ReactNode;
-}) {
-  return (
-    <Window
-      title={title}
-      header={
-        <div
-          aria-label="Browser tabs"
-          className="flex h-9 shrink-0 items-center gap-1 border-b border-line bg-bg pr-2 pl-21 text-xs text-muted"
-        >
-          <div className="flex h-6 max-w-44 min-w-0 flex-[1.2] items-center gap-2 rounded-lg bg-dialog px-1.5 text-ink shadow-xs ring-1 ring-line">
-            <Icon name="gas" className="text-focus" />
-            <span className="min-w-0 flex-1 truncate">{title}</span>
-            <Icon name="circle-x-fill" className="text-muted/72" />
-          </div>
-          <div
-            className="flex h-8 max-w-44 min-w-0 flex-1 items-center gap-2 px-2"
-            title="Witness MeTube"
-          >
-            <Icon name="video-fill" className="text-red-400" />
-            <span className="truncate">Witness MeTube</span>
-          </div>
-          <span
-            role="img"
-            aria-label="New tab"
-            className="ms-auto flex size-7 shrink-0 items-center justify-center"
-          >
-            <Icon name="plus" />
-          </span>
-        </div>
-      }
-    >
-      <div className="flex shrink-0 items-center gap-2 border-b border-line bg-canvas px-3 py-2 text-xs">
-        <Icon name="arrow-left" />
-        <Icon name="arrow-right" className="opacity-40" />
-        <Icon name="arrow-clockwise" />
-        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-hover px-1.5 py-1.5">
-          <Icon name="info" />
-          <span className="min-w-0 flex-1 gap-1 truncate">
-            <span className="hidden text-muted @lg/window:inline">
-              https://
-            </span>
-            {address}
-          </span>
-          <Icon name="zoom-in" className="ml-auto" />
-          <Icon name="star-fill" className="text-focus" />
-        </div>
-        <span className="hidden @lg/window:inline-flex">
-          <Icon name="puzzle-piece" />
-        </span>
-        <Icon name="circle-user-fill" className="text-violet-400" />
-        <Icon name="ellipsis-v" />
-      </div>
-      <div className="min-h-0 flex-1 overflow-hidden">{children}</div>
-    </Window>
   );
 }

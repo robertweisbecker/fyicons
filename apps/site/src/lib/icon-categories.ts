@@ -28,50 +28,69 @@ function isNameList(value: unknown): value is string[] {
   );
 }
 
+type CategoryRule = IconCategories['categories'][number];
+type CategoryHeader = IconCategory & {
+  keywords?: unknown;
+  exactNames?: unknown;
+};
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+const hasOnlyKeys = (value: object, keys: readonly string[]) =>
+  Object.keys(value).every((key) => keys.includes(key));
+const isLabel = (value: unknown): value is string =>
+  typeof value === 'string' && value.trim() !== '';
+
+function isCategoryHeader(value: unknown): value is CategoryHeader {
+  return (
+    isRecord(value) &&
+    hasOnlyKeys(value, ['id', 'name', 'icon', 'keywords', 'exactNames']) &&
+    typeof value.id === 'string' &&
+    /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value.id) &&
+    !['all', uncategorized.id].includes(value.id) &&
+    isLabel(value.name) &&
+    isLabel(value.icon)
+  );
+}
+
+function hasRules(category: CategoryHeader): category is CategoryRule {
+  return (
+    isNameList(category.keywords) &&
+    (!('exactNames' in category) || isNameList(category.exactNames))
+  );
+}
+
 /** Validate the editable rules before categorizing the catalog. */
 export function parseIconCategories(value: unknown): IconCategories {
-  if (!value || typeof value !== 'object' || Array.isArray(value))
+  if (!isRecord(value))
     throw new Error('Expected an icon-categories.json object.');
-  const { categories } = value as Partial<IconCategories>;
+  const { categories } = value;
   if (
     !Array.isArray(categories) ||
-    Object.keys(value).some((key) => !['$schema', 'categories'].includes(key))
+    !hasOnlyKeys(value, ['$schema', 'categories'])
   )
     throw new Error('Expected category definitions with keyword rules.');
   const ids = new Set<string>();
   const names = new Set<string>();
-  for (const category of categories) {
-    if (
-      !category ||
-      typeof category !== 'object' ||
-      typeof category.id !== 'string' ||
-      !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(category.id) ||
-      ['all', uncategorized.id].includes(category.id) ||
-      ids.has(category.id) ||
-      typeof category.name !== 'string' ||
-      !category.name.trim() ||
-      names.has(category.name) ||
-      typeof category.icon !== 'string' ||
-      !category.icon.trim() ||
-      Object.keys(category).some(
-        (key) =>
-          !['id', 'name', 'icon', 'keywords', 'exactNames'].includes(key),
+  return {
+    categories: categories.map((category: unknown) => {
+      if (
+        !isCategoryHeader(category) ||
+        ids.has(category.id) ||
+        names.has(category.name)
       )
-    )
-      throw new Error(
-        'Each category needs a unique ID and name, and a sidebar icon.',
-      );
-    ids.add(category.id);
-    names.add(category.name);
-    if (
-      !isNameList(category.keywords) ||
-      ('exactNames' in category && !isNameList(category.exactNames))
-    )
-      throw new Error(
-        `Invalid rules for ${category.name}; keywords and exactNames must be arrays of unique names or segments.`,
-      );
-  }
-  return { categories };
+        throw new Error(
+          'Each category needs a unique ID and name, and a sidebar icon.',
+        );
+      ids.add(category.id);
+      names.add(category.name);
+      if (!hasRules(category))
+        throw new Error(
+          `Invalid rules for ${category.name}; keywords and exactNames must be arrays of unique names or segments.`,
+        );
+      return category;
+    }),
+  };
 }
 
 /** Match name segments or explicit whole names; allow every matching category. */

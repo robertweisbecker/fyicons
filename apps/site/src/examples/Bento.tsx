@@ -3,6 +3,7 @@
 import {
   lazy,
   Suspense,
+  useId,
   useRef,
   useState,
   type ComponentType,
@@ -26,87 +27,80 @@ type Example = {
   Content: ComponentType<{ heading?: ReactNode }>;
   dot: string;
   field?: string;
-  wide?: boolean;
-  tall?: boolean;
-  inset?: boolean;
-  fullBleed?: boolean;
-  alignStart?: boolean;
+  span?: 'wide' | 'tall';
+  /** `inset` frames the content; `start` aligns it to the top. */
+  surface?: 'inset' | 'fullBleed' | 'start';
 };
 
 const examples: Example[] = [
   {
     title: 'Player',
     Content: Player,
-    wide: true,
+    span: 'wide',
     field: 'bg-[#34294f] font-system text-white [--spec-veil:#34294f]',
     dot: 'bg-pink-300',
   },
-  { title: 'Sidebar', Content: Sidebar, tall: true, dot: 'bg-sky-500' },
+  { title: 'Sidebar', Content: Sidebar, span: 'tall', dot: 'bg-sky-500' },
   {
     title: 'Context menu',
     Content: AssetMenu,
-    tall: true,
+    span: 'tall',
     field: 'bg-[#f6cfac] text-[#412a22]',
     dot: 'bg-orange-600',
   },
   {
     title: 'Editor',
     Content: Editor,
-    wide: true,
+    span: 'wide',
     field: 'bg-[#f3de9f] text-[#483818]',
-    inset: true,
+    surface: 'inset',
     dot: 'bg-amber-600',
   },
   {
     title: 'Chat',
     Content: Chat,
-    tall: true,
+    span: 'tall',
     field: 'bg-[#d8cdee] text-[#3d2b56]',
-    inset: true,
+    surface: 'inset',
     dot: 'bg-violet-600',
   },
   {
     title: 'Files',
     Content: Files,
-    tall: true,
-    alignStart: true,
+    span: 'tall',
+    surface: 'start',
     dot: 'bg-amber-500',
   },
   {
     title: 'Control center',
     Content: ControlCenter,
-    wide: true,
+    span: 'wide',
     field: 'bg-[#b8d9c4] text-[#163f2c]',
-    inset: true,
+    surface: 'inset',
     dot: 'bg-emerald-700',
   },
   {
     title: 'Commands',
     Content: Keypad,
-    wide: true,
-    fullBleed: true,
+    span: 'wide',
+    surface: 'fullBleed',
     dot: 'bg-[#f28b51]',
   },
   { title: 'Uploads', Content: Uploads, dot: 'bg-sky-500' },
-  {
-    title: 'Feedback',
-    Content: Feedback,
-    field: 'bg-surface text-ink',
-    dot: 'bg-rose-600',
-  },
-  { title: 'Tasks', Content: Tasks, wide: true, dot: 'bg-violet-500' },
+  { title: 'Feedback', Content: Feedback, dot: 'bg-rose-600' },
+  { title: 'Tasks', Content: Tasks, span: 'wide', dot: 'bg-violet-500' },
   {
     title: 'Notifications',
     Content: Notifications,
-    wide: true,
+    span: 'wide',
     field: 'bg-[#bcdce5] text-[#244752]',
-    inset: true,
+    surface: 'inset',
     dot: 'bg-cyan-700',
   },
   {
     title: 'Monthly bills',
     Content: Table,
-    wide: true,
+    span: 'wide',
     dot: 'bg-green-500',
   },
   {
@@ -114,12 +108,12 @@ const examples: Example[] = [
     Content: OrderTracking,
     field: 'bg-[#d6e7c3] text-[#2f4623]',
     dot: 'bg-lime-700',
-    inset: true,
+    surface: 'inset',
   },
   {
     title: 'Weather',
     Content: Weather,
-    fullBleed: true,
+    surface: 'fullBleed',
     dot: 'bg-sky-500',
   },
 ];
@@ -127,13 +121,10 @@ const examples: Example[] = [
 function ExampleTile({
   title,
   Content,
-  wide,
-  tall,
+  span,
   field,
   dot,
-  inset,
-  fullBleed,
-  alignStart,
+  surface,
   showSpecs,
   active,
   onInspect,
@@ -143,6 +134,7 @@ function ExampleTile({
   onInspect: (icon: SVGSVGElement | null) => void;
 }) {
   const content = useRef<HTMLDivElement>(null);
+  const fullBleed = surface === 'fullBleed';
   const heading = (
     <h2 className="flex shrink-0 items-center gap-2 text-sm font-semibold">
       <span className={cn('size-2 rounded-xs', dot)} aria-hidden />
@@ -154,9 +146,9 @@ function ExampleTile({
       aria-label={title}
       className={cn(
         'relative row-span-2 flex min-h-0 min-w-0 flex-col rounded-2xl shadow-xs ring-1 ring-ink/8',
-        field || 'bg-surface text-ink',
-        wide && 'sm:col-span-2',
-        tall && 'row-span-3',
+        field ?? 'bg-surface text-ink',
+        span === 'wide' && 'sm:col-span-2',
+        span === 'tall' && 'row-span-3',
       )}
     >
       <div
@@ -174,8 +166,9 @@ function ExampleTile({
             fullBleed
               ? 'flex min-h-0 flex-1'
               : 'my-auto min-h-0 min-w-0 overflow-y-auto',
-            inset && 'rounded-xl bg-surface p-3.5 text-ink shadow-sm sm:p-4',
-            alignStart && 'my-0',
+            surface === 'inset' &&
+              'rounded-xl bg-surface p-3.5 text-ink shadow-sm sm:p-4',
+            surface === 'start' && 'my-0',
           )}
         >
           <Content heading={fullBleed ? heading : undefined} />
@@ -193,14 +186,19 @@ function ExampleTile({
 export default function FyiconsBento() {
   const [showSpecs, setShowSpecs] = useState(false);
   const [active, setActive] = useState<SVGSVGElement | null>(null);
+  const inspectId = useId();
   return (
     <section
       aria-label="Examples"
       className="mx-auto max-w-320 px-4 py-5 sm:px-6 sm:py-8 lg:px-8"
     >
       <header className="mb-3 flex justify-end">
-        <label className="inline-flex items-center gap-2 text-sm font-medium">
+        <label
+          htmlFor={inspectId}
+          className="inline-flex items-center gap-2 text-sm font-medium"
+        >
           <Switch
+            id={inspectId}
             checked={showSpecs}
             aria-label="Inspect"
             onCheckedChange={(checked) => {
