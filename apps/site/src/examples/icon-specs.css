@@ -1,0 +1,51 @@
+[data-spec-overlay] {
+  anchor-scope: --inspected-icon;
+
+  button {
+    border-color: transparent;
+  }
+
+  button[aria-pressed='true'] {
+    anchor-name: --inspected-icon;
+    border-color: currentColor;
+    background: color-mix(in srgb, currentColor 16%, transparent);
+  }
+
+  /* Keep the name readable below the header without anchor support. */
+  code {
+    top: 3rem;
+    inset-inline: 4px;
+    justify-self: center;
+  }
+
+  @supports (position-area: top) {
+    code {
+      position-anchor: --inspected-icon;
+      position-area: top;
+      inset: auto;
+      justify-self: anchor-center;
+      margin: 9px 4px;
+    }
+
+    button[aria-pressed='true']::after {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      width: 1px;
+      height: 10px;
+      background: currentColor;
+    }
+
+    /* Leave room for the Inspect switch above the first row of icons. */
+    button[aria-pressed='true'][data-below] {
+      &::after {
+        top: 100%;
+        bottom: auto;
+      }
+
+      & ~ code {
+        position-area: bottom;
+      }
+    }
+  }
+}

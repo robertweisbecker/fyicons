@@ -1,5 +1,20 @@
 # fyicons
 
+## 0.9.0
+
+### Minor Changes
+
+- 329a59f: Use `<fy-icon>` in plain HTML by loading `dist/fyicons.js` with a deferred script tag. The browser bundle includes every icon and needs no React runtime or build step.
+- d50066f: Rename seven browser, building and microphone icons and add three related designs. Replace `IconOffice` with `IconBuildings` and follow the [0.9.0 migration guide](https://github.com/robertweisbecker/fyicons/blob/main/docs/v0.9.0-migration.md) for all seven mappings.
+- 9e508f9: Add 68 icons across furniture, devices, travel and other categories. New furniture styles are available alongside the updated bed and couch.
+- ea050ed: Add 37 number and math icons, including plain and circled digits. Update the numerals in 12 existing icons.
+- 3869420: Add seven designs, including two pig illustrations and outline and filled robot faces.
+
+### Patch Changes
+
+- 22ae3c7: Convert 14 icons to use SVG strokes for some or all of their outlines. Existing imports and SVG paths stay the same.
+- 9a832d5: Refresh the artwork for 154 icons, including the file family, without changing their names or imports.
+
 ## 0.8.0
 
 ### Minor Changes

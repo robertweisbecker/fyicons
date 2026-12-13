@@ -1,5 +1,4 @@
 import type { IconRecord } from '@/lib/catalog';
-import { assetPath } from '@/lib/navigation';
 import { iconSourceUrl } from '@/lib/icon-source';
 
 function downloadUrl(url: string, filename: string) {
@@ -17,9 +16,6 @@ export function download(content: BlobPart, filename: string, type: string) {
 }
 export function downloadIcon(icon: IconRecord) {
   downloadUrl(iconSourceUrl(icon), icon.filename);
-}
-export function downloadAll() {
-  downloadUrl(assetPath('/downloads/fyicons.zip'), 'fyicons.zip');
 }
 export async function downloadSelected(selection: IconRecord[]) {
   const { createSelectedArchive } = await import('@/lib/download-selection');

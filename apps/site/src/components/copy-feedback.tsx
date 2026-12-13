@@ -1,5 +1,4 @@
 import {
-  useCallback,
   useEffect,
   useRef,
   useState,
@@ -82,14 +81,11 @@ export function useCopied<T = true>(duration = 2200) {
   const [copied, setCopied] = useState<T | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
-  const mark = useCallback(
-    (value: T | null) => {
-      clearTimeout(timer.current);
-      setCopied(value);
-      if (value !== null)
-        timer.current = setTimeout(() => setCopied(null), duration);
-    },
-    [duration],
-  );
+  function mark(value: T | null) {
+    clearTimeout(timer.current);
+    setCopied(value);
+    if (value !== null)
+      timer.current = setTimeout(() => setCopied(null), duration);
+  }
   return [copied, mark] as const;
 }

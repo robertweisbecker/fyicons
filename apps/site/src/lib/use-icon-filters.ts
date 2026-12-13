@@ -104,7 +104,6 @@ export function useIconFilters(
       if (mode === 'push') history.pushState(null, '', href);
       else history.replaceState(null, '', href);
     }
-    return new URL(href, location.origin).href;
   }
 
   return {
@@ -114,6 +113,7 @@ export function useIconFilters(
     inspectedId,
     setQuery: changeQuery,
     setCategory: (category: string) => {
+      setQuery('');
       update({ category, query: '' }, 'push');
       window.scrollTo({ top: 0, behavior: 'instant' });
     },
@@ -131,6 +131,9 @@ export function useIconFilters(
         },
       };
     },
-    reset: () => update(emptyIconFilters),
+    reset: () => {
+      setQuery('');
+      update(emptyIconFilters);
+    },
   };
 }

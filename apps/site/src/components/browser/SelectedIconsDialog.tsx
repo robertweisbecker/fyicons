@@ -4,16 +4,22 @@ import { Tabs } from '@base-ui/react/tabs';
 import { CodeBlock } from '@/components/CodeBlock';
 import { CatalogIcon } from '@/components/CatalogIcon';
 import { SavedIconsHtml } from '@/components/browser/SavedIconsHtml';
-import { IconButton } from '@/components/IconButton';
+import { UIIcon } from '@/components/UIIcon';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Tooltip } from '@/components/ui/tooltip';
 import { getIconDisplayName, type IconRecord } from '@/lib/catalog';
-import { downloadIcon } from '@/lib/downloads';
+import { iconSourceUrl } from '@/lib/icon-source';
 
 const codeTabClassName = buttonVariants({
   variant: 'text',
   size: 'sm',
   className: 'data-active:text-ink',
+});
+const downloadClassName = buttonVariants({
+  variant: 'ghost',
+  size: 'icon-sm',
+  className: 'inert:opacity-40',
 });
 
 function SelectedIconsCode({ icons }: { icons: IconRecord[] }) {
@@ -92,6 +98,64 @@ function SelectedIconsCode({ icons }: { icons: IconRecord[] }) {
   );
 }
 
+function SelectedIconsList({
+  icons,
+  packing,
+  onRemove,
+}: {
+  icons: IconRecord[];
+  packing: boolean;
+  onRemove: (id: string, event: MouseEvent<HTMLButtonElement>) => void;
+}) {
+  return (
+    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2">
+      {/* oxlint-disable-next-line jsx-a11y/no-redundant-roles -- Safari drops list semantics from lists without bullets; the role restores them. */}
+      <ul role="list" aria-label="Selected icons">
+        {icons.map((icon) => {
+          const name = getIconDisplayName(icon);
+          const downloadLabel = `Download ${name}`;
+          return (
+            <li
+              key={icon.id}
+              className="flex items-center gap-3 rounded-lg px-3 py-2"
+            >
+              <CatalogIcon name={icon.id} />
+              <span className="min-w-0 flex-1 truncate text-sm" title={name}>
+                {name} ∙{' '}
+                <span className="font-mono text-xs text-muted">
+                  {icon.name}-16.svg
+                </span>
+              </span>
+              <Tooltip label={downloadLabel}>
+                <a
+                  href={iconSourceUrl(icon)}
+                  download={icon.filename}
+                  aria-label={downloadLabel}
+                  inert={packing}
+                  className={downloadClassName}
+                >
+                  <UIIcon name="download-square" />
+                </a>
+              </Tooltip>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                data-remove-icon=""
+                aria-label={`Remove ${name}`}
+                disabled={packing}
+                onClick={(event) => onRemove(icon.id, event)}
+              >
+                <CatalogIcon name="x" />
+              </Button>
+            </li>
+          );
+        })}
+      </ul>
+      <SelectedIconsCode icons={icons} />
+    </div>
+  );
+}
+
 export function SelectedIconsDialog({
   icons,
   onRemove,
@@ -159,49 +223,11 @@ export function SelectedIconsDialog({
             </div>
           </div>
           {icons.length ? (
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2">
-              {/* oxlint-disable-next-line jsx-a11y/no-redundant-roles -- Safari drops list semantics from lists without bullets; the role restores them. */}
-              <ul role="list" aria-label="Selected icons">
-                {icons.map((icon) => {
-                  const name = getIconDisplayName(icon);
-                  return (
-                    <li
-                      key={icon.id}
-                      className="flex items-center gap-3 rounded-lg px-3 py-2"
-                    >
-                      <CatalogIcon name={icon.id} />
-                      <span
-                        className="min-w-0 flex-1 truncate text-sm"
-                        title={name}
-                      >
-                        {name} ∙{' '}
-                        <span className="font-mono text-xs text-muted">
-                          {icon.name}-16.svg
-                        </span>
-                      </span>
-                      <IconButton
-                        icon="download-square"
-                        label={`Download ${name}`}
-                        size="icon-sm"
-                        disabled={packing}
-                        onClick={() => downloadIcon(icon)}
-                      />
-                      <Button
-                        variant="ghost"
-                        size="icon-sm"
-                        data-remove-icon=""
-                        aria-label={`Remove ${name}`}
-                        disabled={packing}
-                        onClick={(event) => remove(icon.id, event)}
-                      >
-                        <CatalogIcon name="x" />
-                      </Button>
-                    </li>
-                  );
-                })}
-              </ul>
-              <SelectedIconsCode icons={icons} />
-            </div>
+            <SelectedIconsList
+              icons={icons}
+              packing={packing}
+              onRemove={remove}
+            />
           ) : (
             <div className="flex min-h-40 flex-col items-center justify-center gap-3 pt-3 pb-6 text-sm text-muted">
               <CatalogIcon name="view-pointer" size={24} />
