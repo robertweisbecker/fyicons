@@ -1,0 +1,8 @@
+import * as React from 'react';
+import type { IconProps } from './types';
+import SvgRoot, { useIdPrefix } from './base';
+const IconEmojiRobotFill = /* @__PURE__ */React.forwardRef<SVGSVGElement, IconProps>(function IconEmojiRobotFill(props, ref) {
+  const idPrefix = useIdPrefix();
+  return <SvgRoot fill="none" viewBox="0 0 16 16" {...props} ref={ref} idPrefix={idPrefix} iconName="emoji-robot-fill"><path fill="currentColor" d="M9.5 4c.928 0 1.675 0 2.26.078.6.08 1.106.253 1.508.654.4.402.573.907.654 1.507C14 6.825 14 7.572 14 8.5v1c0 .928 0 1.675-.078 2.26-.08.6-.253 1.106-.654 1.508-.402.4-.907.573-1.507.654C11.175 14 10.429 14 9.5 14h-3c-.928 0-1.675 0-2.26-.078-.6-.08-1.106-.253-1.508-.654-.4-.402-.573-.907-.654-1.507C2 11.175 2 10.429 2 9.5v-1c0-.928 0-1.675.078-2.26.08-.6.253-1.106.654-1.508.402-.4.907-.573 1.507-.654C4.825 4 5.572 4 6.5 4zm-3 7a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1zm1.717-2.37a.25.25 0 0 0-.434 0l-.57.996a.25.25 0 0 0 .218.374h1.138a.25.25 0 0 0 .217-.374zM5 6.5a1 1 0 0 0-1 1V8a1 1 0 0 0 2 0v-.5a1 1 0 0 0-1-1m6 0a1 1 0 0 0-1 1V8a1 1 0 1 0 2 0v-.5a1 1 0 0 0-1-1" /><rect width={2} height={2} x={7} y={1} fill="currentColor" rx={1} /><path fill="currentColor" d="m6.75 4.5 1.042-2.25h.416L9.25 4.5z" /><path stroke="currentColor" strokeLinejoin="round" d="M13.75 9.5c.232 0 .349 0 .444-.026a.75.75 0 0 0 .53-.53c.026-.095.026-.212.026-.444v-.25c0-.232 0-.349-.026-.444a.75.75 0 0 0-.53-.53c-.095-.026-.212-.026-.444-.026M2.5 9.5h-.125c-.35 0-.524 0-.662-.057a.75.75 0 0 1-.406-.406c-.057-.138-.057-.313-.057-.662s0-.524.057-.662a.75.75 0 0 1 .406-.406c.138-.057.313-.057.662-.057H2.5" />{props.children}</SvgRoot>;
+});
+export default IconEmojiRobotFill;

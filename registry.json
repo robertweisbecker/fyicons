@@ -43263,6 +43263,202 @@
         }
       ],
       "type": "registry:component"
+    },
+    {
+      "name": "pig",
+      "title": "IconPig",
+      "description": "The pig icon from FYIcons 0.8.0.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconPig.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconPig.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "pig-face",
+      "title": "IconPigFace",
+      "description": "The pig-face icon from FYIcons 0.8.0.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconPigFace.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconPigFace.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "jack-o-lantern",
+      "title": "IconJackOLantern",
+      "description": "The jack-o-lantern icon from FYIcons 0.8.0.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconJackOLantern.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconJackOLantern.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "emoji-robot",
+      "title": "IconEmojiRobot",
+      "description": "The emoji-robot icon from FYIcons 0.8.0.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconEmojiRobot.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconEmojiRobot.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "emoji-robot-fill",
+      "title": "IconEmojiRobotFill",
+      "description": "The emoji-robot-fill icon from FYIcons 0.8.0.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconEmojiRobotFill.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconEmojiRobotFill.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "explosion",
+      "title": "IconExplosion",
+      "description": "The explosion icon from FYIcons 0.8.0.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconExplosion.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconExplosion.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "scribbles",
+      "title": "IconScribbles",
+      "description": "The scribbles icon from FYIcons 0.8.0.",
+      "files": [
+        {
+          "path": "packages/fyicons/src/IconScribbles.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/IconScribbles.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/base.tsx",
+          "type": "registry:file",
+          "target": "@components/fyicons/base.tsx"
+        },
+        {
+          "path": "packages/fyicons/src/types.ts",
+          "type": "registry:file",
+          "target": "@components/fyicons/types.ts"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@components/fyicons/LICENSE"
+        }
+      ],
+      "type": "registry:component"
     }
   ]
 }

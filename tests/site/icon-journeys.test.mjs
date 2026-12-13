@@ -612,11 +612,11 @@ test('the icon grid has two tab stops: arrows follow the layout, the active tile
       list.flatMap((element, index) => (element.tabIndex === 0 ? [index] : [])),
     );
   assert.deepEqual(stops(), [[0], [0]]);
-  // jsdom has no layout. Place the tiles in rows of four, so that the last row
-  // is short.
-  const columns = 4;
+  // Pick a layout with a short last row as the catalog grows.
+  assert.ok(tiles.length > 0);
+  let columns = 4;
+  while (tiles.length % columns === 0) columns++;
   const last = tiles.length - 1;
-  assert.notEqual(tiles.length % columns, 0);
   const measure = h.window.Element.prototype.getBoundingClientRect;
   t.mock.method(
     h.window.Element.prototype,
