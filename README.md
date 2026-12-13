@@ -176,7 +176,7 @@ To load the script from jsDelivr, use `https://cdn.jsdelivr.net/npm/fyicons@VERS
 
 `window.FYIcons` gives the loaded `version`, the list of `names`, and `has(name)`.
 
-The full script is about 170 kB with Brotli compression. In React, import the components so your bundler can include only the icons you use. A page that enforces Trusted Types must allow the `fyicons` policy.
+The full script is about 185 kB with Brotli compression. In React, import the components so your bundler can include only the icons you use. A page that enforces Trusted Types must allow the `fyicons` policy.
 
 ## Download SVG icons
 
