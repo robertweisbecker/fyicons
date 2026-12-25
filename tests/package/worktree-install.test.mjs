@@ -15,7 +15,13 @@ test('a worktree reuses an install only when it matches the lockfile', async (t)
     'packages/lib': { version: '3.0.0' },
     'node_modules/lib': { resolved: 'packages/lib', link: true },
     'node_modules/a': a,
-    'node_modules/other-os': { version: '1.0.0', optional: true },
+    'node_modules/native': {
+      version: '1.0.0',
+      optional: true,
+      os: [process.platform],
+      cpu: [process.arch],
+    },
+    'node_modules/other-os': { version: '1.0.0', optional: true, os: ['none'] },
     'apps/site/node_modules/a': nested,
   };
   const { 'node_modules/other-os': _skipped, ...installed } = lock;
@@ -36,8 +42,10 @@ test('a worktree reuses an install only when it matches the lockfile', async (t)
     'apps/site/node_modules',
   ]);
   const { 'node_modules/a': _missing, ...incomplete } = installed;
+  const { 'node_modules/native': _native, ...withoutNative } = installed;
   for (const [reason, packages] of Object.entries({
     'missing package': incomplete,
+    'missing optional package for this platform': withoutNative,
     'old version': {
       ...installed,
       'node_modules/a': { ...a, version: '0.9.0' },

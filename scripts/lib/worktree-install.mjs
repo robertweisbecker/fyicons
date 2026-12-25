@@ -13,6 +13,17 @@ const same = (a, b) =>
   ['version', 'resolved', 'integrity', 'link'].every(
     (field) => a[field] === b[field],
   );
+// npm skips optional packages for other platforms. A missing package for this
+// platform means that the install is not complete, for example after
+// `npm ci --omit=optional`.
+const canBeMissing = ({ optional, devOptional, os, cpu }) => {
+  if (!optional && !devOptional) return false;
+  if (!os && !cpu) return true;
+  return !(
+    (os?.includes(process.platform) ?? true) &&
+    (cpu?.includes(process.arch) ?? true)
+  );
+};
 
 /**
  * Return the install directories of `source` that `target` can use, or
@@ -28,14 +39,9 @@ export function matchingInstall(source, target) {
   const keys = Object.keys(installed).filter(isInstalled);
   const current =
     keys.every((key) => wanted[key] && same(installed[key], wanted[key])) &&
-    // npm skips optional packages for other platforms.
     Object.entries(wanted).every(
       ([key, entry]) =>
-        !isInstalled(key) ||
-        installed[key] ||
-        entry.optional ||
-        entry.devOptional ||
-        entry.peer,
+        !isInstalled(key) || installed[key] || canBeMissing(entry),
     );
   if (!current) return undefined;
   const directories = keys.map((key) =>
