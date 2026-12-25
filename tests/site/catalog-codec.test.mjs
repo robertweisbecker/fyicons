@@ -9,10 +9,6 @@ function plain(value) {
 
 test('production decoder preserves metadata, Unicode, optional omissions and row order', () => {
   const metadata = { name: 'Catalogue café ☕', source: { id: 'fixture' } };
-  const sourceSvgs = [
-    '<svg><title>Café ☕ &amp; 図形</title></svg>\r\n',
-    '<svg/>\n',
-  ];
   const decoded = decodeCatalog({
     metadata: plain(metadata),
     iconFields: ['filename', 'id', 'aliases', 'variantProperties', 'addedAt'],
@@ -26,7 +22,6 @@ test('production decoder preserves metadata, Unicode, optional omissions and row
       ],
       ['second-16.svg', '90:12', [], null, null],
     ]),
-    svgArchive: 'Source SVGs are no longer part of the runtime payload',
   });
   assert.deepEqual(decoded, {
     ...metadata,
@@ -66,7 +61,6 @@ test('production decoder discards legacy private provenance and never reconstruc
       ['3:4', 'default-16.svg', null],
       ['5:6', 'empty-16.svg', ''],
     ]),
-    svgArchive: 'Legacy SVG payloads are ignored',
   };
   const decoded = decodeCatalog(compact);
   assert.deepEqual(decoded.source, { id: '' });

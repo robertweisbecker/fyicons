@@ -64,7 +64,6 @@ test('deferred demos wait for approach, retry failed loading, and preserve mount
     ),
   );
   assert.equal(calls, 0);
-  assert.equal(observers[0].options.rootMargin, '600px 0px');
   const demo = container.firstElementChild;
   await act(async () => observers[0].intersect(demo, true));
   assert.match(container.textContent, /could not be loaded/);

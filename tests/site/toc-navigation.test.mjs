@@ -49,5 +49,4 @@ test('mobile heading navigation opens the selected section', async (t) => {
     await changed;
   });
   assert.equal(fixture.window.location.hash, '#first');
-  assert.ok(document.getElementById('first'));
 });

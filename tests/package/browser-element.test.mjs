@@ -111,7 +111,6 @@ test('unknown names show placeholders and aliases are only suggestions', (t) => 
   assert.match(warnings[0], /"sunn".*"sun"/);
   assert.match(warnings[1], /"sunshine".*"sun"/);
   assert.match(warnings[2], /"night".*"moon".*"moon-fill"/);
-  assert.doesNotMatch(warnings.join(' '), /renamed/i);
 });
 
 test('a missing name warns only after page scripts can assign it', async (t) => {

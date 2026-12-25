@@ -126,18 +126,19 @@ function waitForCopyButton(h) {
   });
 }
 
-for (const [sort, label, field] of [
-  ['addedAt', 'Newest', 'added'],
-  ['updatedAt', 'Last updated', 'updated'],
-]) {
-  test(`${label} keeps all icons and orders them by descending ${field} release`, async (t) => {
-    const h = await mountApp(t, 'https://example.test/icons/');
-    const allIds = h.tiles.map((tile) => tile.dataset.id);
-    const recentIds = h.tiles
-      .filter((tile) => tile.hasAttribute('aria-description'))
-      .map((tile) => tile.dataset.id);
-    assert.ok(recentIds.length > 0 && recentIds.length < allIds.length);
+test('Newest and Last updated keep all icons and order them by descending release', async (t) => {
+  const h = await mountApp(t, 'https://example.test/icons/');
+  const allIds = h.tiles.map((tile) => tile.dataset.id);
+  const recentIds = h.tiles
+    .filter((tile) => tile.hasAttribute('aria-description'))
+    .map((tile) => tile.dataset.id)
+    .sort();
+  assert.ok(recentIds.length > 0 && recentIds.length < allIds.length);
 
+  for (const [sort, field] of [
+    ['addedAt', 'added'],
+    ['updatedAt', 'updated'],
+  ]) {
     const releaseOrder = new Map();
     releaseHistory.releases.forEach((release, index) => {
       for (const id of release[field]) releaseOrder.set(id, index);
@@ -157,7 +158,8 @@ for (const [sort, label, field] of [
         .filter((tile) => tile.hasAttribute('aria-description'))
         .map((tile) => tile.dataset.id)
         .sort(),
-      recentIds.sort(),
+      recentIds,
+      sort,
     );
 
     await click(h.document.querySelector('[data-icon-sort]'));
@@ -165,9 +167,10 @@ for (const [sort, label, field] of [
     assert.deepEqual(
       h.tiles.map((tile) => tile.dataset.id),
       allIds,
+      sort,
     );
-  });
-}
+  }
+});
 
 for (const mobile of [false, true]) {
   test(`${mobile ? 'mobile' : 'desktop'} users can find, inspect, copy and download an icon`, async (t) => {
