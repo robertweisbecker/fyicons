@@ -2,8 +2,9 @@
 //   node scripts/run-queued.mjs <command> [arguments]
 // Several worktrees often build and test at the same time. Together they can
 // use all memory, and then each command takes longer than it would in a queue.
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { connect, createServer } from 'node:net';
+import { setTimeout as delay } from 'node:timers/promises';
 
 // The process that listens on this port holds the turn. The system closes the
 // port when the process ends, so a crash cannot leave a stale lock.
@@ -106,14 +107,66 @@ const child = spawn(command, args, {
   stdio: 'inherit',
   env: { ...process.env, FYICONS_QUEUE: 'held' },
 });
+
+// npm and shells can end before the processes that they started. After a
+// signal, `tree` holds the processes that must end before the next turn.
+const tree = new Set([child.pid]);
+/** Remove ended processes from the tree and add new descendants. */
+function updateTree() {
+  let processes;
+  try {
+    processes = execFileSync('ps', ['-A', '-o', 'pid=,ppid=,stat='], {
+      encoding: 'utf8',
+    })
+      .trim()
+      .split('\n')
+      .map((line) => line.trim().split(/\s+/))
+      .filter(([, , state]) => !state.startsWith('Z'))
+      .map(([pid, parent]) => [Number(pid), Number(parent)]);
+  } catch {
+    // Without a process list, only the command itself can be tracked.
+    if (child.exitCode !== null || child.signalCode !== null) tree.clear();
+    return;
+  }
+  let size;
+  do {
+    size = tree.size;
+    for (const [pid, parent] of processes) if (tree.has(parent)) tree.add(pid);
+  } while (tree.size > size);
+  const running = new Set(processes.map(([pid]) => pid));
+  for (const pid of tree) if (!running.has(pid)) tree.delete(pid);
+}
+function signalTree(signal, signaled = new Set()) {
+  updateTree();
+  for (const pid of tree) {
+    if (signaled.has(pid)) continue;
+    signaled.add(pid);
+    try {
+      process.kill(pid, signal);
+    } catch {
+      // The process ended after the list was made.
+    }
+  }
+  return signaled;
+}
+
+let stopping;
 for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP'])
-  process.on(signal, () => child.kill(signal));
+  process.on(signal, () => {
+    stopping = { signal, signaled: signalTree(signal) };
+  });
 child.on('error', (error) => {
   release();
   console.error(error.message);
   process.exitCode = 1;
 });
-child.on('exit', (code, signal) => {
-  release();
+child.on('exit', async (code, signal) => {
   process.exitCode = code ?? (signal === 'SIGINT' ? 130 : 143);
+  while (stopping) {
+    // Also stop processes that started after the signal.
+    signalTree(stopping.signal, stopping.signaled);
+    if (tree.size === 0) break;
+    await delay(100);
+  }
+  release();
 });

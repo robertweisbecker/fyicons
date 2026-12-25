@@ -66,6 +66,28 @@ test('a killed command gives up its turn', async () => {
   assert.equal(await second.closed, 0);
 });
 
+test('a stopped command keeps its turn until its workers end', async (t) => {
+  const port = await freePort();
+  // The worker needs some time to stop. Its parent ends immediately.
+  const worker = `
+    process.on('SIGTERM', () =>
+      setTimeout(() => { console.log('worker stopped'); process.exit(); }, 500));
+    process.stdin.on('end', () => process.exit()).resume();
+    console.log('started');`;
+  const first = start(
+    port,
+    `require('node:child_process').spawn(process.execPath, ['-e', ${JSON.stringify(worker)}], { stdio: 'inherit' })`,
+  );
+  t.after(() => first.child.stdin.end());
+  await first.shows('stdout', /started/);
+  const second = start(port, "console.log('ran')");
+  await second.shows('stderr', /Waiting/);
+  first.child.kill('SIGTERM');
+  await second.shows('stdout', /ran/);
+  assert.match(first.stdout, /worker stopped/);
+  assert.equal(await first.closed, 143);
+});
+
 test('nested commands, CI, long waits and other programs do not block', async (t) => {
   const port = await freePort();
   const first = start(port, hold);
