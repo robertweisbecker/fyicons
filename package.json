@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "setup:worktree": "node scripts/setup-worktree.mjs",
     "dev": "npm run dev --workspace=@fyicons/site --",
     "build": "npm run build --workspace=@fyicons/site --",
     "preview": "npm run preview --workspace=@fyicons/site --",

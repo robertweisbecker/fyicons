@@ -11,6 +11,8 @@ npm ci
 npm run build:package
 ```
 
+In a new Git worktree, run `npm run setup:worktree` instead of `npm ci`. It clones the dependencies of another worktree when they match `package-lock.json`, and runs `npm ci` when none match. A clone shares its disk space with the original on file systems with copy-on-write, such as APFS. When the work in a worktree is complete, delete its `node_modules` and `apps/site/.next`.
+
 `build:package` compiles the React icons and TypeScript declarations and prepares the SVG files, metadata, and license in `packages/fyicons`. You do not need to start the website to work on the package.
 
 The root package is private and manages the npm workspaces. The public library is in `packages/fyicons`; `registry.json` is the shadcn source registry. Vite is a development dependency for package consumer checks. For artwork and imports, see [Icon sources](docs/icon-sources.md). For package and registry builds and publication, see [Releases](docs/releases.md).
