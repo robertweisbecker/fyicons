@@ -169,10 +169,12 @@ const rarity = (count) => Math.log(icons.length / count);
 function overlap(a, b, weight) {
   let shared = 0;
   let total = 0;
-  for (const item of new Set([...a, ...b])) {
-    total += weight(item);
-    if (a.has(item) && b.has(item)) shared += weight(item);
+  for (const item of a) {
+    const value = weight(item);
+    total += value;
+    if (b.has(item)) shared += value;
   }
+  for (const item of b) if (!a.has(item)) total += weight(item);
   return total ? shared / total : 0;
 }
 
@@ -184,8 +186,14 @@ function relateWords({ added, synonyms }) {
   const counts = new Map();
   const add = (a, b, amount) => {
     if (a === b) return;
-    const key = a < b ? `${a} ${b}` : `${b} ${a}`;
-    counts.set(key, (counts.get(key) ?? 0) + amount);
+    const total = (counts.get(a)?.get(b) ?? 0) + amount;
+    for (const [from, to] of [
+      [a, b],
+      [b, a],
+    ]) {
+      if (!counts.has(from)) counts.set(from, new Map());
+      counts.get(from).set(to, total);
+    }
   };
   const queries = new Set([...Object.keys(added), ...Object.keys(synonyms)]);
   for (const query of queries) {
@@ -206,8 +214,7 @@ function relateWords({ added, synonyms }) {
     for (const [index, a] of words.entries())
       for (const b of words.slice(index + 1)) add(a, b, similarity.shared);
   }
-  return (a, b) =>
-    Math.min(1, counts.get(a < b ? `${a} ${b}` : `${b} ${a}`) ?? 0);
+  return (a, b) => Math.min(1, counts.get(a)?.get(b) ?? 0);
 }
 
 async function buildSimilar(tables) {
@@ -239,9 +246,18 @@ async function buildSimilar(tables) {
   );
   // A modifier counts for less: `arrow-up` is closer to `arrow-up-right` than
   // to `arrow-down`, but both are arrows first.
-  const wordRarity = (word) =>
-    rarity(iconCounts.get(word) ?? 1) *
-    (modifiers.has(word) ? similarity.modifierWeight : 1);
+  // This runs for every pair of icons, so compute each weight once.
+  const wordWeights = new Map(
+    [...iconCounts].map(([word, count]) => [
+      word,
+      rarity(count) * (modifiers.has(word) ? similarity.modifierWeight : 1),
+    ]),
+  );
+  const wordRarity = (word) => wordWeights.get(word);
+  const categoryWeights = new Map(
+    [...categoryCounts].map(([id, count]) => [id, rarity(count)]),
+  );
+  const categoryRarity = (id) => categoryWeights.get(id);
   const allWords = new Map(
     icons.map(({ name }) => [name, new Set(nameWords(name))]),
   );
@@ -257,13 +273,14 @@ async function buildSimilar(tables) {
     let found = 0;
     let total = 0;
     for (const word of a) {
-      total += wordRarity(word);
-      found +=
-        wordRarity(word) *
-        // The same word is the strongest relation.
-        (b.has(word)
-          ? 1
-          : Math.max(0, ...[...b].map((other) => related(word, other))));
+      const weight = wordRarity(word);
+      total += weight;
+      // The same word is the strongest relation.
+      let strongest = b.has(word) ? 1 : 0;
+      if (!strongest)
+        for (const other of b)
+          strongest = Math.max(strongest, related(word, other));
+      found += weight * strongest;
     }
     return total ? found / total : 0;
   }
@@ -298,8 +315,10 @@ async function buildSimilar(tables) {
           ((relatedShare(words, otherWords) + relatedShare(otherWords, words)) /
             2) +
         weights.category *
-          overlap(categories.get(icon.name), categories.get(other.name), (id) =>
-            rarity(categoryCounts.get(id)),
+          overlap(
+            categories.get(icon.name),
+            categories.get(other.name),
+            categoryRarity,
           ) +
         weights.shape * shape;
       if (score >= similarity.minScore)
