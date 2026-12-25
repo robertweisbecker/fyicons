@@ -1,7 +1,8 @@
 name: Check PR title
 
 on:
-  pull_request_target:
+  # GitHub blocks pull_request_target on public repositories by default.
+  pull_request:
     types: [opened, reopened, edited, synchronize]
 
 permissions: {}
@@ -12,9 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      # Reads the PR title only. Do not check out or run code from the PR here.
-      # The title goes in through an environment variable, never into the
-      # script text.
+      # Reads the PR title only, so it needs no checkout or permissions. The
+      # title goes in through an environment variable, never into the script text.
       - name: Check the title against Conventional Commits
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
