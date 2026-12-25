@@ -73,6 +73,8 @@ Run `npm run test:package` for React icons, the browser element, SVG sources, im
 
 Run `npm test` for both package and website tests when changing shared behavior. CI runs both suites. The [website contribution guide](apps/site/CONTRIBUTING.md#check-website-changes) covers site checks. Release consumer and icon-preview checks are documented in [Releases](docs/releases.md#release-checks).
 
+`npm test`, `npm run test:site`, `npm run typecheck`, `npm run build`, `npm run build:package`, and `npm run verify:release` wait for each other, also when they run in different worktrees or clones on the same machine. A waiting command prints `Waiting for another command` and the command that runs. After 10 minutes it starts anyway. To start immediately, set `FYICONS_QUEUE=off`. CI does not use the queue.
+
 For a focused icon check, use `npm run test:icons`. Those tests are also part of `npm test`; there is no need to run both for the same change. `npm run build:package` checks the package's TypeScript as part of compilation.
 
 Icon comparison tests and PNG previews use the pinned Sharp dependency. `npm ci` installs its native renderer; no browser installation is required. This tooling is not included in the published package or website bundle. For visual review, open the HTML report in an existing browser. Browser antialiasing can differ from the generated PNGs.
