@@ -10,6 +10,18 @@ import {
   renderBrowserBundle,
 } from './lib/browser-element.mjs';
 
+// The type that TypeScript infers for each export of client.tsx, in the same
+// spelling. Without it, the compiler prints the inferred type again for every
+// icon, and declaration output takes most of the package build time.
+const clientIconType =
+  'import("react").ForwardRefExoticComponent<Omit<import("./types.js").IconProps, "ref"> & import("react").RefAttributes<SVGSVGElement>>';
+function annotateClientIcons(code) {
+  return code.replace(
+    /^(export const \w+)(?= = )/gm,
+    (_, declaration) => `${declaration}: ${clientIconType}`,
+  );
+}
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const target = path.join(root, 'packages/fyicons');
 const stage = path.join(target, '.build');
@@ -38,7 +50,7 @@ for (const [file, source] of prepared.expected) {
     );
   await writeFile(
     path.join(stage, 'src', component ? 'icons' : '', path.basename(file)),
-    code,
+    file.endsWith('/client.tsx') ? annotateClientIcons(code) : code,
   );
 }
 await writeFile(
