@@ -9,7 +9,8 @@ import {
 } from './lib/site-size.mjs';
 
 // Build the website at the PR merge-base and at the PR head, and measure both
-// with this checkout's measurement code.
+// with this checkout's measurement code. The merge-base stays the same for most
+// pushes to a PR, so the workflow can keep its sizes in SITE_SIZE_BASE_CACHE.
 const repository = process.env.GITHUB_REPOSITORY;
 const number = Number(process.env.SITE_SIZE_PR);
 const baseTip = process.env.SITE_SIZE_BASE;
@@ -24,6 +25,14 @@ if (
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 for (const sha of [baseTip, head]) git('fetch', '--no-tags', 'origin', sha);
 const base = git('merge-base', baseTip, head);
+const baseCache = process.env.SITE_SIZE_BASE_CACHE;
+const { node } = process.versions;
+async function cachedBase() {
+  if (!baseCache) return undefined;
+  const saved = await readFile(baseCache, 'utf8').catch(() => 'null');
+  const value = JSON.parse(saved);
+  return value?.base === base && value.node === node ? value.sizes : undefined;
+}
 const root = await mkdtemp(path.join(tmpdir(), 'fyicons-site-size-'));
 const report = {
   version: 1,
@@ -31,13 +40,16 @@ const report = {
   base,
   baseTip,
   head,
-  tools: { node: process.versions.node },
+  tools: { node },
 };
 try {
+  report.before = await cachedBase();
+  if (report.before) console.log(`Using the saved sizes of ${base}.`);
   for (const [side, sha] of [
     ['before', base],
     ['after', head],
   ]) {
+    if (report[side]) continue;
     const directory = path.join(root, side);
     git('worktree', 'add', '--detach', directory, sha);
     try {
@@ -59,6 +71,13 @@ try {
     }
   }
   validateSiteReport(report);
+  if (baseCache) {
+    await mkdir(path.dirname(baseCache), { recursive: true });
+    await writeFile(
+      baseCache,
+      JSON.stringify({ base, node, sizes: report.before }) + '\n',
+    );
+  }
   const output = path.resolve('artifacts/site-size');
   await mkdir(output, { recursive: true });
   await writeFile(
