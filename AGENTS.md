@@ -34,7 +34,7 @@ Add a test only when it would catch a plausible bug that the existing tests miss
 
 Run the checks that the contributing guides list for the behavior you changed. Documentation-only changes need no build or tests, and a passing check needs no rerun unless something changed after it. Other agents can share the machine, so do not run several installs, builds, test suites, or dev servers at the same time. If you notice a real problem or duplicated logic near your change, you can fix it or combine the logic. List those cleanups apart from the requested change in the final report. Before you finish, stop the dev servers and background jobs that you started, delete the temporary files that you created, and run `git diff --check`.
 
-You can edit files, build artifacts, and create disposable test fixtures without asking. Publishing, changing remote settings, and destructive Git operations need the user's explicit go-ahead. In the final report, say what changed, which checks ran, and what is still open.
+In a new worktree, install with `npm run setup:worktree`, not `npm ci`. You can edit files, build artifacts, and create disposable test fixtures without asking. Publishing, changing remote settings, and destructive Git operations need the user's explicit go-ahead. In the final report, say what changed, which checks ran, and what is still open.
 
 ## Documentation
 
