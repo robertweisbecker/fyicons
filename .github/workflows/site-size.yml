@@ -36,6 +36,17 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Find the merge-base
+        id: base
+        env:
+          BASE_TIP: ${{ github.event.pull_request.base.sha }}
+        run: echo "sha=$(git merge-base "$BASE_TIP" HEAD)" >> "$GITHUB_OUTPUT"
+      # A saved base skips one install and build. The key changes with the base
+      # and with the code that builds and measures it.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/site-size-base/sizes.json
+          key: site-size-base-${{ runner.os }}-${{ steps.base.outputs.sha }}-${{ hashFiles('.nvmrc', 'scripts/compare-site-size.mjs', 'scripts/lib/site-size.mjs') }}
       # The measurement code uses only Node built-ins, so this checkout needs
       # no install. The script installs and builds each revision on its own.
       - name: Build and measure the merge-base and head websites
@@ -43,6 +54,7 @@ jobs:
           SITE_SIZE_PR: ${{ github.event.pull_request.number }}
           SITE_SIZE_BASE: ${{ github.event.pull_request.base.sha }}
           SITE_SIZE_HEAD: ${{ github.event.pull_request.head.sha }}
+          SITE_SIZE_BASE_CACHE: ${{ runner.temp }}/site-size-base/sizes.json
         run: node scripts/compare-site-size.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
