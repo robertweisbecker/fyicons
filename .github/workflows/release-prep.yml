@@ -82,7 +82,10 @@ jobs:
       # The site prebuild builds the package. The test and typecheck steps
       # reuse that build instead of building the package again.
       - run: npm run build
-      - run: npm --ignore-scripts test
+      # On a pull request, the website workflow runs the same tests at the
+      # same commit. Version branch checks and pushes to main run them here.
+      - if: github.event_name != 'pull_request'
+        run: npm --ignore-scripts test
       - run: npm run typecheck --workspace=@fyicons/site
       - run: npm run verify:site
       - name: Verify website release notes and icon metadata
