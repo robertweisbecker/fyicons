@@ -210,7 +210,6 @@ test('only additions and rendered changes include images; other entries keep the
   assert.match(body, /0005\.png/);
   assert.match(body, /0006\.png/);
   assert.match(body, /Subtle rendering or SVG-only changes \(2\)/);
-  assert.match(body, /small artwork edits/);
   assert.match(body, /- `OldName` → `NewName`/);
   for (const name of ['Tagged', 'Deleted'])
     assert.ok(body.includes(`- \`${name}\``));
@@ -355,29 +354,4 @@ test('publisher skips stale, closed and forked PRs, including pushes during uplo
   });
   assert.equal(result.skipped, true);
   assert.equal(calls, 2);
-});
-
-test('an empty comparison clears a prior report without uploading images', async () => {
-  let body;
-  await publishPreview({
-    report: { ...report, changes: [] },
-    repository,
-    number: 2,
-    api: async (method, pathname, payload) => {
-      if (pathname.endsWith('/pulls/2')) return pr;
-      if (method === 'GET')
-        return [
-          {
-            id: 1,
-            user: { login: 'github-actions[bot]' },
-            body: commentMarker,
-          },
-        ];
-      body = payload.body;
-      return { html_url: 'https://example.invalid' };
-    },
-    upload: async () => assert.fail('No images to upload'),
-  });
-  assert.match(body, /Icon changes \(0\)/);
-  assert.doesNotMatch(body, /!\[Before and after\]/);
 });

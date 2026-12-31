@@ -275,19 +275,9 @@ for (const [name, alter, pattern] of invalid)
     }
   });
 
-test('valid import normalizes artwork and preserves identity while removing private provenance', async (t) => {
+test('valid import normalizes artwork and preserves identity while removing private provenance', async () => {
   const state = await fixture();
   try {
-    // Report the actual host behavior in the Node test output.
-    const caseInsensitive = await lstat(
-      path.join(state.root, 'icons/alpha-16.svg'),
-    ).then(
-      () => true,
-      () => false,
-    );
-    t.diagnostic(
-      `Host filesystem is case-${caseInsensitive ? 'insensitive' : 'sensitive'}; source and component case renames exercised.`,
-    );
     const sourceUrl =
       'https://www.figma.com/design/another-file/Original?node-id=88-99';
     state.imported.source = {

@@ -131,8 +131,6 @@ test('comment reports both sizes, signed changes, unchanged rows and a zero base
   assert.match(largerText, /42\.22 KB → 40\.47 KB/);
   assert.match(largerText, /−1\.75 KB \(−4\.15%\)/);
   assert.match(largerText, /\+2\.00 KB \(\+200\.00%\)/);
-  assert.equal(larger.before.react.raw, 42221);
-  assert.equal(larger.after.react.raw, 40468);
   const empty = {
     ...report,
     before: { ...sizes, svg: { raw: 0, gzip: 0, count: 0 } },

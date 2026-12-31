@@ -79,9 +79,14 @@ jobs:
       - run: npm run check:icons
       - run: node scripts/generate-icon-releases.mjs --include-current --check
       - run: npm run check:registry
-      - run: npm test
-      - run: npm run typecheck
+      # The site prebuild builds the package. The test and typecheck steps
+      # reuse that build instead of building the package again.
       - run: npm run build
+      # On a pull request, the website workflow runs the same tests at the
+      # same commit. Version branch checks and pushes to main run them here.
+      - if: github.event_name != 'pull_request'
+        run: npm --ignore-scripts test
+      - run: npm run typecheck --workspace=@fyicons/site
       - run: npm run verify:site
       - name: Verify website release notes and icon metadata
         if: github.ref == 'refs/heads/changeset-release/main' || github.head_ref == 'changeset-release/main'

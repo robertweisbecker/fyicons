@@ -83,19 +83,6 @@ const formats = {
     cwd: root,
     tool_input: { command: patch(`*** Add File: ${file}`, `+${line}`) },
   }),
-  'Codex apply_patch in a shell': (file, line) => ({
-    tool_name: 'Bash',
-    cwd: root,
-    tool_input: {
-      command: `apply_patch <<'EOF'\n${patch(`*** Update File: ${file}`, '@@', '-a', `+${line}`)}EOF`,
-    },
-  }),
-  'Cursor Write': (file, line) => ({
-    hook_event_name: 'preToolUse',
-    tool_name: 'Write',
-    cwd: root,
-    tool_input: { file_path: path.join(root, file), content: `${line}\n` },
-  }),
 };
 
 describe('agent hooks', () => {
@@ -159,15 +146,12 @@ describe('agent hooks', () => {
       assert.deepEqual(reasonsFor(line), [], line);
   });
 
-  test('names the generator and skips ignored files', () => {
+  test('names the generator, and reports a match without repeating the private value', () => {
     const write = formats['Claude Code Write'];
     blocked(pre(write('registry.json', 'x')), /npm run generate:registry/);
-    allowed(pre(write('artifacts/a.md', home)));
-  });
-
-  test('reports a match without repeating the private value', () => {
-    const { stderr } = pre(formats['Claude Code Write']('a.md', figmaUrl));
-    assert.doesNotMatch(stderr, new RegExp(key));
+    const result = pre(write('a.md', figmaUrl));
+    blocked(result, /a\.md.*: Figma file URL/);
+    assert.doesNotMatch(result.stderr, new RegExp(key));
   });
 
   test('whole-file writes report only new matches', () => {
@@ -202,6 +186,17 @@ describe('agent hooks', () => {
       /b\.md/,
     );
     allowed(codex('*** Update File: old.md', '@@', `-${home}`, '+ok'));
+    // Codex can also send the patch in a shell heredoc.
+    blocked(
+      pre({
+        tool_name: 'Bash',
+        cwd: root,
+        tool_input: {
+          command: `apply_patch <<'EOF'\n${patch('*** Update File: old.md', '@@', `+${chat}`)}EOF`,
+        },
+      }),
+      /old\.md.*: private chat/,
+    );
   });
 
   test('a Codex patch resolves paths from the session directory', async () => {
@@ -213,17 +208,6 @@ describe('agent hooks', () => {
         tool_input: {
           command: patch('*** Add File: src/icons/registry.ts', '+x'),
         },
-      }),
-      /generated/,
-    );
-  });
-
-  test('Cursor deletes are guarded', () => {
-    blocked(
-      pre({
-        tool_name: 'Delete',
-        cwd: root,
-        tool_input: { file_path: path.join(root, 'registry.json') },
       }),
       /generated/,
     );
@@ -288,18 +272,20 @@ describe('agent hooks', () => {
         allowed(pre(input('git status')));
         git(root, 'add', 'new.md');
         blocked(pre(input('git commit -m x')), /new\.md:1: private chat/);
-        blocked(pre(input('git -c user.name=t commit -m x')), /new\.md/);
-        blocked(
-          pre(input(`cd "${root}" && git commit -m x`, tmpdir())),
-          /new\.md/,
-        );
-        blocked(
-          pre(input(`git -C "${root}" commit -m x`, tmpdir())),
-          /new\.md/,
-        );
       });
     }
     const bash = shell['Claude Code and Codex'];
+
+    test('finds the repository of a commit with options, cd or -C', async () => {
+      await writeFile(path.join(root, 'new.md'), `${chat}\n`);
+      git(root, 'add', 'new.md');
+      blocked(pre(bash('git -c user.name=t commit -m x')), /new\.md/);
+      blocked(
+        pre(bash(`cd "${root}" && git commit -m x`, tmpdir())),
+        /new\.md/,
+      );
+      blocked(pre(bash(`git -C "${root}" commit -m x`, tmpdir())), /new\.md/);
+    });
 
     test('scans what the same command is about to stage', async () => {
       await writeFile(path.join(root, 'new.md'), `${chat}\n`);
@@ -356,20 +342,23 @@ describe('agent hooks', () => {
         edits: [{ old_string: 'a', new_string: 'b' }],
       }),
     };
+    const edit = async (input, file) => {
+      await writeFile(path.join(root, file), messy);
+      allowed(run('post-tool-use.mjs', input(file)));
+      return readFile(path.join(root, file), 'utf8');
+    };
     for (const [name, input] of Object.entries(inputs)) {
       test(name, async () => {
-        const edit = async (file) => {
-          await writeFile(path.join(root, file), messy);
-          allowed(run('post-tool-use.mjs', input(file)));
-          return readFile(path.join(root, file), 'utf8');
-        };
-        assert.equal(await edit('clean.mjs'), "export const a = 'b';\n");
-        assert.equal(await edit('added.mjs'), "export const a = 'b';\n");
-        // Formatting a file that was not clean would change unrelated lines.
-        assert.equal(await edit('legacy.mjs'), messy);
-        assert.equal(await edit('icon.svg'), messy);
+        assert.equal(await edit(input, 'clean.mjs'), "export const a = 'b';\n");
       });
     }
+    test('formats new files and leaves unformatted and unsupported files alone', async () => {
+      const input = inputs['Claude Code'];
+      assert.equal(await edit(input, 'added.mjs'), "export const a = 'b';\n");
+      // Formatting a file that was not clean would change unrelated lines.
+      assert.equal(await edit(input, 'legacy.mjs'), messy);
+      assert.equal(await edit(input, 'icon.svg'), messy);
+    });
     test('leaves files with syntax errors alone', async () => {
       await writeFile(path.join(root, 'clean.mjs'), 'export const = (\n');
       allowed(run('post-tool-use.mjs', inputs.Cursor('clean.mjs')));

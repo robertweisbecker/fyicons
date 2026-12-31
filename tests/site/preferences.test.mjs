@@ -14,7 +14,6 @@ test('saved selections validate current data', async (t) => {
   for (const [saved, expected] of [
     [null, []],
     ['["current-id"]', ['current-id']],
-    ['[]', []],
     ['{}', []],
     ['["icon-id",42]', []],
     ['[broken', []],

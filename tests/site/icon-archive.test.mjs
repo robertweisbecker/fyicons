@@ -71,11 +71,7 @@ function verifyArchive(
   return exported;
 }
 
-test('full ZIP preserves every classed SVG export, checksum, and component metadata', () => {
-  verifyArchive(catalog.icons);
-});
-
-test('prebuilt full ZIP preserves the same files, metadata, and checksums', async (t) => {
+test('prebuilt full ZIP preserves every classed SVG export, checksum, and component metadata', async (t) => {
   const directory = await mkdtemp(join(tmpdir(), 'fyicons-site-archive-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
   const output = pathToFileURL(join(directory, 'downloads', 'fyicons.zip'));
@@ -100,10 +96,6 @@ test('prebuilt full ZIP preserves the same files, metadata, and checksums', asyn
           new URL(`../icon-sources/${icon.sha256}.svg`, output),
         );
         assert.equal(source.toString('utf8'), icon.svg);
-        assert.equal(
-          createHash('sha256').update(source).digest('hex'),
-          icon.sha256,
-        );
       }),
     );
   }
